@@ -1,14 +1,6 @@
 # Aussagekraft der Ergebnisse {#sec-ergebnisse}
 
-::: {.callout-warning title="Gebäudesektor: Aktualisierungsbedarf · 30.11.2026"}
-Die typologischen Ergebnisse bzw. historischen Modellbeschreibungen dieser Seite sind noch nicht auf Building Sector V3 nachgeführt. Aktuelle Werte, Datenfluss und die genaue Abgrenzung stehen im [Aktualisierungsbericht](review-gebaeudesektor-2026-11-30.qmd). Die eigenständigen Top-down- und GFZ-Quelldaten werden durch den Typenwechsel nicht ersetzt.
-:::
 
-::: {.callout-warning title="Ergebnisaussagen nachziehen"}
-**Aktualisierungsbedarf · 09.11.2026**
-
-Soweit dieses Kapitel Ergebnisse des Gebäudesektors oder der PEQ-Kalibrierung zusammenfasst, sind Zahlen, Aussagen und Verweise nach der neuen Bestandsanalyse abzugleichen. Die vollständige Flächenlieferung steht noch aus; aus dem Refactoring allein entstehen keine neuen fachlichen Ergebnisse.
-:::
 
 ::: {.lead}
 Von der Zielerreichung zur nachvollziehbaren Planungsentscheidung
@@ -44,3 +36,9 @@ Die kumulierte THG-Bilanz setzt sich aus den einzelnen baulichen, betrieblichen 
 
 
 
+
+## Gebäudesektor: aktueller Kalibrierungsbefund
+
+{{< include _generated/gebaeude-v3-kalibrierung.qmd >}}
+
+Die vollständige Gegenüberstellung der Zustände und Geometrien steht in @sec-gebaeudebestand. Ein angeglichener Saldo ist gemeinsam mit Bedarf und Erzeugung zu beurteilen.

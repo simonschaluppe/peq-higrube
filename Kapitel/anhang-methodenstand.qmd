@@ -1,10 +1,5 @@
 # Annahmen der Zielwertberechnung {#sec-anhang}
 
-::: {.callout-warning title="Methodenstand zum Gebäudesektor aktualisieren"}
-**Aktualisierungsbedarf · 09.11.2026**
-
-Historische Kalibrierungsanteile weiterhin als historische Referenz kennzeichnen. Die Beschreibung des bereits ausgewerteten neuen Pools bezieht sich auf den bisherigen Stand. Quellen, Flächen, GFZ-Gewichtung und Ergebnisverweise nach der neuen Lieferung ersetzen; die eigenständige THG-Bezugsfläche nicht ungeprüft übernehmen.
-:::
 
 ::: {.preset-anhang}
 
@@ -29,7 +24,7 @@ Dieser Teil bündelt die Grundlagen der Anforderungen an Quartiere: nationale Zu
 
 ## Energiebilanzen der Zukunftsszenarien
 
-Die Energieallokation bezieht sich auf ein vollständig erneuerbares österreichisches Energiesystem im Zieljahr. Die Werte beschreiben die sektorale Zuordnung; sie sind keine lokalen Erzeugungsvorgaben für jedes einzelne Quartier.
+Die folgende Tabelle dokumentiert die historische Energieallokation von 2023. Die aktuelle UBA-Transition-2040-Zuordnung steht in @sec-allokation; sie enthält auch die dort ausgewiesenen H₂- und fossilen Erzeugungsmengen. Die historischen Werte werden nicht als heutige Top-down-Referenz des V3-Vergleichs verwendet.
 
 | Größe | Referenzansatz | Grundlage / Stand |
 |---|---|---|
@@ -46,7 +41,7 @@ Die Energieallokation bezieht sich auf ein vollständig erneuerbares österreich
 
 ## Gebäudebestand und Dichteallokation
 
-Die folgende Tabelle dokumentiert die **historische Kalibrierung**. Der neue Building-Sector Pool ist inzwischen mit seinen eigenen 2040-Flächen, Energiekennwerten und GFZ-Zuordnungen ausgewertet (@sec-gebaeudesektormodell). Die alten Anteile 40/20/20/20 werden nicht als Gewichte des neuen Pools eingesetzt. Dessen nationale BGF beträgt 1.126,579 Mio. m²; die davon getrennte THG-Budgetfläche wird hier nicht geändert.
+Die folgende Tabelle dokumentiert die **historische Kalibrierung**. Der aktuelle typologische Gebäudesektor verwendet die gelieferten V3-Szenarien (@sec-gebaeudesektormodell). Seine BGF beträgt 1.112,341 Mio. m² im Bestand und 1.247,930 Mio. m² in Transition_2040_v3. Die historischen Anteile 40/20/20/20 sind keine Gewichte dieser Szenarien; die separate THG-Budgetfläche wird durch den Energievergleich nicht geändert.
 
 | Annahme | Ansatz | Grundlage / Stand |
 |---|---|---|
@@ -56,8 +51,8 @@ Die folgende Tabelle dokumentiert die **historische Kalibrierung**. Der neue Bui
 | PEQ-Neubau | 20 % | Anteil im kalibrierten Zielzustand |
 | Unsanierter Bestand | 0 % | Annahme des Zielzustands, keine Beschreibung des heutigen Bestands |
 | Nationale Aggregation | Flächengewichtung nach Gebäudetyp und Dichteklasse | @eq-sektor-aggregation |
-| Dichteverteilung des Bestands | Aktualisierte Hochrechnung 2021 und Pool-Zuordnung 2040 | Ausgeführt in @sec-gebaeude-gfz; räumliche Fortschreibung 2040 weiterhin Modellannahme |
-| Dichteabhängige Anforderung | Historische Referenzfunktion mit Verschiebung und Begrenzung | Parameter und elektrische Erwartungswerte in @sec-gebaeude-gfz; neue Kalibrierung offen |
+| Dichteverteilung des Bestands | Hochrechnung 2021 und bestehende Geometriezuordnung | Separate Diagnose in @sec-gfz-verteilung; Zuordnung zu V3-Herkunftskohorten fachlich offen |
+| Dichteabhängige Anforderung | PE-Dichtefunktion der V3-Simulation | Parameter und Erwartungswertdefinition in @sec-kalibrierung; keine zusätzliche physische Stromdeckung |
 | Flächenentwicklung bis 2040 | Nationale Bezugsfläche 906,7 Mio. m² BGF | **Noch zu ergänzen:** Aufteilung nach Nutzung, Bestand, Neubau, Abbruch und Sanierung mit Stützjahren |
 
 : Bestandsanteile und Dichtekalibrierung nach @schneider2023context, Tab. 5 und Abb. 8; Flächenbezug der THG-Allokation nach @schneider2025declaration, Tab. A1. Die jeweiligen Bezugsflächen sind getrennt zu führen.
@@ -112,3 +107,7 @@ Die 50 Senkenjahre bleiben auch bei späterer Deklaration auf 2025–2075 bezoge
 Die Pfadannahmen gelten auch für die zeitliche Bewertung der Quartiersbilanz. Technische Nutzungsdauern bleiben davon unabhängig: Ersatzvorgänge bleiben erforderlich, auch wenn sie im Szenario keine zusätzlichen Emissionen mehr verursachen. Bilanzumfang und biogene Anrechnung stehen in @sec-bilanzregeln [@schneider2025declaration, Abschn. 2.4–2.5].
 
 :::
+
+## Gebäudesektor: Szenariobezug 30.11.2026
+
+Für den typologischen Energievergleich gelten `Bestand_2024_v3red` und `Transition_2040_v3` mit den gelieferten Typenflächen und V3-Simulationen. Die Analyse rekonstruiert die Summen und prüft sie gegen die mitgelieferten Kennwerte (@sec-gebaeudesektormodell). Die freie PV-Zuordnung ist von Änderungen der tatsächlichen Typenkennwerte zu unterscheiden. Der aktuelle Ergebnisvergleich steht in @sec-gebaeude-abgleich. Die bestehenden THG-Budgetannahmen werden durch diesen Stromvergleich nicht automatisch geändert.

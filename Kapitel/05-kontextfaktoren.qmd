@@ -1,14 +1,6 @@
 # Kalibrierung der PEQ-Energieanforderungen {#sec-kalibrierung}
 
-::: {.callout-warning title="Gebäudesektor: Aktualisierungsbedarf · 30.11.2026"}
-Die typologischen Ergebnisse bzw. historischen Modellbeschreibungen dieser Seite sind noch nicht auf Building Sector V3 nachgeführt. Aktuelle Werte, Datenfluss und die genaue Abgrenzung stehen im [Aktualisierungsbericht](review-gebaeudesektor-2026-11-30.qmd). Die eigenständigen Top-down- und GFZ-Quelldaten werden durch den Typenwechsel nicht ersetzt.
-:::
 
-::: {.callout-warning title="Kalibrierungsgrundlage aktualisieren"}
-**Aktualisierungsbedarf · 09.11.2026**
-
-Typologiekennwerte, gewichtete Flächen und die Zuordnung zu PEQ-/Nicht-PEQ-Flächen auf den neuen Analysebestand umstellen. Hinweise auf ausschließlich PV30/noFlex und frühere Auswahlannahmen sind zu überarbeiten. Neue Parameter erst nach Durchsicht des aktualisierten Bestands festlegen.
-:::
 
 ::: {.lead}
 Nationale Zielbilanz, neue Gebäudetypologien und dichteabhängige Anforderungen in Übereinstimmung bringen
@@ -27,7 +19,7 @@ Die Typologieparameter werden in einer versionierten Tabelle zusammengeführt. Z
 | Parameter | Bedeutung | Status |
 |---|---|---|
 | $k$, $A_{k,j}^{2040}$ | Gebäudetyp und Fläche nach GFZ-Klasse | Aus @sec-gebaeudebestand |
-| $e_k$, $p_k$ | Typologiebezogener Energiebedarf und lokale Erzeugung | Gelieferte PV30/noFlex-Kennwerte in @sec-gebaeudesektormodell |
+| $e_k$, $p_k$ | Typologiebezogener Energiebedarf und lokale Erzeugung | Gelieferte V3-Kennwerte einschließlich der PV- und Flexibilitätsvarianten in @sec-gebaeudesektormodell |
 | $b_{k,j}^{\mathrm{ref}}$ | Modellierter Referenzsaldo für Nicht-PEQ-Klassen | Aus Szenarioannahmen zu bestimmen |
 | $t_{k,j}^{\mathrm{PEQ}}$ | Zu kalibrierender Mindestbeitrag für PEQ-Klassen | Neu zu kalibrieren |
 | $c_{\mathrm{S},k}$ | **Typologiespezifische Sanierungsanpassung** für die jeweils berechtigte PEQ-Klasse | Neu zu kalibrieren |
@@ -70,7 +62,7 @@ $$
 
 Dabei ist $t_{k,0}^{\mathrm{PE}}$ das einheitlich definierte Basiskriterium der betroffenen PEQ-Klasse; bei einem Nullmaßstab ist es null. Diese Gleichungen definieren die **Parameterstruktur** des Entwurfs. Vor einer Festlegung sind Dichteachsenverschiebung, Begrenzungen, Typologiezuordnung und Nebenbedingungen abzustimmen. Für Nicht-PEQ-Klassen werden stattdessen die prognostizierten Bilanzbeiträge dokumentiert. Mobilität wird nicht als frei wählbarer Kalibrierrest in die Dichtefunktion eingerechnet: Das nationale MIV-Budget entsteht in @sec-allokation und wird in @sec-kontext-mobilitaet verwendet.
 
-Für die Sanierungsanpassung gilt ausdrücklich: **kein einheitlicher Faktor für sämtliche sanierten Flächen**. Der Wert $c_{\mathrm{S},k}$ hängt von der zugewiesenen Typologie ab und wird mit deren energetischen Annahmen und nationalem Flächenanteil gemeinsam kalibriert. Ob für bestimmte Klassen der Anpassungswert null ist und wie unterschiedliche Sanierungsintensitäten bewertet werden, ist anhand der neuen Excel-Klassen fachlich zu begründen.
+Für die Sanierungsanpassung gilt ausdrücklich: **kein einheitlicher Faktor für sämtliche sanierten Flächen**. Der Wert $c_{\mathrm{S},k}$ hängt von der zugewiesenen Typologie ab und wird mit deren energetischen Annahmen und nationalem Flächenanteil gemeinsam kalibriert. Ob für bestimmte Klassen der Anpassungswert null ist und wie unterschiedliche Sanierungsintensitäten bewertet werden, ist anhand der gelieferten V3-Typologien fachlich zu begründen.
 
 ## Nationale Aggregation und Kalibrierbedingung
 
@@ -95,15 +87,17 @@ Die Bilanzgleichheit allein legt die Parameter nicht notwendigerweise eindeutig 
 
 ## Kalibrierungsstand und Ergebnisvergleich
 
-Unter den Annahmen des Referenzfalls ergeben sich 31 PJ/a zentrale Restdeckung und 0 PJ/a für den Gebäudesektorsaldo einschließlich MIV (@sec-allokation-ergebnisse). Die Bottom-up-Rechnung umfasst 603 positiv gewichtete Typen, ihre GFZ-Verteilungen und die Erwartungswerte der historischen Dichtefunktion (@sec-gebaeudesektormodell).
+Die aktuelle Datengrundlage besteht aus **Bestand_2024_v3red** und **Transition_2040_v3**. Die physischen Typenbeiträge werden mit den gelieferten NGF gewichtet und gegen die exportierten Kennwerte geprüft (@sec-gebaeudesektormodell). Eine automatische Ersetzung ihrer Salden durch Dichtezielwerte erfolgt dabei nicht.
 
-Der physische Pool-Stromsaldo beträgt −59,25 PJ/a. Einschließlich derselben einmaligen MIV-Zuordnung ergibt sich −100,25 PJ/a, also −100,25 PJ/a gegenüber dem Top-down-Beispiel. Die virtuellen Dichte-Erwartungswerte werden dabei nicht als reale Deckung hinzuaddiert. Der Pool enthält nur PV30/noFlex sowie erhebliche Gas- und Ölmengen. Eine neue Zielwertfunktion lässt sich deshalb nicht allein durch Gleichsetzen dieses Pool-Ergebnisses mit dem nationalen Ziel bestimmen. PEQ-Flächenanteile, energetische Entwicklung der übrigen Typen und alternative PV-Ausstattungen sind zuerst festzulegen.
+{{< include _generated/gebaeude-v3-kalibrierung.qmd >}}
 
-::: {.callout-note title="Geltungsbereich des Entwurfs"}
-Die 2040-Flächenmatrix, Energieaggregation und GFZ-Zuordnung sind berechnet. Die historische Dichtefunktion wird als Referenzansatz ausgewertet. PEQ-Flächenanteile, Versorgungspfade, PE-Faktorversion und typologische Sanierungswerte sind nicht normativ festgelegt. Der Ergebnisvergleich beschreibt diesen Parameterstand.
-:::
+Für die mitgelieferte PE-Dichtebewertung lautet der Zielwert je GFZ $d$:
 
-Die Ergebnisdarstellung umfasst Flächen, Typenbeiträge, Dichtekorrektur und den Abstand zum Referenzsaldo (@sec-gebaeude-abgleich). Quelldateien und Parameter sind in den Rechenanhängen versioniert.
+$$t_{\mathrm{PE}}(d)=\min\left[1{,}63\left(\frac{38}{d+0{,}15}-33\right),125\right].$$
+
+Die Parameter stammen aus `scenarios_v3.parquet`; der Zielwert ist in kWh PE/(m² NGF·a) auszuwerten. Die separate GFZ-Diagnose vergleicht den unveränderten Projekt-PE-Saldo mit dieser Kurve. Für eine Geometrie $g$ wird der Erwartungswert als $\mathbb{E}[t\mid g]=\sum_j w_{gj}t(d_j)$ berechnet, wobei $w_{gj}$ die normierten Flächengewichte ihrer GFZ-Verteilung bezeichnet. Diese PE-Diagnose ersetzt nicht die oben definierte elektrische Kalibrierbedingung.
+
+Die bestehende GFZ-Zuordnung verwendet eine Bestandsverteilung von 2021. Ihre Anpassung an die V3-Herkunftskohorten sowie PEQ-Flächenanteile und typologische Sanierungsanforderungen sind gesonderte fachliche Entscheidungen. Die aktuelle Strombilanz bleibt von diesen virtuellen Bewertungen unabhängig.
 
 ## Sensitivitäten und normative Entscheidungen
 

@@ -1,14 +1,6 @@
 # Sektorale Energieallokation {#sec-allokation}
 
-::: {.callout-warning title="Gebäudesektor: Aktualisierungsbedarf · 30.11.2026"}
-Die typologischen Ergebnisse bzw. historischen Modellbeschreibungen dieser Seite sind noch nicht auf Building Sector V3 nachgeführt. Aktuelle Werte, Datenfluss und die genaue Abgrenzung stehen im [Aktualisierungsbericht](review-gebaeudesektor-2026-11-30.qmd). Die eigenständigen Top-down- und GFZ-Quelldaten werden durch den Typenwechsel nicht ersetzt.
-:::
 
-::: {.callout-warning title="Bottom-up-Vergleich aktualisieren"}
-**Aktualisierungsbedarf · 09.11.2026**
-
-Die nationale Top-down-Allokation bleibt ein eigener Datenstand. Der unten genannte Abstand von −100,25 PJ/a stammt aus einem früheren Gebäudepool und ist nicht mehr der zuletzt publizierte Vergleich. Den Bottom-up-Abgleich nach Lieferung und Analyse des neuen Bestands vollständig ersetzen.
-:::
 
 ::: {.lead}
 Vom nationalen Stromsystem zur Deckung von Gebäude und MIV
@@ -82,6 +74,14 @@ Die vollständigen Variantentabellen und Bilanzkontrollen stehen in @sec-allokat
 
 ## Übergang zur Gebäude- und Quartiersbewertung
 
-Das Gebäudesektormodell wird mit derselben Restdeckung und demselben MIV-Bedarf verglichen. Sein Abstand zum Top-Down-Ziel bleibt **−100,25 PJ/a**; er ergibt sich aus höherem Gebäudebedarf und geringerer PV-Erzeugung (@sec-gebaeudebestand).
+Der aktuelle typologische Gegenvergleich verwendet **Transition_2040_v3** (@sec-gebaeudebestand). Der reine Gebäude-Zielsaldo hängt vom Freiflächenanteil $f$ ab:
+
+$$B_T(f)=(1-f)P_N-D_T=41-149f.$$
+
+Mit dem simulierten Saldo $B_U=P_U-D_U$ lautet der Freiflächenanteil zur Saldoangleichung $f_B=1-(B_U+D_T)/P_N$. Die zur simulierten Gebäude-PV passende Zuordnung ist dagegen $f_P=1-P_U/P_N$. Ihre Differenz entspricht $(D_U-D_T)/P_N$. Diese beiden Prüfgrößen unterscheiden eine reine Bilanzangleichung von der Übereinstimmung der Erzeugungsmengen.
+
+{{< include _generated/gebaeude-v3-kalibrierung.qmd >}}
+
+Der Freiflächenanteil verschiebt Erzeugung zwischen Gebäude und zentralem System; er erhöht die nationale Erzeugung nicht. Bei identischem MIV-Bedarf und identischer zentraler Restdeckung entspricht der Abstand der gemeinsamen Bilanz dem Abstand der Gebäudesalden. Die MIV-Zuordnung kann diesen Abstand nicht eigenständig beseitigen.
 
 Die zentrale Restdeckung bildet die Grundlage für die nutzungsbezogene Mobilitätsgutschrift auf Quartiersebene (@sec-kontext-mobilitaet). Die Umrechnung in Primärenergie benötigt den dokumentierten Faktorensatz; die hier berechneten 31 PJ/a sind elektrische Energie. Die Dichte- und Typologiekalibrierung folgt in @sec-kalibrierung.

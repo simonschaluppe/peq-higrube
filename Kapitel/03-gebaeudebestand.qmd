@@ -1,149 +1,49 @@
 # Gebäudebestand und Entwicklungsszenario 2040 {#sec-gebaeudebestand}
 
-::: {.callout-note title="Aktueller Modellstand · Building Sector V3"}
-Die 43.200 Simulationen vom 24.11.2026 sind mit den vier konsolidierten Flächenverteilungen neu ausgewertet. [Dashboard](../Berechnungen/gebaeudesektormodell/Internes_Kalibrierungsdashboard.ipynb), [Analyse](../Berechnungen/gebaeudesektormodell/Gebaeudesektormodell_Analyse.ipynb) und [Änderungsbericht](review-gebaeudesektor-2026-11-30.qmd) zeigen den aktuellen Stand.
-:::
-
-## Aktuelle Stromteilbilanz
-
-| Szenario | NGF [Mio. m²] | Bedarf | PV | Saldo | Abstand zu +41 |
-|---|---:|---:|---:|---:|---:|
-| Bestand 2024 | 889,87 | 137,28 | 33,24 | -104,05 | -145,05 |
-| Transition 2040 | 889,87 | 144,94 | 106,84 | -38,11 | -79,11 |
-| Transition 2040 Wachstum | 950,00 | 158,36 | 114,05 | -44,31 | -85,31 |
-| Transition 2040 ambitioniert | 950,00 | 146,51 | 139,40 | -7,11 | -48,11 |
-
-Energiegrößen in PJ Strom/a; ohne Mobilität. Top-down-Saldo +41 PJ/a gilt bei 100 % Gebäudeanteil an 149 PJ nationaler PV und 108 PJ Gebäudebedarf. Die vollständige Herleitung und der Quellenvergleich stehen im [Prüfanhang](../Berechnungen/gebaeudesektormodell/V3_Quellenabgleich.ipynb).
-
-::: {.callout-warning title="Nachfolgende Detailauswertung: historischer Stand"}
-Die folgenden Abschnitte gehören zum älteren 32.400-Varianten-Rechenweg und sind zur Überarbeitung markiert. Die vollständige Flächenzuordnung liegt inzwischen im konsolidierten Modell vor; ältere Aussagen über fehlende Flächen beziehen sich auf den damaligen Stand. Für aktuelle Zahlen gelten die Tabelle oben und die verlinkten Notebooks.
-:::
-
-::: {.lead}
-32.400 simulierte Varianten, regelbasierte nationale Flächen und ein separater virtueller Bewertungsvergleich
-:::
-
-Das Gebäudesektormodell verbindet PEExcel-Kennwerte mit nationalen Basisflächen. Der hier ausgewertete **vorläufige Szenariostand** ersetzt die frühere Beschränkung auf PV30/noFlex. Alle Annahmen und Rechenschritte sind im ausführbaren Anhang @sec-gebaeudesektormodell dokumentiert. Die Flächenverteilung ist eine Testannahme bis zur aktualisierten Lieferung der Bestandsflächen.
+Der typologische Gebäudesektor verbindet nationale Flächenverteilungen mit simulierten Energiekennwerten. Ausgewertet werden die von RaphaelD gelieferten Szenarien **Bestand_2024_v3red** und **Transition_2040_v3**. Sie beschreiben den Ausgangsbestand 2024 und das Entwicklungsszenario 2040. Die unabhängige Nachrechnung, Quellenprüfung und Typologieauswertung stehen im [wissenschaftlichen Methodenanhang](../Berechnungen/gebaeudesektormodell/Gebaeudesektormodell_Analyse.ipynb).
 
 ## Datenbasis und Typologie {#sec-gebaeudetypologien}
 
-::: {.callout-warning title="Datenbasis aktualisieren"}
-**Aktualisierungsbedarf · 09.11.2026**
+Die Simulation `scenarios_v3.parquet` umfasst 43.200 Varianten des Building Sector V3. Ein Typ wird durch Geometrie, Hüllqualität, Versorgung, PV-Ausstattung, Flexibilität, Wetter und Speichermasse bestimmt. Die Zahl der Varianten ist nicht mit ihrem nationalen Flächenanteil gleichzusetzen. Die Szenariodateien enthalten auch explizit mit null gewichtete Typen.
 
-Typenanzahl, Variantenabdeckung und Quellenbeschreibung auf das lokale Szenariopaket und die neue vollständige Flächentabelle umstellen. Die bisherige Excel-Reinschrift und die automatische Variantenaufteilung gehören zum archivierten Rechenweg.
-:::
+Die nationale Gewichtung stammt aus den mitgelieferten `Verteilung.csv`-Dateien und ihren Eingabesnapshots. Statistik, Verteilungsannahmen und Zustands-IDs sind in den Laufprotokollen dokumentiert. Die Analyse übernimmt diese Flächen unverändert und verknüpft sie über den normalisierten Typenschlüssel mit der Simulation. Fehlende Kennwerte auf belegten Flächen werden als Fehler behandelt; eine nachträgliche Skalierung findet nicht statt.
 
-Der Parquet-Export `building_sector_v2` enthält 32.400 Simulationen: zehn Geometrien, neun Hüllcodes, zehn Versorgungsvarianten, drei PV-Dachanteile (30/70/90 %), zwei Flexibilitätszustände, zwei Wetterstandorte und drei Gebäudemassen. Weitere Presets sind teilweise an diese Merkmale gekoppelt. Quelle ist PEExcel 1.13.1_dev. Die ungewichtete Anzahl der Simulationen beschreibt keine nationale Bestandsverteilung.
+## Flächenzuordnung und Entwicklung {#sec-gebaeude-flaechen}
 
-Die bestehenden Basisflächen werden aus `daten_gebauedesektor.xlsx` übernommen. Die 900 Basisgruppen aus Geometrie/Hülle/Versorgung sind vollständig im neuen Pool enthalten. Nationale BGF und Statusanteile bleiben Eingaben; die detaillierten Variantenflächen werden im Notebook erzeugt. Kennwerte werden nicht manuell in 32.400 Excel-Zeilen gepflegt.
+Der Bestand umfasst **889,87 Mio. m² NGF**, das Zielbild 2040 **998,34 Mio. m² NGF**. Der gelieferte Umrechnungsfaktor beträgt BGF/NGF = 1,25. Energiekennwerte und Aggregation beziehen sich auf NGF. Die Flächenzunahme und die geänderten Verteilungen der Geometrien, Hüllqualitäten und Versorgungssysteme sind eigenständige Szenarioannahmen.
 
-{{< include _generated/gebaeude-typologien.qmd >}}
+Der Methodenanhang stellt die Verteilungen nach Geometrie, Hülle, Versorgung, PV und Flexibilität für beide Zustände gegenüber. Die gelieferten Zustände bilden keine im Hintergrund neu optimierte Prognose; Änderungen erfolgen im Szenarioeditor und werden anschließend als neuer Zustand ausgewertet.
 
-Energiekennwerte beziehen sich auf NGF. Für den aktuellen Pool gilt NFA_total/GFA_total = 0,8; damit wird NGF = 0,8 × BGF verwendet. „Heute“ hat kein bestätigtes Statistikjahr und wird nicht mit 2020 gleichgesetzt. Seine Auswertung verwendet dieselben Simulationskennwerte und ist keine validierte historische Energiebilanz.
+## Strombedarf, PV und Stromsaldo
 
-## Flächenzuordnung und Entwicklung
+Für Typ $k$ wird die nationale Nutzgrundfläche $A_k$ mit dem spezifischen Strombedarf $e_k$ beziehungsweise PV-Ertrag $p_k$ multipliziert:
 
-::: {.callout-warning title="Flächenlieferung und PEQ-Auswahl ersetzen"}
-**Aktualisierungsbedarf · 09.11.2026**
+$$D=\sum_k A_k e_k,\qquad P=\sum_k A_k p_k,\qquad B=P-D.$$
 
-Die unten gezeigten PV-/Flex-Anteile, Wetter-/Massegewichte und die feste 20-%-PEQ-Auswahl sind historische Testannahmen. Künftig liefert die Modellierung fertige Typenflächen für heute und 2040. Die PEQ-Bewertungsflächen werden erst im Dashboard ausgewählt.
-:::
+$A_k$ ist in m² NGF, $e_k$ und $p_k$ in kWh/(m² NGF·a) angegeben. Der Bedarf entspricht `EUI_el_total − EUIev_el`, die PV-Erzeugung dem simulierten `PV_total`. Eigenverbrauch und Einspeisung sind in der PV-Jahreserzeugung enthalten. Ein positiver Saldo kennzeichnet einen Erzeugungsüberschuss. Mobilität wird in diesem Gebäudevergleich nicht mitgerechnet.
 
-Die bestehenden nationalen Basisflächen bleiben erhalten: rund 1.112,341 Mio. m² BGF heute und 1.126,579 Mio. m² BGF 2040. Die Zuweisung erfolgt über disjunkte PEQ- und Restflächen, gemeinsame PV-/Flex-Anteile sowie Wetter- und Massegewichte.
+{{< include _generated/gebaeude-v3-ergebnisse.qmd >}}
 
-**PEQ-Szenario:** 20 % der gesamten BGF 2040 werden proportional aus den geeigneten Gruppen ausgewählt: Hüllcodes Neu_20cm/Neu_30cm mit Wärmepumpe, erneuerbarer Fernwärme oder Biomasse. Diese Teilfläche erhält PV70/Flex. Die Ausstattung allein ist kein Nachweis der PEQ-Konformität. Im Dashboard bleibt die virtuelle Bewertung interaktiv veränderbar.
-
-Die folgende Restverteilung gilt **innerhalb der nicht als PEQ ausgewählten Fläche** und ist ausdrücklich vorläufig:
-
-| Stand / Status | PV0/noFlex | PV30/noFlex | PV30/Flex | PV70/Flex |
-|---|---:|---:|---:|---:|
-| Heute | 80 % | 20 % | 0 % | 0 % |
-| 2040 Bestand | 40 % | 40 % | 20 % | 0 % |
-| 2040 Neubau | 0 % | 40 % | 40 % | 20 % |
-| 2040 Sanierung | 20 % | 40 % | 40 % | 0 % |
-
-Wien und Innsbruck erhalten jeweils 50 %, leichte/mittlere/schwere Gebäudemasse jeweils ein Drittel. Dies sind Testgewichte, keine statistisch belegten Österreich-Anteile. PV90 bleibt verfügbar, erhält in diesem Startfall aber keine Fläche. Die heutige Statusstruktur wird nicht aus den 2040-Anteilen abgeleitet.
-
-{{< include _generated/gebaeude-status.qmd >}}
-
-![Basisflächen heute und 2040 nach Geometrie.](../Berechnungen/gebaeudesektormodell/outputs/flaechen.png){#fig-gebaeude-flaechen width="100%"}
-
-Bestand/Neubau/Sanierung sind Anteile innerhalb der 2040-Basisgruppen. Neubaufläche ist nicht gleich Nettoflächenzuwachs; eine zeitliche Übergangsbilanz mit Abbruch und Ersatzneubau liegt nicht vor.
-
-## Strom und Endenergie
-
-::: {.callout-warning title="Energieergebnisse neu berechnen"}
-**Aktualisierungsbedarf · 09.11.2026**
-
-Nach Eingang der Flächenlieferung Strom- und Endenergietabellen sowie Anwendungsdiagramme neu erzeugen. Die bisherige synthetische PV0-Ergänzung entfällt im neuen Analyseweg; verwendet werden die gelieferten Simulationen.
-:::
-
-Zusätzlich entstehen 5.400 gekennzeichnete synthetische PV0/noFlex-Varianten. Ohne Speicher und Mobilitätsladung wird deren elektrischer Nutzbedarf aus der entsprechenden PV30/noFlex-Simulation übernommen, PV-Flüsse werden null und der Bedarf durch Netzstrom gedeckt. Dies ist eine Näherung; echte PV0-Simulationen ersetzen sie künftig.
-
-Der Bruttostrombedarf wird aus EUI_el_total ohne Mobilität übernommen. PV_total umfasst direkten und flexiblen Verbrauch sowie Einspeisung. Flexible Flüsse werden in der Bilanzprüfung berücksichtigt und nicht unterschlagen.
-
-{{< include _generated/gebaeude-strom.qmd >}}
-
-![Flächengewichteter Strombedarf nach Anwendungen.](../Berechnungen/gebaeudesektormodell/outputs/strom_anwendungen.png){#fig-gebaeude-strom-anwendungen width="100%"}
-
-{{< include _generated/gebaeude-endenergie.qmd >}}
-
-![Endenergie nach Energieträgern.](../Berechnungen/gebaeudesektormodell/outputs/endenergie.png){#fig-gebaeude-endenergie width="100%"}
-
-Fossile Versorgung bleibt gemäß Basisflächen enthalten. Der Startfall wird nicht durch nachträgliche Skalierung an das nationale Ziel angepasst.
-
-## Primärenergie und virtuelle Bewertung
-
-::: {.callout-warning title="PE-Abdeckung neu bewerten"}
-**Aktualisierungsbedarf · 09.11.2026**
-
-Die Aussagen zu fehlenden PE-Kennwerten beziehen sich auf das frühere synthetische PV0. Mit dem neuen Bestand Import, Export, Projektsaldo und Datenabdeckung erneut berechnen. Virtuelle Kontextwerte weiterhin getrennt ausweisen.
-:::
-
-Die PE-Bewertung tatsächlicher Flüsse verwendet PEI_import, PEI_export und PEI_saldo_project = Export − Import. Netzbezug und flexible Bezüge sind Komponenten; thermische Energieträger werden eigenständig berücksichtigt. Virtuelle Kontextwerte werden hier nicht hinzuaddiert.
-
-Für synthetische PV0-Varianten fehlen zeitlich konsistent neu berechnete PE-Kennwerte. Deshalb bleibt die vollständige nationale PE-Bilanz offen; die physische Strombilanz ist davon unabhängig berechenbar. PE-Werte werden nicht aus PV30 kopiert.
-
-{{< include _generated/gebaeude-pe.qmd >}}
-
-Virtual Demand/Supply und die virtuelle PE-Bilanz gehören zur ergänzenden Bewertung. Sie ersetzen weder die physische Strombilanz noch die PE-Import-/Exportbetrachtung.
-
-## GFZ und sektoraler Abgleich {#sec-gfz-verteilung}
-
-::: {.callout-warning title="GFZ-Gewichtung und Szenarioabgleich erneuern"}
-**Aktualisierungsbedarf · 09.11.2026**
-
-Die bestehende geometrische Zuordnung kann weiterverwendet werden, muss aber alle positiv belegten Typen abdecken. Gewichtete Ergebnisse und sektoralen Abstand neu berechnen. Den Bestand heute nicht als zeitgleichen Vergleich zum nationalen Ziel 2040 darstellen.
-:::
-
-Die bestehende GFZ-Zuordnung aus Nutzung und Geschoßklasse bleibt erhalten. Varianten derselben Geometrie übernehmen dieselbe bedingte Dichteverteilung. MFH_2G hat weiterhin keine positive Basisfläche und keine ergänzte GFZ-Zuordnung. Für eine künftig positive Fläche wäre diese zuerst zu liefern.
-
-![GFZ-Verteilungen und historische elektrische Dichte-Erwartungswerte.](../Berechnungen/gebaeudesektormodell/outputs/gfz_dichte.png){#fig-gebaeude-gfz width="100%"}
-
-Die historische elektrische Dichtefunktion wird separat als virtueller Vergleich gezeigt. Positive und negative Beiträge sind Bewertungsgrößen und keine Stromerzeugung oder reale Last. Die nationale GFZ-Auswertung wird nicht zusätzlich in die PEExcel-Import-/Exportwerte eingerechnet.
-
-::: {.content-visible when-format="html"}
 ```{=html}
-<iframe src="../Abbildungen/methodik/typen_deckung.html" title="Typenvergleich mit virtueller Dichtebewertung" style="width:100%;height:850px;border:0" loading="lazy"></iframe>
+<iframe src="../Abbildungen/methodik/gebaeude_v3_strom.html" title="Strombedarf, PV und Saldo der V3-Szenarien" style="width:100%;height:650px;border:0" loading="lazy"></iframe>
 ```
-:::
 
-{{< include _generated/gebaeude-abgleich.qmd >}}
+Die spezifischen Beiträge zeigen, welche Geometrien den aggregierten Bedarf und die Erzeugung prägen. Innerhalb jeder Geometrie sind die technischen Varianten mit ihren jeweiligen Szenarioflächen gewichtet.
 
-::: {.content-visible when-format="html"}
 ```{=html}
-<iframe src="../Abbildungen/methodik/sektorvergleich.html" title="Physischer sektoraler Abgleich und separate Dichtebewertung" style="width:100%;height:690px;border:0" loading="lazy"></iframe>
+<iframe src="../Abbildungen/methodik/gebaeude_v3_geometrien.html" title="Spezifische Strombilanz nach Geometrie in Transition 2040 V3" style="width:100%;height:650px;border:0" loading="lazy"></iframe>
 ```
-:::
 
-Auf beiden Seiten werden dieselben MIV-Mengen und dieselbe zentrale Restdeckung angesetzt. Der physische Szenarioabstand bleibt dadurch unverändert. Die dritte Vergleichsgruppe ergänzt ausdrücklich einen virtuellen Dichtebeitrag; sie ist keine neue physische Bilanz.
+## Abgleich mit der nationalen Allokation {#sec-gebaeude-abgleich}
 
-## Fortschreibung
+{{< include _generated/gebaeude-v3-kalibrierung.qmd >}}
 
-::: {.callout-warning title="Neuen Notebook-Ablauf übernehmen"}
-**Aktualisierungsbedarf · 09.11.2026**
+Die Freiflächen-PV wird innerhalb der nationalen PV-Summe zugeordnet (@sec-allokation). Eine rechnerische Saldoangleichung kann höhere Bedarfe und höhere Erzeugungszuordnungen gegeneinander ausgleichen. Deshalb sind Bedarf, Erzeugung und Saldo gemeinsam zu beurteilen. Die Wirkungen von Flächenentwicklung, Versorgung und Typenkennwerten sind die nächsten fachlichen Ansatzpunkte; zusätzliche physische Erzeugung benötigt eine eigene Potenzialannahme.
 
-Diese Beschreibung auf Modellierung → fertige Flächen-Excel → Analyse → bestand.parquet → Kalibrierungsdashboard umstellen. In der Analyse werden keine Flächenallokationsregeln mehr gepflegt.
-:::
+## Endenergie, Primärenergie und GFZ {#sec-gfz-verteilung}
 
-Für neue Typologien wird der Parquet-Pfad im Notebook geändert. Vorhandene Basisflächen und Regeln bleiben verwendbar, solange die Merkmale passen. Fehlende gewichtete Varianten werden gemeldet; zusätzliche ungewichtete Varianten ändern keine nationale Fläche. Neue Flächenlieferungen ersetzen die bisherige Quelle. Nach vollständiger Notebook-Ausführung werden Bericht und Kalibrierungsdashboard aus demselben Ergebnisstand neu erzeugt.
+Die dargestellte Strombilanz ist eine Teilbilanz. RaphaelDs Kennwerttabellen enthalten zusätzlich thermische Endenergie nach Energieträgern. Ein geringer elektrischer Heizbedarf bei Fernwärme oder Biomasse bedeutet keinen entfallenden Wärmebedarf. Die Stromkalibrierung ersetzt daher keine vollständige Endenergiebeurteilung.
+
+Die Analyse weist die gelieferten PE-Kennwerte getrennt aus: `PEI_saldo_project` beschreibt den Projekt-PE-Saldo, `PEI_balance` den bereits kontextbewerteten Zielabstand. Die virtuelle Bewertung wird nicht als physische Stromerzeugung hinzugefügt. Die nationale Kalibrierungslogik wird in @sec-kalibrierung erläutert.
+
+Die bestehende GFZ-Verteilung auf Basis des Bestands 2021 bleibt eine eigenständige Modellquelle (@sec-gfz-methodenanhang). Ihre bisherige Zuordnung zu Geometrien liefert eine zusätzliche Diagnose. Eine erneute Zuordnung anhand der geänderten V3-Herkunftskohorten und eine normative Neukalibrierung der Dichtefunktion sind noch nicht in den hier dargestellten Stromsummen enthalten.

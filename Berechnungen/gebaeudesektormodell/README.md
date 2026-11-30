@@ -1,22 +1,51 @@
-# Gebäudesektormodell: Konsolidierung und Analyse
+# Gebäudesektormodell: V3-Szenarien und Kalibrierung
 
-## Einstieg
-`Gebaeudesektormodell_Analyse.ipynb` erklärt und berechnet den gelieferten Stand Schritt für Schritt. Von oben nach unten ausführen. `SZENARIEN` wählt die tatsächlich berechneten Szenarien, `DETAILSZENARIO` die vertiefte Darstellung. Benötigt werden die Pakete aus `Gebaeudesektor_konsolidiert/requirements.txt` sowie matplotlib.
+Aktive Szenarien: `Bestand_2024_v3red` und `Transition_2040_v3`, Lieferung RaphaelD, Commit `37c1ed0` vom 30.11.2026.
 
-## Datenfluss
-Statistik und Szenario-Verteilungen → kalibrierte Typenflächen → Simulationen → sektorale Summen und virtueller Zielabstand.
+## Wissenschaftliche Analyse
 
-Die Flächenbildung verwendet den Rechenkern des Kollegen in `Gebaeudesektor_konsolidiert/modell`. Das Analyse-Notebook zeigt Eingaben, Herkunftskohorten, Kalibrierziele und bedingte Verteilungen. Es verbindet die Typenflächen mit dem Parquet und rekonstruiert Energiesummen unabhängig im Notebook.
+`Gebaeudesektormodell_Analyse.ipynb` liest explizit die gelieferten `results/szenarien/<ID>/Verteilung.csv`, `Kennwerte.csv` und `laufprotokoll.json`. Es verbindet die Flächen mit der in `config/projekt.json` ausgewählten Simulation `scenarios_v3.parquet`. Die Originale werden nicht überschrieben. Flächen- und Energiekontrollen, Aggregation, Top-down-Abgleich und Freiflächenanteile stehen direkt im Notebook. Das bisherige JSON-Szenarioregister wird für diesen Exportvergleich nicht verwendet.
 
-Die mitgelieferten aufgelösten Verteilungen werden unverändert verwendet. Eine erneute Ableitung von Prioren und die Rekonstruktion von Flächenströmen bleiben Aufgaben der Notebooks `01_Szenario.ipynb` und `03_Flaechenstroeme.ipynb` im Modellpaket. Achtung: In der gelieferten Fassung von 01 sind Berechnung, Prior-Ableitung, Export und Ersetzen aktiviert, obwohl der Einleitungstext etwas anderes sagt. Vor Ausführung die Steuerzelle lesen.
+Die Szenarioentwicklung bleibt Aufgabe des konsolidierten Modellpakets und seiner Notebooks 01/04. Dort existieren JSON- und Excel-Steuerungen; nicht alle ursprünglichen Eingabepfade sind im Checkout vorhanden. Die Ergebnis-Snapshots enthalten die verwendeten Eingaben. Keine automatische Prior-Ableitung oder Flussoptimierung beim Rendern der Website.
 
-## Bewertung
-`PEI_balance` ist der virtuelle Zielabstand mit bereits enthaltenem Dichtefaktor; Zielerfüllung bei mindestens null. Alle Typen bleiben unverändert. Die erste Konsolidierung verwendet die simulierte GFZ (`FSI`). Das Dashboard ergänzt eine getrennte GFZ-Kohortenanalyse: unveränderter PEI_saldo_project gegenüber dem aus den Simulationsparametern berechneten Dichteziel. Diese Diagnose verändert keine Strombilanz.
+## Ausführen
 
-## Ergebnisse
-`outputs/konsolidierung/` enthält `typenflaechen.parquet`, `szenariosummen.csv`, `summenabgleich.csv`, `szenariovergleich.png` und `herkunft.json`. Vorhandene Ergebnisse des Kollegen und historische Analyseexporte werden nicht überschrieben. Das Notebook zeigt, ob die unabhängige Summenbildung mit dem Rechenkern übereinstimmt; frühere Exporte des Kollegen waren nicht mitgeliefert.
+Aus dem Repository:
 
-## Website und Dashboard
-`Internes_Kalibrierungsdashboard.ipynb` verwendet die konsolidierten Typenflächen; Startansicht ist `Transition_2040`. Es bietet Szenarioauswahl, Typenfilter, Gruppenbeiträge, empirische GFZ-Kohorten je Geometrie, getrennte PV70/PV90-Zielanalyse, Szenarienvergleich und nationale Bedarf-/Deckungsgrafik. Die alte PEQ-Zielersetzung ist entfernt. Filter ändern keine Annahmen; die nationale PV-Allokation verändert nur die Top-down-Referenz.
+```bash
+python Berechnungen/gebaeudesektormodell/execute_notebook.py
+python Berechnungen/gebaeudesektormodell/execute_notebook.py --dashboard
+```
 
-Ausführen: `python Berechnungen/gebaeudesektormodell/execute_notebook.py --dashboard` aus dem Repository. Eigenständiges Dashboard: `outputs/dashboard/index.html`. Die interne Quarto-Navigation bindet das Notebook bereits ein. Die GFZ-Verteilung 2021 wird vorläufig auf die Szenarioflächen übertragen. NGF-Umschichtungen zwischen PV-Varianten bleiben ein künftiger Schritt im vorgeschalteten Notebook. Die übrigen Berichtskapitel sind noch zu aktualisieren. Eine Veröffentlichung wurde mit diesem Arbeitsschritt nicht durchgeführt.
+Benötigt: numpy, pandas, pyarrow, matplotlib, plotly, openpyxl, nbformat, nbclient und ein Python-Jupyter-Kernel.
+
+## Aktive Ausgaben
+
+- `outputs/konsolidierung/`: Typenflächen, Summen, Kennwertkontrolle, Quellen-Hashes, Top-down-Abgleich und Geometriebeiträge.
+- `outputs/dashboard/`: Dashboard-HTML und JSON mit exakt den beiden gelieferten Szenarien.
+- `Kapitel/_generated/gebaeude-v3-*.qmd` und `Abbildungen/methodik/gebaeude_v3_*.html`: direkt von der Analyse erzeugte Berichtsinhalte.
+
+Andere ältere Dateien unter `outputs/` sind nicht die aktuelle Datenquelle. Die historische Dichte-Zielersetzung wird nicht ausgeführt. Die separate GFZ-Diagnose verwendet die bisherige Zuordnung von Geometrien zur GFZ-Verteilung 2021; eine Anpassung an V3-Herkunftskohorten ist fachlich offen.
+
+## Dashboard
+
+Start ist `Transition_2040_v3`. Der Freiflächen-PV-Regler verschiebt den nationalen PV-Anteil zwischen Gebäuden und zentralem System. Zwei Schaltflächen unterscheiden Saldoangleichung und Übereinstimmung der Gebäude-PV. Nicht umsetzbare Anteile außerhalb 0–100 % werden ausgewiesen und nicht automatisch gekappt. Der MIV-Regler verändert nicht die reine Gebäude-Strombilanz. Einstellungen und Datenherkunft lassen sich als JSON sichern. Das Dashboard ist ausschließlich im internen Quarto-Profil eingebunden.
+
+Interne Bestandsaufnahme und Ablauf: `docs/intern/gebaeudesektor/Arbeitsplan_2026-11-30.md`. Historische Reviews sind nicht mehr Teil der Website-Navigation.
+
+## Untervarianten Fernwärme und Sanierung
+
+Abschnitt 8 der Analyse prüft zusätzliche Fernwärme statt WP in MFH_2G, MFH_4G, GWB_5G und GWB_7G. Abschnitt 9 enthält editierbare Eingaben `SANIERUNGSANTEIL`, `ZIEL_HUELLE`, `SANIERUNGS_GEOMETRIEN`, `SANIERUNGS_VERSORGUNGEN`, `FW_WECHSELANTEIL` und die separat gekennzeichnete Zusatzannahme `NUTZERSTROM_EINSPARUNG` (Standard 0). Beide Varianten verändern weder RaphaelDs Eingänge noch die Ausgangsszenarien des Dashboards.
+
+Die Rechnung prüft vier Eckfälle und zeigt den zusätzlichen Flächenumfang, gute Hüllqualität insgesamt und die Schnittmengen FW/WP mit guter Hülle. Die Jahresquote beschreibt nur die zusätzliche modellierte Umschichtung, keine aus den Hüllcodes abgeleitete gesamte Sanierungsrate. Ergebnisse und Parameter stehen unter `outputs/konsolidierung/fernwaerme_variante/` und `outputs/konsolidierung/sanierung_variante/`. Bedingte Zielkonfigurationen mit Nutzerstromreduktion sind als zusätzliche Annahmen ausgewiesen, nicht als technisch validierte Effizienzpotenziale.
+
+## Grafischer Maßnahmenvergleich
+
+Abschnitt 10 stellt RaphaelD, reine Suffizienz, sektorweite maximale Hüllverbesserung, Hülle+FW, Biomasse in EFH, technische Kombination und Kombination mit Rest-Suffizienz gegenüber. Anders als Abschnitt 9 umfasst die maximale Hüllverbesserung hier alle Versorgungsgruppen. Einfamilienhaus-Biomasse ersetzt ausschließlich WP-Flächen in EFH_1G/EFH_2G. Originalfläche und sonstige Schlüsselmerkmale bleiben erhalten.
+
+Die Kombinationsanteile und Zieltoleranz sind in der Eingabezelle editierbar. Der Default ist ein technischer Grenzfall, keine Umsetzungsempfehlung. Neben Stromlücke und Suffizienzbedarf zeigen die Diagramme Stromanwendungen, Endenergieträger, Hüllqualität und zusätzliche Flächenmaßnahmen. Reine Suffizienz zielt standardmäßig auf exakte Übereinstimmung; die Kombination mit Rest-Suffizienz auf +10 %. Zieltabellen enthalten zusätzlich 0/5/10 %. CSV, Parameter-JSON und eigenständige Plotly-HTML liegen in `outputs/konsolidierung/massnahmenvergleich/`. Farben sind zentral in `styles/plotly_formatting.py` definiert.
+
+
+### Interaktive Maßnahmen im Dashboard
+
+Das Dashboard berechnet acht flächengewichtete Eckfälle je Szenario und Zielhülle direkt im Notebook. Regler: ursprüngliche WP-Fläche zu FW (MFH/GWB) oder Biomasse (EFH), zusätzliche Hüllverbesserung 0–100 %, Zielhülle Neu_20/30cm, Nutzerstrom/Beleuchtung 50–150 %, PV-Flächenfaktor 0–200 %. Ausgangswerte: keine Umschichtung, Faktoren 100 %. Die jährliche Zusatzquote bezieht sich auf Bestands-NGF 2024 und 16 Jahre; sie ist keine historische Gesamtsanierungsrate. GFZ-/PE-Diagnose bleibt auf dem gelieferten Ausgangszustand. JSON-Export Schema 2 enthält Parameter, Regeln und Ergebnisse. Die maximale Kombination wird gegen das Analyse-Notebook kontrolliert.

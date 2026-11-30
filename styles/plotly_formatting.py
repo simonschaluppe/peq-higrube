@@ -43,3 +43,18 @@ GFZ_USE_COLORS = {
     'Kultur, Freizeit, Bildung und Gesundheit': '#92009a',
     'Verkehrs- und Nachrichtenwesen': '#a4a4a4',
 }
+
+# Gebäudesektor: zentrale Farben für Typologien, Anwendungen und Maßnahmen.
+TYPOLOGY_COLORS = {
+    'WP_Sole':'#397eaf', 'WP_Wasser':'#287bb5', 'WP_Luft':'#65a8cf', 'WP_Sole_fc':'#235879',
+    'FW_Wien':'#c36532', 'FW_erneu':'#e3a05e', 'Bio':'#609c42', 'Erdgas':'#777777', 'Oel':'#444444', 'Elektro':'#a78ab7',
+    'vor1919':'#794e49', '1919-44':'#90625c', '1945-59':'#ad8078', '1960-79':'#c39f7f', '1980-89':'#d8be91', '1990-99':'#bec28a',
+    'Neu_10cm':'#99b76a', 'Neu_20cm':'#609c42', 'Neu_30cm':'#26723d',
+    'PV0':'#cdd2d6', 'PV30':'#f4db8c', 'PV70':'#e9be4e', 'PV90':'#bd8c14',
+    'noFlex':'#bbc5cc', 'Flex':'#159a98',
+    'EFH_1G':'#f2a23a','EFH_2G':'#d47e1a','RH_2G':'#ba5b35','MFH_2G':'#f37b65','MFH_4G':'#d34b45',
+    'GWB_5G':'#a63841','GWB_7G':'#772c3b','NiWo_1G':'#81c9e6','NiWo_2G':'#3e82b8','NiWo_3G':'#405d77',
+}
+APPLICATION_COLORS = {'Geräte / Nutzerstrom':'#8b63b7','Beleuchtung':'#e4bc45','Heizung inkl. Hilfsstrom':'#cf6d45',
+    'Warmwasser':'#dd9a71','Kühlung inkl. Hilfsstrom':'#4fa5c4','Lüftung':'#67b7b2','Rest / weitere Anwendungen':'#90969b'}
+SCENARIO_COLORS = {'referenz':'#397eaf','suffizienz':'#8b63b7','huelle':'#159a98','fernwaerme':'#c36532','biomasse':'#609c42','kombination':'#283f50','ziel':'#26723d'}
