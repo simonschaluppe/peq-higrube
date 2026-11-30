@@ -383,7 +383,7 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../Berechnungen/thg_budget/03_zielwert_thg_intern_forster2026.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">THG-Zielwert – interne Kalibrierung ab 2026</span></a>
+  <a href="../Berechnungen/thg_budget/03_zielwert_thg_ableitung_2025.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">THG-Zielwert – Ableitung mit Bezugsjahr 2025</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -393,7 +393,7 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../Berechnungen/gebaeudesektormodell/Gebaeudesektormodell_Analyse.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Gebäudesektormodell – Analyse und methodische Konsolidierung</span></a>
+  <a href="../Berechnungen/gebaeudesektormodell/Gebaeudesektormodell_Analyse.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Gebäudesektormodell – Analyse der V3-Szenarien</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -403,12 +403,7 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../Berechnungen/gebaeudesektormodell/Internes_Kalibrierungsdashboard.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Gebäudesektormodell: Energiesystem und GFZ-Zielanalyse</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../Kapitel/review-methodik-2026.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Review der Methodik: Verständlichkeit und Gliederung</span></a>
+  <a href="../Berechnungen/gebaeudesektormodell/Internes_Kalibrierungsdashboard.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Internes Kalibrierungsdashboard: Gebäudesektor V3</span></a>
   </div>
 </li>
       </ul>
@@ -423,9 +418,10 @@ window.Quarto = {
     <h2 id="toc-title">Inhaltsverzeichnis</h2>
    
   <ul>
-  <li><a href="#wie-entstehen-320-kg-co₂e-je-quadratmeter" id="toc-wie-entstehen-320-kg-co₂e-je-quadratmeter" class="nav-link active" data-scroll-target="#wie-entstehen-320-kg-co₂e-je-quadratmeter">Wie entstehen 320 kg CO₂e je Quadratmeter?</a>
+  <li><a href="#ableitung-von-320-und-500-kg-co₂em²-bgf" id="toc-ableitung-von-320-und-500-kg-co₂em²-bgf" class="nav-link active" data-scroll-target="#ableitung-von-320-und-500-kg-co₂em²-bgf">Ableitung von 320 und 500 kg CO₂e/m² BGF</a>
   <ul class="collapse">
-  <li><a href="#nationale-grundlage-und-sektorale-verteilung" id="toc-nationale-grundlage-und-sektorale-verteilung" class="nav-link" data-scroll-target="#nationale-grundlage-und-sektorale-verteilung">Nationale Grundlage und sektorale Verteilung</a></li>
+  <li><a href="#budgetbezugsjahr-und-quellen" id="toc-budgetbezugsjahr-und-quellen" class="nav-link" data-scroll-target="#budgetbezugsjahr-und-quellen">Budgetbezugsjahr und Quellen</a></li>
+  <li><a href="#rechenweg" id="toc-rechenweg" class="nav-link" data-scroll-target="#rechenweg">Rechenweg</a></li>
   </ul></li>
   <li><a href="#sec-thg-flaechen" id="toc-sec-thg-flaechen" class="nav-link" data-scroll-target="#sec-thg-flaechen">Gebäudesektor: Bezugsflächen und Entwicklung</a></li>
   <li><a href="#drei-zeitbegriffe" id="toc-drei-zeitbegriffe" class="nav-link" data-scroll-target="#drei-zeitbegriffe">Drei Zeitbegriffe</a></li>
@@ -464,22 +460,17 @@ window.Quarto = {
 <p>Vom nationalen Klimabudget zum kumulierten Emissionsbudget eines Quartiers</p>
 </div>
 <p>Der Energiezielwert beschreibt die jährliche Leistung im Zielsystem. Der THG-Zielwert begrenzt dagegen die kumulierten Emissionen aus Errichtung, Betrieb, Instandhaltung und MIV über 50 Jahre.</p>
-<section id="wie-entstehen-320-kg-co₂e-je-quadratmeter" class="level2">
-<h2 class="anchored" data-anchor-id="wie-entstehen-320-kg-co₂e-je-quadratmeter">Wie entstehen 320 kg CO₂e je Quadratmeter?</h2>
-<section id="nationale-grundlage-und-sektorale-verteilung" class="level3">
-<h3 class="anchored" data-anchor-id="nationale-grundlage-und-sektorale-verteilung">Nationale Grundlage und sektorale Verteilung</h3>
-<p>Das Verfahren unterscheidet drei Budgetvarianten. Ausgangspunkte sind das verbleibende nationale CO₂-Budget, Annahmen über natürliche Senken, ein Anteil von 50 % für Gebäude und MIV sowie eine nationale Bezugsfläche von 906,7 Mio. m² BGF. Der Klimabudgetansatz bezieht sich auf 1,5 °C mit 66 % Wahrscheinlichkeit; dokumentiert werden Varianten mit und ohne temporäre Überschreitung des Temperaturziels <span class="citation" data-cites="schneider2025declaration">(<a href="../references.html#ref-schneider2025declaration" role="doc-biblioref">Schneider u.&nbsp;a. 2025, Abschn. 2.3</a>, Tab. 2 und A1, S. 6–7, 30)</span>.</p>
-<p>Die Budgetvarianten L1, L2 und L3 beruhen auf einem Klimabudget <strong>ohne temporäre Überschreitung</strong> des Temperaturziels: Von 280 Mt CO₂ ab 2022 verbleiben nach Abzug der bis Ende 2024 angesetzten Emissionen 130 Mt ab 2025. Dieses Ausgangsbudget bildet die Referenz der Bewertung <span class="citation" data-cites="schneider2025declaration">(<a href="../references.html#ref-schneider2025declaration" role="doc-biblioref">Schneider u.&nbsp;a. 2025</a>, Tab. A1)</span>.</p>
-<p>Mit nationalem Restbudget <span class="math inline">\(B_{\mathrm{AT}}\)</span>, Bevölkerung <span class="math inline">\(P\)</span>, jährlicher Senkenleistung je Person <span class="math inline">\(s\)</span>, Zeitraum <span class="math inline">\(T\)</span>, Sektoranteil <span class="math inline">\(\alpha\)</span> und Bezugsfläche <span class="math inline">\(A_B\)</span> gilt:</p>
-<p><span id="eq-thg-allokation"><span class="math display">\[
-b_{\mathrm{THG}}
-=\frac{\alpha\left(B_{\mathrm{AT}}+P\,s\,T\right)}{A_B}.
-\tag{16.1}\]</span></span></p>
-<p>Budget und Senkenleistung werden in einer gemeinsamen Masseneinheit angesetzt. Das nationale CO₂-Budget dient als Grundlage für die Zuteilung; auf Quartiersebene werden die Treibhausgase mit GWP100 in CO₂-Äquivalenten bewertet.</p>
+<section id="ableitung-von-320-und-500-kg-co₂em²-bgf" class="level2">
+<h2 class="anchored" data-anchor-id="ableitung-von-320-und-500-kg-co₂em²-bgf">Ableitung von 320 und 500 kg CO₂e/m² BGF</h2>
+<p>Der Entwurf verwendet zwei Klimazielvarianten: <strong>1,5 °C / 67 % mit 50 % Sektoranteil</strong> und <strong>2,0 °C / 90 % mit 40 % Sektoranteil</strong>. Beide beziehen sich auf Gebäude einschließlich MIV. Die sektoralen Anteile sind Verteilungsannahmen. Die errechneten Budgets werden nach dem Vorsorgeprinzip auf den nächstniedrigeren vollen Zehner abgerundet: <strong>321,74 → 320</strong> und <strong>508,26 → 500 kg CO₂e/m² BGF</strong>.</p>
+<section id="budgetbezugsjahr-und-quellen" class="level3">
+<h3 class="anchored" data-anchor-id="budgetbezugsjahr-und-quellen">Budgetbezugsjahr und Quellen</h3>
+<p>Budgetbezugsjahr ist stets <strong>Anfang 2025</strong>, auch bei einer späteren Deklaration. Die hier verwendete Budgetmatrix hat den Quellenstand Anfang 2026 <span class="citation" data-cites="forster2026">(<a href="../references.html#ref-forster2026" role="doc-biblioref"><span class="nocase">Forster u.&nbsp;a.</span> 2026, Abschn. 9</a>, Tab. 8 und ergänzende Tabellen)</span>. Für die Rückrechnung werden die globalen CO₂-Emissionen 2025 von <strong>42 Gt CO₂</strong> addiert <span class="citation" data-cites="forster2026">(<a href="../references.html#ref-forster2026" role="doc-biblioref"><span class="nocase">Forster u.&nbsp;a.</span> 2026, Abschn. 9</a>)</span>. Das ergibt 80 + 42 = <strong>122 Gt</strong> beziehungsweise 600 + 42 = <strong>642 Gt</strong>. Diese Rückrechnung auf 2025 auf Basis des aktualisierten Quellenstands ist nicht mit einer damals veröffentlichten Budgetschätzung gleichzusetzen.</p>
+<p>Die Wahrscheinlichkeiten berücksichtigen ausschließlich die Unsicherheit der transienten Klimaantwort auf kumulierte CO₂-Emissionen (TCRE). Insbesondere bedeutet 90 % keine vollständige Sicherheit unter sämtlichen Klimaunsicherheiten.</p>
 <div id="tbl-thg-eingaben" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-thg-eingaben-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabelle&nbsp;16.1: Eingangsgrößen der THG-Allokation <span class="citation" data-cites="schneider2025declaration">(<a href="../references.html#ref-schneider2025declaration" role="doc-biblioref">Schneider u.&nbsp;a. 2025</a>, Tab. A1, S. 30)</span>.
+Tabelle&nbsp;16.1: Eingangsgrößen der neuen THG-Ableitung.
 </figcaption>
 <div aria-describedby="tbl-thg-eingaben-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -490,47 +481,67 @@ Tabelle&nbsp;16.1: Eingangsgrößen der THG-Allokation <span class="citation" da
 </colgroup>
 <thead>
 <tr class="header">
-<th>Größe</th>
-<th style="text-align: right;">Referenzwert</th>
-<th>Funktion</th>
+<th>Eingangsgröße</th>
+<th style="text-align: right;">Ansatz</th>
+<th>Herkunft / Rolle</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Verbleibendes Budget ab 2025</td>
-<td style="text-align: right;">130 Mt CO₂</td>
-<td>Ausgangsbudget ohne zusätzliche Senken</td>
+<td>Weltbevölkerung</td>
+<td style="text-align: right;">8,23 Mrd. Personen</td>
+<td>Vereinbarte Kalibrierungsannahme aus der Arbeitsrechnung des Kollegen; aus dem dortigen Umrechnungsfaktor rekonstruiert</td>
 </tr>
 <tr class="even">
-<td>Bevölkerung</td>
-<td style="text-align: right;">9,0 Mio. Personen</td>
-<td>Bezug für die Senkenannahme</td>
+<td>Bevölkerung Österreich</td>
+<td style="text-align: right;">9 Mio. Personen</td>
+<td>Kalibrierungsannahme, zugleich Bezug für die Senken</td>
 </tr>
 <tr class="odd">
-<td>Betrachtungsdauer</td>
-<td style="text-align: right;">50 Jahre</td>
-<td>Kumulation der Senkenannahme</td>
+<td>Nationale Bezugsfläche 2040</td>
+<td style="text-align: right;">906.666.667 m² BGF</td>
+<td>Präzisierter Arbeitswert der bisherigen Referenzfläche von rund 906,7 Mio. m² <span class="citation" data-cites="schneider2025declaration">(<a href="../references.html#ref-schneider2025declaration" role="doc-biblioref">Schneider u.&nbsp;a. 2025</a>, Tab. A1)</span></td>
 </tr>
 <tr class="even">
-<td>Anteil Gebäude und MIV</td>
-<td style="text-align: right;">50 %</td>
-<td>Sektorale Zuteilung</td>
+<td>Senkenleistung</td>
+<td style="text-align: right;">1 t CO₂e/(Person a)</td>
+<td>Übernommene Modellannahme <span class="citation" data-cites="schneider2025declaration">(<a href="../references.html#ref-schneider2025declaration" role="doc-biblioref">Schneider u.&nbsp;a. 2025</a>, Tab. A1)</span></td>
 </tr>
 <tr class="odd">
-<td>Nationale Bruttogrundfläche im Zieljahr 2040</td>
-<td style="text-align: right;">906,7 Mio. m²</td>
-<td>Flächenbezogene Verteilung</td>
+<td>Senkenzeitraum</td>
+<td style="text-align: right;">50 Jahre: 2025–2075</td>
+<td>Festes Bewertungsfenster; unabhängig vom Deklarationsjahr</td>
+</tr>
+<tr class="even">
+<td>Anteil Gebäude einschließlich MIV</td>
+<td style="text-align: right;">50 % / 40 %</td>
+<td>Szenariospezifische Verteilungsannahmen</td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<p>Für L3 werden 1 t CO₂e pro Person und Jahr an natürlichen Senken angesetzt. Über 50 Jahre und 9 Mio. Personen entsprechen sie 450 Mt. Zusammen mit dem Ausgangsbudget ergeben sich 580 Mt, davon 290 Mt für Gebäude und MIV. Geteilt durch 906,7 Mio. m² ergibt dies gerundet <strong>320 kg CO₂e/m² BGF</strong>.</p>
+</section>
+<section id="rechenweg" class="level3">
+<h3 class="anchored" data-anchor-id="rechenweg">Rechenweg</h3>
+<p>Das globale Restbudget wird nach gleichen Pro-Kopf-Anteilen Österreich zugeteilt. Zur nationalen Zuteilung kommen 9 Mio. Personen × 1 t/(Person a) × 50 Jahre = <strong>450 Mt</strong> Senkenannahme. Anschließend werden der Sektoranteil angewandt und das Sektorbudget durch die Bezugsfläche geteilt.</p>
+<p>Mit globalem Budget <span class="math inline">\(B_{g,r}\)</span> im Quellenbezugsjahr <span class="math inline">\(r\)</span> und globalen Emissionen <span class="math inline">\(E_{g,y}\)</span> in Gt gilt für <span class="math inline">\(r&gt;2025\)</span>:</p>
+<p><span class="math display">\[
+B_{g,2025}=B_{g,r}+\sum_{y=2025}^{r-1}E_{g,y}.
+\]</span></p>
+<p>Mit <span class="math inline">\(B_{g,2025}\)</span> in Gt, Bevölkerungen <span class="math inline">\(P_{AT},P_W\)</span> in Personen, <span class="math inline">\(s\)</span> in t/(Person a), <span class="math inline">\(T=50\)</span> Jahren und <span class="math inline">\(A_B\)</span> in m²:</p>
+<p><span id="eq-thg-allokation"><span class="math display">\[
+b=\frac{\alpha\left(10^{12}B_{g,2025}\frac{P_{AT}}{P_W}+10^3P_{AT}sT\right)}{A_B}.
+\tag{16.1}\]</span></span></p>
+<p><span class="math display">\[
+b_{\mathrm{Ziel}}=10\left\lfloor\frac{b}{10}\right\rfloor.
+\]</span></p>
+<p>Die Abrundung wird direkt auf das ungerundete Ergebnis angewandt. Die Anteile bleiben <strong>50 % und 40 %</strong>; sie werden nicht zur Erzeugung eines exakten Zielwerts angepasst.</p>
 <div id="tbl-thg-budgetvarianten" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-thg-budgetvarianten-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabelle&nbsp;16.2: Budgetvarianten nach Schneider et al. <span class="citation" data-cites="schneider2025declaration">(<a href="../references.html#ref-schneider2025declaration" role="doc-biblioref">Schneider u.&nbsp;a. 2025</a>, Tab. 2, S. 7)</span>.
+Tabelle&nbsp;16.2: Zwei Klimazielvarianten mit gleicher Senkenannahme und Bezugsfläche.
 </figcaption>
 <div aria-describedby="tbl-thg-budgetvarianten-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -541,33 +552,80 @@ Tabelle&nbsp;16.2: Budgetvarianten nach Schneider et al. <span class="citation" 
 </colgroup>
 <thead>
 <tr class="header">
-<th>Variante</th>
-<th style="text-align: right;">Senkenannahme [t CO₂e/(Person a)]</th>
-<th style="text-align: right;">THG-Budget [kg CO₂e/m² BGF]</th>
+<th>Rechenschritt</th>
+<th style="text-align: right;">1,5 °C / 67 %</th>
+<th style="text-align: right;">2,0 °C / 90 %</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>L1</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">72</td>
+<td>Globales Restbudget Anfang 2026 [Gt CO₂]</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">600</td>
 </tr>
 <tr class="even">
-<td>L2</td>
-<td style="text-align: right;">0,5</td>
-<td style="text-align: right;">196</td>
+<td>Globales Restbudget Anfang 2025 [Gt CO₂]</td>
+<td style="text-align: right;">122</td>
+<td style="text-align: right;">642</td>
 </tr>
 <tr class="odd">
-<td>L3</td>
-<td style="text-align: right;">1,0</td>
-<td style="text-align: right;">320</td>
+<td>Österreichisches Restbudget [Mt CO₂]</td>
+<td style="text-align: right;">133,414</td>
+<td style="text-align: right;">702,066</td>
+</tr>
+<tr class="even">
+<td>Zusätzliche Senkenannahme [Mt CO₂e]</td>
+<td style="text-align: right;">450</td>
+<td style="text-align: right;">450</td>
+</tr>
+<tr class="odd">
+<td>Nationales Budget einschließlich Senken [Mt CO₂(e)]</td>
+<td style="text-align: right;">583,414</td>
+<td style="text-align: right;">1.152,066</td>
+</tr>
+<tr class="even">
+<td>Sektoranteil</td>
+<td style="text-align: right;">50 %</td>
+<td style="text-align: right;">40 %</td>
+</tr>
+<tr class="odd">
+<td>Sektorbudget [Mt CO₂(e)]</td>
+<td style="text-align: right;">291,707</td>
+<td style="text-align: right;">460,826</td>
+</tr>
+<tr class="even">
+<td>Rechnerisches Budget [kg CO₂e/m² BGF]</td>
+<td style="text-align: right;">321,74</td>
+<td style="text-align: right;">508,26</td>
+</tr>
+<tr class="odd">
+<td>Vorsorglich abgerundeter Zielwert [kg CO₂e/m² BGF]</td>
+<td style="text-align: right;"><strong>320</strong></td>
+<td style="text-align: right;"><strong>500</strong></td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<p>Die L-Werte sind <strong>Budgetvarianten innerhalb der THG-Bewertung</strong>, nicht die drei PEQ-Qualitätsstufen. Der für diesen Bericht zugrunde gelegte Zertifizierungswert beträgt 320 kg CO₂e/m² BGF. Seine Einhaltung ist zusammen mit der L3-Senkenannahme und den Bilanzregeln zu lesen. Die unterstellte nationale Senkenleistung ist kein vom einzelnen Quartier nachgewiesener Emissionsausgleich.</p>
+<p>Das globale Ausgangsbudget beschreibt CO₂; die Quartiersbilanz bewertet Treibhausgase mit GWP100 als CO₂-Äquivalente. Die Übertragung ist eine Modellkonvention und setzt eine konsistente Behandlung der Nicht-CO₂-Emissionen voraus. Die zusätzliche Senkenannahme ist kein vom Quartier nachgewiesener Ausgleich; ihre Anrechnung setzt voraus, dass keine bereits im globalen Budget berücksichtigte Senkenwirkung doppelt gezählt wird.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Historische Ableitung">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Hinweis</span>Historische Ableitung
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Die bisherige Ableitung ergab aus 130 Mt nationalem Restbudget, 450 Mt Senken und 50 % Sektoranteil rund 320 kg/m². L1–L3 variierten dabei die Senkenannahme <span class="citation" data-cites="schneider2025declaration">(<a href="../references.html#ref-schneider2025declaration" role="doc-biblioref">Schneider u.&nbsp;a. 2025</a>, Tab. 2 und A1)</span>. Die vorliegende Ableitung unterscheidet stattdessen zwei Klimazielvarianten bei gleicher Senkenannahme.</p>
+</div>
+</div>
+</div>
+<p>Die vollständige Berechnung und Sensitivitäten enthält das <a href="../Berechnungen/thg_budget/03_zielwert_thg_ableitung_2025.html">Notebook zur Ableitung mit Bezugsjahr 2025</a>.</p>
 </section>
 </section>
 <section id="sec-thg-flaechen" class="level2">
@@ -599,7 +657,7 @@ Tabelle&nbsp;16.3: Flächenbezüge des Energie- und THG-Modells.
 <td>Statistikbezug 2021, GFZ-Hochrechnung</td>
 <td style="text-align: right;">1.058,935</td>
 <td style="text-align: right;">847,1</td>
-<td>Bestandsverteilung nach Nutzung, Bundesland und Geschossklasse; <a href="03-gebaeudebestand.html#sec-gfz-verteilung" class="quarto-xref"><span>GFZ und sektoraler Abgleich</span></a>; BGF = NGF / 0,8</td>
+<td>Bestandsverteilung nach Nutzung, Bundesland und Geschossklasse; <a href="03-gebaeudebestand.html#sec-gfz-verteilung" class="quarto-xref"><span>Endenergie, Primärenergie und GFZ</span></a>; BGF = NGF / 0,8</td>
 </tr>
 <tr class="even">
 <td>Building-Sector Pool, „heute“ (Jahr offen)</td>
@@ -658,7 +716,7 @@ Tabelle&nbsp;16.4: Datenumfang der Gebäudeflächenentwicklung.
 <tr class="even">
 <td>Neubau und Erweiterung</td>
 <td>Zusätzliche m² je Nutzung und Jahr</td>
-<td>Typengewichteter Neubauanteil 2040 vorhanden; zeitliche Übergangsbilanz nicht festgelegt (<span class="quarto-unresolved-ref">?sec-gebaeude-flaechen</span>)</td>
+<td>Typengewichteter Neubauanteil 2040 vorhanden; zeitliche Übergangsbilanz nicht festgelegt (<a href="03-gebaeudebestand.html#sec-gebaeude-flaechen" class="quarto-xref"><span>Flächenzuordnung und Entwicklung</span></a>)</td>
 </tr>
 <tr class="odd">
 <td>Abbruch und Umnutzung</td>
@@ -756,6 +814,9 @@ Abbildung&nbsp;16.1: Angenommene Entwicklung der spezifischen Treibhausgasemissi
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-forster2026" class="csl-entry" role="listitem">
+<span class="nocase">Forster, Piers M., Tristram Walsh, Chris Smith, William F. Lamb, Robin Lamboll, u.&nbsp;a.</span> 2026. <span>„Indicators of Global Climate Change 2025: Annual Update of Key Indicators of the State of the Climate System and Human Influence“</span>. <em>Earth System Science Data</em> 18: 3889–933. <a href="https://doi.org/10.5194/essd-18-3889-2026">https://doi.org/10.5194/essd-18-3889-2026</a>.
+</div>
 <div id="ref-schneider2026thesis" class="csl-entry" role="listitem">
 Schneider, Simon. 2026. <span>„Quantitative Positive Energy District Definition, Contextualization and Assessment“</span>. Phdthesis, Universidade de Trás-os-Montes e Alto Douro.
 </div>

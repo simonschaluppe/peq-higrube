@@ -48,9 +48,6 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
-<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
-<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
-<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -91,6 +88,35 @@ ul.task-list li input[type="checkbox"] {
   });
 </script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="../styles/presets.css">
 </head>
@@ -335,7 +361,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../Berechnungen/thg_budget/03_zielwert_thg_intern_forster2026.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">THG-Zielwert – interne Kalibrierung ab 2026</span></a>
+  <a href="../Berechnungen/thg_budget/03_zielwert_thg_ableitung_2025.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">THG-Zielwert – Ableitung mit Bezugsjahr 2025</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -345,7 +371,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../Berechnungen/gebaeudesektormodell/Gebaeudesektormodell_Analyse.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Gebäudesektormodell – Analyse und methodische Konsolidierung</span></a>
+  <a href="../Berechnungen/gebaeudesektormodell/Gebaeudesektormodell_Analyse.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Gebäudesektormodell – Analyse der V3-Szenarien</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -355,12 +381,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../Berechnungen/gebaeudesektormodell/Internes_Kalibrierungsdashboard.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Gebäudesektormodell: Energiesystem und GFZ-Zielanalyse</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../Kapitel/review-methodik-2026.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Review der Methodik: Verständlichkeit und Gliederung</span></a>
+  <a href="../Berechnungen/gebaeudesektormodell/Internes_Kalibrierungsdashboard.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Internes Kalibrierungsdashboard: Gebäudesektor V3</span></a>
   </div>
 </li>
       </ul>
@@ -376,11 +397,10 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#sec-gebaeudetypologien" id="toc-sec-gebaeudetypologien" class="nav-link active" data-scroll-target="#sec-gebaeudetypologien">Datenbasis und Typologie</a></li>
-  <li><a href="#flächenzuordnung-und-entwicklung" id="toc-flächenzuordnung-und-entwicklung" class="nav-link" data-scroll-target="#flächenzuordnung-und-entwicklung">Flächenzuordnung und Entwicklung</a></li>
-  <li><a href="#strom-und-endenergie" id="toc-strom-und-endenergie" class="nav-link" data-scroll-target="#strom-und-endenergie">Strom und Endenergie</a></li>
-  <li><a href="#primärenergie-und-virtuelle-bewertung" id="toc-primärenergie-und-virtuelle-bewertung" class="nav-link" data-scroll-target="#primärenergie-und-virtuelle-bewertung">Primärenergie und virtuelle Bewertung</a></li>
-  <li><a href="#sec-gfz-verteilung" id="toc-sec-gfz-verteilung" class="nav-link" data-scroll-target="#sec-gfz-verteilung">GFZ und sektoraler Abgleich</a></li>
-  <li><a href="#fortschreibung" id="toc-fortschreibung" class="nav-link" data-scroll-target="#fortschreibung">Fortschreibung</a></li>
+  <li><a href="#sec-gebaeude-flaechen" id="toc-sec-gebaeude-flaechen" class="nav-link" data-scroll-target="#sec-gebaeude-flaechen">Flächenzuordnung und Entwicklung</a></li>
+  <li><a href="#strombedarf-pv-und-stromsaldo" id="toc-strombedarf-pv-und-stromsaldo" class="nav-link" data-scroll-target="#strombedarf-pv-und-stromsaldo">Strombedarf, PV und Stromsaldo</a></li>
+  <li><a href="#sec-gebaeude-abgleich" id="toc-sec-gebaeude-abgleich" class="nav-link" data-scroll-target="#sec-gebaeude-abgleich">Abgleich mit der nationalen Allokation</a></li>
+  <li><a href="#sec-gfz-verteilung" id="toc-sec-gfz-verteilung" class="nav-link" data-scroll-target="#sec-gfz-verteilung">Endenergie, Primärenergie und GFZ</a></li>
   </ul>
 </nav>
     </div>
@@ -406,605 +426,76 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="callout callout-style-default callout-note callout-titled" title="Neues Gebäudesektormodell · Transition 2040">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Hinweis</span>Neues Gebäudesektormodell · Transition 2040
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Das <a href="../Berechnungen/gebaeudesektormodell/Internes_Kalibrierungsdashboard.html">interaktive Dashboard</a> verbindet die neuen Typenflächen mit den Simulationen und stellt den Gebäudesektor dem nationalen Stromsystem gegenüber. Die separate GFZ-Analyse zeigt die Zielabweichung für PV70 und PV90 je Geometrie, ohne die Strombilanz zu verändern.</p>
-<p>Die Herleitung ist im <a href="../Berechnungen/gebaeudesektormodell/Gebaeudesektormodell_Analyse.html">Analyse-Notebook</a> dokumentiert. Die nachfolgenden älteren Kapitelauswertungen werden noch redaktionell angepasst.</p>
-</div>
-</div>
-<div class="callout callout-style-default callout-warning callout-titled" title="Bisherige Ergebnisse – neue Auswertung steht aus">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warnung</span>Bisherige Ergebnisse – neue Auswertung steht aus
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Aktualisierungsbedarf · 09.11.2026</strong></p>
-<p>Dieses Kapitel zeigt noch den vorläufigen Rechenstand vom 05.11.2026. Die lokale Typologie umfasst inzwischen 43.200 Simulationen. Für die neue Analyse fehlt die vollständige Flächenzuordnung des Kollegen. Die folgenden Tabellen, Diagramme und Aussagen sind deshalb noch keine Ergebnisse des neuen Analysewegs.</p>
-</div>
-</div>
-<div class="lead">
-<p>32.400 simulierte Varianten, regelbasierte nationale Flächen und ein separater virtueller Bewertungsvergleich</p>
-</div>
-<p>Das Gebäudesektormodell verbindet PEExcel-Kennwerte mit nationalen Basisflächen. Der hier ausgewertete <strong>vorläufige Szenariostand</strong> ersetzt die frühere Beschränkung auf PV30/noFlex. Alle Annahmen und Rechenschritte sind im ausführbaren Anhang <span class="quarto-unresolved-ref">?sec-gebaeudesektormodell</span> dokumentiert. Die Flächenverteilung ist eine Testannahme bis zur aktualisierten Lieferung der Bestandsflächen.</p>
+<p>Der typologische Gebäudesektor verbindet nationale Flächenverteilungen mit simulierten Energiekennwerten. Ausgewertet werden die von RaphaelD gelieferten Szenarien <strong>Bestand_2024_v3red</strong> und <strong>Transition_2040_v3</strong>. Sie beschreiben den Ausgangsbestand 2024 und das Entwicklungsszenario 2040. Die unabhängige Nachrechnung, Quellenprüfung und Typologieauswertung stehen im <a href="../Berechnungen/gebaeudesektormodell/Gebaeudesektormodell_Analyse.html">wissenschaftlichen Methodenanhang</a>.</p>
 <section id="sec-gebaeudetypologien" class="level2">
 <h2 class="anchored" data-anchor-id="sec-gebaeudetypologien">Datenbasis und Typologie</h2>
-<div class="callout callout-style-default callout-warning callout-titled" title="Datenbasis aktualisieren">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warnung</span>Datenbasis aktualisieren
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Aktualisierungsbedarf · 09.11.2026</strong></p>
-<p>Typenanzahl, Variantenabdeckung und Quellenbeschreibung auf das lokale Szenariopaket und die neue vollständige Flächentabelle umstellen. Die bisherige Excel-Reinschrift und die automatische Variantenaufteilung gehören zum archivierten Rechenweg.</p>
-</div>
-</div>
-<p>Der Parquet-Export <code>building_sector_v2</code> enthält 32.400 Simulationen: zehn Geometrien, neun Hüllcodes, zehn Versorgungsvarianten, drei PV-Dachanteile (30/70/90 %), zwei Flexibilitätszustände, zwei Wetterstandorte und drei Gebäudemassen. Weitere Presets sind teilweise an diese Merkmale gekoppelt. Quelle ist PEExcel 1.13.1_dev. Die ungewichtete Anzahl der Simulationen beschreibt keine nationale Bestandsverteilung.</p>
-<p>Die bestehenden Basisflächen werden aus <code>daten_gebauedesektor.xlsx</code> übernommen. Die 900 Basisgruppen aus Geometrie/Hülle/Versorgung sind vollständig im neuen Pool enthalten. Nationale BGF und Statusanteile bleiben Eingaben; die detaillierten Variantenflächen werden im Notebook erzeugt. Kennwerte werden nicht manuell in 32.400 Excel-Zeilen gepflegt.</p>
-<div id="tbl-gebaeude-typologien" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gebaeude-typologien-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabelle&nbsp;12.1: Gelieferte Flächen und BGF-gewichtete Dichte-Erwartungswerte. Heute: Bezugsjahr offen; Dichtefunktion in elektrischer Energie.
-</figcaption>
-<div aria-describedby="tbl-gebaeude-typologien-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p>Die Simulation <code>scenarios_v3.parquet</code> umfasst 43.200 Varianten des Building Sector V3. Ein Typ wird durch Geometrie, Hüllqualität, Versorgung, PV-Ausstattung, Flexibilität, Wetter und Speichermasse bestimmt. Die Zahl der Varianten ist nicht mit ihrem nationalen Flächenanteil gleichzusetzen. Die Szenariodateien enthalten auch explizit mit null gewichtete Typen.</p>
+<p>Die nationale Gewichtung stammt aus den mitgelieferten <code>Verteilung.csv</code>-Dateien und ihren Eingabesnapshots. Statistik, Verteilungsannahmen und Zustands-IDs sind in den Laufprotokollen dokumentiert. Die Analyse übernimmt diese Flächen unverändert und verknüpft sie über den normalisierten Typenschlüssel mit der Simulation. Fehlende Kennwerte auf belegten Flächen werden als Fehler behandelt; eine nachträgliche Skalierung findet nicht statt.</p>
+</section>
+<section id="sec-gebaeude-flaechen" class="level2">
+<h2 class="anchored" data-anchor-id="sec-gebaeude-flaechen">Flächenzuordnung und Entwicklung</h2>
+<p>Der Bestand umfasst <strong>889,87 Mio. m² NGF</strong>, das Zielbild 2040 <strong>998,34 Mio. m² NGF</strong>. Der gelieferte Umrechnungsfaktor beträgt BGF/NGF = 1,25. Energiekennwerte und Aggregation beziehen sich auf NGF. Die Flächenzunahme und die geänderten Verteilungen der Geometrien, Hüllqualitäten und Versorgungssysteme sind eigenständige Szenarioannahmen.</p>
+<p>Der Methodenanhang stellt die Verteilungen nach Geometrie, Hülle, Versorgung, PV und Flexibilität für beide Zustände gegenüber. Die gelieferten Zustände bilden keine im Hintergrund neu optimierte Prognose; Änderungen erfolgen im Szenarioeditor und werden anschließend als neuer Zustand ausgewertet.</p>
+</section>
+<section id="strombedarf-pv-und-stromsaldo" class="level2">
+<h2 class="anchored" data-anchor-id="strombedarf-pv-und-stromsaldo">Strombedarf, PV und Stromsaldo</h2>
+<p>Für Typ <span class="math inline">\(k\)</span> wird die nationale Nutzgrundfläche <span class="math inline">\(A_k\)</span> mit dem spezifischen Strombedarf <span class="math inline">\(e_k\)</span> beziehungsweise PV-Ertrag <span class="math inline">\(p_k\)</span> multipliziert:</p>
+<p><span class="math display">\[D=\sum_k A_k e_k,\qquad P=\sum_k A_k p_k,\qquad B=P-D.\]</span></p>
+<p><span class="math inline">\(A_k\)</span> ist in m² NGF, <span class="math inline">\(e_k\)</span> und <span class="math inline">\(p_k\)</span> in kWh/(m² NGF·a) angegeben. Der Bedarf entspricht <code>EUI_el_total − EUIev_el</code>, die PV-Erzeugung dem simulierten <code>PV_total</code>. Eigenverbrauch und Einspeisung sind in der PV-Jahreserzeugung enthalten. Ein positiver Saldo kennzeichnet einen Erzeugungsüberschuss. Mobilität wird in diesem Gebäudevergleich nicht mitgerechnet.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
+<col style="width: 13%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Geometrie</th>
-<th>BGF heute [Mio. m²]</th>
-<th>BGF 2040 [Mio. m²]</th>
-<th>GFZ_Mittel</th>
-<th>c_D_EE_BGF</th>
+<th>Szenario</th>
+<th style="text-align: right;">NGF [Mio. m²]</th>
+<th style="text-align: right;">Bedarf [PJ/a]</th>
+<th style="text-align: right;">PV [PJ/a]</th>
+<th style="text-align: right;">Saldo [PJ/a]</th>
+<th style="text-align: right;">Abstand zu Top-down f=0 [PJ/a]</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>EFH_1G</td>
-<td>129,675</td>
-<td>131,047</td>
-<td>0,318</td>
-<td>-41,631</td>
+<td>Bestand 2024 v3red</td>
+<td style="text-align: right;">889,87</td>
+<td style="text-align: right;">127,24</td>
+<td style="text-align: right;">30,48</td>
+<td style="text-align: right;">-96,76</td>
+<td style="text-align: right;">-137,76</td>
 </tr>
 <tr class="even">
-<td>EFH_2G</td>
-<td>186,891</td>
-<td>189,492</td>
-<td>0,615</td>
-<td>-22,798</td>
-</tr>
-<tr class="odd">
-<td>GWB_5G</td>
-<td>39,452</td>
-<td>39,941</td>
-<td>2,266</td>
-<td>8,966</td>
-</tr>
-<tr class="even">
-<td>GWB_7G</td>
-<td>81,032</td>
-<td>82,108</td>
-<td>4,000</td>
-<td>16,440</td>
-</tr>
-<tr class="odd">
-<td>MFH_2G</td>
-<td>0,000</td>
-<td>0,000</td>
-<td>offen</td>
-<td>offen</td>
-</tr>
-<tr class="even">
-<td>MFH_4G</td>
-<td>65,007</td>
-<td>65,865</td>
-<td>1,541</td>
-<td>1,432</td>
-</tr>
-<tr class="odd">
-<td>NiWo_1G</td>
-<td>90,878</td>
-<td>92,026</td>
-<td>0,491</td>
-<td>-29,353</td>
-</tr>
-<tr class="even">
-<td>NiWo_2G</td>
-<td>138,179</td>
-<td>139,840</td>
-<td>0,875</td>
-<td>-13,124</td>
-</tr>
-<tr class="odd">
-<td>NiWo_3G</td>
-<td>194,334</td>
-<td>196,767</td>
-<td>2,183</td>
-<td>3,924</td>
-</tr>
-<tr class="even">
-<td>RH_2G</td>
-<td>186,891</td>
-<td>189,492</td>
-<td>0,615</td>
-<td>-22,798</td>
+<td>Transition 2040 v3</td>
+<td style="text-align: right;">998,34</td>
+<td style="text-align: right;">153,31</td>
+<td style="text-align: right;">146,49</td>
+<td style="text-align: right;">-6,81</td>
+<td style="text-align: right;">-47,81</td>
 </tr>
 </tbody>
 </table>
-</div>
-</figure>
-</div>
-<p>Energiekennwerte beziehen sich auf NGF. Für den aktuellen Pool gilt NFA_total/GFA_total = 0,8; damit wird NGF = 0,8 × BGF verwendet. „Heute“ hat kein bestätigtes Statistikjahr und wird nicht mit 2020 gleichgesetzt. Seine Auswertung verwendet dieselben Simulationskennwerte und ist keine validierte historische Energiebilanz.</p>
+<p>Quelle: gelieferte V3-Szenarien (30.11.2026), unabhängige Nachrechnung im Methodenanhang. Top-down bei 0 % Freiflächen-PV: 108 PJ/a Bedarf, 149 PJ/a PV, +41 PJ/a Saldo. Bestand 2024 ist eine zeitliche Referenz, kein 2040-Ziel.</p>
+<iframe src="../Abbildungen/methodik/gebaeude_v3_strom.html" title="Strombedarf, PV und Saldo der V3-Szenarien" style="width:100%;height:650px;border:0" loading="lazy"></iframe>
+<p>Die spezifischen Beiträge zeigen, welche Geometrien den aggregierten Bedarf und die Erzeugung prägen. Innerhalb jeder Geometrie sind die technischen Varianten mit ihren jeweiligen Szenarioflächen gewichtet.</p>
+<iframe src="../Abbildungen/methodik/gebaeude_v3_geometrien.html" title="Spezifische Strombilanz nach Geometrie in Transition 2040 V3" style="width:100%;height:650px;border:0" loading="lazy"></iframe>
 </section>
-<section id="flächenzuordnung-und-entwicklung" class="level2">
-<h2 class="anchored" data-anchor-id="flächenzuordnung-und-entwicklung">Flächenzuordnung und Entwicklung</h2>
-<div class="callout callout-style-default callout-warning callout-titled" title="Flächenlieferung und PEQ-Auswahl ersetzen">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warnung</span>Flächenlieferung und PEQ-Auswahl ersetzen
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Aktualisierungsbedarf · 09.11.2026</strong></p>
-<p>Die unten gezeigten PV-/Flex-Anteile, Wetter-/Massegewichte und die feste 20-%-PEQ-Auswahl sind historische Testannahmen. Künftig liefert die Modellierung fertige Typenflächen für heute und 2040. Die PEQ-Bewertungsflächen werden erst im Dashboard ausgewählt.</p>
-</div>
-</div>
-<p>Die bestehenden nationalen Basisflächen bleiben erhalten: rund 1.112,341 Mio. m² BGF heute und 1.126,579 Mio. m² BGF 2040. Die Zuweisung erfolgt über disjunkte PEQ- und Restflächen, gemeinsame PV-/Flex-Anteile sowie Wetter- und Massegewichte.</p>
-<p><strong>PEQ-Szenario:</strong> 20 % der gesamten BGF 2040 werden proportional aus den geeigneten Gruppen ausgewählt: Hüllcodes Neu_20cm/Neu_30cm mit Wärmepumpe, erneuerbarer Fernwärme oder Biomasse. Diese Teilfläche erhält PV70/Flex. Die Ausstattung allein ist kein Nachweis der PEQ-Konformität. Im Dashboard bleibt die virtuelle Bewertung interaktiv veränderbar.</p>
-<p>Die folgende Restverteilung gilt <strong>innerhalb der nicht als PEQ ausgewählten Fläche</strong> und ist ausdrücklich vorläufig:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Stand / Status</th>
-<th style="text-align: right;">PV0/noFlex</th>
-<th style="text-align: right;">PV30/noFlex</th>
-<th style="text-align: right;">PV30/Flex</th>
-<th style="text-align: right;">PV70/Flex</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Heute</td>
-<td style="text-align: right;">80 %</td>
-<td style="text-align: right;">20 %</td>
-<td style="text-align: right;">0 %</td>
-<td style="text-align: right;">0 %</td>
-</tr>
-<tr class="even">
-<td>2040 Bestand</td>
-<td style="text-align: right;">40 %</td>
-<td style="text-align: right;">40 %</td>
-<td style="text-align: right;">20 %</td>
-<td style="text-align: right;">0 %</td>
-</tr>
-<tr class="odd">
-<td>2040 Neubau</td>
-<td style="text-align: right;">0 %</td>
-<td style="text-align: right;">40 %</td>
-<td style="text-align: right;">40 %</td>
-<td style="text-align: right;">20 %</td>
-</tr>
-<tr class="even">
-<td>2040 Sanierung</td>
-<td style="text-align: right;">20 %</td>
-<td style="text-align: right;">40 %</td>
-<td style="text-align: right;">40 %</td>
-<td style="text-align: right;">0 %</td>
-</tr>
-</tbody>
-</table>
-<p>Wien und Innsbruck erhalten jeweils 50 %, leichte/mittlere/schwere Gebäudemasse jeweils ein Drittel. Dies sind Testgewichte, keine statistisch belegten Österreich-Anteile. PV90 bleibt verfügbar, erhält in diesem Startfall aber keine Fläche. Die heutige Statusstruktur wird nicht aus den 2040-Anteilen abgeleitet.</p>
-<div id="tbl-gebaeude-status" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gebaeude-status-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabelle&nbsp;12.2: Flächengewichtete Zuordnung zu Bestand, Neubau und Sanierung im Zieljahr.
-</figcaption>
-<div aria-describedby="tbl-gebaeude-status-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Zustand</th>
-<th>BGF 2040 [Mio. m²]</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Bestand</td>
-<td>779,528</td>
-</tr>
-<tr class="even">
-<td>Neubau</td>
-<td>320,354</td>
-</tr>
-<tr class="odd">
-<td>Sanierung</td>
-<td>26,696</td>
-</tr>
-</tbody>
-</table>
-</div>
-</figure>
-</div>
-<div id="fig-gebaeude-flaechen" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-gebaeude-flaechen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../Berechnungen/gebaeudesektormodell/outputs/flaechen.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Abbildung&nbsp;12.1: Basisflächen heute und 2040 nach Geometrie."><img src="../Berechnungen/gebaeudesektormodell/outputs/flaechen.png" class="img-fluid figure-img" style="width:100.0%"></a>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gebaeude-flaechen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;12.1: Basisflächen heute und 2040 nach Geometrie.
-</figcaption>
-</figure>
-</div>
-<p>Bestand/Neubau/Sanierung sind Anteile innerhalb der 2040-Basisgruppen. Neubaufläche ist nicht gleich Nettoflächenzuwachs; eine zeitliche Übergangsbilanz mit Abbruch und Ersatzneubau liegt nicht vor.</p>
-</section>
-<section id="strom-und-endenergie" class="level2">
-<h2 class="anchored" data-anchor-id="strom-und-endenergie">Strom und Endenergie</h2>
-<div class="callout callout-style-default callout-warning callout-titled" title="Energieergebnisse neu berechnen">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warnung</span>Energieergebnisse neu berechnen
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Aktualisierungsbedarf · 09.11.2026</strong></p>
-<p>Nach Eingang der Flächenlieferung Strom- und Endenergietabellen sowie Anwendungsdiagramme neu erzeugen. Die bisherige synthetische PV0-Ergänzung entfällt im neuen Analyseweg; verwendet werden die gelieferten Simulationen.</p>
-</div>
-</div>
-<p>Zusätzlich entstehen 5.400 gekennzeichnete synthetische PV0/noFlex-Varianten. Ohne Speicher und Mobilitätsladung wird deren elektrischer Nutzbedarf aus der entsprechenden PV30/noFlex-Simulation übernommen, PV-Flüsse werden null und der Bedarf durch Netzstrom gedeckt. Dies ist eine Näherung; echte PV0-Simulationen ersetzen sie künftig.</p>
-<p>Der Bruttostrombedarf wird aus EUI_el_total ohne Mobilität übernommen. PV_total umfasst direkten und flexiblen Verbrauch sowie Einspeisung. Flexible Flüsse werden in der Bilanzprüfung berücksichtigt und nicht unterschlagen.</p>
-<div id="tbl-gebaeude-strom" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gebaeude-strom-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabelle&nbsp;12.3: Strombilanz 2040 aus den gelieferten Typenkennwerten bei NGF/BGF = 0.8.
-</figcaption>
-<div aria-describedby="tbl-gebaeude-strom-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Größe</th>
-<th>kWh/(m² NGF a)</th>
-<th>GWh/a</th>
-<th>PJ/a</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Strombedarf</td>
-<td>46,097</td>
-<td>41.545,398</td>
-<td>149,563</td>
-</tr>
-<tr class="even">
-<td>PV_Erzeugung</td>
-<td>41,391</td>
-<td>37.303,879</td>
-<td>134,294</td>
-</tr>
-<tr class="odd">
-<td>Grid_to_building_min</td>
-<td>29,255</td>
-<td>26.366,857</td>
-<td>94,921</td>
-</tr>
-<tr class="even">
-<td>PV_total_direct</td>
-<td>11,574</td>
-<td>10.431,527</td>
-<td>37,553</td>
-</tr>
-<tr class="odd">
-<td>PV_total_flex</td>
-<td>1,636</td>
-<td>1.474,222</td>
-<td>5,307</td>
-</tr>
-<tr class="even">
-<td>VRGrid_to_building</td>
-<td>3,631</td>
-<td>3.272,792</td>
-<td>11,782</td>
-</tr>
-<tr class="odd">
-<td>PV_to_Egrid</td>
-<td>28,181</td>
-<td>25.398,131</td>
-<td>91,433</td>
-</tr>
-<tr class="even">
-<td>Stromsaldo</td>
-<td>-4,706</td>
-<td>-4.241,519</td>
-<td>-15,269</td>
-</tr>
-</tbody>
-</table>
-</div>
-</figure>
-</div>
-<div id="fig-gebaeude-strom-anwendungen" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-gebaeude-strom-anwendungen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../Berechnungen/gebaeudesektormodell/outputs/strom_anwendungen.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Abbildung&nbsp;12.2: Flächengewichteter Strombedarf nach Anwendungen."><img src="../Berechnungen/gebaeudesektormodell/outputs/strom_anwendungen.png" class="img-fluid figure-img" style="width:100.0%"></a>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gebaeude-strom-anwendungen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;12.2: Flächengewichteter Strombedarf nach Anwendungen.
-</figcaption>
-</figure>
-</div>
-<div id="tbl-gebaeude-endenergie" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gebaeude-endenergie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabelle&nbsp;12.4: Endenergie 2040 nach Energieträgern. Strom enthält PV-Direktverbrauch; sonstige thermische Energie wird separat geführt.
-</figcaption>
-<div aria-describedby="tbl-gebaeude-endenergie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Träger</th>
-<th>kWh/(m² NGF a)</th>
-<th>GWh/a</th>
-<th>PJ/a</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Strom (Bruttobedarf)</td>
-<td>46,097</td>
-<td>41.545,398</td>
-<td>149,563</td>
-</tr>
-<tr class="even">
-<td>Fernwärme</td>
-<td>37,742</td>
-<td>34.015,749</td>
-<td>122,457</td>
-</tr>
-<tr class="odd">
-<td>Gas</td>
-<td>28,863</td>
-<td>26.013,019</td>
-<td>93,647</td>
-</tr>
-<tr class="even">
-<td>Biomasse</td>
-<td>26,097</td>
-<td>23.520,422</td>
-<td>84,674</td>
-</tr>
-<tr class="odd">
-<td>Öl</td>
-<td>22,316</td>
-<td>20.112,742</td>
-<td>72,406</td>
-</tr>
-<tr class="even">
-<td>Sonstige thermisch</td>
-<td>0,000</td>
-<td>0,000</td>
-<td>0,000</td>
-</tr>
-</tbody>
-</table>
-</div>
-</figure>
-</div>
-<div id="fig-gebaeude-endenergie" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-gebaeude-endenergie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../Berechnungen/gebaeudesektormodell/outputs/endenergie.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Abbildung&nbsp;12.3: Endenergie nach Energieträgern."><img src="../Berechnungen/gebaeudesektormodell/outputs/endenergie.png" class="img-fluid figure-img" style="width:100.0%"></a>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gebaeude-endenergie-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;12.3: Endenergie nach Energieträgern.
-</figcaption>
-</figure>
-</div>
-<p>Fossile Versorgung bleibt gemäß Basisflächen enthalten. Der Startfall wird nicht durch nachträgliche Skalierung an das nationale Ziel angepasst.</p>
-</section>
-<section id="primärenergie-und-virtuelle-bewertung" class="level2">
-<h2 class="anchored" data-anchor-id="primärenergie-und-virtuelle-bewertung">Primärenergie und virtuelle Bewertung</h2>
-<div class="callout callout-style-default callout-warning callout-titled" title="PE-Abdeckung neu bewerten">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warnung</span>PE-Abdeckung neu bewerten
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Aktualisierungsbedarf · 09.11.2026</strong></p>
-<p>Die Aussagen zu fehlenden PE-Kennwerten beziehen sich auf das frühere synthetische PV0. Mit dem neuen Bestand Import, Export, Projektsaldo und Datenabdeckung erneut berechnen. Virtuelle Kontextwerte weiterhin getrennt ausweisen.</p>
-</div>
-</div>
-<p>Die PE-Bewertung tatsächlicher Flüsse verwendet PEI_import, PEI_export und PEI_saldo_project = Export − Import. Netzbezug und flexible Bezüge sind Komponenten; thermische Energieträger werden eigenständig berücksichtigt. Virtuelle Kontextwerte werden hier nicht hinzuaddiert.</p>
-<p>Für synthetische PV0-Varianten fehlen zeitlich konsistent neu berechnete PE-Kennwerte. Deshalb bleibt die vollständige nationale PE-Bilanz offen; die physische Strombilanz ist davon unabhängig berechenbar. PE-Werte werden nicht aus PV30 kopiert.</p>
-<div id="tbl-gebaeude-pe" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gebaeude-pe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabelle&nbsp;12.5: Gelieferter PE-Bewertungsstand; Faktorversion und Bezugsjahr noch zu bestätigen, ohne virtuelle Kontextwerte.
-</figcaption>
-<div aria-describedby="tbl-gebaeude-pe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top table">
-<colgroup>
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-<col style="width: 20%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Größe</th>
-<th>GWh_PE/a</th>
-<th>PJ_PE/a</th>
-<th>bekannter Teil [PJ PE/a]</th>
-<th>fehlende BGF [m²]</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>PEI_grid_import</td>
-<td>offen</td>
-<td>offen</td>
-<td>108,758</td>
-<td>292.113.753,243</td>
-</tr>
-<tr class="even">
-<td>PEI_flex_import</td>
-<td>offen</td>
-<td>offen</td>
-<td>0,000</td>
-<td>292.113.753,243</td>
-</tr>
-<tr class="odd">
-<td>PEI_import</td>
-<td>offen</td>
-<td>offen</td>
-<td>323,694</td>
-<td>292.113.753,243</td>
-</tr>
-<tr class="even">
-<td>PEI_export</td>
-<td>offen</td>
-<td>offen</td>
-<td>145,376</td>
-<td>292.113.753,243</td>
-</tr>
-<tr class="odd">
-<td>PE_Saldo</td>
-<td>offen</td>
-<td>offen</td>
-<td>-178,318</td>
-<td>292.113.753,243</td>
-</tr>
-</tbody>
-</table>
-</div>
-</figure>
-</div>
-<p>Virtual Demand/Supply und die virtuelle PE-Bilanz gehören zur ergänzenden Bewertung. Sie ersetzen weder die physische Strombilanz noch die PE-Import-/Exportbetrachtung.</p>
+<section id="sec-gebaeude-abgleich" class="level2">
+<h2 class="anchored" data-anchor-id="sec-gebaeude-abgleich">Abgleich mit der nationalen Allokation</h2>
+<p>Für <strong>Transition_2040_v3</strong> ergeben sich <strong>153.31 PJ/a Strombedarf</strong>, <strong>146.49 PJ/a Gebäude-PV</strong> und <strong>-6.81 PJ/a Saldo</strong>. Gegenüber der Top-down-Zuordnung ohne Freiflächen-PV beträgt der Saldoabstand <strong>-47.81 PJ/a</strong>.</p>
+<p>Der rein bilanzielle Freiflächenanteil zur Saldoangleichung beträgt <strong>32.09 %</strong>; zur simulierten Gebäude-PV passt dagegen ein Anteil von <strong>1.68 %</strong>. Der Strombedarf liegt <strong>45.31 PJ/a</strong> über der Top-down-Referenz. Eine Saldoangleichung allein beseitigt diesen Bedarfsabstand nicht.</p>
+<p>Die Freiflächen-PV wird innerhalb der nationalen PV-Summe zugeordnet (<a href="03-allokation.html" class="quarto-xref"><span>Sektorale Energieallokation</span></a>). Eine rechnerische Saldoangleichung kann höhere Bedarfe und höhere Erzeugungszuordnungen gegeneinander ausgleichen. Deshalb sind Bedarf, Erzeugung und Saldo gemeinsam zu beurteilen. Die Wirkungen von Flächenentwicklung, Versorgung und Typenkennwerten sind die nächsten fachlichen Ansatzpunkte; zusätzliche physische Erzeugung benötigt eine eigene Potenzialannahme.</p>
 </section>
 <section id="sec-gfz-verteilung" class="level2">
-<h2 class="anchored" data-anchor-id="sec-gfz-verteilung">GFZ und sektoraler Abgleich</h2>
-<div class="callout callout-style-default callout-warning callout-titled" title="GFZ-Gewichtung und Szenarioabgleich erneuern">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warnung</span>GFZ-Gewichtung und Szenarioabgleich erneuern
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Aktualisierungsbedarf · 09.11.2026</strong></p>
-<p>Die bestehende geometrische Zuordnung kann weiterverwendet werden, muss aber alle positiv belegten Typen abdecken. Gewichtete Ergebnisse und sektoralen Abstand neu berechnen. Den Bestand heute nicht als zeitgleichen Vergleich zum nationalen Ziel 2040 darstellen.</p>
-</div>
-</div>
-<p>Die bestehende GFZ-Zuordnung aus Nutzung und Geschoßklasse bleibt erhalten. Varianten derselben Geometrie übernehmen dieselbe bedingte Dichteverteilung. MFH_2G hat weiterhin keine positive Basisfläche und keine ergänzte GFZ-Zuordnung. Für eine künftig positive Fläche wäre diese zuerst zu liefern.</p>
-<div id="fig-gebaeude-gfz" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-gebaeude-gfz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="../Berechnungen/gebaeudesektormodell/outputs/gfz_dichte.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Abbildung&nbsp;12.4: GFZ-Verteilungen und historische elektrische Dichte-Erwartungswerte."><img src="../Berechnungen/gebaeudesektormodell/outputs/gfz_dichte.png" class="img-fluid figure-img" style="width:100.0%"></a>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-gebaeude-gfz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;12.4: GFZ-Verteilungen und historische elektrische Dichte-Erwartungswerte.
-</figcaption>
-</figure>
-</div>
-<p>Die historische elektrische Dichtefunktion wird separat als virtueller Vergleich gezeigt. Positive und negative Beiträge sind Bewertungsgrößen und keine Stromerzeugung oder reale Last. Die nationale GFZ-Auswertung wird nicht zusätzlich in die PEExcel-Import-/Exportwerte eingerechnet.</p>
-<iframe src="../Abbildungen/methodik/typen_deckung.html" title="Typenvergleich mit virtueller Dichtebewertung" style="width:100%;height:850px;border:0" loading="lazy"></iframe>
-<div id="tbl-gebaeude-abgleich" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-tbl figure">
-<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gebaeude-abgleich-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Tabelle&nbsp;12.6: Vergleich bei gleichen elektrischen Bilanzgrenzen; Top-down-Zuordnungen gemäß dokumentiertem Referenzfall.
-</figcaption>
-<div aria-describedby="tbl-gebaeude-abgleich-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Größe</th>
-<th>Bottom-up [PJ/a]</th>
-<th>Top-down [PJ/a]</th>
-<th>Differenz [PJ/a]</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>PV-Erzeugung</td>
-<td>134,294</td>
-<td>149,000</td>
-<td>-14,706</td>
-</tr>
-<tr class="even">
-<td>Gebäudestrombedarf</td>
-<td>149,563</td>
-<td>108,000</td>
-<td>41,563</td>
-</tr>
-<tr class="odd">
-<td>Betrieblicher Stromsaldo</td>
-<td>-15,269</td>
-<td>41,000</td>
-<td>-56,269</td>
-</tr>
-<tr class="even">
-<td>Saldo einschließlich MIV</td>
-<td>-56,269</td>
-<td>0,000</td>
-<td>-56,269</td>
-</tr>
-</tbody>
-</table>
-</div>
-</figure>
-</div>
-<iframe src="../Abbildungen/methodik/sektorvergleich.html" title="Physischer sektoraler Abgleich und separate Dichtebewertung" style="width:100%;height:690px;border:0" loading="lazy"></iframe>
-<p>Auf beiden Seiten werden dieselben MIV-Mengen und dieselbe zentrale Restdeckung angesetzt. Der physische Szenarioabstand bleibt dadurch unverändert. Die dritte Vergleichsgruppe ergänzt ausdrücklich einen virtuellen Dichtebeitrag; sie ist keine neue physische Bilanz.</p>
-</section>
-<section id="fortschreibung" class="level2">
-<h2 class="anchored" data-anchor-id="fortschreibung">Fortschreibung</h2>
-<div class="callout callout-style-default callout-warning callout-titled" title="Neuen Notebook-Ablauf übernehmen">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warnung</span>Neuen Notebook-Ablauf übernehmen
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Aktualisierungsbedarf · 09.11.2026</strong></p>
-<p>Diese Beschreibung auf Modellierung → fertige Flächen-Excel → Analyse → bestand.parquet → Kalibrierungsdashboard umstellen. In der Analyse werden keine Flächenallokationsregeln mehr gepflegt.</p>
-</div>
-</div>
-<p>Für neue Typologien wird der Parquet-Pfad im Notebook geändert. Vorhandene Basisflächen und Regeln bleiben verwendbar, solange die Merkmale passen. Fehlende gewichtete Varianten werden gemeldet; zusätzliche ungewichtete Varianten ändern keine nationale Fläche. Neue Flächenlieferungen ersetzen die bisherige Quelle. Nach vollständiger Notebook-Ausführung werden Bericht und Kalibrierungsdashboard aus demselben Ergebnisstand neu erzeugt.</p>
+<h2 class="anchored" data-anchor-id="sec-gfz-verteilung">Endenergie, Primärenergie und GFZ</h2>
+<p>Die dargestellte Strombilanz ist eine Teilbilanz. RaphaelDs Kennwerttabellen enthalten zusätzlich thermische Endenergie nach Energieträgern. Ein geringer elektrischer Heizbedarf bei Fernwärme oder Biomasse bedeutet keinen entfallenden Wärmebedarf. Die Stromkalibrierung ersetzt daher keine vollständige Endenergiebeurteilung.</p>
+<p>Die Analyse weist die gelieferten PE-Kennwerte getrennt aus: <code>PEI_saldo_project</code> beschreibt den Projekt-PE-Saldo, <code>PEI_balance</code> den bereits kontextbewerteten Zielabstand. Die virtuelle Bewertung wird nicht als physische Stromerzeugung hinzugefügt. Die nationale Kalibrierungslogik wird in <a href="05-kontextfaktoren.html" class="quarto-xref"><span>Kalibrierung der PEQ-Energieanforderungen</span></a> erläutert.</p>
+<p>Die bestehende GFZ-Verteilung auf Basis des Bestands 2021 bleibt eine eigenständige Modellquelle (<a href="../Berechnungen/gfz_at/GFZ_AT_Analyse_Anhang.html" class="quarto-xref"><span>Berechnung der österreichischen GFZ-Verteilung</span></a>). Ihre bisherige Zuordnung zu Geometrien liefert eine zusätzliche Diagnose. Eine erneute Zuordnung anhand der geänderten V3-Herkunftskohorten und eine normative Neukalibrierung der Dichtefunktion sind noch nicht in den hier dargestellten Stromsummen enthalten.</p>
 
 
 </section>
@@ -1451,38 +942,6 @@ Tabelle&nbsp;12.6: Vergleich bei gleichen elektrischen Bilanzgrenzen; Top-down-Z
   </div>
 </nav>
 </div> <!-- /content -->
-<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
-(function() {
-  let previousOnload = window.onload;
-  window.onload = () => {
-    if (previousOnload) {
-      previousOnload();
-    }
-    lightboxQuarto.on('slide_before_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      const href = trigger.getAttribute('href');
-      if (href !== null) {
-        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
-        if (imgEl !== null) {
-          const srcAttr = imgEl.getAttribute("src");
-          if (srcAttr && srcAttr.startsWith("data:")) {
-            slideConfig.href = srcAttr;
-          }
-        }
-      } 
-    });
-  
-    lightboxQuarto.on('slide_after_load', (data) => {
-      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(slideNode);
-      }
-    });
-  
-  };
-  
-})();
-          </script>
 
 
 

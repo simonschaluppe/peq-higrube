@@ -383,7 +383,7 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../Berechnungen/thg_budget/03_zielwert_thg_intern_forster2026.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">THG-Zielwert – interne Kalibrierung ab 2026</span></a>
+  <a href="../Berechnungen/thg_budget/03_zielwert_thg_ableitung_2025.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">THG-Zielwert – Ableitung mit Bezugsjahr 2025</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -393,7 +393,7 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../Berechnungen/gebaeudesektormodell/Gebaeudesektormodell_Analyse.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Gebäudesektormodell – Analyse und methodische Konsolidierung</span></a>
+  <a href="../Berechnungen/gebaeudesektormodell/Gebaeudesektormodell_Analyse.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Gebäudesektormodell – Analyse der V3-Szenarien</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -403,12 +403,7 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../Berechnungen/gebaeudesektormodell/Internes_Kalibrierungsdashboard.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Gebäudesektormodell: Energiesystem und GFZ-Zielanalyse</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../Kapitel/review-methodik-2026.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Review der Methodik: Verständlichkeit und Gliederung</span></a>
+  <a href="../Berechnungen/gebaeudesektormodell/Internes_Kalibrierungsdashboard.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Internes Kalibrierungsdashboard: Gebäudesektor V3</span></a>
   </div>
 </li>
       </ul>
@@ -454,20 +449,6 @@ window.Quarto = {
 </header>
 
 
-<div class="callout callout-style-default callout-warning callout-titled" title="Kalibrierungsgrundlage aktualisieren">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warnung</span>Kalibrierungsgrundlage aktualisieren
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Aktualisierungsbedarf · 09.11.2026</strong></p>
-<p>Typologiekennwerte, gewichtete Flächen und die Zuordnung zu PEQ-/Nicht-PEQ-Flächen auf den neuen Analysebestand umstellen. Hinweise auf ausschließlich PV30/noFlex und frühere Auswahlannahmen sind zu überarbeiten. Neue Parameter erst nach Durchsicht des aktualisierten Bestands festlegen.</p>
-</div>
-</div>
 <div class="lead">
 <p>Nationale Zielbilanz, neue Gebäudetypologien und dichteabhängige Anforderungen in Übereinstimmung bringen</p>
 </div>
@@ -505,7 +486,7 @@ Tabelle&nbsp;13.1: Parametrisierung der neuen Energieanforderungen. Typologiespe
 <tr class="even">
 <td><span class="math inline">\(e_k\)</span>, <span class="math inline">\(p_k\)</span></td>
 <td>Typologiebezogener Energiebedarf und lokale Erzeugung</td>
-<td>Gelieferte PV30/noFlex-Kennwerte in <span class="quarto-unresolved-ref">?sec-gebaeudesektormodell</span></td>
+<td>Gelieferte V3-Kennwerte einschließlich der PV- und Flexibilitätsvarianten in <a href="../Berechnungen/gebaeudesektormodell/Gebaeudesektormodell_Analyse.html" class="quarto-xref"><span>Anhang F — Gebäudesektormodell – Analyse der V3-Szenarien</span></a></td>
 </tr>
 <tr class="odd">
 <td><span class="math inline">\(b_{k,j}^{\mathrm{ref}}\)</span></td>
@@ -580,7 +561,7 @@ b_{\mathrm{PE,phys}}&gt;
 t_{k,0}^{\mathrm{PE}}-c_{\mathrm{D}}(d;\theta)-c_{\mathrm{S},k}(\theta).
 \]</span></p>
 <p>Dabei ist <span class="math inline">\(t_{k,0}^{\mathrm{PE}}\)</span> das einheitlich definierte Basiskriterium der betroffenen PEQ-Klasse; bei einem Nullmaßstab ist es null. Diese Gleichungen definieren die <strong>Parameterstruktur</strong> des Entwurfs. Vor einer Festlegung sind Dichteachsenverschiebung, Begrenzungen, Typologiezuordnung und Nebenbedingungen abzustimmen. Für Nicht-PEQ-Klassen werden stattdessen die prognostizierten Bilanzbeiträge dokumentiert. Mobilität wird nicht als frei wählbarer Kalibrierrest in die Dichtefunktion eingerechnet: Das nationale MIV-Budget entsteht in <a href="03-allokation.html" class="quarto-xref"><span>Sektorale Energieallokation</span></a> und wird in <a href="05-kontext-mobilitaet.html" class="quarto-xref"><span>Kontextfaktor Mobilität</span></a> verwendet.</p>
-<p>Für die Sanierungsanpassung gilt ausdrücklich: <strong>kein einheitlicher Faktor für sämtliche sanierten Flächen</strong>. Der Wert <span class="math inline">\(c_{\mathrm{S},k}\)</span> hängt von der zugewiesenen Typologie ab und wird mit deren energetischen Annahmen und nationalem Flächenanteil gemeinsam kalibriert. Ob für bestimmte Klassen der Anpassungswert null ist und wie unterschiedliche Sanierungsintensitäten bewertet werden, ist anhand der neuen Excel-Klassen fachlich zu begründen.</p>
+<p>Für die Sanierungsanpassung gilt ausdrücklich: <strong>kein einheitlicher Faktor für sämtliche sanierten Flächen</strong>. Der Wert <span class="math inline">\(c_{\mathrm{S},k}\)</span> hängt von der zugewiesenen Typologie ab und wird mit deren energetischen Annahmen und nationalem Flächenanteil gemeinsam kalibriert. Ob für bestimmte Klassen der Anpassungswert null ist und wie unterschiedliche Sanierungsintensitäten bewertet werden, ist anhand der gelieferten V3-Typologien fachlich zu begründen.</p>
 </section>
 <section id="nationale-aggregation-und-kalibrierbedingung" class="level2">
 <h2 class="anchored" data-anchor-id="nationale-aggregation-und-kalibrierbedingung">Nationale Aggregation und Kalibrierbedingung</h2>
@@ -600,22 +581,13 @@ B_{\mathrm{Sektor}}^{\mathrm{Modell}}(\theta)
 </section>
 <section id="kalibrierungsstand-und-ergebnisvergleich" class="level2">
 <h2 class="anchored" data-anchor-id="kalibrierungsstand-und-ergebnisvergleich">Kalibrierungsstand und Ergebnisvergleich</h2>
-<p>Unter den Annahmen des Referenzfalls ergeben sich 31 PJ/a zentrale Restdeckung und 0 PJ/a für den Gebäudesektorsaldo einschließlich MIV (<a href="03-allokation.html#sec-allokation-ergebnisse" class="quarto-xref"><span>Varianten und Stellschrauben</span></a>). Die Bottom-up-Rechnung umfasst 603 positiv gewichtete Typen, ihre GFZ-Verteilungen und die Erwartungswerte der historischen Dichtefunktion (<span class="quarto-unresolved-ref">?sec-gebaeudesektormodell</span>).</p>
-<p>Der physische Pool-Stromsaldo beträgt −59,25 PJ/a. Einschließlich derselben einmaligen MIV-Zuordnung ergibt sich −100,25 PJ/a, also −100,25 PJ/a gegenüber dem Top-down-Beispiel. Die virtuellen Dichte-Erwartungswerte werden dabei nicht als reale Deckung hinzuaddiert. Der Pool enthält nur PV30/noFlex sowie erhebliche Gas- und Ölmengen. Eine neue Zielwertfunktion lässt sich deshalb nicht allein durch Gleichsetzen dieses Pool-Ergebnisses mit dem nationalen Ziel bestimmen. PEQ-Flächenanteile, energetische Entwicklung der übrigen Typen und alternative PV-Ausstattungen sind zuerst festzulegen.</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Geltungsbereich des Entwurfs">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Hinweis</span>Geltungsbereich des Entwurfs
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Die 2040-Flächenmatrix, Energieaggregation und GFZ-Zuordnung sind berechnet. Die historische Dichtefunktion wird als Referenzansatz ausgewertet. PEQ-Flächenanteile, Versorgungspfade, PE-Faktorversion und typologische Sanierungswerte sind nicht normativ festgelegt. Der Ergebnisvergleich beschreibt diesen Parameterstand.</p>
-</div>
-</div>
-<p>Die Ergebnisdarstellung umfasst Flächen, Typenbeiträge, Dichtekorrektur und den Abstand zum Referenzsaldo (<span class="quarto-unresolved-ref">?sec-gebaeude-abgleich</span>). Quelldateien und Parameter sind in den Rechenanhängen versioniert.</p>
+<p>Die aktuelle Datengrundlage besteht aus <strong>Bestand_2024_v3red</strong> und <strong>Transition_2040_v3</strong>. Die physischen Typenbeiträge werden mit den gelieferten NGF gewichtet und gegen die exportierten Kennwerte geprüft (<a href="../Berechnungen/gebaeudesektormodell/Gebaeudesektormodell_Analyse.html" class="quarto-xref"><span>Anhang F — Gebäudesektormodell – Analyse der V3-Szenarien</span></a>). Eine automatische Ersetzung ihrer Salden durch Dichtezielwerte erfolgt dabei nicht.</p>
+<p>Für <strong>Transition_2040_v3</strong> ergeben sich <strong>153.31 PJ/a Strombedarf</strong>, <strong>146.49 PJ/a Gebäude-PV</strong> und <strong>-6.81 PJ/a Saldo</strong>. Gegenüber der Top-down-Zuordnung ohne Freiflächen-PV beträgt der Saldoabstand <strong>-47.81 PJ/a</strong>.</p>
+<p>Der rein bilanzielle Freiflächenanteil zur Saldoangleichung beträgt <strong>32.09 %</strong>; zur simulierten Gebäude-PV passt dagegen ein Anteil von <strong>1.68 %</strong>. Der Strombedarf liegt <strong>45.31 PJ/a</strong> über der Top-down-Referenz. Eine Saldoangleichung allein beseitigt diesen Bedarfsabstand nicht.</p>
+<p>Für die mitgelieferte PE-Dichtebewertung lautet der Zielwert je GFZ <span class="math inline">\(d\)</span>:</p>
+<p><span class="math display">\[t_{\mathrm{PE}}(d)=\min\left[1{,}63\left(\frac{38}{d+0{,}15}-33\right),125\right].\]</span></p>
+<p>Die Parameter stammen aus <code>scenarios_v3.parquet</code>; der Zielwert ist in kWh PE/(m² NGF·a) auszuwerten. Die separate GFZ-Diagnose vergleicht den unveränderten Projekt-PE-Saldo mit dieser Kurve. Für eine Geometrie <span class="math inline">\(g\)</span> wird der Erwartungswert als <span class="math inline">\(\mathbb{E}[t\mid g]=\sum_j w_{gj}t(d_j)\)</span> berechnet, wobei <span class="math inline">\(w_{gj}\)</span> die normierten Flächengewichte ihrer GFZ-Verteilung bezeichnet. Diese PE-Diagnose ersetzt nicht die oben definierte elektrische Kalibrierbedingung.</p>
+<p>Die bestehende GFZ-Zuordnung verwendet eine Bestandsverteilung von 2021. Ihre Anpassung an die V3-Herkunftskohorten sowie PEQ-Flächenanteile und typologische Sanierungsanforderungen sind gesonderte fachliche Entscheidungen. Die aktuelle Strombilanz bleibt von diesen virtuellen Bewertungen unabhängig.</p>
 </section>
 <section id="sensitivitäten-und-normative-entscheidungen" class="level2">
 <h2 class="anchored" data-anchor-id="sensitivitäten-und-normative-entscheidungen">Sensitivitäten und normative Entscheidungen</h2>

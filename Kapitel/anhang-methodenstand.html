@@ -351,7 +351,7 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../Berechnungen/thg_budget/03_zielwert_thg_intern_forster2026.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">THG-Zielwert – interne Kalibrierung ab 2026</span></a>
+  <a href="../Berechnungen/thg_budget/03_zielwert_thg_ableitung_2025.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">THG-Zielwert – Ableitung mit Bezugsjahr 2025</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -361,7 +361,7 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../Berechnungen/gebaeudesektormodell/Gebaeudesektormodell_Analyse.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Gebäudesektormodell – Analyse und methodische Konsolidierung</span></a>
+  <a href="../Berechnungen/gebaeudesektormodell/Gebaeudesektormodell_Analyse.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Gebäudesektormodell – Analyse der V3-Szenarien</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -371,12 +371,7 @@ div.csl-indent {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../Berechnungen/gebaeudesektormodell/Internes_Kalibrierungsdashboard.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Gebäudesektormodell: Energiesystem und GFZ-Zielanalyse</span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../Kapitel/review-methodik-2026.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Review der Methodik: Verständlichkeit und Gliederung</span></a>
+  <a href="../Berechnungen/gebaeudesektormodell/Internes_Kalibrierungsdashboard.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Internes Kalibrierungsdashboard: Gebäudesektor V3</span></a>
   </div>
 </li>
       </ul>
@@ -386,8 +381,14 @@ div.csl-indent {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Inhaltsverzeichnis</h2>
+   
+  <ul>
+  <li><a href="#gebäudesektor-szenariobezug-30.11.2026" id="toc-gebäudesektor-szenariobezug-30.11.2026" class="nav-link active" data-scroll-target="#gebäudesektor-szenariobezug-30.11.2026">Gebäudesektor: Szenariobezug 30.11.2026</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -411,20 +412,6 @@ div.csl-indent {
 </header>
 
 
-<div class="callout callout-style-default callout-warning callout-titled" title="Methodenstand zum Gebäudesektor aktualisieren">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Warnung</span>Methodenstand zum Gebäudesektor aktualisieren
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><strong>Aktualisierungsbedarf · 09.11.2026</strong></p>
-<p>Historische Kalibrierungsanteile weiterhin als historische Referenz kennzeichnen. Die Beschreibung des bereits ausgewerteten neuen Pools bezieht sich auf den bisherigen Stand. Quellen, Flächen, GFZ-Gewichtung und Ergebnisverweise nach der neuen Lieferung ersetzen; die eigenständige THG-Bezugsfläche nicht ungeprüft übernehmen.</p>
-</div>
-</div>
 <div class="preset-anhang">
 <p>Dieser Teil bündelt die Grundlagen der Anforderungen an Quartiere: nationale Zukunftsszenarien, sektorale Budgets und deren Verteilung auf Flächen und Nutzungen. Die Herleitung steht in <a href="03-allokation.html" class="quarto-xref"><span>Sektorale Energieallokation</span></a> und <a href="03-zielwert-thg.html" class="quarto-xref"><span>Zielwert THG</span></a>, die Anwendung in <a href="03-methodik.html#sec-kontext" class="quarto-xref"><span>Bilanzziel und virtuelle Kontextwerte</span></a>. Die Annahmen zur Berechnung der Quartiersbilanz folgen in <a href="anhang-quartiersbilanzierung.html" class="quarto-xref"><span>Anhang G — Annahmen der Quartiersbilanzierung</span></a>.</p>
 <p><strong>Noch zu ergänzen</strong> kennzeichnet eine für die vollständige Darstellung benötigte Angabe, die in dieser Fassung fehlt. <strong>Weiterzuentwickeln</strong> bezeichnet eine bestehende Annahme mit ausstehender methodischer Absicherung oder Aktualisierung. Fehlende Angaben sind keine Nullwerte.</p>
@@ -490,7 +477,7 @@ div.csl-indent {
 </section>
 <section id="energiebilanzen-der-zukunftsszenarien" class="level2">
 <h2 class="anchored" data-anchor-id="energiebilanzen-der-zukunftsszenarien">Energiebilanzen der Zukunftsszenarien</h2>
-<p>Die Energieallokation bezieht sich auf ein vollständig erneuerbares österreichisches Energiesystem im Zieljahr. Die Werte beschreiben die sektorale Zuordnung; sie sind keine lokalen Erzeugungsvorgaben für jedes einzelne Quartier.</p>
+<p>Die folgende Tabelle dokumentiert die historische Energieallokation von 2023. Die aktuelle UBA-Transition-2040-Zuordnung steht in <a href="03-allokation.html" class="quarto-xref"><span>Sektorale Energieallokation</span></a>; sie enthält auch die dort ausgewiesenen H₂- und fossilen Erzeugungsmengen. Die historischen Werte werden nicht als heutige Top-down-Referenz des V3-Vergleichs verwendet.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -560,7 +547,7 @@ div.csl-indent {
 </section>
 <section id="gebäudebestand-und-dichteallokation" class="level2">
 <h2 class="anchored" data-anchor-id="gebäudebestand-und-dichteallokation">Gebäudebestand und Dichteallokation</h2>
-<p>Die folgende Tabelle dokumentiert die <strong>historische Kalibrierung</strong>. Der neue Building-Sector Pool ist inzwischen mit seinen eigenen 2040-Flächen, Energiekennwerten und GFZ-Zuordnungen ausgewertet (<span class="quarto-unresolved-ref">?sec-gebaeudesektormodell</span>). Die alten Anteile 40/20/20/20 werden nicht als Gewichte des neuen Pools eingesetzt. Dessen nationale BGF beträgt 1.126,579 Mio. m²; die davon getrennte THG-Budgetfläche wird hier nicht geändert.</p>
+<p>Die folgende Tabelle dokumentiert die <strong>historische Kalibrierung</strong>. Der aktuelle typologische Gebäudesektor verwendet die gelieferten V3-Szenarien (<a href="../Berechnungen/gebaeudesektormodell/Gebaeudesektormodell_Analyse.html" class="quarto-xref"><span>Anhang F — Gebäudesektormodell – Analyse der V3-Szenarien</span></a>). Seine BGF beträgt 1.112,341 Mio. m² im Bestand und 1.247,930 Mio. m² in Transition_2040_v3. Die historischen Anteile 40/20/20/20 sind keine Gewichte dieser Szenarien; die separate THG-Budgetfläche wird durch den Energievergleich nicht geändert.</p>
 <table class="caption-top table">
 <caption>Bestandsanteile und Dichtekalibrierung nach <span class="citation" data-cites="schneider2023context">Schneider u.&nbsp;a. (<a href="../references.html#ref-schneider2023context" role="doc-biblioref">2023</a>)</span>, Tab. 5 und Abb. 8; Flächenbezug der THG-Allokation nach <span class="citation" data-cites="schneider2025declaration">Schneider u.&nbsp;a. (<a href="../references.html#ref-schneider2025declaration" role="doc-biblioref">2025</a>)</span>, Tab. A1. Die jeweiligen Bezugsflächen sind getrennt zu führen.</caption>
 <colgroup>
@@ -608,13 +595,13 @@ div.csl-indent {
 </tr>
 <tr class="odd">
 <td>Dichteverteilung des Bestands</td>
-<td>Aktualisierte Hochrechnung 2021 und Pool-Zuordnung 2040</td>
-<td>Ausgeführt in <span class="quarto-unresolved-ref">?sec-gebaeude-gfz</span>; räumliche Fortschreibung 2040 weiterhin Modellannahme</td>
+<td>Hochrechnung 2021 und bestehende Geometriezuordnung</td>
+<td>Separate Diagnose in <a href="03-gebaeudebestand.html#sec-gfz-verteilung" class="quarto-xref"><span>Endenergie, Primärenergie und GFZ</span></a>; Zuordnung zu V3-Herkunftskohorten fachlich offen</td>
 </tr>
 <tr class="even">
 <td>Dichteabhängige Anforderung</td>
-<td>Historische Referenzfunktion mit Verschiebung und Begrenzung</td>
-<td>Parameter und elektrische Erwartungswerte in <span class="quarto-unresolved-ref">?sec-gebaeude-gfz</span>; neue Kalibrierung offen</td>
+<td>PE-Dichtefunktion der V3-Simulation</td>
+<td>Parameter und Erwartungswertdefinition in <a href="05-kontextfaktoren.html" class="quarto-xref"><span>Kalibrierung der PEQ-Energieanforderungen</span></a>; keine zusätzliche physische Stromdeckung</td>
 </tr>
 <tr class="odd">
 <td>Flächenentwicklung bis 2040</td>
@@ -704,68 +691,73 @@ div.csl-indent {
 <section id="thg-budget-und-senkenannahmen" class="level2">
 <h2 class="anchored" data-anchor-id="thg-budget-und-senkenannahmen">THG-Budget und Senkenannahmen</h2>
 <table class="caption-top table">
-<caption>Budgetgrundlagen nach <span class="citation" data-cites="schneider2025declaration">Schneider u.&nbsp;a. (<a href="../references.html#ref-schneider2025declaration" role="doc-biblioref">2025</a>)</span>, Tab. 2 und A1. L1–L3 sind Budgetvarianten, keine PEQ-Qualitätsstufen.</caption>
+<caption>Neue Ableitung mit festem Budgetbezugsjahr 2025; Budgetquelle <span class="citation" data-cites="forster2026"><span class="nocase">Forster u.&nbsp;a.</span> (<a href="../references.html#ref-forster2026" role="doc-biblioref">2026</a>)</span>, Abschnitt 9 und ergänzende Tabellen. Bevölkerungen und Sektoranteile sind Kalibrierungsannahmen. Rechenweg, Quellenzuordnung und historische Einordnung: <a href="03-zielwert-thg.html" class="quarto-xref"><span>Zielwert THG</span></a>.</caption>
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 27%">
+<col style="width: 36%">
+<col style="width: 36%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Größe</th>
-<th>Ansatz</th>
-<th>Funktion</th>
+<th style="text-align: right;">1,5-°C-Variante</th>
+<th style="text-align: right;">2-°C-Variante</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Klimabudgetansatz</td>
-<td>1,5 °C mit 66 % Wahrscheinlichkeit, ohne temporäre Überschreitung</td>
-<td>Referenz der Budgetvarianten L1–L3</td>
+<td>Wahrscheinlichkeit (nur TCRE-Unsicherheit)</td>
+<td style="text-align: right;">67 %</td>
+<td style="text-align: right;">90 %</td>
 </tr>
 <tr class="even">
-<td>Nationales Ausgangsbudget ab 2022</td>
-<td>280 Mt CO₂</td>
-<td>Vor Abzug der angesetzten Emissionen bis Ende 2024</td>
+<td>Globales Budget Anfang 2026 [Gt CO₂]</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">600</td>
 </tr>
 <tr class="odd">
-<td>Verbleibendes Budget ab 2025</td>
-<td>130 Mt CO₂</td>
-<td>Ausgangspunkt der Zuteilung</td>
+<td>Rückrechnung auf Anfang 2025 [Gt CO₂]</td>
+<td style="text-align: right;">+42 → 122</td>
+<td style="text-align: right;">+42 → 642</td>
 </tr>
 <tr class="even">
-<td>Bevölkerung</td>
-<td>9,0 Mio. Personen</td>
-<td>Bezug für die Senkenannahme</td>
+<td>Weltbevölkerung / Bevölkerung Österreich</td>
+<td style="text-align: right;">8,23 Mrd. / 9 Mio.</td>
+<td style="text-align: right;">8,23 Mrd. / 9 Mio.</td>
 </tr>
 <tr class="odd">
-<td>Dauer der Senkenanrechnung</td>
-<td>50 Jahre</td>
-<td>Kumulation über den Bewertungszeitraum</td>
+<td>Nationales Restbudget [Mt CO₂]</td>
+<td style="text-align: right;">133,414</td>
+<td style="text-align: right;">702,066</td>
 </tr>
 <tr class="even">
-<td>Anteil Gebäude und MIV</td>
-<td>50 %</td>
-<td>Normative sektorale Zuteilung</td>
+<td>Zusätzliche Senkenannahme</td>
+<td style="text-align: right;">1 t/(Person a) × 50 Jahre = 450 Mt</td>
+<td style="text-align: right;">gleich</td>
 </tr>
 <tr class="odd">
-<td>L1: keine zusätzliche Senke</td>
-<td>0 t CO₂e/(Person a) → 72 kg CO₂e/m² BGF</td>
-<td>Budgetvariante</td>
+<td>Bezugsfläche 2040 [m² BGF]</td>
+<td style="text-align: right;">906.666.667</td>
+<td style="text-align: right;">gleich</td>
 </tr>
 <tr class="even">
-<td>L2: mittlere Senkenannahme</td>
-<td>0,5 t CO₂e/(Person a) → 196 kg CO₂e/m² BGF</td>
-<td>Budgetvariante</td>
+<td>Angenommener Anteil Gebäude einschließlich MIV</td>
+<td style="text-align: right;">50 %</td>
+<td style="text-align: right;">40 %</td>
 </tr>
 <tr class="odd">
-<td>L3: Referenz der Zertifizierung</td>
-<td>1,0 t CO₂e/(Person a) → 320 kg CO₂e/m² BGF</td>
-<td>Referenzbudget dieses Berichts</td>
+<td>Rechnerisches Budget [kg CO₂e/m² BGF]</td>
+<td style="text-align: right;">321,74</td>
+<td style="text-align: right;">508,26</td>
+</tr>
+<tr class="even">
+<td>Vorsorglich auf volle Zehner abgerundet</td>
+<td style="text-align: right;"><strong>320</strong></td>
+<td style="text-align: right;"><strong>500</strong></td>
 </tr>
 </tbody>
 </table>
-<p>Die natürliche Senkenleistung ist eine nationale Szenarioannahme, keine vom Quartier nachgewiesene Kompensation. Bei einer Rekalibrierung sind Restbudget, Senken, sektorale Zuteilung und Bezugsfläche gemeinsam zu behandeln. Mehr Baufläche erhöht das Gesamtbudget nicht.</p>
+<p>Die 50 Senkenjahre bleiben auch bei späterer Deklaration auf 2025–2075 bezogen. Die Senkenleistung ist eine nationale Modellannahme, keine vom Quartier nachgewiesene Kompensation; Doppelzählungen sind auszuschließen. Die Übertragung vom CO₂-Budget auf die CO₂e-Quartiersbilanz setzt eine konsistente Behandlung der Nicht-CO₂-Emissionen voraus. Bei einer Rekalibrierung sind Restbudget, Senken, sektorale Zuteilung und Bezugsfläche gemeinsam zu behandeln.</p>
 </section>
 <section id="thg-absenkpfade-und-sektorale-abgrenzung" class="level2">
 <h2 class="anchored" data-anchor-id="thg-absenkpfade-und-sektorale-abgrenzung">THG-Absenkpfade und sektorale Abgrenzung</h2>
@@ -818,9 +810,15 @@ div.csl-indent {
 <p>Die Pfadannahmen gelten auch für die zeitliche Bewertung der Quartiersbilanz. Technische Nutzungsdauern bleiben davon unabhängig: Ersatzvorgänge bleiben erforderlich, auch wenn sie im Szenario keine zusätzlichen Emissionen mehr verursachen. Bilanzumfang und biogene Anrechnung stehen in <a href="04-bilanzregeln.html" class="quarto-xref"><span>Systemgrenze des Quartiers</span></a>.</p>
 </section>
 </div>
+<section id="gebäudesektor-szenariobezug-30.11.2026" class="level2">
+<h2 class="anchored" data-anchor-id="gebäudesektor-szenariobezug-30.11.2026">Gebäudesektor: Szenariobezug 30.11.2026</h2>
+<p>Für den typologischen Energievergleich gelten <code>Bestand_2024_v3red</code> und <code>Transition_2040_v3</code> mit den gelieferten Typenflächen und V3-Simulationen. Die Analyse rekonstruiert die Summen und prüft sie gegen die mitgelieferten Kennwerte (<a href="../Berechnungen/gebaeudesektormodell/Gebaeudesektormodell_Analyse.html" class="quarto-xref"><span>Anhang F — Gebäudesektormodell – Analyse der V3-Szenarien</span></a>). Die freie PV-Zuordnung ist von Änderungen der tatsächlichen Typenkennwerte zu unterscheiden. Der aktuelle Ergebnisvergleich steht in <a href="03-gebaeudebestand.html#sec-gebaeude-abgleich" class="quarto-xref"><span>Abgleich mit der nationalen Allokation</span></a>. Die bestehenden THG-Budgetannahmen werden durch diesen Stromvergleich nicht automatisch geändert.</p>
 
 
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-forster2026" class="csl-entry" role="listitem">
+<span class="nocase">Forster, Piers M., Tristram Walsh, Chris Smith, William F. Lamb, Robin Lamboll, u.&nbsp;a.</span> 2026. <span>„Indicators of Global Climate Change 2025: Annual Update of Key Indicators of the State of the Climate System and Human Influence“</span>. <em>Earth System Science Data</em> 18: 3889–933. <a href="https://doi.org/10.5194/essd-18-3889-2026">https://doi.org/10.5194/essd-18-3889-2026</a>.
+</div>
 <div id="ref-schneider2026thesis" class="csl-entry" role="listitem">
 Schneider, Simon. 2026. <span>„Quantitative Positive Energy District Definition, Contextualization and Assessment“</span>. Phdthesis, Universidade de Trás-os-Montes e Alto Douro.
 </div>
@@ -834,6 +832,7 @@ Schneider, Simon, Thomas Zelger, und Oskar Mair am Tinkhof. 2026. <em>Plus-Energ
 Schneider, Simon, Thomas Zelger, David Sengl, und José Baptista. 2023. <span>„A Quantitative Positive Energy District Definition with Contextual Targets“</span>. <em>Buildings</em> 13 (5): 1210. <a href="https://doi.org/10.3390/buildings13051210">https://doi.org/10.3390/buildings13051210</a>.
 </div>
 </div>
+</section>
 
 </main> <!-- /main -->
 <!-- 1. Konfiguration -->
