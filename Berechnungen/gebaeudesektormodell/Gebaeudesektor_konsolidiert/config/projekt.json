@@ -4,6 +4,7 @@
   "hinweis": "Alle relativen Pfade beziehen sich auf den Projektordner (Ordner mit config/projekt.json). Absolute Pfade sind nur für große externe Simulationsdateien vorgesehen.",
   "konfiguration": {
     "szenarien": "config/szenarien.json",
+    "szenario_tabelle": "config/szenarien.xlsx",
     "vergleiche": "config/vergleiche.json",
     "uebergaenge": "config/flaechenstroeme/uebergaenge.json",
     "rekonstruktionen": "config/flaechenstroeme/rekonstruktionen.json",
@@ -14,7 +15,7 @@
     "basis": "data/eingaben/annahmen.json",
     "statistik": "data/referenz/statistik/Statistik_Austria_2024.xlsx",
     "katalog": "data/referenz/typologien_43200.csv",
-    "parquet": "data/simulation/scenarios.parquet"
+    "parquet": "data/simulation/scenarios_v3.parquet"
   },
   "ergebnisse": {
     "szenarien": "results/szenarien",

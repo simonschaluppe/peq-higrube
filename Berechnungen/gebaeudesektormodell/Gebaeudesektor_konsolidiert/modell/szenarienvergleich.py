@@ -134,13 +134,17 @@ def status_paar(a, b, mindestabdeckung=STANDARD_MINDESTABDECKUNG_PCT):
         return FEHLT, 'Wert fehlt oder Analyse nicht ausgeführt'
     if a['Einheit'] != b['Einheit'] or a['Bezugsflaeche'] != b['Bezugsflaeche']:
         return NICHT, 'Einheit oder Bezugsfläche verschieden'
+    basis_hinweis = None
     if a['Vergleichsbasis_ID'] != b['Vergleichsbasis_ID']:
-        return NICHT, 'Vergleichsbasis verschieden (Definition, Kategorien, Abgrenzung bzw. Simulation/Batch/Bilanz)'
+        basis_hinweis = ('Unterschiedliche Datenbasis (Flächen-/Energiebasis): '
+                         f"{a['Vergleichsbasis_ID']} vs. {b['Vergleichsbasis_ID']}")
     cov = [float(x) if pd.notna(x) else np.nan for x in (a['Abdeckung_pct'], b['Abdeckung_pct'])]
     if any(not np.isfinite(c) for c in cov) or min(cov) < mindestabdeckung:
-        return NICHT, f'Abdeckung unter {mindestabdeckung:g} %'
+        return NICHT, f'Abdeckung unter {mindestabdeckung:g} %'   # bleibt Sperre
     if min(cov) < 100 - 1e-9 or a['Status'] != 'OK' or b['Status'] != 'OK':
-        return BEDINGT, 'Abdeckung unter 100 % oder Kennwert unvollständig'
+        return BEDINGT, ' · '.join(filter(None, ['Abdeckung unter 100 %...', basis_hinweis]))
+    if basis_hinweis:
+        return BEDINGT, basis_hinweis
     return VERGLEICHBAR, ''
 
 def _zeile(index, key):
@@ -373,6 +377,148 @@ def grafik_paar_matrix(p):
                       updatemenus=[dict(x=0, y=1.15, buttons=[dict(label=l, method='update', args=[{'visible': [j == i for j in range(3)]}, {'title': 'Qualität × Versorgung · ' + l}]) for i, l in enumerate(labels)])])
     return fig
 
+BEREICHSNAMEN = {'Haushalte': 'Wohnen', 'Nichtwohnen': 'Nichtwohnen'}
+GRUPPE_RW_GEO = 'Energie: Raumwärme je Geometrie'
+PRAEFIX_RW = 'Endenergie Raumwärme · '
+GRUPPE_ENDENERGIE = 'Energie: Endenergieträger'
+TRAEGERFARBEN = {'Fernwärme': '#2F6690', 'Erdgas': '#C27C2C', 'Biomasse': '#8A9A5B', 'Heizöl': '#A0522D',
+                 'Sonstige thermisch': '#7B8D9D', 'Elektrische Energie': '#B04A4A', 'Strom ohne Mobilität': '#B04A4A'}
+BEREICHSFARBEN = {'Wohnen': '#3F7861', 'Nichtwohnen': '#C27C2C'}
+
+
+def _energie_hinweise(d, szenarien):
+    """Hinweistext zu fehlenden Szenarien, abweichender Energiebasis und Abdeckung unter 100 %."""
+    h = []
+    fehlt = [s for s in szenarien if s not in set(d.Szenario_ID)]
+    if fehlt:
+        h.append('Keine Daten (Szenario mit aktuellem Modell neu rechnen): ' + ', '.join(fehlt))
+    if d.Vergleichsbasis_ID.nunique() > 1:
+        h.append('Unterschiedliche Energiebasis: nur bedingt vergleichbar')
+    if (d.Abdeckung_pct < 100 - 1e-9).any():
+        h.append('Abdeckung unter 100 %')
+    return ' · '.join(h)
+
+
+def _hinweis_annotation(fig, text):
+    if text:
+        fig.add_annotation(text=text, xref='paper', yref='paper', x=0, y=-0.28, showarrow=False, align='left', font=dict(size=11, color='#B04A4A'))
+
+
+def grafik_rw_geometrie(erg, einheit='GWh/a', szenario=None):
+    """Endenergie Raumwärme (ohne Umgebungswärme) je Geometrie, nach Energieträgern gestapelt; Ebenen Wohnen/Nichtwohnen > Geometrie.
+    Zeigt jeweils ein Szenario, per Dropdown wählbar (Startauswahl: `szenario`, sonst das erste mit Daten).
+    Die y-Achse ist über alle Szenarien fest, damit die Auswahl vergleichbar bleibt. einheit: 'GWh/a' oder 'kWh/(m² NGF a)'.
+    None, wenn keine Daten vorliegen."""
+    k = erg['kennwerte']
+    d = k[(k.Gruppe == GRUPPE_RW_GEO) & (k.Einheit == einheit) & ~k.Kennwert.str.endswith('SUMME') & k.Wert.notna()].copy()
+    if d.empty:
+        return None
+    d['Traeger'] = d.Kennwert.str.removeprefix(PRAEFIX_RW)
+    szen = [s for s in erg['szenarien'] if s in set(d.Szenario_ID)]
+    start = szenario if szenario in szen else szen[0]
+    geos = sorted((g for g in gs.GEOS if g in set(d.Kategorie)), key=lambda g: (g not in gs.WOHN_GEOS, gs.GEOS.index(g)))
+    traeger = [t for t in TRAEGERFARBEN if t in set(d.Traeger)] + sorted(set(d.Traeger) - set(TRAEGERFARBEN))
+    x = [['Wohnen' if g in gs.WOHN_GEOS else 'Nichtwohnen' for g in geos], geos]
+    ymax = float(d.groupby(['Szenario_ID', 'Kategorie']).Wert.sum().max()) * 1.12
+    fig, titel, notiz = go.Figure(), {}, {}
+    for s in szen:
+        ds = d[d.Szenario_ID == s]
+        for t in traeger:
+            sub = ds[ds.Traeger == t].set_index('Kategorie').Wert
+            fig.add_bar(x=x, y=[float(sub.get(g, np.nan)) for g in geos], name=t, marker_color=TRAEGERFARBEN.get(t, '#999999'), legendgroup=t,
+                        showlegend=s == start, visible=s == start, hovertemplate='%{x}<br>' + t + ': %{y:,.1f} ' + einheit + '<extra></extra>')
+        tot = ds.groupby('Kategorie').Wert.sum(min_count=1).reindex(geos)
+        fig.add_scatter(x=x, y=tot.to_numpy(), mode='text', text=[f'{v:,.0f}' if np.isfinite(v) else '' for v in tot], textposition='top center',
+                        showlegend=False, hoverinfo='skip', visible=s == start)
+        titel[s] = f'Endenergie Raumwärme je Geometrie · {s}'
+        h = _energie_hinweise(ds, [s])
+        notiz[s] = [dict(text=h, xref='paper', yref='paper', x=0, y=-0.2, showarrow=False, align='left', font=dict(size=11, color='#B04A4A'))] if h else []
+    n = len(traeger) + 1
+    fig.update_layout(template='plotly_white', barmode='stack', height=650, title=titel[start], yaxis=dict(title=einheit, range=[0, ymax]),
+                      margin=dict(t=120, b=150), legend_title_text='Energieträger', annotations=notiz[start],
+                      updatemenus=[dict(x=0, y=1.14, xanchor='left', active=szen.index(start), buttons=[
+                          dict(label=s, method='update', args=[{'visible': [j // n == i for j in range(n * len(szen))]},
+                                                               {'title': titel[s], 'annotations': notiz[s]}]) for i, s in enumerate(szen)])])
+    return fig
+
+def grafik_endenergie_summe(erg, nach_traeger=False):
+    """Endenergie gesamt (alle Träger, ohne Umgebungswärme, ohne Mobilität) je Szenario, gestapelt nach Wohnen/Nichtwohnen (TWh/a).
+    nach_traeger=True: je Szenario und Bereich nach Energieträgern gestapelt. None, wenn keine Daten vorliegen."""
+    k = erg['kennwerte']
+    summe = k.Kategorie.str.upper().str.startswith('SUMME')
+    sel = ((k.Gruppe == GRUPPE_ENDENERGIE) & (k.Kennwert == 'Endenergie') & (k.Einheit == 'GWh/a')
+           & k.Bereich.isin(list(BEREICHSNAMEN)) & k.Wert.notna() & (~summe if nach_traeger else summe))
+    d = k[sel].copy()
+    if d.empty:
+        return None
+    d['Bereich_Name'] = d.Bereich.map(BEREICHSNAMEN)
+    d['TWh'] = d.Wert / 1000.0
+    szen = [s for s in erg['szenarien'] if s in set(d.Szenario_ID)]
+    fig = go.Figure()
+    if nach_traeger:
+        combos = [(s, b) for s in szen for b in BEREICHSFARBEN]
+        x = [[c[0] for c in combos], [c[1] for c in combos]]
+        for t in [t for t in TRAEGERFARBEN if t in set(d.Kategorie)] + sorted(set(d.Kategorie) - set(TRAEGERFARBEN)):
+            sub = d[d.Kategorie == t].set_index(['Szenario_ID', 'Bereich_Name']).TWh
+            fig.add_bar(x=x, y=[float(sub.get(c, np.nan)) for c in combos], name=t, marker_color=TRAEGERFARBEN.get(t, '#999999'),
+                        hovertemplate='%{x}<br>' + t + ': %{y:,.2f} TWh/a<extra></extra>')
+        titel = 'Endenergie gesamt nach Energieträgern · Wohnen / Nichtwohnen'
+    else:
+        tab = d.pivot_table(index='Szenario_ID', columns='Bereich_Name', values='TWh', aggfunc='first').reindex(szen)
+        for b, farbe in BEREICHSFARBEN.items():
+            if b in tab:
+                fig.add_bar(x=tab.index, y=tab[b], name=b, marker_color=farbe, hovertemplate='%{x}<br>' + b + ': %{y:,.2f} TWh/a<extra></extra>')
+        tot = tab.sum(axis=1, min_count=1)
+        fig.add_scatter(x=tot.index, y=tot, mode='text', text=[f'{v:,.1f}' for v in tot], textposition='top center', showlegend=False, hoverinfo='skip')
+        titel = 'Endenergie gesamt · Wohnen / Nichtwohnen'
+    fig.update_layout(template='plotly_white', barmode='stack', height=600, title=titel, yaxis_title='TWh/a', margin=dict(b=150),
+                      legend_title_text='Energieträger' if nach_traeger else 'Bereich')
+    _hinweis_annotation(fig, _energie_hinweise(d, erg['szenarien']))
+    return fig
+
+def grafik_effizienz_beitrag(erg, szenario=None):
+    """Marimekko je Geometrie: Breite = NGF (Mio. m²), Höhe = spezifische Endenergie Raumwärme (kWh/(m² NGF a)), Fläche = Jahresenergie (GWh/a).
+    Balken nach Effizienz sortiert (sparsamste links); Farbe Wohnen/Nichtwohnen; gestrichelt: flächengewichteter Mittelwert. Szenario per Dropdown."""
+    k = erg['kennwerte']
+    summe = k[(k.Gruppe == GRUPPE_RW_GEO) & (k.Kennwert == PRAEFIX_RW + 'SUMME') & k.Wert.notna()]
+    spez = summe[summe.Einheit == 'kWh/(m² NGF a)'].set_index(['Szenario_ID', 'Kategorie']).Wert
+    gwh = summe[summe.Einheit == 'GWh/a'].set_index(['Szenario_ID', 'Kategorie']).Wert
+    ngf = k[(k.Gruppe == 'Geometrie') & (k.Kennwert == 'NGF') & (k.Einheit == 'm²')].set_index(['Szenario_ID', 'Kategorie']).Wert
+    szen = [s for s in erg['szenarien'] if s in set(spez.index.get_level_values(0))]
+    if not szen:
+        return None
+    start = szenario if szenario in szen else szen[0]
+    daten = {}
+    for s in szen:
+        t = pd.DataFrame({'spez': spez.xs(s, level=0), 'gwh': gwh.xs(s, level=0), 'ngf': ngf.xs(s, level=0)}).dropna()
+        t = t[t.ngf > 0].sort_values('spez')
+        t['breite'] = t.ngf / 1e6
+        t['x0'] = t.breite.cumsum() - t.breite
+        daten[s] = t
+    xmax = max(t.breite.sum() for t in daten.values()) * 1.01
+    ymax = max(t.spez.max() for t in daten.values()) * 1.15
+    fig, titel, linien = go.Figure(), {}, {}
+    for s in szen:
+        t = daten[s]
+        total = t.gwh.sum()
+        fig.add_bar(x=t.x0 + t.breite / 2, width=t.breite, y=t.spez, text=t.index, textposition='inside', textangle=-90, insidetextanchor='middle',
+                    marker=dict(color=['#3F7861' if g in gs.WOHN_GEOS else '#C27C2C' for g in t.index], line=dict(color='white', width=1.5)),
+                    customdata=np.c_[t.index, t.ngf / 1e6, t.gwh, t.gwh / total * 100], name=s, visible=s == start, showlegend=False,
+                    hovertemplate='<b>%{customdata[0]}</b><br>NGF: %{customdata[1]:,.1f} Mio. m²<br>Spezifisch: %{y:,.1f} kWh/(m² NGF a)'
+                                  '<br>Energie: %{customdata[2]:,.0f} GWh/a (%{customdata[3]:.1f} % des Gesamtbedarfs)<extra></extra>')
+        mittel = total * 1e6 / t.ngf.sum()
+        linien[s] = [dict(type='line', xref='x', yref='y', x0=0, x1=t.breite.sum(), y0=mittel, y1=mittel, line=dict(dash='dash', color='#333', width=1.5))]
+        titel[s] = f'Raumwärme: Effizienz und Beitrag je Geometrie · {s} · Gesamt {total / 1000:,.1f} TWh/a, Mittel {mittel:,.0f} kWh/(m² NGF a)'
+    fig.update_layout(template='plotly_white', height=650, title=titel[start], bargap=0, margin=dict(t=120), shapes=linien[start],
+                      xaxis=dict(title='kumulierte NGF (Mio. m²), sparsamste Geometrie links', range=[0, xmax]),
+                      yaxis=dict(title='Endenergie Raumwärme, kWh/(m² NGF a)', range=[0, ymax]),
+                      updatemenus=[dict(x=0, y=1.14, xanchor='left', active=szen.index(start), buttons=[
+                          dict(label=s, method='update', args=[{'visible': [j == i for j in range(len(szen))]}, {'title': titel[s], 'shapes': linien[s]}])
+                          for i, s in enumerate(szen)])])
+    fig.add_annotation(text='Fläche eines Balkens = Jahresenergie · grün: Wohnen, orange: Nichtwohnen · gestrichelt: flächengewichteter Mittelwert',
+                       xref='paper', yref='paper', x=0, y=-0.12, showarrow=False, font=dict(size=11))
+    return fig
+
 def grafiken(erg):
     figs = {'Uebersicht': grafik_uebersicht(erg), 'Referenzvergleich': grafik_referenz(erg)}
     e = grafik_energie(erg)
@@ -380,6 +526,10 @@ def grafiken(erg):
         figs['Energie'] = e
     if erg['paarvergleich'] is not None:
         figs['Paar_Qualitaet_Versorgung'] = grafik_paar_matrix(erg['paarvergleich'])
+    for key, fn in [('Endenergie_Summe', grafik_endenergie_summe), ('Endenergie_RW_Geometrie', grafik_rw_geometrie)]:
+        f = fn(erg)
+        if f is not None:
+            figs[key] = f
     return figs
 
 # ---------------------------------------------------------------------------

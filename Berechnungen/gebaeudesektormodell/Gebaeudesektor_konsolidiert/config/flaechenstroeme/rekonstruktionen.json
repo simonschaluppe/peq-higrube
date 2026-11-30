@@ -22,6 +22,13 @@
       "szenario_b": "Transition_2040_ambitioniert",
       "regeln": "config/flaechenstroeme/uebergaenge.json",
       "flussdatei": null
+    },
+    "Bestand_2024_v3__Transition_2040_v3": {
+      "beschreibung": "Bestand 2024_v3 → Transition 2040_v3 mit Flächenwachstum und ambitionierten Maßnahmen.",
+      "szenario_a": "Bestand_2024_v3",
+      "szenario_b": "Transition_2040_v3",
+      "regeln": "config/flaechenstroeme/uebergaenge.json",
+      "flussdatei": null
     }
   }
 }

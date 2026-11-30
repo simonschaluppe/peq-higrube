@@ -16,6 +16,7 @@ NOTEBOOKS = {
     '01_Szenario': FASSUNG,
     '02_Szenarienvergleich': FASSUNG,
     '03_Flaechenstroeme': FASSUNG,
+    '04_Szenariolauf': FASSUNG,
 }
 
 ABHILFE = ('Abhilfe: Notebook-Fenster schließen, ohne zu speichern (sonst wird die aktuelle Datei mit dem alten Inhalt '

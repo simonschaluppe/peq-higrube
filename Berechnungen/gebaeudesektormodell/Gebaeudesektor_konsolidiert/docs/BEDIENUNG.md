@@ -15,6 +15,7 @@
 | 2 | `01_Szenario` | je Szenario `SZENARIO`, dann `BERECHNEN`, `ENERGIE_BERECHNEN`, `EXPORTIEREN` = `True` (bei vorhandenem Ergebnis `ERSETZEN=True`) | `results/szenarien/<ID>/` |
 | 3 | `02_Szenarienvergleich` | `VERGLEICH` (registriert) oder eigene `SZENARIEN`; optional `EXPORTIEREN` | `results/vergleiche/<ID>/` |
 | 4 | `03_Flaechenstroeme` | `REKONSTRUKTION`; Standard liest vorhandene Flüsse. Neu rekonstruieren: `MODUS='Rekonstruktion'`, `REKONSTRUIEREN=True`, `EXPORTIEREN=True` (ggf. `ERSETZEN=True`) | `results/flaechenstroeme/<ID>/` |
+| alternativ | `04_Szenariolauf` | Zeilen in `config/szenarien.xlsx`; `AUSFUEHREN=True` startet den Batch | Szenarien, Flüsse und Batchvergleich in `results/`; nicht gewählte Szenarien bleiben unberührt |
 
 Jeder Schritt liest nur gespeicherte Ergebnisse des vorherigen. Ändert sich ein Zustand (Schritt 2), gelten gespeicherte Vergleiche und Flüsse, die auf ihm beruhen, nicht mehr: Flüsse werden dann mit `EINGABEN_UNGUELTIG` abgewiesen, der Vergleich ist neu zu exportieren. Änderungen an `Bestandsentwicklung.xlsx` (Mengen, Freigaben) betreffen nur Schritt 4.
 
@@ -57,6 +58,20 @@ Die Startzelle schützt doppelt (ab 1.6.0): Sie entfernt alle bereits geladenen 
 | `01_Szenario` | Zustand erstellen, Bilanzkontrollen, Eigenschaften, optional Energie, speichern, wiederladen | zeigt Eingaben, lädt vorhandenes Ergebnis |
 | `02_Szenarienvergleich` | Mehrszenarienvergleich gespeicherter Zustände: Übersicht, Vergleichbarkeit, Referenzvergleich, optional Paarvergleich | liest gespeicherte Ergebnisse, rechnet Differenzen, kein Export, keine Flüsse |
 | `03_Flaechenstroeme` | Flächenströme zwischen zwei gespeicherten Zuständen (konstanter Bestand oder mit Neubau/Abriss): Bestandsbilanz, Pflichtprüfungen, Regeln, Blockdiagnose, vorhandene Flüsse laden oder Rekonstruktion, Matrizen, Sankey, Änderungsanteile, Maßnahmenraten | `MODUS='VorhandeneFluesse'`: lädt registrierte Flussdatei oder gespeichertes Ergebnis, kein Solver, kein Export |
+| `04_Szenariolauf` | Zeilen aus `config/szenarien.xlsx` vorbereiten, Prioren ableiten, Zustände prüfen/speichern, Flüsse rekonstruieren und Maßnahmenraten sowie Gesamtvergleich erstellen | `AUSFUEHREN=False`: nur Tabellenvorschau; `SZENARIEN=None`: alle Zeilen |
+
+## Szenariotabelle und Batchlauf
+
+`config/szenarien.xlsx`, Blatt `Szenarien`, ist die Eingabe für neue Szenarien. Eine Zeile beschreibt ein Ziel und dessen gespeicherte Basis. Spalten:
+
+- `ID`, `Jahr`, optional `Statistikjahr`, `Basis`, optional `Basis_NGF_m2` und `Ziel_NGF_m2`. Die Basis-NGF wird automatisch aus dem gespeicherten Basiszustand übernommen. Wenn sie in der Tabelle eingetragen ist und abweicht, erscheint eine Warnung; gerechnet wird mit dem gespeicherten Wert. `Ziel_NGF_m2` bleibt erforderlich.
+- `Qualitaet_<Kategorie>`, `Versorgung_WP_gesamt`, `Versorgung_<Kategorie>` (alle Nicht-WP-Planversorgungen) und `PV_<Kategorie>`. Anteile als Excel-Prozente eingeben; jede Zielgruppe muss 100 % ergeben. WP wird global als Summe angegeben.
+- `Neubau_Eingabeart` / `Neubau_Wert` und `Abriss_Eingabeart` / `Abriss_Wert`. Eingabearten: `Rate_pct_pro_Jahr` (Prozentpunkte pro Jahr bezogen auf NGF der Basis) oder `Periodenflaeche_m2` (Fläche für den Gesamtzeitraum). Beide Felder leer bedeutet: Brutto-Neubau/-Abriss ist unbekannt. Ist nur eine Größe angegeben, wird die andere transparent als `Bilanzrest` aus der Gesamtbilanz bestimmt; explizite Nullwerte sind erlaubt.
+- Optional `Prior_Datei` (projektrelative Excel-Datei mit den bekannten Prior-Zellen) und `Wechselgewicht` (0–1, Standard 0,05). Ohne Prior-Datei werden die Prioren aus der Basis und den globalen Zielen mit der AP6.3-Methode abgeleitet. `Beschreibung` ist optional.
+
+Im Batch werden die Eingabe-Excel, die AP6.3-Ausgabedatei, ein Szenarioprofil, das Rekonstruktionspaar und eine paarbezogene Bestandsentwicklung in einem internen Cache erzeugt. Fehlerhafte Szenariozeilen werden mit Excel-Zeilennummer und Fehlerhinweis als `FEHLER` ausgegeben; gültige Zeilen laufen weiter. Eine ID, die bereits im Szenarioregister verwendet wird, wird nicht überschrieben. Die Einzelnotebooks 01–03 verwenden weiterhin ihr bisheriges JSON-Register und ihre bisherigen Bedienabläufe. Der Cache ist je Szenariozeile, Basis-Zustand, Prior-Datei, Übergangsregel und Bestandsfreigaben versioniert: unveränderte Szenarien laden den gespeicherten Zustand anhand seiner Zustands-ID; geänderte Szenarien werden neu gerechnet. Jeder Batchlauf erhält einen neuen Zeitstempel-Ordner unter `_laeufe`; der Eingabe-/Modulhash steht im `Batchprotokoll.json`. Ergebnisordner vorhandener Zustände/Flüsse werden nur mit `ERSETZEN=True` überschrieben.
+
+`MODUS='Schnell'` überspringt die Energieanalyse; `MODUS='Voll'` fordert sie an. Unerreichbarkeit und Rekonstruktionsfehler werden pro Szenario als Status/Fehlmenge protokolliert und stoppen die übrigen Zeilen nicht. Der Batch ist derzeit sequentiell; parallele Schnell-/Vollläufe sind nicht aktiviert.
 
 ## Schalter in 01_Szenario
 
