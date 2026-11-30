@@ -5,45 +5,70 @@ Vom nationalen Klimabudget zum kumulierten Emissionsbudget eines Quartiers
 
 Der Energiezielwert beschreibt die jährliche Leistung im Zielsystem. Der THG-Zielwert begrenzt dagegen die kumulierten Emissionen aus Errichtung, Betrieb, Instandhaltung und MIV über 50 Jahre.
 
-## Wie entstehen 320 kg CO₂e je Quadratmeter?
+## Ableitung von 320 und 500 kg CO₂e/m² BGF
 
+Der Entwurf verwendet zwei Klimazielvarianten: **1,5 °C / 67 % mit 50 % Sektoranteil** und **2,0 °C / 90 % mit 40 % Sektoranteil**. Beide beziehen sich auf Gebäude einschließlich MIV. Die sektoralen Anteile sind Verteilungsannahmen. Die errechneten Budgets werden nach dem Vorsorgeprinzip auf den nächstniedrigeren vollen Zehner abgerundet: **321,74 → 320** und **508,26 → 500 kg CO₂e/m² BGF**.
 
-### Nationale Grundlage und sektorale Verteilung
+### Budgetbezugsjahr und Quellen
 
-Das Verfahren unterscheidet drei Budgetvarianten. Ausgangspunkte sind das verbleibende nationale CO₂-Budget, Annahmen über natürliche Senken, ein Anteil von 50 % für Gebäude und MIV sowie eine nationale Bezugsfläche von 906,7 Mio. m² BGF. Der Klimabudgetansatz bezieht sich auf 1,5 °C mit 66 % Wahrscheinlichkeit; dokumentiert werden Varianten mit und ohne temporäre Überschreitung des Temperaturziels [@schneider2025declaration, Abschn. 2.3, Tab. 2 und A1, S. 6–7, 30].
+Budgetbezugsjahr ist stets **Anfang 2025**, auch bei einer späteren Deklaration. Die hier verwendete Budgetmatrix hat den Quellenstand Anfang 2026 [@forster2026, Abschn. 9, Tab. 8 und ergänzende Tabellen]. Für die Rückrechnung werden die globalen CO₂-Emissionen 2025 von **42 Gt CO₂** addiert [@forster2026, Abschn. 9]. Das ergibt 80 + 42 = **122 Gt** beziehungsweise 600 + 42 = **642 Gt**. Diese Rückrechnung auf 2025 auf Basis des aktualisierten Quellenstands ist nicht mit einer damals veröffentlichten Budgetschätzung gleichzusetzen.
 
-Die Budgetvarianten L1, L2 und L3 beruhen auf einem Klimabudget **ohne temporäre Überschreitung** des Temperaturziels: Von 280 Mt CO₂ ab 2022 verbleiben nach Abzug der bis Ende 2024 angesetzten Emissionen 130 Mt ab 2025. Dieses Ausgangsbudget bildet die Referenz der Bewertung [@schneider2025declaration, Tab. A1].
+Die Wahrscheinlichkeiten berücksichtigen ausschließlich die Unsicherheit der transienten Klimaantwort auf kumulierte CO₂-Emissionen (TCRE). Insbesondere bedeutet 90 % keine vollständige Sicherheit unter sämtlichen Klimaunsicherheiten.
 
-Mit nationalem Restbudget $B_{\mathrm{AT}}$, Bevölkerung $P$, jährlicher Senkenleistung je Person $s$, Zeitraum $T$, Sektoranteil $\alpha$ und Bezugsfläche $A_B$ gilt:
+| Eingangsgröße | Ansatz | Herkunft / Rolle |
+|---|---:|---|
+| Weltbevölkerung | 8,23 Mrd. Personen | Vereinbarte Kalibrierungsannahme aus der Arbeitsrechnung des Kollegen; aus dem dortigen Umrechnungsfaktor rekonstruiert |
+| Bevölkerung Österreich | 9 Mio. Personen | Kalibrierungsannahme, zugleich Bezug für die Senken |
+| Nationale Bezugsfläche 2040 | 906.666.667 m² BGF | Präzisierter Arbeitswert der bisherigen Referenzfläche von rund 906,7 Mio. m² [@schneider2025declaration, Tab. A1] |
+| Senkenleistung | 1 t CO₂e/(Person a) | Übernommene Modellannahme [@schneider2025declaration, Tab. A1] |
+| Senkenzeitraum | 50 Jahre: 2025–2075 | Festes Bewertungsfenster; unabhängig vom Deklarationsjahr |
+| Anteil Gebäude einschließlich MIV | 50 % / 40 % | Szenariospezifische Verteilungsannahmen |
+
+: Eingangsgrößen der neuen THG-Ableitung. {#tbl-thg-eingaben}
+
+### Rechenweg
+
+Das globale Restbudget wird nach gleichen Pro-Kopf-Anteilen Österreich zugeteilt. Zur nationalen Zuteilung kommen 9 Mio. Personen × 1 t/(Person a) × 50 Jahre = **450 Mt** Senkenannahme. Anschließend werden der Sektoranteil angewandt und das Sektorbudget durch die Bezugsfläche geteilt.
+
+Mit globalem Budget $B_{g,r}$ im Quellenbezugsjahr $r$ und globalen Emissionen $E_{g,y}$ in Gt gilt für $r>2025$:
 
 $$
-b_{\mathrm{THG}}
-=\frac{\alpha\left(B_{\mathrm{AT}}+P\,s\,T\right)}{A_B}.
+B_{g,2025}=B_{g,r}+\sum_{y=2025}^{r-1}E_{g,y}.
+$$
+
+Mit $B_{g,2025}$ in Gt, Bevölkerungen $P_{AT},P_W$ in Personen, $s$ in t/(Person a), $T=50$ Jahren und $A_B$ in m²:
+
+$$
+b=\frac{\alpha\left(10^{12}B_{g,2025}\frac{P_{AT}}{P_W}+10^3P_{AT}sT\right)}{A_B}.
 $$ {#eq-thg-allokation}
 
-Budget und Senkenleistung werden in einer gemeinsamen Masseneinheit angesetzt. Das nationale CO₂-Budget dient als Grundlage für die Zuteilung; auf Quartiersebene werden die Treibhausgase mit GWP100 in CO₂-Äquivalenten bewertet.
+$$
+b_{\mathrm{Ziel}}=10\left\lfloor\frac{b}{10}\right\rfloor.
+$$
 
-| Größe | Referenzwert | Funktion |
-|---|---:|---|
-| Verbleibendes Budget ab 2025 | 130 Mt CO₂ | Ausgangsbudget ohne zusätzliche Senken |
-| Bevölkerung | 9,0 Mio. Personen | Bezug für die Senkenannahme |
-| Betrachtungsdauer | 50 Jahre | Kumulation der Senkenannahme |
-| Anteil Gebäude und MIV | 50 % | Sektorale Zuteilung |
-| Nationale Bruttogrundfläche im Zieljahr 2040 | 906,7 Mio. m² | Flächenbezogene Verteilung |
+Die Abrundung wird direkt auf das ungerundete Ergebnis angewandt. Die Anteile bleiben **50 % und 40 %**; sie werden nicht zur Erzeugung eines exakten Zielwerts angepasst.
 
-: Eingangsgrößen der THG-Allokation [@schneider2025declaration, Tab. A1, S. 30]. {#tbl-thg-eingaben}
-
-Für L3 werden 1 t CO₂e pro Person und Jahr an natürlichen Senken angesetzt. Über 50 Jahre und 9 Mio. Personen entsprechen sie 450 Mt. Zusammen mit dem Ausgangsbudget ergeben sich 580 Mt, davon 290 Mt für Gebäude und MIV. Geteilt durch 906,7 Mio. m² ergibt dies gerundet **320 kg CO₂e/m² BGF**.
-
-| Variante | Senkenannahme [t CO₂e/(Person a)] | THG-Budget [kg CO₂e/m² BGF] |
+| Rechenschritt | 1,5 °C / 67 % | 2,0 °C / 90 % |
 |---|---:|---:|
-| L1 | 0 | 72 |
-| L2 | 0,5 | 196 |
-| L3 | 1,0 | 320 |
+| Globales Restbudget Anfang 2026 [Gt CO₂] | 80 | 600 |
+| Globales Restbudget Anfang 2025 [Gt CO₂] | 122 | 642 |
+| Österreichisches Restbudget [Mt CO₂] | 133,414 | 702,066 |
+| Zusätzliche Senkenannahme [Mt CO₂e] | 450 | 450 |
+| Nationales Budget einschließlich Senken [Mt CO₂(e)] | 583,414 | 1.152,066 |
+| Sektoranteil | 50 % | 40 % |
+| Sektorbudget [Mt CO₂(e)] | 291,707 | 460,826 |
+| Rechnerisches Budget [kg CO₂e/m² BGF] | 321,74 | 508,26 |
+| Vorsorglich abgerundeter Zielwert [kg CO₂e/m² BGF] | **320** | **500** |
 
-: Budgetvarianten nach Schneider et al. [@schneider2025declaration, Tab. 2, S. 7]. {#tbl-thg-budgetvarianten}
+: Zwei Klimazielvarianten mit gleicher Senkenannahme und Bezugsfläche. {#tbl-thg-budgetvarianten}
 
-Die L-Werte sind **Budgetvarianten innerhalb der THG-Bewertung**, nicht die drei PEQ-Qualitätsstufen. Der für diesen Bericht zugrunde gelegte Zertifizierungswert beträgt 320 kg CO₂e/m² BGF. Seine Einhaltung ist zusammen mit der L3-Senkenannahme und den Bilanzregeln zu lesen. Die unterstellte nationale Senkenleistung ist kein vom einzelnen Quartier nachgewiesener Emissionsausgleich.
+Das globale Ausgangsbudget beschreibt CO₂; die Quartiersbilanz bewertet Treibhausgase mit GWP100 als CO₂-Äquivalente. Die Übertragung ist eine Modellkonvention und setzt eine konsistente Behandlung der Nicht-CO₂-Emissionen voraus. Die zusätzliche Senkenannahme ist kein vom Quartier nachgewiesener Ausgleich; ihre Anrechnung setzt voraus, dass keine bereits im globalen Budget berücksichtigte Senkenwirkung doppelt gezählt wird.
+
+::: {.callout-note title="Historische Ableitung" collapse="true"}
+Die bisherige Ableitung ergab aus 130 Mt nationalem Restbudget, 450 Mt Senken und 50 % Sektoranteil rund 320 kg/m². L1–L3 variierten dabei die Senkenannahme [@schneider2025declaration, Tab. 2 und A1]. Die vorliegende Ableitung unterscheidet stattdessen zwei Klimazielvarianten bei gleicher Senkenannahme.
+:::
+
+Die vollständige Berechnung und Sensitivitäten enthält das [Notebook zur Ableitung mit Bezugsjahr 2025](../Berechnungen/thg_budget/03_zielwert_thg_ableitung_2025.ipynb).
 
 ## Gebäudesektor: Bezugsflächen und Entwicklung {#sec-thg-flaechen}
 

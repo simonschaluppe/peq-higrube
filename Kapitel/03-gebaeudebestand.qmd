@@ -1,16 +1,22 @@
 # Gebäudebestand und Entwicklungsszenario 2040 {#sec-gebaeudebestand}
 
-::: {.callout-note title="Neues Gebäudesektormodell · Transition 2040"}
-Das [interaktive Dashboard](../Berechnungen/gebaeudesektormodell/Internes_Kalibrierungsdashboard.ipynb) verbindet die neuen Typenflächen mit den Simulationen und stellt den Gebäudesektor dem nationalen Stromsystem gegenüber. Die separate GFZ-Analyse zeigt die Zielabweichung für PV70 und PV90 je Geometrie, ohne die Strombilanz zu verändern.
-
-Die Herleitung ist im [Analyse-Notebook](../Berechnungen/gebaeudesektormodell/Gebaeudesektormodell_Analyse.ipynb) dokumentiert. Die nachfolgenden älteren Kapitelauswertungen werden noch redaktionell angepasst.
+::: {.callout-note title="Aktueller Modellstand · Building Sector V3"}
+Die 43.200 Simulationen vom 24.11.2026 sind mit den vier konsolidierten Flächenverteilungen neu ausgewertet. [Dashboard](../Berechnungen/gebaeudesektormodell/Internes_Kalibrierungsdashboard.ipynb), [Analyse](../Berechnungen/gebaeudesektormodell/Gebaeudesektormodell_Analyse.ipynb) und [Änderungsbericht](review-gebaeudesektor-2026-11-30.qmd) zeigen den aktuellen Stand.
 :::
 
+## Aktuelle Stromteilbilanz
 
-::: {.callout-warning title="Bisherige Ergebnisse – neue Auswertung steht aus"}
-**Aktualisierungsbedarf · 09.11.2026**
+| Szenario | NGF [Mio. m²] | Bedarf | PV | Saldo | Abstand zu +41 |
+|---|---:|---:|---:|---:|---:|
+| Bestand 2024 | 889,87 | 137,28 | 33,24 | -104,05 | -145,05 |
+| Transition 2040 | 889,87 | 144,94 | 106,84 | -38,11 | -79,11 |
+| Transition 2040 Wachstum | 950,00 | 158,36 | 114,05 | -44,31 | -85,31 |
+| Transition 2040 ambitioniert | 950,00 | 146,51 | 139,40 | -7,11 | -48,11 |
 
-Dieses Kapitel zeigt noch den vorläufigen Rechenstand vom 05.11.2026. Die lokale Typologie umfasst inzwischen 43.200 Simulationen. Für die neue Analyse fehlt die vollständige Flächenzuordnung des Kollegen. Die folgenden Tabellen, Diagramme und Aussagen sind deshalb noch keine Ergebnisse des neuen Analysewegs.
+Energiegrößen in PJ Strom/a; ohne Mobilität. Top-down-Saldo +41 PJ/a gilt bei 100 % Gebäudeanteil an 149 PJ nationaler PV und 108 PJ Gebäudebedarf. Die vollständige Herleitung und der Quellenvergleich stehen im [Prüfanhang](../Berechnungen/gebaeudesektormodell/V3_Quellenabgleich.ipynb).
+
+::: {.callout-warning title="Nachfolgende Detailauswertung: historischer Stand"}
+Die folgenden Abschnitte gehören zum älteren 32.400-Varianten-Rechenweg und sind zur Überarbeitung markiert. Die vollständige Flächenzuordnung liegt inzwischen im konsolidierten Modell vor; ältere Aussagen über fehlende Flächen beziehen sich auf den damaligen Stand. Für aktuelle Zahlen gelten die Tabelle oben und die verlinkten Notebooks.
 :::
 
 ::: {.lead}

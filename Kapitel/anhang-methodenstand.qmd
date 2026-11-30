@@ -81,21 +81,22 @@ Die folgende Tabelle dokumentiert die **historische Kalibrierung**. Der neue Bui
 
 ## THG-Budget und Senkenannahmen
 
-| Größe | Ansatz | Funktion |
-|---|---|---|
-| Klimabudgetansatz | 1,5 °C mit 66 % Wahrscheinlichkeit, ohne temporäre Überschreitung | Referenz der Budgetvarianten L1–L3 |
-| Nationales Ausgangsbudget ab 2022 | 280 Mt CO₂ | Vor Abzug der angesetzten Emissionen bis Ende 2024 |
-| Verbleibendes Budget ab 2025 | 130 Mt CO₂ | Ausgangspunkt der Zuteilung |
-| Bevölkerung | 9,0 Mio. Personen | Bezug für die Senkenannahme |
-| Dauer der Senkenanrechnung | 50 Jahre | Kumulation über den Bewertungszeitraum |
-| Anteil Gebäude und MIV | 50 % | Normative sektorale Zuteilung |
-| L1: keine zusätzliche Senke | 0 t CO₂e/(Person a) → 72 kg CO₂e/m² BGF | Budgetvariante |
-| L2: mittlere Senkenannahme | 0,5 t CO₂e/(Person a) → 196 kg CO₂e/m² BGF | Budgetvariante |
-| L3: Referenz der Zertifizierung | 1,0 t CO₂e/(Person a) → 320 kg CO₂e/m² BGF | Referenzbudget dieses Berichts |
+| Größe | 1,5-°C-Variante | 2-°C-Variante |
+|---|---:|---:|
+| Wahrscheinlichkeit (nur TCRE-Unsicherheit) | 67 % | 90 % |
+| Globales Budget Anfang 2026 [Gt CO₂] | 80 | 600 |
+| Rückrechnung auf Anfang 2025 [Gt CO₂] | +42 → 122 | +42 → 642 |
+| Weltbevölkerung / Bevölkerung Österreich | 8,23 Mrd. / 9 Mio. | 8,23 Mrd. / 9 Mio. |
+| Nationales Restbudget [Mt CO₂] | 133,414 | 702,066 |
+| Zusätzliche Senkenannahme | 1 t/(Person a) × 50 Jahre = 450 Mt | gleich |
+| Bezugsfläche 2040 [m² BGF] | 906.666.667 | gleich |
+| Angenommener Anteil Gebäude einschließlich MIV | 50 % | 40 % |
+| Rechnerisches Budget [kg CO₂e/m² BGF] | 321,74 | 508,26 |
+| Vorsorglich auf volle Zehner abgerundet | **320** | **500** |
 
-: Budgetgrundlagen nach @schneider2025declaration, Tab. 2 und A1. L1–L3 sind Budgetvarianten, keine PEQ-Qualitätsstufen.
+: Neue Ableitung mit festem Budgetbezugsjahr 2025; Budgetquelle @forster2026, Abschnitt 9 und ergänzende Tabellen. Bevölkerungen und Sektoranteile sind Kalibrierungsannahmen. Rechenweg, Quellenzuordnung und historische Einordnung: @sec-zielwert-thg.
 
-Die natürliche Senkenleistung ist eine nationale Szenarioannahme, keine vom Quartier nachgewiesene Kompensation. Bei einer Rekalibrierung sind Restbudget, Senken, sektorale Zuteilung und Bezugsfläche gemeinsam zu behandeln. Mehr Baufläche erhöht das Gesamtbudget nicht.
+Die 50 Senkenjahre bleiben auch bei späterer Deklaration auf 2025–2075 bezogen. Die Senkenleistung ist eine nationale Modellannahme, keine vom Quartier nachgewiesene Kompensation; Doppelzählungen sind auszuschließen. Die Übertragung vom CO₂-Budget auf die CO₂e-Quartiersbilanz setzt eine konsistente Behandlung der Nicht-CO₂-Emissionen voraus. Bei einer Rekalibrierung sind Restbudget, Senken, sektorale Zuteilung und Bezugsfläche gemeinsam zu behandeln.
 
 ## THG-Absenkpfade und sektorale Abgrenzung
 
