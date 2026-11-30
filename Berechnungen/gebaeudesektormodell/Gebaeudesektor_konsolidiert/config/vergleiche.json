@@ -39,6 +39,19 @@
         "Transition_2040_ambitioniert",
         "Transition_2040_Wachstum"
       ]
+    },
+    "Bestandsvergleich": {
+      "beschreibung": "Bestandsvergleich der Simulationsreihen",
+      "szenarien": [
+        "Bestand_2024",
+        "Bestand_2024_v3",
+        "Bestand_2024_v3red"
+      ],
+      "referenz": "Bestand_2024",
+      "paar": [
+        "Bestand_2024_v3",
+        "Bestand_2024_v3red"
+      ]
     }
   },
   "mindestabdeckung_pct": 95.0,

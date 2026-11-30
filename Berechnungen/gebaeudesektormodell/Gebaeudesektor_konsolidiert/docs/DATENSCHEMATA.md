@@ -144,3 +144,21 @@ Abgeleitete Datei: Blätter wie die Eingabe (vollständig befüllt, vom Kern gel
 - `Herkunft`: je Blatt, Zeile und Kategorie Wert und Herkunft: `eingegeben`, `abgeleitet` (Transport; bei teilweise befüllten Zeilen Rest im Verhältnis der abgeleiteten Werte) oder `Basis` (Geometrie, Speichermasse, Flexibilitaet aus dem Basiszustand). Abgeleitete Werte 0 sind strukturelle Nullzellen (keine zulässige Herkunft).
 
 Die Datei ist bei gleichen Eingaben bytegleich (feste Zeitstempel). Sie ist Teil des Zustands-Fingerprints wie jede Verteilungsdatei; die Eingabedatei selbst nicht.
+
+## Szenariotabelle (`config/szenarien.xlsx`, Blatt `Szenarien`)
+
+Eine Zeile je Batch-Szenario. Die Tabelle wird ausschließlich vom neuen `04_Szenariolauf` gelesen; die bisherigen Einzelnotebooks lesen weiterhin `config/szenarien.json`.
+
+| Spalte | Inhalt |
+|---|---|
+| `ID`, `Jahr`, `Statistikjahr`, `Basis` | Sichere Szenario-ID, Zieljahr, optional Statistikjahr (sonst vom Basisprofil übernommen), gespeicherte Basis-ID |
+| `Basis_NGF_m2`, `Ziel_NGF_m2` | Optionale Basisfläche (Abweichung wird gemeldet; verwendet wird immer die NGF des gespeicherten Zustands) und erforderliche Ziel-NGF in m² |
+| `Neubau_Eingabeart`, `Neubau_Wert`, `Abriss_Eingabeart`, `Abriss_Wert` | Optional je Größe `Rate_pct_pro_Jahr` oder `Periodenflaeche_m2`; eine einzelne Größe ergänzt die andere als `Bilanzrest` |
+| `Qualitaet_<Kategorie>` | Zielanteil je Qualitätsklasse |
+| `Versorgung_WP_gesamt`, `Versorgung_<Kategorie>` | Gesamt-Wärmepumpenanteil und Zielanteile aller übrigen Planversorgungskategorien |
+| `PV_<Kategorie>` | Zielanteil je PV-Klasse |
+| `Prior_Datei`, `Wechselgewicht`, `Beschreibung` | Optionale projektrelative Datei mit zusätzlichen Prioren, AP6.3-Wechselgewicht (Standard 0,05) und Freitext |
+
+Alle globalen Zielanteile sind Anteile von 0 bis 1 und summieren je Merkmal exakt innerhalb 1e-9 zu 1. Die Batchsteuerung erzeugt pro Szenario einen Cache in `results/szenarienlaeufe/_cache/`; dessen Hash berücksichtigt die jeweilige Tabellenzeile, Basis-Zustands-ID/-Datei, optionale Prior-Datei, Übergangsregeln sowie Bestandsparameter und -freigaben. Damit ändern Anpassungen an anderen Zeilen den Zustand unveränderter Szenarien nicht.
+
+Der Batchlauf schreibt `Szenarienstatus.csv`, `Batchprotokoll.json`, je machbarer Rekonstruktion `*_Massnahmenraten.csv` und – sofern mindestens zwei gespeicherte Zustände vorliegen – `Kennwerte_Alle_Szenarien.csv`, `Vergleichbarkeit.csv` und `Referenzvergleich.csv` nach `results/szenarienlaeufe/_laeufe/<Zeitstempel>/`. Der Eingabe-/Modulhash steht im `Batchprotokoll.json`. `Excel_Zeile` verweist auf die Ursprungszeile der Tabelle; Zeilenfehler erhalten `Status=FEHLER`, ohne gültige Zeilen zu stoppen. `Defizit_max_m2` erfasst fachliche Fehlmengen; numerische Abschlussfehler werden separat als `Randfehler_max_m2` ausgewiesen.

@@ -605,6 +605,7 @@ def _energie_bilanzen(state):
     data = state['data']
     energy_total = state['energy_total']
     value = state['value']
+    Endenergie_RW_Geometrie = pd.DataFrame()
     if ENERGIE_BEREIT:
         is_oil = data.energy.eq('Oel')
         data['Strombedarf'] = value('EUI_el_total') - value('EUIev_el')
@@ -654,6 +655,20 @@ def _energie_bilanzen(state):
             applications.append({'Bereich': sector, 'Träger': 'SUMME', **sub[['Raumwärme [GWh/a]', 'Warmwasser [GWh/a]', 'RW + WW [GWh/a]']].sum(skipna=False).to_dict()})
         Endenergie = pd.DataFrame(end)
         Raumwaerme_Warmwasser = pd.DataFrame(applications)
+        # Endenergie Raumwärme je Geometrie und Träger (ohne Umgebungswärme)
+        rw_traeger = [k for k in rw if k != 'Umgebungswärme']
+        geo_rows = []
+        for geo in GEOS:
+            mask = data.geometry.eq(geo)
+            bereich = 'Haushalte' if geo in WOHN_GEOS else 'Nichtwohnen'
+            for label in rw_traeger:
+                geo_rows.append({'Bereich': bereich, 'Geometrie': geo, 'Träger': label, **energy_total(rw[label], mask)})
+            geo_rows.append({'Bereich': bereich, 'Geometrie': geo, 'Träger': 'SUMME', **energy_total(ee_rw, mask)})
+        Endenergie_RW_Geometrie = pd.DataFrame(geo_rows)
+        rw_geo_summe = Endenergie_RW_Geometrie.loc[Endenergie_RW_Geometrie['Träger'].eq('SUMME'), 'GWh/a'].sum(skipna=False)
+        rw_gesamt = energy_total(ee_rw, masks['Gesamt'])['GWh/a']
+        if np.isfinite(rw_geo_summe) and np.isfinite(rw_gesamt):
+            state['check']('Endenergie RW: Summe Geometrien = Gesamt [GWh/a]', rw_geo_summe, rw_gesamt, 0.01)
         pv = []
         for label in GEOS + ['GESAMT']:
             mask = masks['Gesamt'] if label == 'GESAMT' else data.geometry.eq(label)
@@ -915,6 +930,14 @@ def kennwerttabelle(zustand, bewertung):
             common = dict(Bereich=r['Bereich'], Gruppe='Energie: ' + r['Gruppe'], Kennwert=r['Kennwert'], Abdeckung_pct=float(r['Abdeckung_pct']), Status=_status(r['Status']), Vergleichsbasis_ID=basis['energie'])
             add(Wert=float(r['GWh/a']), Einheit='GWh/a', **common)
             add(Wert=float(r['kWh/(m² NGF a)']), Einheit='kWh/(m² NGF a)', **common)
+        geo = state.get('Endenergie_RW_Geometrie')
+        if geo is not None and len(geo):
+            for _, r in geo.iterrows():
+                common = dict(Bereich=r['Bereich'], Gruppe='Energie: Raumwärme je Geometrie', Kategorie=r['Geometrie'],
+                              Kennwert='Endenergie Raumwärme · ' + r['Träger'],
+                              Abdeckung_pct=float(r['Abdeckung_pct']), Status=_status(r['Status']), Vergleichsbasis_ID=basis['energie'])
+                add(Wert=float(r['GWh/a']), Einheit='GWh/a', **common)
+                add(Wert=float(r['kWh/(m² NGF a)']), Einheit='kWh/(m² NGF a)', **common)
         for _, r in state['Endenergie'].iterrows():
             add(Bereich=r['Bereich'], Gruppe='Energie: Endenergieträger', Kennwert='Endenergie', Kategorie=r['Träger'], Wert=float(r['GWh/a']), Einheit='GWh/a',
                 Abdeckung_pct=float(r['Abdeckung_pct']) if pd.notna(r.get('Abdeckung_pct')) else np.nan, Status=_status(r['Status']), Vergleichsbasis_ID=basis['energie'])
