@@ -1,0 +1,109 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "# Campo Breitenlee {#sec-campo-breitenlee}\n",
+        "\n",
+        "::: {.lead}\n",
+        "Wie erreicht ein dicht bebautes Quartier mit Dachphotovoltaik und thermischen Speichern den Plus-Energie-Zielwert?\n",
+        ":::\n",
+        "\n",
+        "[Neubau]{.peq-tag} [Gebäudebetrieb]{.peq-tag} [Planungsdeklaration]{.peq-tag}\n",
+        "\n",
+        "Campo Breitenlee erreicht in der Planungsvariante **„Campo Breitenlee | Basis“** den Zielwert für den Gebäudebetrieb mit einer Reserve von **0,46 kWh Primärenergie je m² Nettogrundfläche und Jahr**. Die Plausibilitätsprüfung empfiehlt eine Auszeichnung. Der Beschluss des Lenkungsausschusses ist im Auditbericht noch offen. Mobilität und Lebenszyklusemissionen liegen außerhalb des bewerteten Umfangs.\n",
+        "\n",
+        "## Vom Energiebedarf zur Deckung\n",
+        "\n",
+        "Der jährliche Endenergiebedarf beträgt 42,9 kWh/m² NGF. Davon entfallen 23,8 kWh/m² auf Nutzerstrom. Für die Wärmeversorgung kombiniert das Quartier Grundwasser und Erdwärmesonden mit zentralen Wärmepumpen. Thermisch aktivierte Geschoßdecken ermöglichen niedrige Vorlauftemperaturen. Das Modell setzt für die Heizung eine Jahresarbeitszahl von 4,99 an. Im Sommer führen die Decken Wärme über Free Cooling ab.\n",
+        "\n",
+        "Die geplante Dachanlage mit 588,8 kWp liefert nach den angesetzten Verlusten 569 MWh Strom pro Jahr. Die aktivierten Decken und die zentralen Warmwasserspeicher erlauben es, den Betrieb der Wärmepumpen zeitlich zu verschieben. Die Gutschrift für Energieflexibilität umfasst auch Stunden, in denen das hinterlegte Stromlastprofil mit netzdienlichen Bezugszeiten zusammenfällt. Insgesamt beträgt sie 21,1 kWh Primärenergie je m² NGF und Jahr."
+      ],
+      "id": "bb41e869"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "from pathlib import Path\n",
+        "import os\n",
+        "\n",
+        "from pexl import Project, reporting\n",
+        "from pexl.plot import reports\n",
+        "\n",
+        "project_file = (Path(os.environ[\"QUARTO_PROJECT_DIR\"]) / \"assets\" / \"campo-breitenlee\"\n",
+        "                / \"Projekt_Campo_Breitenlee_Letztstand.xlsx\")\n",
+        "project = Project.from_excel(project_file)\n",
+        "basis = project[\"Campo Breitenlee | Basis\"]\n",
+        "\n",
+        "reports.render(reporting.materialize(basis, \"final_energy_balance\", language=\"de\"))"
+      ],
+      "id": "e64f3460",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Die Endenergiebilanz zeigt den Bedarf und seine Deckung. Für die Bewertung des Quartiers gewichtet das PEQ-Nachweistool die Energieflüsse anschließend mit Primärenergiefaktoren.\n",
+        "\n",
+        "## Import, Export und Zielwert"
+      ],
+      "id": "43c2be48"
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "reports.render(reporting.materialize(basis, \"primary_energy_balance\", language=\"de\"))"
+      ],
+      "id": "46e97088",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "code",
+      "metadata": {},
+      "source": [
+        "import pandas as pd\n",
+        "\n",
+        "values = basis.to_var_dict()\n",
+        "bilanz = pd.Series({\n",
+        "    \"Import\": values[\"PEI_import\"],\n",
+        "    \"Export\": values[\"PEI_export\"],\n",
+        "    \"Projektwert (Export abzüglich Import)\": values[\"PEI_export\"] - values[\"PEI_import\"],\n",
+        "    \"Zielwert\": values[\"PEI_saldo_target\"],\n",
+        "    \"Reserve gegenüber dem Zielwert\": values[\"PEI_importExport_balance\"],\n",
+        "}, name=\"kWh Primärenergie/(m² NGF·a)\").rename_axis(\"Jahresbilanz\")\n",
+        "bilanz.to_frame().style.format(precision=2, decimal=\",\")"
+      ],
+      "id": "69dd56be",
+      "execution_count": null,
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {},
+      "source": [
+        "Die Tabelle rundet jeden Wert erst nach der Berechnung auf zwei Dezimalstellen. Trotz eines jährlichen Nettoimports liegt der Projektwert knapp über dem dichteabhängigen Zielwert. Für die Umsetzung kommt es deshalb besonders darauf an, welche Heiz- und Kühlleistungen, Temperaturspielräume und Speicherregelungen im Quartier tatsächlich verfügbar sind.\n",
+        "\n",
+        "*Quelle: Auditbericht PEQ Campo Breitenlee, Planungsdeklaration vom 11.11.2026, Abschnitte 2–5. Diagramme und Tabelle verwenden die Basisvariante aus dem Projektexport.*\n",
+        "\n",
+        "[Qualitätsstufen und Anforderungen](02-standard.qmd) · [Alle Praxisbeispiele](07-praxisbeispiele.qmd)"
+      ],
+      "id": "23f3942c"
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "name": "python3",
+      "language": "python",
+      "display_name": "Python 3 (ipykernel)",
+      "path": "C:\\Users\\schneids\\code\\peexcel\\.venv\\share\\jupyter\\kernels\\python3"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}
