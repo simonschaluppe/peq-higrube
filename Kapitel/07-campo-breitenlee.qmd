@@ -1,15 +1,60 @@
 # Campo Breitenlee {#sec-campo-breitenlee}
 
 ::: {.lead}
-Neubau, Mobilität und unterschiedliche Nutzungen
+Wie erreicht ein dicht bebautes Quartier mit Dachphotovoltaik und thermischen Speichern den Plus-Energie-Zielwert?
 :::
 
-[Neubau]{.peq-tag} [Mobilität]{.peq-tag .peq-tag-mobilitaet} [Nutzungsmix]{.peq-tag}
+[Neubau]{.peq-tag} [Gebäudebetrieb]{.peq-tag} [Planungsdeklaration]{.peq-tag}
 
-Das geplante Projektporträt untersucht, wie Mobilität, unterschiedliche Nutzungen und Nutzungsdichten in der Quartiersbewertung zusammenwirken. Diese Fragestellung erweitert den Blick von der Gebäudeenergie auf die mit dem Quartier verbundene Mobilität.
+## Das Quartier
 
-::: {.callout-note title="Auswertung in Vorbereitung"}
-Die finale Berechnungsfassung wird derzeit vorbereitet. Kennzahlen, untersuchte Maßnahmen und Deklarationsstatus werden nach Prüfung der Projektunterlagen ergänzt. Aus dieser Vorschau lässt sich noch keine erreichte Qualitätsstufe ableiten.
-:::
+An der Pfalzgasse in Wien-Donaustadt liegt zwischen den Wohnhäusern ein kleiner Park. Gemeinsam mit dem Platz, der dem Quartier seinen Namen gibt, bildet dieser „Beserlpark“ die Mitte der Anlage. Der viergruppige Kindergarten verbindet beide Freiräume. Treberspurg & Partner Architekten und synn architekten planten das Quartier für ÖVW und Wiener Heim. Die Landschaftsplanung stammt von Carla Lo. Die Anlage ging aus dem Bauträgerwettbewerb 2020 hervor und wurde im Sommer 2024 fertiggestellt.
 
-[Anforderungen einschließlich Mobilität](02-standard.qmd) · [Mobilitätskontext](05-kontext-mobilitaet.qmd) · [Alle Praxisbeispiele](07-praxisbeispiele.qmd)
+Im Norden und Osten fassen längliche Stadthäuser das Quartier ein. Zur benachbarten Einfamilienhaussiedlung hin wird die Bebauung niedriger. Hier stehen die sogenannten „Schmetterlinge“ mit jeweils zwei versetzten Gebäudeflügeln. Begrünte Brücken verbinden die Flügel und erschließen Wohnungen und Gemeinschaftsräume. Der Versatz ermöglicht Eckwohnungen mit Ausblick und lässt zwischen den Häusern Platz für beschattete Aufenthaltsbereiche. Lageplan, Schnitte und Fotos zeigen, wie die Gebäudetypen ineinandergreifen. [Projektseite von Treberspurg & Partner Architekten](https://www.treberspurg.com/projekt/campo-breitenlee-gemeinsam-wohnen/)
+
+Zu den über 320 Wohnungen gehören geförderte Miet- und Eigentumswohnungen, Angebote für Alleinerziehende in Kooperation mit JUNO und Housing-First-Wohnungen von neunerimmo. Eine Arztpraxis ergänzt den Kindergarten. Gemeinschaftsgärten und Räume zum gemeinsamen Arbeiten erweitern das Angebot über die eigene Wohnung hinaus. Schon vor dem Einzug konnten die künftigen Bewohnerinnen und Bewohner einander kennenlernen und die Nutzung der Gemeinschaftsräume mitgestalten. [Projektseite von synn architekten](https://www.synn.at/projekte/campo-breitenlee)
+
+## Energiekonzept und Planungsnachweis
+
+Campo Breitenlee erreicht in der Planungsvariante **„Campo Breitenlee | Basis“** den Zielwert für den Gebäudebetrieb mit einer Reserve von **0,46 kWh Primärenergie je m² Nettogrundfläche und Jahr**. Die Plausibilitätsprüfung empfiehlt eine Auszeichnung. Der Beschluss des Lenkungsausschusses ist im Auditbericht noch offen. Mobilität und Lebenszyklusemissionen liegen außerhalb des bewerteten Umfangs.
+
+Für die Wärmeversorgung kombiniert das Quartier Grundwasser und Erdwärmesonden mit zentralen Wärmepumpen. Thermisch aktivierte Geschoßdecken ermöglichen niedrige Vorlauftemperaturen. Das Modell setzt für die Heizung eine Jahresarbeitszahl von 4,99 an. Im Sommer führen die Decken Wärme über Free Cooling ab.
+
+Für die Dachanlage mit 588,8 kWp ergibt die Simulation nach den angesetzten Verlusten 569 MWh Strom pro Jahr. Die aktivierten Decken und die zentralen Warmwasserspeicher erlauben es, den Betrieb der Wärmepumpen zeitlich zu verschieben. Die Gutschrift für Energieflexibilität umfasst auch Stunden, in denen das hinterlegte Stromlastprofil mit netzdienlichen Bezugszeiten zusammenfällt. Insgesamt beträgt sie 21,1 kWh Primärenergie je m² NGF und Jahr.
+
+## Primärenergiebilanz
+
+```{python}
+from pathlib import Path
+import os
+
+from pexl import Project, reporting
+from pexl.plot import reports
+
+project_file = (Path(os.environ["QUARTO_PROJECT_DIR"]) / "assets" / "campo-breitenlee"
+                / "Projekt_Campo_Breitenlee_Letztstand.xlsx")
+project = Project.from_excel(project_file)
+basis = project["Campo Breitenlee | Basis"]
+
+reports.render(reporting.materialize(basis, "primary_energy_balance", language="de"))
+```
+
+```{python}
+import pandas as pd
+
+values = basis.to_var_dict()
+bilanz = pd.Series({
+    "Import": values["PEI_import"],
+    "Export": values["PEI_export"],
+    "Projektwert (Export abzüglich Import)": values["PEI_export"] - values["PEI_import"],
+    "Zielwert": values["PEI_saldo_target"],
+    "Reserve gegenüber dem Zielwert": values["PEI_importExport_balance"],
+}, name="kWh Primärenergie/(m² NGF·a)").rename_axis("Jahresbilanz")
+bilanz.to_frame().style.format(precision=2, decimal=",")
+```
+
+Die Tabelle rundet jeden Wert erst nach der Berechnung auf zwei Dezimalstellen. Trotz eines jährlichen Nettoimports liegt der Projektwert knapp über dem dichteabhängigen Zielwert. Für die Umsetzung kommt es deshalb besonders darauf an, welche Heiz- und Kühlleistungen, Temperaturspielräume und Speicherregelungen im Quartier tatsächlich verfügbar sind.
+
+*Quelle: Auditbericht PEQ Campo Breitenlee, Planungsdeklaration vom 11.11.2026, Abschnitte 2–5. Diagramm und Tabelle verwenden die Basisvariante aus dem Projektexport.*
+
+[Qualitätsstufen und Anforderungen](02-standard.qmd) · [Alle Praxisbeispiele](07-praxisbeispiele.qmd)
