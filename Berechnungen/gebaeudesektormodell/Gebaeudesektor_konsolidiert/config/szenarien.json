@@ -31,12 +31,20 @@
       "verteilungen": "data/eingaben/verteilungen/Verteilung_Bestand_2024_v3red.xlsx",
       "ziel_ngf_m2": null
     },
-    "Bestand_2024_v3_vbb": {
-      "beschreibung": "Gebäudebestand 2024; Sollwerttemperaturen je Baualter (20 alt, 22 neu) und geometrieabhängige U-Werte; versorgung verbrauchsbasiert",
+    "Bestand_2024_v4red": {
+      "beschreibung": "Gebäudebestand 2024; Sollwerttemperaturen je Baualter (20 alt, 22 neu) und geometrieabhängige U-Werte; EFH-Anteil reduziert, RH eliminiert und 10cm statt 1990-99; Sims mit WRG",
       "typ": "Bestandszustand",
       "jahr": 2024,
       "statistikjahr": 2024,
-      "verteilungen": "data/eingaben/verteilungen/Verteilung_Bestand_2024_v3_vbb.xlsx",
+      "verteilungen": "data/eingaben/verteilungen/Verteilung_Bestand_2024_v4red.xlsx",
+      "ziel_ngf_m2": null
+    },
+    "Bestand_2024_v4_1red": {
+      "beschreibung": "Qualitätsverteilung angepasst. Gebäudebestand 2024; Sollwerttemperaturen je Baualter (20 alt, 22 neu) und geometrieabhängige U-Werte; EFH-Anteil reduziert, RH eliminiert und 10cm statt 1990-99; Sims mit WRG",
+      "typ": "Bestandszustand",
+      "jahr": 2024,
+      "statistikjahr": 2024,
+      "verteilungen": "data/eingaben/verteilungen/Verteilung_Bestand_2024_v4_1red.xlsx",
       "ziel_ngf_m2": null
     },
     "Transition_2040": {

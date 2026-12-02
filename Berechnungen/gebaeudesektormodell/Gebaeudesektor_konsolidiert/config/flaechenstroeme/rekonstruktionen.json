@@ -29,6 +29,13 @@
       "szenario_b": "Transition_2040_v3",
       "regeln": "config/flaechenstroeme/uebergaenge.json",
       "flussdatei": null
+    },
+    "Bestand_2024_v4red__Transition_2040_v4_redBGF_SanMax_HighDH": {
+      "beschreibung": "Bestand 2024_v4red → Transition 2040_v4_redBGF_SanMax_HighDH: Flächen auf Amann-Niveau, alles vor 1990 saniert, aber 12% 10cm verbleiben; 45% DH.",
+      "szenario_a": "Bestand_2024_v4red",
+      "szenario_b": "Transition_2040_v4_redBGF_SanMax_HighDH",
+      "regeln": "config/flaechenstroeme/uebergaenge.json",
+      "flussdatei": null
     }
   }
 }

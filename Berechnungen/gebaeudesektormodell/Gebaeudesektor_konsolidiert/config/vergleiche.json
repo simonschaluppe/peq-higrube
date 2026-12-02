@@ -45,12 +45,23 @@
       "szenarien": [
         "Bestand_2024",
         "Bestand_2024_v3",
-        "Bestand_2024_v3red"
+        "Bestand_2024_v3red",
+        "Bestand_2024_v4red",
+        "Bestand_2024_v4_1red"
       ],
       "referenz": "Bestand_2024",
       "paar": [
-        "Bestand_2024_v3",
-        "Bestand_2024_v3red"
+        "Bestand_2024_v4red",
+        "Bestand_2024_v4_1red"
+      ]
+    },
+    "V4_Vergleich": {
+      "beschreibung": "Vergleich der V4-Szenarien mit dem Bestand 2024",
+      "szenarien": ["Bestand_2024_v4red", "Bestand_2024_v4_1red", "Transition_2040_v4", "Transition_2040_AEAadapt_v4", "Transition_2040_v4_redBGF", "Transition_2040_AEAadapt_v4_redBGF", "Transition_2040_v4_redBGF_SanMax", "Transition_2040_AEAadapt_v4_redBGF_SanMax", "Transition_2040_v4_redBGF_SanMax_HighDH", "Transition_2040_v4_1_redBGF_SanMax_HighDH"],
+      "referenz": "Bestand_2024_v4red",
+      "paar": [
+        "Bestand_2024_v4_1red",
+        "Transition_2040_v4_1_redBGF_SanMax_HighDH"
       ]
     }
   },
