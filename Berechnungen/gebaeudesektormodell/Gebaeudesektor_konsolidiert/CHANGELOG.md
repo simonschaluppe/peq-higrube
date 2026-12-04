@@ -1,5 +1,14 @@
 # Änderungsprotokoll
 
+## Ergänzung 03.12.2026 – Endenergie nach Nutzung und Stromdeckung (Fassung 1.6.3-AP6 unverändert)
+
+- `gebaeudesektor.py`: Spaltenzuordnung als Konstanten (`STROM_NUTZUNG`, `THERMISCH_NUTZUNG`, `UMWELT_NUTZUNG`, `STROMQUELLEN`); `nutzungsspalten()` ergänzt `WANTED`. Neuer Schritt `_energie_nutzung` nach `_energie_bilanzen`: Tabellen `Endenergie_Nutzung` (Bereich × Träger × Nutzung, inkl. `SUMME ohne Umgebungswärme`), `Stromdeckung` (Bereich × Quelle × Nutzung) und `Nutzung_Kontrolle`. Fehlende Spalten ergeben NaN; nicht existente Kombinationen werden nicht erzeugt. Kontrollen (Summe Strom-Nutzungen = `EUI_el_total − EUIev_el`; Summe Quellen je Nutzung = Strombedarf; Summe Nutzungen je thermischem Träger = `EUI_<Träger>`) blockieren nicht und warnen bei Abweichung.
+- Kennwerte: neue Gruppen `Energie: Endenergie nach Nutzung` (Kennwert `Endenergie <Nutzung>`, Kategorie = Träger) und `Energie: Stromdeckung nach Nutzung` (Kennwert `Strombedarf <Nutzung>`, Kategorie = Quelle), GWh/a. Szenario.xlsx: Blätter `Endenergie_Nutzung`, `Stromdeckung`, `Nutzung_Kontrolle`. Bestehende Gruppen und Schlüssel unverändert.
+- `szenarienvergleich.py`: `grafik_endenergie_nutzung(erg, traeger='Strom')` und `grafik_stromdeckung(erg, szenario=None)`, eingetragen in `grafiken` (Export-HTML). `grafik_energie` blendet die beiden neuen Detailgruppen aus (Darstellung wie bisher). `vergleiche` unverändert.
+- Notebook 02: je ein Markdown- und Codeabschnitt für beide Grafiken; fehlender Erläuterungsblock vor der Effizienz-Grafik ergänzt.
+- Tests: `test_energie_nutzung` (11).
+- Wirkung: `gebaeudesektor.py` geht in die Zustands-ID ein. Alle Szenarien erhalten bei Neuberechnung neue IDs; gespeicherte Ergebnisse bleiben lesbar, die neuen Grafiken erscheinen erst nach Neuberechnung mit Energieanalyse. Gespeicherte Flüsse und Vergleiche beziehen sich auf die alten IDs und sind nach der Neuberechnung neu zu erzeugen.
+
 ## 1.6.3-AP6 – 17.11.2026
 
 Szenarioeingabe über globale Ziele (Stufe A) und Erreichbarkeitsprüfung (Stufe B).

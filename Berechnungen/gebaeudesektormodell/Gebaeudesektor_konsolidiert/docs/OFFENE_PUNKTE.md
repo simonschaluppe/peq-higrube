@@ -13,6 +13,10 @@
 
 ## Fachlich (nicht sperrend)
 
+- Endenergie nach Nutzung (03.12.2026): `EUIh_el` enthält die Hilfsenergie der Heizung (`EUIh_el_aux`; bei Kessel- und Fernwärmetypen ist `EUIh_el` = `EUIh_el_aux`). Sie steht daher unter „Heizen“, nicht im Nutzerstrom; `EUI_auxiliary` (Teil von `EUI_plugAuxLight`) enthält sie nicht. Keine Doppelzählung: In `scenarios.parquet` schließen `EUI_plugAuxLight + EUIh_el + EUIc_el + EUIdhw_el + EUIv_el = EUI_el_total − EUIev_el` exakt. Der Schalter `mit_hilfsenergie` wirkt auf die neuen Tabellen nicht; bei `false` weichen „Heizen“ (Strom) und die bisherige Raumwärme-Tabelle um die Hilfsenergie voneinander ab.
+- Warmwasser: Die neue Tabelle verwendet nur `EUIdhw_el`; die bisherige Tabelle `EUIdhw_el + EUIdhwdirect_el`. In `scenarios.parquet` ist `EUIdhwdirect_el` überall 0. Ist die Spalte in einer anderen Simulationsbasis nicht 0, zeigt Kontrolle (a) die Differenz.
+- `PV_to_Edhw` ist in `scenarios.parquet` identisch mit `PV_to_Edhw_direct`; als „PV Überdeckung Warmwasser“ geschlossen mit `PV_to_Edhw_min` und den übrigen Quellen. Bevorzugt wird `PV_to_Edhw_flex`, falls vorhanden.
+
 - Prioren-Ableitung (1.6.3): Der Startwert bevorzugt Verbleib mit einem festen Wechselgewicht (0,05 je geändertem Merkmal). Andere fachliche Präferenzen (etwa bevorzugte Wechselpfade oder regionale Unterschiede) sind nicht abgebildet; Wetter (Region) geht nur über die Herkunftsmischung der Basis ein. Ergebnis ist eine regelkonforme Startverteilung, keine Prognose.
 - Prioren-Ableitung: Qualitätsverschiebung je Baujahrband ist global (nicht je Geometrie); Konflikte, die nur auf Typebene entstehen, zeigt Abschnitt „Erreichbarkeit“ in 01.
 - Dekarbonisierung: Fernwärme und Strom gelten als erneuerbar (Festlegung 17.11.2026); ihr Erzeugungsmix ist im Typenschema nicht abgebildet. Welche Abrissfläche fossil versorgt war, ist innerhalb der Freigaben nicht eindeutig (Fossilbilanz-Zeile „davon abgerissen“); der Saldo F_A − F_B ist eindeutig.

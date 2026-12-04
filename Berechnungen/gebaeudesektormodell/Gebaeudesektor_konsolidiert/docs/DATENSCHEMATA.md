@@ -7,7 +7,7 @@
 | `Verteilung.csv` | Zustand, 43 200 Zeilen, `;`-getrennt, UTF-8 mit BOM |
 | `Kennwerte.csv` | Kennwerte im Langformat (Schema unten) |
 | `Herkunftskohorten.csv` | Flächen je Herkunftskohorte |
-| `Szenario.xlsx` | Tabellenübersicht inkl. Energiekennwerte (falls berechnet) |
+| `Szenario.xlsx` | Tabellenübersicht inkl. Energiekennwerte (falls berechnet); mit Energieanalyse zusätzlich Blätter `Endenergie_Nutzung`, `Stromdeckung`, `Nutzung_Kontrolle` |
 | `laufprotokoll.json` | Zustands-ID, Eingaben mit Prüfsummen (projektrelativ), Software, Energiestatus, Vergleichsbasis, SHA-256 aller Ausgaben (`ausgaben`) |
 | `eingaben/` | Kopien der verwendeten Eingabedateien und aufgelöste Annahmen |
 
@@ -29,6 +29,19 @@
 | `Abdeckung_pct` | Flächenabdeckung des Kennwerts |
 | `Status` | `OK`, `UNVOLLSTAENDIG`, `KEINE_FLAECHE`, `NICHT_AUSGEFUEHRT`, `KENNWERT_FEHLT` |
 | `Vergleichsbasis_ID` | `F-…` für Flächen-, `E-…` für Energiekennwerte. Gleiche ID = gleiche Definition, Kategorien und Abgrenzung; Grundlage für AP2 |
+
+Endenergie nach Nutzung und Stromdeckung (ab 03.12.2026, nur mit Energieanalyse; GWh/a):
+
+| Gruppe | Kennwert | Kategorie | Parquet-Spalten |
+|---|---|---|---|
+| `Energie: Endenergie nach Nutzung` | `Endenergie Nutzerstrom`/`Heizen`/`Kühlen`/`Warmwasser`/`Lüftung` | `Strom ohne Mobilität` | `EUI_plugAuxLight`, `EUIh_el` (inkl. `EUIh_el_aux`), `EUIc_el`, `EUIdhw_el`, `EUIv_el` |
+| | `Endenergie Heizen`/`Warmwasser` | `Fernwärme`, `Erdgas`, `Biomasse` | `EUIh_…`, `EUIdhw_…` (`district_heating`, `natural_gas`, `biomass`) |
+| | `Endenergie Heizen`/`Kühlen`/`Warmwasser` | `Heizöl` (energy = `Oel`), `Sonstige thermisch` | `EUIh_other`, `EUIc_other`, `EUIdhw_other` |
+| | `Endenergie Heizen`/`Kühlen`/`Warmwasser` | `Umgebungswärme` | `Qenv_h`, `Qenv_c`, `Qenv_dhw` |
+| | je Nutzung | `SUMME ohne Umgebungswärme` | Summe der Träger ohne Umgebungswärme |
+| `Energie: Stromdeckung nach Nutzung` | `Strombedarf <Nutzung>` | `PV direkt`, `E-Batterie`, `Flexibel direkt`, `Netzstrom` (alle Nutzungen); `PV Überdeckung`, `Flexibel Überdeckung` (Heizen, Kühlen, Warmwasser) | `PV_to_plugloads`/`PV_to_E*_min`, `Batt_to_…`, `VRGrid_to_…_min`, `Grid_to_…`; Überdeckung `PV_to_E*_flex` (Warmwasser `PV_to_Edhw_flex`, sonst `PV_to_Edhw`), `VRGrid_to_E*_flex` |
+
+Fehlende Spalten ergeben leere Werte (Status `UNVOLLSTAENDIG`). Kontrollen im Szenarioexport, Blatt `Nutzung_Kontrolle` (Status `OK`, `ABWEICHUNG`, `NICHT_PRUEFBAR`; nicht sperrend).
 
 ## results/vergleiche/<Vergleich_ID>/
 

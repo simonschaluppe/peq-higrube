@@ -352,7 +352,8 @@ def grafik_referenz(erg):
 def grafik_energie(erg):
     """Energiekennwerte (GWh/a, Bereich Gesamt): Referenz und alle Szenarien mit vergleichbaren Werten; None, wenn keine vergleichbar sind."""
     r = erg['referenzvergleich']
-    ok = r[(r.Bereich == 'Gesamt') & r.Gruppe.str.startswith('Energie') & (r.Einheit == 'GWh/a') & r.Status.isin([VERGLEICHBAR, BEDINGT])]
+    ok = r[(r.Bereich == 'Gesamt') & r.Gruppe.str.startswith('Energie') & ~r.Gruppe.isin([gs.GRUPPE_NUTZUNG, gs.GRUPPE_STROMDECKUNG])
+           & (r.Einheit == 'GWh/a') & r.Status.isin([VERGLEICHBAR, BEDINGT])]
     if not len(ok):
         return None
     label = lambda x: x.Kennwert + (' · ' + x.Kategorie).where(x.Kategorie != '', '')
@@ -519,6 +520,97 @@ def grafik_effizienz_beitrag(erg, szenario=None):
                        xref='paper', yref='paper', x=0, y=-0.12, showarrow=False, font=dict(size=11))
     return fig
 
+NUTZUNGSFARBEN = {'Nutzerstrom': '#7B8D9D', 'Heizen': '#B04A4A', 'Kühlen': '#2F6690', 'Warmwasser': '#C27C2C', 'Lüftung': '#8A9A5B'}
+QUELLENFARBEN = {'PV direkt': '#E3B505', 'PV Überdeckung': '#F2D675', 'E-Batterie': '#6B5B95', 'Flexibel direkt': '#3F7861',
+                 'Flexibel Überdeckung': '#9CC5A1', 'Netzstrom': '#7B8D9D'}
+ALLE_TRAEGER = 'Alle Träger'
+
+
+def _bereich_daten(erg, gruppe):
+    """Kennwerte einer Energiegruppe (GWh/a, Wohnen/Nichtwohnen, ohne Umgebungswärme) mit TWh-Spalte; leer, wenn keine Daten."""
+    k = erg['kennwerte']
+    d = k[(k.Gruppe == gruppe) & (k.Einheit == 'GWh/a') & k.Bereich.isin(list(BEREICHSNAMEN)) & (k.Kategorie != gs.TRAEGER_UMWELT) & k.Wert.notna()].copy()
+    d['Bereich_Name'] = d.Bereich.map(BEREICHSNAMEN)
+    d['Nutzung'] = d.Kennwert.str.split(' ', n=1).str[1]
+    d['TWh'] = d.Wert / 1000.0
+    return d
+
+
+def grafik_endenergie_nutzung(erg, traeger='Strom'):
+    """Endenergie nach Nutzung je Szenario und Bereich (Wohnen/Nichtwohnen), gestapelt nach Nutzung (TWh/a), ohne Umgebungswärme.
+    Dropdown: Energieträger oder 'Alle Träger' (Summe ohne Umgebungswärme). Startauswahl `traeger` (Kurzform genügt, z. B. 'Strom').
+    y-Achse je Auswahl fest (über alle Szenarien), Summenbeschriftung. None, wenn keine Daten vorliegen."""
+    d = _bereich_daten(erg, gs.GRUPPE_NUTZUNG)
+    if d.empty:
+        return None
+    vorhanden = [t for t in TRAEGERFARBEN if t in set(d.Kategorie)] + sorted(set(d.Kategorie) - set(TRAEGERFARBEN) - {gs.SUMME_NUTZUNG})
+    auswahl = [ALLE_TRAEGER] + vorhanden if gs.SUMME_NUTZUNG in set(d.Kategorie) else vorhanden
+    start = next((t for t in auswahl if t == traeger), None) or next((t for t in auswahl if str(traeger).lower() in t.lower()), auswahl[0])
+    szen = [s for s in erg['szenarien'] if s in set(d.Szenario_ID)]
+    combos = [(s, b) for s in szen for b in BEREICHSFARBEN]
+    x = [[c[0] for c in combos], [c[1] for c in combos]]
+    nutzungen = [n for n in gs.NUTZUNGEN if n in set(d.Nutzung)]
+    fig, titel, yrange = go.Figure(), {}, {}
+    for t in auswahl:
+        dt = d[d.Kategorie == (gs.SUMME_NUTZUNG if t == ALLE_TRAEGER else t)]
+        tab = dt.pivot_table(index=['Szenario_ID', 'Bereich_Name'], columns='Nutzung', values='TWh', aggfunc='first')
+        nt = [n for n in nutzungen if n in tab]
+        for n in nutzungen:
+            werte = [float(tab[n].get(c, np.nan)) if n in tab else np.nan for c in combos]
+            fig.add_bar(x=x, y=werte, name=n, marker_color=NUTZUNGSFARBEN.get(n, '#999999'), legendgroup=n, showlegend=(t == start and n in nt), visible=t == start,
+                        hovertemplate='%{x}<br>' + n + ': %{y:,.2f} TWh/a<extra></extra>')
+        tot = tab[nt].sum(axis=1, min_count=1).reindex(combos) if nt else pd.Series(np.nan, index=pd.MultiIndex.from_tuples(combos))
+        fig.add_scatter(x=x, y=tot.to_numpy(), mode='text', text=[f'{v:,.1f}' if np.isfinite(v) else '' for v in tot], textposition='top center',
+                        showlegend=False, hoverinfo='skip', visible=t == start)
+        top = float(np.nanmax(tot.to_numpy())) if np.isfinite(tot.to_numpy()).any() else 1.0
+        yrange[t] = [0, max(top, 1e-9) * 1.15]
+        titel[t] = f'Endenergie nach Nutzung · {t} · Wohnen / Nichtwohnen'
+    n = len(nutzungen) + 1
+    fig.update_layout(template='plotly_white', barmode='stack', height=650, title=titel[start], yaxis=dict(title='TWh/a', range=yrange[start]),
+                      margin=dict(t=120, b=150), legend_title_text='Nutzung',
+                      updatemenus=[dict(x=0, y=1.14, xanchor='left', active=auswahl.index(start), buttons=[
+                          dict(label=t, method='update', args=[{'visible': [j // n == i for j in range(n * len(auswahl))]},
+                                                               {'title': titel[t], 'yaxis.range': yrange[t]}]) for i, t in enumerate(auswahl)])])
+    _hinweis_annotation(fig, _energie_hinweise(d, erg['szenarien']))
+    return fig
+
+
+def grafik_stromdeckung(erg, szenario=None):
+    """Deckung des Strombedarfs (ohne Mobilität) je Bereich und Nutzung, gestapelt nach Quelle (TWh/a).
+    Dropdown: Szenario (Startauswahl `szenario`, sonst das erste mit Daten). y-Achse über alle Szenarien fest. None, wenn keine Daten vorliegen."""
+    d = _bereich_daten(erg, gs.GRUPPE_STROMDECKUNG)
+    if d.empty:
+        return None
+    szen = [s for s in erg['szenarien'] if s in set(d.Szenario_ID)]
+    start = szenario if szenario in szen else szen[0]
+    nutzungen = [n for n in gs.NUTZUNGEN if n in set(d.Nutzung)]
+    combos = [(b, n) for b in BEREICHSFARBEN for n in nutzungen]
+    x = [[c[0] for c in combos], [c[1] for c in combos]]
+    quellen = [q for q in QUELLENFARBEN if q in set(d.Kategorie)] + sorted(set(d.Kategorie) - set(QUELLENFARBEN))
+    summen = d.groupby(['Szenario_ID', 'Bereich_Name', 'Nutzung']).TWh.sum(min_count=1)
+    ymax = float(summen.max()) * 1.15 if len(summen) and np.isfinite(summen.max()) and summen.max() > 0 else 1.0
+    fig, titel, notiz = go.Figure(), {}, {}
+    for s in szen:
+        ds = d[d.Szenario_ID == s]
+        for q in quellen:
+            sub = ds[ds.Kategorie == q].set_index(['Bereich_Name', 'Nutzung']).TWh
+            fig.add_bar(x=x, y=[float(sub.get(c, np.nan)) for c in combos], name=q, marker_color=QUELLENFARBEN.get(q, '#999999'), legendgroup=q,
+                        showlegend=s == start, visible=s == start, hovertemplate='%{x}<br>' + q + ': %{y:,.3f} TWh/a<extra></extra>')
+        tot = ds.groupby(['Bereich_Name', 'Nutzung']).TWh.sum(min_count=1).reindex(combos)
+        fig.add_scatter(x=x, y=tot.to_numpy(), mode='text', text=[f'{v:,.1f}' if np.isfinite(v) else '' for v in tot], textposition='top center',
+                        showlegend=False, hoverinfo='skip', visible=s == start)
+        titel[s] = f'Deckung des Strombedarfs nach Quelle · {s}'
+        h = _energie_hinweise(ds, [s])
+        notiz[s] = [dict(text=h, xref='paper', yref='paper', x=0, y=-0.28, showarrow=False, align='left', font=dict(size=11, color='#B04A4A'))] if h else []
+    n = len(quellen) + 1
+    fig.update_layout(template='plotly_white', barmode='stack', height=650, title=titel[start], yaxis=dict(title='TWh/a', range=[0, ymax]),
+                      margin=dict(t=120, b=150), legend_title_text='Quelle', annotations=notiz[start],
+                      updatemenus=[dict(x=0, y=1.14, xanchor='left', active=szen.index(start), buttons=[
+                          dict(label=s, method='update', args=[{'visible': [j // n == i for j in range(n * len(szen))]},
+                                                               {'title': titel[s], 'annotations': notiz[s]}]) for i, s in enumerate(szen)])])
+    return fig
+
+
 def grafiken(erg):
     figs = {'Uebersicht': grafik_uebersicht(erg), 'Referenzvergleich': grafik_referenz(erg)}
     e = grafik_energie(erg)
@@ -526,7 +618,8 @@ def grafiken(erg):
         figs['Energie'] = e
     if erg['paarvergleich'] is not None:
         figs['Paar_Qualitaet_Versorgung'] = grafik_paar_matrix(erg['paarvergleich'])
-    for key, fn in [('Endenergie_Summe', grafik_endenergie_summe), ('Endenergie_RW_Geometrie', grafik_rw_geometrie)]:
+    for key, fn in [('Endenergie_Summe', grafik_endenergie_summe), ('Endenergie_RW_Geometrie', grafik_rw_geometrie),
+                    ('Endenergie_Nutzung', grafik_endenergie_nutzung), ('Stromdeckung', grafik_stromdeckung)]:
         f = fn(erg)
         if f is not None:
             figs[key] = f

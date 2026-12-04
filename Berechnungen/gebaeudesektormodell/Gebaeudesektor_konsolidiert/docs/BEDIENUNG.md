@@ -109,6 +109,13 @@ Die abgeleitete Datei wird bei geänderter Eingabe, Basis-ID, Regeln, Bestandsen
 
 Neuen Vergleich registrieren: Eintrag unter `vergleiche` in `config/vergleiche.json` mit `szenarien`, `referenz`, optional `paar`, `beschreibung`, `mindestabdeckung_pct`. Alle Szenarien müssen zuvor in `01_Szenario` gespeichert sein (Format ab AP1 mit `Kennwerte.csv`).
 
+### Endenergie nach Nutzung und Stromdeckung (ab 03.12.2026)
+
+- `sv.grafik_endenergie_nutzung(erg, traeger='Strom')`: je Szenario und Bereich (Wohnen/Nichtwohnen) gestapelt nach Nutzung, TWh/a; Dropdown Energieträger oder `Alle Träger` (ohne Umgebungswärme); y-Achse je Auswahl fest.
+- `sv.grafik_stromdeckung(erg, szenario=None)`: je Bereich und Nutzung gestapelt nach Quelle; Dropdown Szenario; y-Achse über alle Szenarien fest.
+- Beide Grafiken lesen nur `Kennwerte.csv`. Szenarien, die vor dieser Ergänzung gespeichert wurden, haben die Gruppen nicht: in `01_Szenario` bzw. `04_Szenariolauf` mit Energieanalyse neu rechnen und speichern (neue Zustands-ID, da `gebaeudesektor.py` geändert ist).
+- Kontrolle der Schließung je Szenario im Blatt `Nutzung_Kontrolle` von `Szenario.xlsx`; Abweichungen erzeugen beim Rechnen eine Warnung, sperren aber nicht.
+
 ### Lesart der Vergleichsergebnisse
 
 - Differenzen werden nur für `VERGLEICHBAR` und `BEDINGT_VERGLEICHBAR` ausgewiesen.

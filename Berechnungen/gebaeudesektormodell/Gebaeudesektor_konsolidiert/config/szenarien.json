@@ -47,6 +47,14 @@
       "verteilungen": "data/eingaben/verteilungen/Verteilung_Bestand_2024_v4_1red.xlsx",
       "ziel_ngf_m2": null
     },
+    "Bestand_2024_v4_2red": {
+      "beschreibung": "Qualitätsverteilung angepasst. Versorgung regelbasiert angepasst",
+      "typ": "Bestandszustand",
+      "jahr": 2024,
+      "statistikjahr": 2024,
+      "verteilungen": "data/eingaben/verteilungen/Verteilung_Bestand_2024_v4_2red.xlsx",
+      "ziel_ngf_m2": null
+    },
     "Transition_2040": {
       "beschreibung": "Illustratives Transformations-Zielbild 2040 bei konstanter Gesamtfläche",
       "typ": "Zukunftszustand",

@@ -36,6 +36,20 @@
       "szenario_b": "Transition_2040_v4_redBGF_SanMax_HighDH",
       "regeln": "config/flaechenstroeme/uebergaenge.json",
       "flussdatei": null
+    },
+    "Bestand_2024_v4_1red__Transition_2040_v4_1_HighDH": {
+      "beschreibung": "Bestand 2024_v4_1red → Transition 2040_v4_1_HighDH: ca. 7% unsanierbar, 10% \"schlecht\" saniert, 45% DH, 30% WP",
+      "szenario_a": "Bestand_2024_v4_1red",
+      "szenario_b": "Transition_2040_v4_1_HighDH",
+      "regeln": "config/flaechenstroeme/uebergaenge.json",
+      "flussdatei": null
+    },
+    "Bestand_2024_v4_2red__Transition_2040_v4_2_HighDH": {
+      "beschreibung": "Bestand 2024_v4_2red → Transition 2040_v4_2_HighDH: ca. 7% unsanierbar, 10% \"schlecht\" saniert, 45% DH, 30% WP",
+      "szenario_a": "Bestand_2024_v4_2red",
+      "szenario_b": "Transition_2040_v4_2_HighDH",
+      "regeln": "config/flaechenstroeme/uebergaenge.json",
+      "flussdatei": null
     }
   }
 }
