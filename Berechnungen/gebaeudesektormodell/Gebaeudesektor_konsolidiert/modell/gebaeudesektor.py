@@ -37,6 +37,49 @@ FW_WEATHER = {'Wien': 'FW_Wien', 'Innsbruck': 'FW_erneu'}
 RES_USES = {'Wohngebäude mit einer Wohnung', 'Wohngebäude mit zwei Wohnungen', 'Wohngebäude mit drei und mehr Wohnungen'}
 WOHN_GEOS = ['EFH_1G', 'EFH_2G', 'RH_2G', 'MFH_2G', 'MFH_4G', 'GWB_5G', 'GWB_7G']
 
+# ---------------------------------------------------------------------------
+# Endenergie nach Nutzung und Deckung des Strombedarfs (Spaltenzuordnung Parquet)
+# Systemgrenze: Strom ohne Mobilität (EUIev_el nicht gezählt), kein Abzug des PV-Eigenverbrauchs.
+# ---------------------------------------------------------------------------
+NUTZUNGEN = ['Nutzerstrom', 'Heizen', 'Kühlen', 'Warmwasser', 'Lüftung']
+TRAEGER_STROM = 'Strom ohne Mobilität'
+TRAEGER_UMWELT = 'Umgebungswärme'
+SUMME_NUTZUNG = 'SUMME ohne Umgebungswärme'
+STROM_NUTZUNG = {'Nutzerstrom': 'EUI_plugAuxLight', 'Heizen': 'EUIh_el', 'Kühlen': 'EUIc_el', 'Warmwasser': 'EUIdhw_el', 'Lüftung': 'EUIv_el'}
+# Thermische Träger: Spalte je Nutzung und Summenspalte; Heizöl/Sonstige thermisch teilen sich *_other (Trennung über energy == 'Oel').
+THERMISCH_NUTZUNG = {
+    'Fernwärme': ('district_heating', {'Heizen': 'EUIh_district_heating', 'Warmwasser': 'EUIdhw_district_heating'}),
+    'Erdgas': ('natural_gas', {'Heizen': 'EUIh_natural_gas', 'Warmwasser': 'EUIdhw_natural_gas'}),
+    'Biomasse': ('biomass', {'Heizen': 'EUIh_biomass', 'Warmwasser': 'EUIdhw_biomass'}),
+    'Heizöl': ('other', {'Heizen': 'EUIh_other', 'Kühlen': 'EUIc_other', 'Warmwasser': 'EUIdhw_other'}),
+    'Sonstige thermisch': ('other', {'Heizen': 'EUIh_other', 'Kühlen': 'EUIc_other', 'Warmwasser': 'EUIdhw_other'}),
+}
+UMWELT_NUTZUNG = {'Heizen': 'Qenv_h', 'Kühlen': 'Qenv_c', 'Warmwasser': 'Qenv_dhw'}
+# Quellen je Nutzung; Tupel = gleichwertige Spaltennamen (erster vorhandener gilt). Nicht aufgeführte Kombinationen gibt es nicht.
+STROMQUELLEN = {
+    'PV direkt': {'Nutzerstrom': 'PV_to_plugloads', 'Heizen': 'PV_to_Eh_min', 'Kühlen': 'PV_to_Ec_min', 'Warmwasser': 'PV_to_Edhw_min', 'Lüftung': 'PV_to_Ev_min'},
+    'PV Überdeckung': {'Heizen': 'PV_to_Eh_flex', 'Kühlen': 'PV_to_Ec_flex', 'Warmwasser': ('PV_to_Edhw_flex', 'PV_to_Edhw')},
+    'E-Batterie': {'Nutzerstrom': 'Batt_to_plugloads', 'Heizen': 'Batt_to_Eh_min', 'Kühlen': 'Batt_to_Ec_min', 'Warmwasser': 'Batt_to_Edhw_min', 'Lüftung': 'Batt_to_Ev_min'},
+    'Flexibel direkt': {'Nutzerstrom': 'VRGrid_to_plugloads', 'Heizen': 'VRGrid_to_Eh_min', 'Kühlen': 'VRGrid_to_Ec_min', 'Warmwasser': 'VRGrid_to_Edhw_min', 'Lüftung': 'VRGrid_to_Ev_min'},
+    'Flexibel Überdeckung': {'Heizen': 'VRGrid_to_Eh_flex', 'Kühlen': 'VRGrid_to_Ec_flex', 'Warmwasser': 'VRGrid_to_Edhw_flex'},
+    'Netzstrom': {'Nutzerstrom': 'Grid_to_plugloads', 'Heizen': 'Grid_to_Eh_min', 'Kühlen': 'Grid_to_Ec_min', 'Warmwasser': 'Grid_to_Edhw_min', 'Lüftung': 'Grid_to_Ev_min'},
+}
+GRUPPE_NUTZUNG = 'Energie: Endenergie nach Nutzung'
+GRUPPE_STROMDECKUNG = 'Energie: Stromdeckung nach Nutzung'
+
+
+def nutzungsspalten():
+    """Alle Parquet-Spalten für Endenergie nach Nutzung und Stromdeckung (ohne Duplikate, in fester Reihenfolge)."""
+    cols = ['EUI_el_total', 'EUIev_el'] + list(STROM_NUTZUNG.values())
+    for kurz, spalten in THERMISCH_NUTZUNG.values():
+        cols += list(spalten.values()) + ['EUI_' + kurz]
+    cols += list(UMWELT_NUTZUNG.values())
+    for spalten in STROMQUELLEN.values():
+        for c in spalten.values():
+            cols += list(c) if isinstance(c, tuple) else [c]
+    return list(dict.fromkeys(cols))
+
+
 def _sha(path):
     h = hashlib.sha256()
     with Path(path).open('rb') as f:
@@ -431,6 +474,7 @@ def _verbinde_katalog(state):
     WANTED = ['UED_heating', 'NFA_total', 'GFA_total', 'EUI_el_total', 'EUIev_el', 'PV_total', 'Grid_to_building_min', 'PV_total_direct', 'PV_total_flex', 'PV_to_Egrid', 'VRGrid_to_building', 'EUIh_el', 'EUIdhw_el', 'EUIdhwdirect_el', 'EUIh_el_aux', 'Edhw_aux_el', 'PEI_import', 'PEI_export', 'PEI_saldo_project', 'PEI_grid_import', 'PEI_flex_import']
     WANTED += ['EUI_' + s for s in THERMAL] + ['EUIh_' + s for s in THERMAL] + ['EUIdhw_' + s for s in THERMAL]
     WANTED += [c for c in [UMWELT_RW_COLUMN, UMWELT_WW_COLUMN] if c]
+    WANTED += nutzungsspalten()
     WANTED = list(dict.fromkeys(WANTED))
     EXPECTED = set(product(GEOS, QUAL, ENERGY, PVS, FLEX, WEATHER, MASS))
     SIM = None
@@ -686,6 +730,91 @@ def _energie_bilanzen(state):
         Primaerenergie = pd.DataFrame()
     return {k: v for k, v in locals().items() if k != 'state'}
 
+def _energie_nutzung(state):
+    """Endenergie je Bereich × Träger × Nutzung, Deckung des Strombedarfs je Bereich × Quelle × Nutzung und Schließungskontrollen.
+    Fehlende Spalten ergeben NaN (nicht Null). Kontrollen blockieren nicht; Abweichungen erzeugen eine Warnung."""
+    Endenergie_Nutzung = pd.DataFrame()
+    Stromdeckung = pd.DataFrame()
+    Nutzung_Kontrolle = pd.DataFrame()
+    if not state['ENERGIE_BEREIT']:
+        return {'Endenergie_Nutzung': Endenergie_Nutzung, 'Stromdeckung': Stromdeckung, 'Nutzung_Kontrolle': Nutzung_Kontrolle}
+    data, value, energy_total = state['data'], state['value'], state['energy_total']
+    is_oil = data.energy.eq('Oel')
+
+    def spalte(name):
+        if isinstance(name, tuple):
+            name = next((c for c in name if c in data), name[0])
+        return value(name), name
+
+    def thermisch(traeger, name):
+        v, name = spalte(name)
+        if THERMISCH_NUTZUNG[traeger][0] == 'other':
+            v = v.where(is_oil if traeger == 'Heizöl' else ~is_oil, 0.0)
+        return v, name
+
+    reihen = {}   # (Träger, Nutzung) -> (Serie, Spalte)
+    for n, c in STROM_NUTZUNG.items():
+        reihen[(TRAEGER_STROM, n)] = spalte(c)
+    for t, (kurz, spalten) in THERMISCH_NUTZUNG.items():
+        for n, c in spalten.items():
+            reihen[(t, n)] = thermisch(t, c)
+    for n, c in UMWELT_NUTZUNG.items():
+        reihen[(TRAEGER_UMWELT, n)] = spalte(c)
+    masks = {'Gesamt': pd.Series(True, index=data.index), 'Haushalte': data.geometry.isin(WOHN_GEOS), 'Nichtwohnen': ~data.geometry.isin(WOHN_GEOS)}
+    felder = ['GWh/a', 'kWh/(m² NGF a)', 'Abdeckung_pct', 'Status']
+    rows, deck, kontrollen = [], [], []
+
+    def kontrolle(bereich, label, ist, soll):
+        if np.isfinite(ist) and np.isfinite(soll):
+            diff = ist - soll
+            tol = max(0.01, 1e-6 * abs(soll))
+            status = 'OK' if abs(diff) <= tol else 'ABWEICHUNG'
+        else:
+            diff, tol, status = np.nan, np.nan, 'NICHT_PRUEFBAR'
+        kontrollen.append({'Bereich': bereich, 'Kontrolle': label, 'Ist_GWh/a': ist, 'Soll_GWh/a': soll, 'Differenz_GWh/a': diff, 'Toleranz_GWh/a': tol, 'Status': status})
+
+    for bereich, mask in masks.items():
+        werte = {}
+        for (t, n), (serie, name) in reihen.items():
+            a = energy_total(serie, mask)
+            werte[(t, n)] = a
+            rows.append({'Bereich': bereich, 'Träger': t, 'Nutzung': n, 'Spalte': name, **{k: a[k] for k in felder}})
+        ngf = float(data.loc[mask, 'NGF_m2'].sum())
+        for n in NUTZUNGEN:
+            teile = [werte[(t, m)] for (t, m) in werte if m == n and t != TRAEGER_UMWELT]
+            gwh = float(np.sum([x['GWh/a'] for x in teile]))
+            cov = float(np.nanmin([x['Abdeckung_pct'] for x in teile])) if teile else np.nan
+            rows.append({'Bereich': bereich, 'Träger': SUMME_NUTZUNG, 'Nutzung': n, 'Spalte': '', 'GWh/a': gwh,
+                         'kWh/(m² NGF a)': gwh * 1e6 / ngf if ngf else np.nan, 'Abdeckung_pct': cov,
+                         'Status': 'keine Fläche' if not ngf else 'OK' if np.isfinite(gwh) else 'Kennwerte unvollständig'})
+        bedarf = {n: werte[(TRAEGER_STROM, n)]['GWh/a'] for n in NUTZUNGEN}
+        for q, spalten in STROMQUELLEN.items():
+            for n in NUTZUNGEN:
+                if n in spalten:
+                    serie, name = spalte(spalten[n])
+                    a = energy_total(serie, mask)
+                    deck.append({'Bereich': bereich, 'Quelle': q, 'Nutzung': n, 'Spalte': name, **{k: a[k] for k in felder}})
+        # (a) Summe Strom-Nutzungen = EUI_el_total − EUIev_el
+        kontrolle(bereich, 'Strom: Summe Nutzungen = EUI_el_total − EUIev_el', float(np.sum(list(bedarf.values()))),
+                  energy_total(value('EUI_el_total') - value('EUIev_el'), mask)['GWh/a'])
+        # (b) Summe Quellen je Nutzung = Strombedarf der Nutzung
+        for n in NUTZUNGEN:
+            quellen = [r['GWh/a'] for r in deck if r['Bereich'] == bereich and r['Nutzung'] == n]
+            kontrolle(bereich, f'Stromdeckung {n}: Summe Quellen = {STROM_NUTZUNG[n]}', float(np.sum(quellen)), bedarf[n])
+        # (c) Summe Nutzungen je thermischem Träger = EUI_<Träger>
+        for kurz, label, traeger in [('district_heating', 'Fernwärme', ['Fernwärme']), ('natural_gas', 'Erdgas', ['Erdgas']),
+                                     ('biomass', 'Biomasse', ['Biomasse']), ('other', 'Heizöl + Sonstige thermisch', ['Heizöl', 'Sonstige thermisch'])]:
+            ist = float(np.sum([werte[k]['GWh/a'] for k in werte if k[0] in traeger]))
+            kontrolle(bereich, f'{label}: Summe Nutzungen = EUI_{kurz}', ist, energy_total(value('EUI_' + kurz), mask)['GWh/a'])
+    Endenergie_Nutzung = pd.DataFrame(rows)
+    Stromdeckung = pd.DataFrame(deck)
+    Nutzung_Kontrolle = pd.DataFrame(kontrollen)
+    bad = Nutzung_Kontrolle[Nutzung_Kontrolle.Status.ne('OK')]
+    if len(bad):
+        warnings.warn('Endenergie nach Nutzung / Stromdeckung: ' + str(len(bad)) + ' Kontrolle(n) nicht OK (nicht blockierend): '
+                      + '; '.join(f"{r.Bereich} · {r.Kontrolle}: {r.Status}" for r in bad.head(5).itertuples()), stacklevel=2)
+    return {'Endenergie_Nutzung': Endenergie_Nutzung, 'Stromdeckung': Stromdeckung, 'Nutzung_Kontrolle': Nutzung_Kontrolle}
+
 def _energie_grafik(state):
     ENERGIE_BEREIT = state['ENERGIE_BEREIT']
     Endenergie = state['Endenergie']
@@ -783,6 +912,9 @@ def _exportiere_kompatibel(state,stage):
         frames.update({'Energiekennwerte':Energiekennwerte,'Endenergietraeger':Endenergie,
             'Raumwaerme_Warmwasser':Raumwaerme_Warmwasser,'PV_Geometrie':PV_Geometrie,
             'Haushaltsvergleich':Haushaltsvergleich.reset_index(),'Primaerenergie':Primaerenergie})
+        for name in ['Endenergie_Nutzung','Stromdeckung','Nutzung_Kontrolle']:
+            frame=state.get(name)
+            if frame is not None and len(frame):frames[name]=frame
     with pd.ExcelWriter(paths[1],engine='openpyxl') as writer:
         for name,frame in frames.items():
             frame.to_excel(writer,sheet_name=name,index=False);writer.sheets[name].freeze_panes='B2'
@@ -865,7 +997,7 @@ def analysiere_zustand(zustand, eingabe=None, energie=False):
     state.update({'SIM': None, 'SIM_COLUMNS': [], 'ENERGIE_ANALYSE': False})
     if energie:
         state.update(_lade_simulation(state, zustand['eingabe']))
-    for step in [_eigenschaften, _energie_basis, _energie_bilanzen, _energie_grafik]:
+    for step in [_eigenschaften, _energie_basis, _energie_bilanzen, _energie_nutzung, _energie_grafik]:
         state.update(step(state))
     bewertung = {'eigenschaften': state['Eigenschaften'], 'energiestatus': state['ENERGY_STATUS'], '_arbeitsdaten': state, 'zustand_id': zustand['zustand_id']}
     bewertung['kennwerte'] = kennwerttabelle(zustand, bewertung)
@@ -938,6 +1070,16 @@ def kennwerttabelle(zustand, bewertung):
                               Abdeckung_pct=float(r['Abdeckung_pct']), Status=_status(r['Status']), Vergleichsbasis_ID=basis['energie'])
                 add(Wert=float(r['GWh/a']), Einheit='GWh/a', **common)
                 add(Wert=float(r['kWh/(m² NGF a)']), Einheit='kWh/(m² NGF a)', **common)
+        nutzung = state.get('Endenergie_Nutzung')
+        if nutzung is not None and len(nutzung):
+            for _, r in nutzung.iterrows():
+                add(Bereich=r['Bereich'], Gruppe=GRUPPE_NUTZUNG, Kennwert='Endenergie ' + r['Nutzung'], Kategorie=r['Träger'], Wert=float(r['GWh/a']), Einheit='GWh/a',
+                    Abdeckung_pct=float(r['Abdeckung_pct']), Status=_status(r['Status']), Vergleichsbasis_ID=basis['energie'])
+        deckung = state.get('Stromdeckung')
+        if deckung is not None and len(deckung):
+            for _, r in deckung.iterrows():
+                add(Bereich=r['Bereich'], Gruppe=GRUPPE_STROMDECKUNG, Kennwert='Strombedarf ' + r['Nutzung'], Kategorie=r['Quelle'], Wert=float(r['GWh/a']), Einheit='GWh/a',
+                    Abdeckung_pct=float(r['Abdeckung_pct']), Status=_status(r['Status']), Vergleichsbasis_ID=basis['energie'])
         for _, r in state['Endenergie'].iterrows():
             add(Bereich=r['Bereich'], Gruppe='Energie: Endenergieträger', Kennwert='Endenergie', Kategorie=r['Träger'], Wert=float(r['GWh/a']), Einheit='GWh/a',
                 Abdeckung_pct=float(r['Abdeckung_pct']) if pd.notna(r.get('Abdeckung_pct')) else np.nan, Status=_status(r['Status']), Vergleichsbasis_ID=basis['energie'])
