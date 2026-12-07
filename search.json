@@ -640,7 +640,7 @@
     "href": "Kapitel/03-allokation.html",
     "title": "Sektorale Energieallokation",
     "section": "",
-    "text": "Begriffe und Zuordnungsregeln\nDie Allokation ordnet die Stromerzeugung aus Transition 2040 den sektoralen Bedarfen zu. Gebäude-PV und die verbleibende Deckung aus zentralen Großkraftwerken decken gemeinsam Gebäude und MIV. Die Mobilitätsgutschrift auf Quartiersebene übersetzt diese zentrale Zuordnung in die nutzungsbezogene Bewertung (Kontextfaktor Mobilität) (Schneider u. a. 2020, 2023).",
+    "text": "Begriffe und Zuordnungsregeln\nDie Allokation ordnet die Stromerzeugung aus Transition 2040 in drei Schritten den sektoralen Bedarfen und der Bewertung auf Quartiersebene zu:",
     "crumbs": [
       "Überblick",
       "Wissenschaftliche Grundlagen",
@@ -664,7 +664,7 @@
     "href": "Kapitel/03-allokation.html#sec-allokation-miv",
     "title": "Sektorale Energieallokation",
     "section": "Restdeckung und Bilanzschluss",
-    "text": "Restdeckung und Bilanzschluss\nNach Abzug der Vorrangbedarfe und des Nicht-MIV-Verkehrs wird die gesamte Restdeckung zugeordnet:\n\\[R=C-F-(1-m)D_V. \\tag{11.1}\\]\n\\[D_B+D_M=P_B+R. \\tag{11.2}\\]\nDie Restdeckung ist nicht auf den MIV-Bedarf begrenzt. Gebäude-PV-Überschuss und Restdeckung decken den MIV gemeinsam.1\n\n\n\nTabelle 11.2: Modellannahmen vom 29.10.2026. PV- und Verkehrsanteile sind veränderbare Zuordnungen.\n\n\n\n\n\nReferenzannahme\nWert\n\n\n\n\nGebäude-PV / Freiflächen-PV\n100 % / 0 %\n\n\nMIV / ÖPNV / übriger Verkehr\n80 % / 20 % / 0 %\n\n\nH₂- und fossile Stromerzeugung\nvollständig enthalten\n\n\nNettoexport (Modell)\n5 PJ/a\n\n\n\n\n\n\nDer Modell-Nettoexport beträgt 5 statt 7 PJ/a der Quelle. Damit decken 457 PJ Erzeugung die 452 PJ Bedarfskomponenten und 5 PJ Export. Die Überleitung ist in Anhang A — Nationale Energie- und Stromtabellen dokumentiert; die Quelldaten bleiben unverändert.\n\n\n\n\n\n\nAbbildung 11.1: Von 308 PJ/a zentraler Erzeugung verbleiben nach 259 PJ Vorrangbedarfen und 18 PJ ÖPNV 31 PJ/a Restdeckung. Mengen nach Transition 2040, Export gemäß Modellannahme (Umweltbundesamt 2024, Tab. 15–16). Grafik separat öffnen.\n\n\n\nIm Referenzfall gilt damit: 108 + 72 = 149 + 31 = 180 PJ/a. Der Gebäude-PV-Überschuss von 41 PJ/a und die Restdeckung von 31 PJ/a decken gemeinsam die 72 PJ/a MIV.",
+    "text": "Restdeckung und Bilanzschluss\nNach Abzug der Vorrangbedarfe und des Nicht-MIV-Verkehrs wird die gesamte Restdeckung zugeordnet:\n\\[R=C-F-(1-m)D_V. \\tag{11.1}\\]\n\\[D_B+D_M=P_B+R. \\tag{11.2}\\]\nDie Restdeckung ist nicht auf den MIV-Bedarf begrenzt. Gebäude-PV-Überschuss und Restdeckung decken den MIV gemeinsam.1\n\n\n\nTabelle 11.2: Modellannahmen vom 29.10.2026. PV- und Verkehrsanteile sind veränderbare Zuordnungen.\n\n\n\n\n\nReferenzannahme\nWert\n\n\n\n\nGebäude-PV / Freiflächen-PV\n100 % / 0 %\n\n\nMIV / ÖPNV / übriger Verkehr\n80 % / 20 % / 0 %\n\n\nH₂- und fossile Stromerzeugung\nvollständig enthalten\n\n\nNettoexport (Modell)\n5 PJ/a\n\n\n\n\n\n\nDer Modell-Nettoexport beträgt 5 statt 7 PJ/a der Quelle. Damit decken 457 PJ Erzeugung die 452 PJ Bedarfskomponenten und 5 PJ Export. Die Überleitung ist in Anhang A — Nationale Energie- und Stromtabellen dokumentiert; die Quelldaten bleiben unverändert.\n\n\n\n\n\n\nAbbildung 11.2: Von 308 PJ/a zentraler Erzeugung verbleiben nach 259 PJ Vorrangbedarfen und 18 PJ ÖPNV 31 PJ/a Restdeckung. Mengen nach Transition 2040, Export gemäß Modellannahme (Umweltbundesamt 2024, Tab. 15–16). Grafik separat öffnen.\n\n\n\nIm Referenzfall gilt damit: 108 + 72 = 149 + 31 = 180 PJ/a. Der Gebäude-PV-Überschuss von 41 PJ/a und die Restdeckung von 31 PJ/a decken gemeinsam die 72 PJ/a MIV.",
     "crumbs": [
       "Überblick",
       "Wissenschaftliche Grundlagen",
@@ -676,7 +676,7 @@
     "href": "Kapitel/03-allokation.html#sec-allokation-ergebnisse",
     "title": "Sektorale Energieallokation",
     "section": "Varianten und Stellschrauben",
-    "text": "Varianten und Stellschrauben\nMit \\(f\\) als Freiflächenanteil der PV und \\(m\\) als MIV-Anteil am Verkehrsbedarf gilt:\n\\[R=90m-41+149f.\\]\nMehr Freiflächen-PV verschiebt Deckung von Gebäude-PV zu zentralen Großkraftwerken. Ein anderer MIV-Anteil verändert Bedarf und zugeordnete Restdeckung gleich stark. Die gemeinsame Top-Down-Bilanz bleibt geschlossen.\n\n\n\n\n\n\nAbbildung 11.2: Bedarf und Deckung je Variante, in PJ Strom/a. Bei negativem zentralem Rest ist der aus Gebäude-PV zu deckende zentrale Fehlbetrag bedarfsseitig gesondert ausgewiesen. Grafik separat öffnen.\n\n\n\nDie vollständigen Variantentabellen und Bilanzkontrollen stehen in Varianten und Stellschrauben.",
+    "text": "Varianten und Stellschrauben\nMit \\(f\\) als Freiflächenanteil der PV und \\(m\\) als MIV-Anteil am Verkehrsbedarf gilt:\n\\[R=90m-41+149f.\\]\nMehr Freiflächen-PV verschiebt Deckung von Gebäude-PV zu zentralen Großkraftwerken. Ein anderer MIV-Anteil verändert Bedarf und zugeordnete Restdeckung gleich stark. Die gemeinsame Top-Down-Bilanz bleibt geschlossen.\n\n\n\n\n\n\nAbbildung 11.3: Bedarf und Deckung je Variante, in PJ Strom/a. Bei negativem zentralem Rest ist der aus Gebäude-PV zu deckende zentrale Fehlbetrag bedarfsseitig gesondert ausgewiesen. Grafik separat öffnen.\n\n\n\nDie vollständigen Variantentabellen und Bilanzkontrollen stehen in Varianten und Stellschrauben.",
     "crumbs": [
       "Überblick",
       "Wissenschaftliche Grundlagen",
@@ -952,7 +952,7 @@
     "href": "Kapitel/03-zielwert-thg.html",
     "title": "Zielwert THG",
     "section": "",
-    "text": "Ableitung von 320 und 500 kg CO₂e/m² BGF\nDer Energiezielwert beschreibt die jährliche Leistung im Zielsystem. Der THG-Zielwert begrenzt dagegen die kumulierten Emissionen aus Errichtung, Betrieb, Instandhaltung und MIV über 50 Jahre.\nDer Entwurf verwendet zwei Klimazielvarianten: 1,5 °C / 67 % mit 50 % Sektoranteil und 2,0 °C / 90 % mit 40 % Sektoranteil. Beide beziehen sich auf Gebäude einschließlich MIV. Die sektoralen Anteile sind Verteilungsannahmen. Die errechneten Budgets werden nach dem Vorsorgeprinzip auf den nächstniedrigeren vollen Zehner abgerundet: 321,74 → 320 und 508,26 → 500 kg CO₂e/m² BGF.",
+    "text": "Ableitung von 320 und 500 kg CO₂e/m² BGF\nDer Primärenergie-Zielwert beschreibt die Anforderungen an die Energieeffizienz und an die Einbindung lokaler und regionaler erneuerbarer Energie im Betrieb. Der THG-Zielwert begrenzt zusätzlich die kumulierten Emissionen über den Bilanzzeitraum.\nDer Entwurf verwendet zwei Klimazielvarianten: 1,5 °C / 67 % mit 50 % Sektoranteil und 2,0 °C / 90 % mit 40 % Sektoranteil. Beide beziehen sich auf Gebäude einschließlich MIV. Die sektoralen Anteile sind Verteilungsannahmen. Die errechneten Budgets werden nach dem Vorsorgeprinzip auf den nächstniedrigeren vollen Zehner abgerundet: 321,74 → 320 und 508,26 → 500 kg CO₂e/m² BGF.",
     "crumbs": [
       "Überblick",
       "Wissenschaftliche Grundlagen",

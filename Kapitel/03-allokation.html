@@ -67,6 +67,9 @@ div.csl-indent {
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -482,7 +485,22 @@ window.Quarto = {
 <div class="lead">
 <p>Vom nationalen Stromsystem zur Deckung von Gebäude und MIV</p>
 </div>
-<p>Die Allokation ordnet die Stromerzeugung aus Transition 2040 den sektoralen Bedarfen zu. Gebäude-PV und die verbleibende Deckung aus zentralen Großkraftwerken decken gemeinsam Gebäude und MIV. Die Mobilitätsgutschrift auf Quartiersebene übersetzt diese zentrale Zuordnung in die nutzungsbezogene Bewertung (<a href="05-kontext-mobilitaet.html" class="quarto-xref"><span>Kontextfaktor Mobilität</span></a>) <span class="citation" data-cites="schneider2020lokal schneider2023context">(<a href="../references.html#ref-schneider2020lokal" role="doc-biblioref">Schneider u.&nbsp;a. 2020</a>, <a href="../references.html#ref-schneider2023context" role="doc-biblioref">2023</a>)</span>.</p>
+<p>Die Allokation ordnet die Stromerzeugung aus Transition 2040 in drei Schritten den sektoralen Bedarfen und der Bewertung auf Quartiersebene zu:</p>
+<ol type="1">
+<li><strong>Gebäude-PV zuordnen.</strong> Der am Gebäude erzeugte PV-Strom deckt zunächst den bilanzierten Betriebsstrombedarf des Gebäudesektors. Ein Überschuss steht für den motorisierten Individualverkehr (MIV) zur Verfügung.</li>
+<li><strong>Restdeckung für den MIV bestimmen.</strong> Von der zentralen Stromerzeugung werden die Vorrangbedarfe und der Verkehr außerhalb des MIV abgezogen. Die verbleibende zentrale Deckung und der Gebäude-PV-Überschuss decken im Referenzfall gemeinsam den Strombedarf des MIV.</li>
+<li><strong>Auf das Quartier übertragen.</strong> Die nutzungsbezogene Mobilitätsgutschrift übersetzt die nationale Zuordnung in die Primärenergiebewertung des Quartiers (<a href="05-kontext-mobilitaet.html" class="quarto-xref"><span>Kontextfaktor Mobilität</span></a>) <span class="citation" data-cites="schneider2020lokal schneider2023context">(<a href="../references.html#ref-schneider2020lokal" role="doc-biblioref">Schneider u.&nbsp;a. 2020</a>, <a href="../references.html#ref-schneider2023context" role="doc-biblioref">2023</a>)</span>.</li>
+</ol>
+<div id="fig-nationales-bilanzmodell" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-nationales-bilanzmodell-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../Abbildungen/nationales_bilanzmodell.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Abbildung&nbsp;11.1: Historisches nationales Bilanz- und Zuordnungsmodell der PEQ-Operationalisierung 2020/2023. Die damals dargestellte 60/40-Aufteilung gehört zum historischen Schema. Für Transition 2040 gelten die nachstehenden Zuordnungsregeln."><img src="../Abbildungen/nationales_bilanzmodell.svg" class="img-fluid figure-img" style="width:100.0%"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-nationales-bilanzmodell-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;11.1: Historisches nationales Bilanz- und Zuordnungsmodell der PEQ-Operationalisierung 2020/2023. Die damals dargestellte 60/40-Aufteilung gehört zum historischen Schema. Für Transition 2040 gelten die nachstehenden Zuordnungsregeln.
+</figcaption>
+</figure>
+</div>
 <section id="begriffe-und-zuordnungsregeln" class="level2">
 <h2 class="anchored" data-anchor-id="begriffe-und-zuordnungsregeln">Begriffe und Zuordnungsregeln</h2>
 <div id="tbl-allokation-glossar" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -599,7 +617,7 @@ Tabelle&nbsp;11.2: Modellannahmen vom 29.10.2026. PV- und Verkehrsanteile sind v
 <iframe src="../Abbildungen/methodik/zentraler_pool.html" title="Herleitung der zentralen Restdeckung" style="width:100%;height:650px;border:0" loading="lazy"></iframe>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-allokation-restdeckung-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;11.1: Von 308 PJ/a zentraler Erzeugung verbleiben nach 259 PJ Vorrangbedarfen und 18 PJ ÖPNV <strong>31 PJ/a Restdeckung</strong>. Mengen nach Transition 2040, Export gemäß Modellannahme <span class="citation" data-cites="uba2023transition">(<a href="../references.html#ref-uba2023transition" role="doc-biblioref">Umweltbundesamt 2024</a>, Tab. 15–16)</span>. <a href="../Abbildungen/methodik/zentraler_pool.html">Grafik separat öffnen</a>.
+Abbildung&nbsp;11.2: Von 308 PJ/a zentraler Erzeugung verbleiben nach 259 PJ Vorrangbedarfen und 18 PJ ÖPNV <strong>31 PJ/a Restdeckung</strong>. Mengen nach Transition 2040, Export gemäß Modellannahme <span class="citation" data-cites="uba2023transition">(<a href="../references.html#ref-uba2023transition" role="doc-biblioref">Umweltbundesamt 2024</a>, Tab. 15–16)</span>. <a href="../Abbildungen/methodik/zentraler_pool.html">Grafik separat öffnen</a>.
 </figcaption>
 </figure>
 </div>
@@ -616,7 +634,7 @@ Abbildung&nbsp;11.1: Von 308 PJ/a zentraler Erzeugung verbleiben nach 259 PJ Vor
 <iframe src="../Abbildungen/methodik/allokation_deckung.html" title="Bedarf und Deckung von Gebäude und MIV je Variante" style="width:100%;height:690px;border:0" loading="lazy"></iframe>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-allokation-deckung-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Abbildung&nbsp;11.2: Bedarf und Deckung je Variante, in PJ Strom/a. Bei negativem zentralem Rest ist der aus Gebäude-PV zu deckende zentrale Fehlbetrag bedarfsseitig gesondert ausgewiesen. <a href="../Abbildungen/methodik/allokation_deckung.html">Grafik separat öffnen</a>.
+Abbildung&nbsp;11.3: Bedarf und Deckung je Variante, in PJ Strom/a. Bei negativem zentralem Rest ist der aus Gebäude-PV zu deckende zentrale Fehlbetrag bedarfsseitig gesondert ausgewiesen. <a href="../Abbildungen/methodik/allokation_deckung.html">Grafik separat öffnen</a>.
 </figcaption>
 </figure>
 </div>
@@ -1094,6 +1112,38 @@ Umweltbundesamt. 2024. <em>Energie- und Treibhausgas-Szenario Transition 2040</e
   </div>
 </nav>
 </div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
