@@ -29,7 +29,7 @@ ul.task-list li input[type="checkbox"] {
 </style>
 
 
-<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
@@ -48,6 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -87,6 +90,15 @@ ul.task-list li input[type="checkbox"] {
     document.body.classList.add('hypothesis-enabled');
   });
 </script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+<script type="text/javascript">
+window.PlotlyConfig = {MathJaxConfig: 'local'};
+if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}
+</script>
+<script type="module">import "https://cdn.plot.ly/plotly-3.3.1.min"</script>
+
 
 
 <link rel="stylesheet" href="../styles/presets.css">
@@ -342,7 +354,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../Berechnungen/gebaeudesektormodell/Gebaeudesektormodell_Analyse.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Gebäudesektormodell – Analyse der V3-Szenarien</span></a>
+  <a href="../Berechnungen/gebaeudesektormodell/Gebaeudesektormodell_Analyse.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Gebäudesektormodell – Analyse der V4.2-Szenarien</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -352,7 +364,7 @@ ul.task-list li input[type="checkbox"] {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="../Berechnungen/gebaeudesektormodell/Internes_Kalibrierungsdashboard.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Internes Kalibrierungsdashboard: Gebäudesektor V3</span></a>
+  <a href="../Berechnungen/gebaeudesektormodell/Internes_Kalibrierungsdashboard.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Gebäudesektor Österreich · Vergleich V4.2</span></a>
   </div>
 </li>
       </ul>
@@ -362,8 +374,16 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Inhaltsverzeichnis</h2>
+   
+  <ul>
+  <li><a href="#das-quartier" id="toc-das-quartier" class="nav-link active" data-scroll-target="#das-quartier">Das Quartier</a></li>
+  <li><a href="#energiekonzept-und-planungsnachweis" id="toc-energiekonzept-und-planungsnachweis" class="nav-link" data-scroll-target="#energiekonzept-und-planungsnachweis">Energiekonzept und Planungsnachweis</a></li>
+  <li><a href="#primärenergiebilanz" id="toc-primärenergiebilanz" class="nav-link" data-scroll-target="#primärenergiebilanz">Primärenergiebilanz</a></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -388,26 +408,113 @@ ul.task-list li input[type="checkbox"] {
 
 
 <div class="lead">
-<p>Neubau, Mobilität und unterschiedliche Nutzungen</p>
+<p>Wie erreicht ein dicht bebautes Quartier mit Dachphotovoltaik und thermischen Speichern den Plus-Energie-Zielwert?</p>
 </div>
-<p><span class="peq-tag">Neubau</span> <span class="peq-tag peq-tag-mobilitaet">Mobilität</span> <span class="peq-tag">Nutzungsmix</span></p>
-<p>Das geplante Projektporträt untersucht, wie Mobilität, unterschiedliche Nutzungen und Nutzungsdichten in der Quartiersbewertung zusammenwirken. Diese Fragestellung erweitert den Blick von der Gebäudeenergie auf die mit dem Quartier verbundene Mobilität.</p>
-<div class="callout callout-style-default callout-note callout-titled" title="Auswertung in Vorbereitung">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
+<p><a href="../Kapitel/02-standard.html" class="peq-tag peq-tag-standard"><img src="../Abbildungen/siegel_peq.svg" class="peq-label-logo img-fluid" alt="PEQ-Symbol"> Plus-Energie-Quartier</a> <span class="peq-tag">Neubau</span> <span class="peq-tag peq-tag-wohnen">Wohnen</span> <span class="peq-tag peq-tag-pv">Photovoltaik</span> <span class="peq-tag peq-tag-flex">Energieflexibilität</span></p>
+<section id="das-quartier" class="level2">
+<h2 class="anchored" data-anchor-id="das-quartier">Das Quartier</h2>
+<p>An der Pfalzgasse in Wien-Donaustadt liegt zwischen den Wohnhäusern ein kleiner Park. Gemeinsam mit dem Platz, der dem Quartier seinen Namen gibt, bildet dieser „Beserlpark“ die Mitte der Anlage. Der viergruppige Kindergarten verbindet beide Freiräume. Treberspurg &amp; Partner Architekten und synn architekten planten das Quartier für ÖVW und Wiener Heim. Die Landschaftsplanung stammt von Carla Lo. Die Anlage ging aus dem Bauträgerwettbewerb 2020 hervor und wurde im Sommer 2024 fertiggestellt.</p>
+<div id="fig-campo-pv-modell" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-campo-pv-modell-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="../Abbildungen/praxis/campo-breitenlee-pv-modell.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Abbildung&nbsp;6.1: Quartiersmodell von Südwesten mit der geplanten Photovoltaikbelegung auf den Dächern. Modellstand März 2023, PV-Belegungsplanung Dr.&nbsp;Ronald Mischek ZT GmbH. Quelle: Auditbericht Campo Breitenlee, Abb. 4."><img src="../Abbildungen/praxis/campo-breitenlee-pv-modell.png" class="img-fluid figure-img" style="width:85.0%"></a>
 </div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Hinweis</span>Auswertung in Vorbereitung
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-campo-pv-modell-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;6.1: Quartiersmodell von Südwesten mit der geplanten Photovoltaikbelegung auf den Dächern. Modellstand März 2023, PV-Belegungsplanung Dr.&nbsp;Ronald Mischek ZT GmbH. Quelle: Auditbericht Campo Breitenlee, Abb. 4.
+</figcaption>
+</figure>
+</div>
+<p>Im Norden und Osten fassen längliche Stadthäuser das Quartier ein. Zur benachbarten Einfamilienhaussiedlung hin wird die Bebauung niedriger. Hier stehen die sogenannten „Schmetterlinge“ mit jeweils zwei versetzten Gebäudeflügeln. Begrünte Brücken verbinden die Flügel und erschließen Wohnungen und Gemeinschaftsräume. Der Versatz ermöglicht Eckwohnungen mit Ausblick und lässt zwischen den Häusern Platz für beschattete Aufenthaltsbereiche. Lageplan, Schnitte und Fotos zeigen, wie die Gebäudetypen ineinandergreifen. <a href="https://www.treberspurg.com/projekt/campo-breitenlee-gemeinsam-wohnen/">Projektseite von Treberspurg &amp; Partner Architekten</a></p>
+<p>Zu den über 320 Wohnungen gehören geförderte Miet- und Eigentumswohnungen, Angebote für Alleinerziehende in Kooperation mit JUNO und Housing-First-Wohnungen von neunerimmo. Eine Arztpraxis ergänzt den Kindergarten. Gemeinschaftsgärten und Räume zum gemeinsamen Arbeiten erweitern das Angebot über die eigene Wohnung hinaus. Schon vor dem Einzug konnten die künftigen Bewohnerinnen und Bewohner einander kennenlernen und die Nutzung der Gemeinschaftsräume mitgestalten. <a href="https://www.synn.at/projekte/campo-breitenlee">Projektseite von synn architekten</a></p>
+</section>
+<section id="energiekonzept-und-planungsnachweis" class="level2">
+<h2 class="anchored" data-anchor-id="energiekonzept-und-planungsnachweis">Energiekonzept und Planungsnachweis</h2>
+<p>Campo Breitenlee erreicht in der Planungsvariante <strong>„Campo Breitenlee | Basis“</strong> den Zielwert für den Gebäudebetrieb mit einer Reserve von <strong>0,46 kWh Primärenergie je m² Nettogrundfläche und Jahr</strong>. Die Plausibilitätsprüfung empfiehlt eine Auszeichnung. Der Beschluss des Lenkungsausschusses ist im Auditbericht noch offen. Der Auditbericht weist in Abschnitt 1.2 die Planungsdeklaration für den Gebäudebetrieb (PEQ) aus. Die Angabe „Mobilitätsregion 93 – Wien Randbezirke“ beschreibt den Standort. Die Bewertung des motorisierten Individualverkehrs (PEQ+M) liegt außerhalb dieses Nachweises.</p>
+<p>Für die Wärmeversorgung kombiniert das Quartier Grundwasser und Erdwärmesonden mit zentralen Wärmepumpen. Thermisch aktivierte Geschoßdecken ermöglichen niedrige Vorlauftemperaturen. Das Modell setzt für die Heizung eine Jahresarbeitszahl von 4,99 an. Im Sommer führen die Decken Wärme über Free Cooling ab.</p>
+<p>Für die Dachanlage mit 588,8 kWp ergibt die Simulation nach den angesetzten Verlusten 569 MWh Strom pro Jahr. Die aktivierten Decken und die zentralen Warmwasserspeicher erlauben es, den Betrieb der Wärmepumpen zeitlich zu verschieben. Die Gutschrift für Energieflexibilität umfasst auch Stunden, in denen das hinterlegte Stromlastprofil mit netzdienlichen Bezugszeiten zusammenfällt. Insgesamt beträgt sie 21,1 kWh Primärenergie je m² NGF und Jahr.</p>
+</section>
+<section id="primärenergiebilanz" class="level2">
+<h2 class="anchored" data-anchor-id="primärenergiebilanz">Primärenergiebilanz</h2>
+<div id="a336fcf0" class="cell" data-execution_count="1">
+<div class="cell-output cell-output-stderr">
+<pre><code>Report primary_energy_balance uses schema 1_14_1_dev; source versions ['1.13.1_dev'] need interpretation with care</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>            <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-AMS-MML_SVG"></script><script type="text/javascript">if (window.MathJax && window.MathJax.Hub && window.MathJax.Hub.Config) {window.MathJax.Hub.Config({SVG: {font: "STIX-Web"}});}</script>                <script type="text/javascript">window.PlotlyConfig = {MathJaxConfig: 'local'};</script>
+        <script charset="utf-8" src="https://cdn.plot.ly/plotly-3.3.1.min.js" integrity="sha256-4rD3fugVb/nVJYUv5Ky3v+fYXoouHaBSP20WIJuEiWg=" crossorigin="anonymous"></script>                <div id="aa9a4918-5baa-4b15-ab06-cd87728e4af2" class="plotly-graph-div" style="height:525px; width:100%;"></div>            <script type="text/javascript">                window.PLOTLYENV=window.PLOTLYENV || {};                                if (document.getElementById("aa9a4918-5baa-4b15-ab06-cd87728e4af2")) {                    Plotly.newPlot(                        "aa9a4918-5baa-4b15-ab06-cd87728e4af2",                        [{"hovertemplate":"\u003cb\u003eNutzerstrom\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#7e1141"},"meta":{"var_name":"PEI_el_plugloads","role":"Bedarf"},"name":"Nutzerstrom","text":["42.520997505608"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Campo Breitenlee | Basis"],["Bedarf"]],"y":[42.520997505608],"type":"bar"},{"hovertemplate":"\u003cb\u003eHKLS Strom\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#f34673"},"meta":{"var_name":"PEI_el_hvac","role":"Bedarf"},"name":"HKLS Strom","text":["36.192242856069434"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Campo Breitenlee | Basis"],["Bedarf"]],"y":[36.192242856069434],"type":"bar"},{"hovertemplate":"\u003cb\u003eHKLS Fernwärme\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#a22110"},"meta":{"var_name":"PEI_district_heating","role":"Bedarf"},"name":"HKLS Fernwärme","text":["0"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Campo Breitenlee | Basis"],["Bedarf"]],"y":[0],"type":"bar","showlegend":false},{"hovertemplate":"\u003cb\u003eHKLS Erdgas\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#227888"},"meta":{"var_name":"PEI_natural_gas","role":"Bedarf"},"name":"HKLS Erdgas","text":["0"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Campo Breitenlee | Basis"],["Bedarf"]],"y":[0],"type":"bar","showlegend":false},{"hovertemplate":"\u003cb\u003eHKLS Biomasse\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#245826"},"meta":{"var_name":"PEI_biomass","role":"Bedarf"},"name":"HKLS Biomasse","text":["0"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Campo Breitenlee | Basis"],["Bedarf"]],"y":[0],"type":"bar","showlegend":false},{"hovertemplate":"\u003cb\u003eHKLS Sonstige\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#1b3b4d"},"meta":{"var_name":"PEI_other","role":"Bedarf"},"name":"HKLS Sonstige","text":["0"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Campo Breitenlee | Basis"],["Bedarf"]],"y":[0],"type":"bar","showlegend":false},{"hovertemplate":"\u003cb\u003eMIV Fossil\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#da7c14"},"meta":{"var_name":"PEI_mob_fossile","role":"Bedarf"},"name":"MIV Fossil","text":["0"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Campo Breitenlee | Basis"],["Bedarf"]],"y":[0],"type":"bar","showlegend":false},{"hovertemplate":"\u003cb\u003eMIV Elektrisch\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#b8d223"},"meta":{"var_name":"PEI_mob_el","role":"Bedarf"},"name":"MIV Elektrisch","text":["0"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Campo Breitenlee | Basis"],["Bedarf"]],"y":[0],"type":"bar","showlegend":false},{"hovertemplate":"\u003cb\u003eKontext bauliche Dichte negativ\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Bedarf","legendgrouptitle":{"text":"Bedarf"},"marker":{"color":"#F281BB","pattern":{"bgcolor":"#F281BB","fgcolor":"#a95a82","shape":"\u002f"}},"meta":{"var_name":"PEI_cf_density_neg","role":"Bedarf"},"name":"Kontext bauliche Dichte negativ","text":["0"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Campo Breitenlee | Basis"],["Bedarf"]],"y":[0],"type":"bar","showlegend":false},{"hovertemplate":"\u003cb\u003eLokale Erneuerbare (Netzstrom Substitutionsäquivalent)\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Deckung","legendgrouptitle":{"text":"Deckung"},"marker":{"color":"#5FB564"},"meta":{"var_name":"PEI_sub_PV","role":"Deckung"},"name":"Lokale Erneuerbare (Netzstrom\u003cbr\u003eSubstitutionsäquivalent)","text":["38.8660252998976"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Campo Breitenlee | Basis"],["Deckung"]],"y":[38.8660252998976],"type":"bar"},{"hovertemplate":"\u003cb\u003eEnergieflexibilität (Netzstrom Substitutionsäquivalent)\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Deckung","legendgrouptitle":{"text":"Deckung"},"marker":{"color":"#e6f283"},"meta":{"var_name":"PEI_sub_flex","role":"Deckung"},"name":"Energieflexibilität (Netzstrom\u003cbr\u003eSubstitutionsäquivalent)","text":["21.061782698789234"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Campo Breitenlee | Basis"],["Deckung"]],"y":[21.061782698789234],"type":"bar"},{"hovertemplate":"\u003cb\u003eKontext bauliche Dichte positiv\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Deckung","legendgrouptitle":{"text":"Deckung"},"marker":{"color":"#F281BB","pattern":{"bgcolor":"#F281BB","fgcolor":"#a95a82","shape":"\u002f"}},"meta":{"var_name":"PEI_cf_density_pos","role":"Deckung"},"name":"Kontext bauliche Dichte positiv","text":["19.24237081638041"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Campo Breitenlee | Basis"],["Deckung"]],"y":[19.24237081638041],"type":"bar"},{"hovertemplate":"\u003cb\u003eKontext Mobilität\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Deckung","legendgrouptitle":{"text":"Deckung"},"marker":{"color":"#fbd89a","pattern":{"bgcolor":"#fbd89a","fgcolor":"#af976b","shape":"\u002f"}},"meta":{"var_name":"PEI_cf_mobility","role":"Deckung"},"name":"Kontext Mobilität","text":["0"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Campo Breitenlee | Basis"],["Deckung"]],"y":[0],"type":"bar","showlegend":false},{"hovertemplate":"\u003cb\u003eKontext Sanierung\u003c\u002fb\u003e\u003cbr\u003eWert: %{y:.1f}\u003cextra\u003e\u003c\u002fextra\u003e","insidetextanchor":"middle","legendgroup":"Deckung","legendgrouptitle":{"text":"Deckung"},"marker":{"color":"#d1eff2","pattern":{"bgcolor":"#d1eff2","fgcolor":"#92a7a9","shape":"\u002f"}},"meta":{"var_name":"PEI_cf_renovation","role":"Deckung"},"name":"Kontext Sanierung","text":["0"],"textposition":"inside","texttemplate":"\u003cb\u003e%{y:.1f}\u003c\u002fb\u003e","x":[["Campo Breitenlee | Basis"],["Deckung"]],"y":[0],"type":"bar","showlegend":false}],                        {"template":{"data":{"histogram2dcontour":[{"type":"histogram2dcontour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"choropleth":[{"type":"choropleth","colorbar":{"outlinewidth":0,"ticks":""}}],"histogram2d":[{"type":"histogram2d","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"heatmap":[{"type":"heatmap","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"contourcarpet":[{"type":"contourcarpet","colorbar":{"outlinewidth":0,"ticks":""}}],"contour":[{"type":"contour","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"surface":[{"type":"surface","colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]}],"mesh3d":[{"type":"mesh3d","colorbar":{"outlinewidth":0,"ticks":""}}],"scatter":[{"fillpattern":{"fillmode":"overlay","size":10,"solidity":0.2},"type":"scatter"}],"parcoords":[{"type":"parcoords","line":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolargl":[{"type":"scatterpolargl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"scattergeo":[{"type":"scattergeo","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterpolar":[{"type":"scatterpolar","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"scattergl":[{"type":"scattergl","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatter3d":[{"type":"scatter3d","line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermap":[{"type":"scattermap","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattermapbox":[{"type":"scattermapbox","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scatterternary":[{"type":"scatterternary","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"scattercarpet":[{"type":"scattercarpet","marker":{"colorbar":{"outlinewidth":0,"ticks":""}}}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"pie":[{"automargin":true,"type":"pie"}]},"layout":{"autotypenumbers":"strict","colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"hovermode":"closest","hoverlabel":{"align":"left"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"bgcolor":"#E5ECF6","angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"ternary":{"bgcolor":"#E5ECF6","aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]]},"xaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"yaxis":{"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","automargin":true,"zerolinewidth":2},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white","gridwidth":2}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"geo":{"bgcolor":"white","landcolor":"#E5ECF6","subunitcolor":"white","showland":true,"showlakes":true,"lakecolor":"white"},"title":{"x":0.05},"mapbox":{"style":"light"},"margin":{"b":0,"l":0,"r":0,"t":30}}},"xaxis":{"tickangle":0,"dividerwidth":2,"dividercolor":"gray","showgrid":false},"yaxis":{"title":{"text":"kWhPEges.\u002fm²NGFa"},"gridcolor":"gray","griddash":"dot","range":[0,109.25484676479279]},"margin":{"t":65,"l":55,"r":20,"b":100,"autoexpand":true},"barmode":"stack","plot_bgcolor":"rgba(0,0,0,0)","paper_bgcolor":"rgba(0,0,0,0)","autosize":true,"shapes":[{"line":{"color":"#237a45","width":2.5},"type":"line","x0":0.5,"x1":0.5,"xref":"x","y0":78.71324036167744,"y1":79.17017881506725,"yref":"y"},{"line":{"color":"#237a45","width":2.5},"type":"line","x0":0.38,"x1":0.62,"xref":"x","y0":78.71324036167744,"y1":78.71324036167744,"yref":"y"},{"line":{"color":"#237a45","width":2.5},"type":"line","x0":0.38,"x1":0.62,"xref":"x","y0":79.17017881506725,"y1":79.17017881506725,"yref":"y"}],"annotations":[{"bgcolor":"rgba(255,255,255,0.9)","borderpad":3,"font":{"color":"#237a45","size":12},"showarrow":false,"text":"Deckung − Bedarf\u003cbr\u003e\u003cb\u003e+0,5\u003c\u002fb\u003e\u003cbr\u003ekWhPEges.\u002fm²NGFa","x":0.5,"xref":"x","y":82.73283686174527,"yanchor":"bottom","yref":"y"}],"legend":{"orientation":"h","x":0,"xanchor":"left","y":-0.18,"yanchor":"top"},"title":{"text":"Primärenergiebedarf"},"separators":",."},                        {"responsive": true}                    ).then(function(){
+                            
+var gd = document.getElementById('aa9a4918-5baa-4b15-ab06-cd87728e4af2');
+var x = new MutationObserver(function (mutations, observer) {{
+        var display = window.getComputedStyle(gd).display;
+        if (!display || display === 'none') {{
+            console.log([gd, 'removed!']);
+            Plotly.purge(gd);
+            observer.disconnect();
+        }}
+}});
+
+// Listen for the removal of the full notebook cells
+var notebookContainer = gd.closest('#notebook-container');
+if (notebookContainer) {{
+    x.observe(notebookContainer, {childList: true});
+}}
+
+// Listen for the clearing of the current output cell
+var outputEl = gd.closest('.output');
+if (outputEl) {{
+    x.observe(outputEl, {childList: true});
+}}
+
+                        })                };            </script>        </div>
 </div>
 </div>
-<div class="callout-body-container callout-body">
-<p>Die finale Berechnungsfassung wird derzeit vorbereitet. Kennzahlen, untersuchte Maßnahmen und Deklarationsstatus werden nach Prüfung der Projektunterlagen ergänzt. Aus dieser Vorschau lässt sich noch keine erreichte Qualitätsstufe ableiten.</p>
+<div id="eb6ffe29" class="cell" data-execution_count="2">
+<div class="cell-output cell-output-display" data-execution_count="2">
+<style type="text/css">
+</style>
+
+<table id="T_7b5d3" class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th class="blank level0" data-quarto-table-cell-role="th">&nbsp;</th>
+<th id="T_7b5d3_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">kWh Primärenergie/(m² NGF·a)</th>
+</tr>
+<tr class="even">
+<th class="index_name level0" data-quarto-table-cell-role="th">Jahresbilanz</th>
+<th class="blank col0" data-quarto-table-cell-role="th">&nbsp;</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th id="T_7b5d3_level0_row0" class="row_heading level0 row0" data-quarto-table-cell-role="th">Import</th>
+<td id="T_7b5d3_row0_col0" class="data row0 col0">31,16</td>
+</tr>
+<tr class="even">
+<th id="T_7b5d3_level0_row1" class="row_heading level0 row1" data-quarto-table-cell-role="th">Export</th>
+<td id="T_7b5d3_row1_col0" class="data row1 col0">12,38</td>
+</tr>
+<tr class="odd">
+<th id="T_7b5d3_level0_row2" class="row_heading level0 row2" data-quarto-table-cell-role="th">Projektwert (Export abzüglich Import)</th>
+<td id="T_7b5d3_row2_col0" class="data row2 col0">-18,79</td>
+</tr>
+<tr class="even">
+<th id="T_7b5d3_level0_row3" class="row_heading level0 row3" data-quarto-table-cell-role="th">Zielwert</th>
+<td id="T_7b5d3_row3_col0" class="data row3 col0">-19,24</td>
+</tr>
+<tr class="odd">
+<th id="T_7b5d3_level0_row4" class="row_heading level0 row4" data-quarto-table-cell-role="th">Reserve gegenüber dem Zielwert</th>
+<td id="T_7b5d3_row4_col0" class="data row4 col0">0,46</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
-<p><a href="../Kapitel/02-standard.html">Anforderungen einschließlich Mobilität</a> · <a href="../Kapitel/05-kontext-mobilitaet.html">Mobilitätskontext</a> · <a href="../Kapitel/07-praxisbeispiele.html">Alle Praxisbeispiele</a></p>
+<p>Die Tabelle rundet jeden Wert erst nach der Berechnung auf zwei Dezimalstellen. Trotz eines jährlichen Nettoimports liegt der Projektwert knapp über dem dichteabhängigen Zielwert. Für die Umsetzung kommt es deshalb besonders darauf an, welche Heiz- und Kühlleistungen, Temperaturspielräume und Speicherregelungen im Quartier tatsächlich verfügbar sind.</p>
+<p><em>Quelle: Auditbericht PEQ Campo Breitenlee, Planungsdeklaration vom 11.11.2026, Abschnitte 2–5. Diagramm und Tabelle verwenden die Basisvariante aus dem Projektexport.</em></p>
+<p><a href="../Kapitel/02-standard.html">Qualitätsstufen und Anforderungen</a> · <a href="../Kapitel/07-praxisbeispiele.html">Alle Praxisbeispiele</a></p>
 
 
+</section>
 
 </main> <!-- /main -->
 <!-- 1. Konfiguration -->
@@ -851,6 +958,38 @@ ul.task-list li input[type="checkbox"] {
   </div>
 </nav>
 </div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
