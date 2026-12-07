@@ -6,7 +6,13 @@
 Vom nationalen Stromsystem zur Deckung von Gebäude und MIV
 :::
 
-Die Allokation ordnet die Stromerzeugung aus Transition 2040 den sektoralen Bedarfen zu. Gebäude-PV und die verbleibende Deckung aus zentralen Großkraftwerken decken gemeinsam Gebäude und MIV. Die Mobilitätsgutschrift auf Quartiersebene übersetzt diese zentrale Zuordnung in die nutzungsbezogene Bewertung (@sec-kontext-mobilitaet) [@schneider2020lokal; @schneider2023context].
+Die Allokation ordnet die Stromerzeugung aus Transition 2040 in drei Schritten den sektoralen Bedarfen und der Bewertung auf Quartiersebene zu:
+
+1. **Gebäude-PV zuordnen.** Der am Gebäude erzeugte PV-Strom deckt zunächst den bilanzierten Betriebsstrombedarf des Gebäudesektors. Ein Überschuss steht für den motorisierten Individualverkehr (MIV) zur Verfügung.
+2. **Restdeckung für den MIV bestimmen.** Von der zentralen Stromerzeugung werden die Vorrangbedarfe und der Verkehr außerhalb des MIV abgezogen. Die verbleibende zentrale Deckung und der Gebäude-PV-Überschuss decken im Referenzfall gemeinsam den Strombedarf des MIV.
+3. **Auf das Quartier übertragen.** Die nutzungsbezogene Mobilitätsgutschrift übersetzt die nationale Zuordnung in die Primärenergiebewertung des Quartiers (@sec-kontext-mobilitaet) [@schneider2020lokal; @schneider2023context].
+
+![Historisches nationales Bilanz- und Zuordnungsmodell der PEQ-Operationalisierung 2020/2023. Die damals dargestellte 60/40-Aufteilung gehört zum historischen Schema. Für Transition 2040 gelten die nachstehenden Zuordnungsregeln.](../Abbildungen/nationales_bilanzmodell.svg){#fig-nationales-bilanzmodell width="100%"}
 
 ## Begriffe und Zuordnungsregeln
 
