@@ -1,49 +1,37 @@
-# Methodenstand – 19.11.2026
+# Methodenstand vom 07.12.2026
 
-Die erste Konsolidierung steht in `Gebaeudesektormodell_Analyse.ipynb`. Grundlage ist das vom Kollegen gelieferte konsolidierte Paket mit 43.200 simulierten Typen und vier registrierten Flächenszenarien: Bestand 2024, Transition 2040, Wachstum und ambitioniert.
+## Welche Version gilt?
 
-- Die Szenarioauswahl steuert die Berechnung. Die gelieferten aufgelösten Verteilungen werden verwendet; ihre Prior-Ableitung wird nicht neu durchgeführt.
-- Das Notebook dokumentiert Statistikzuordnung, Qualitätskalibrierung, bedingte Verteilungen und Flächenbildung. Die bestehenden Modellmodule werden wiederverwendet.
-- Kennwerte werden über vollständige Typenschlüssel verbunden und mit NGF gewichtet. Summen werden unabhängig vom Rechenkern aggregiert und für PV sowie PE-Projektsaldo abgeglichen.
-- Zentrale Bewertungsgröße ist `PEI_balance`, der Abstand zum virtuellen Ziel einschließlich Dichtefaktor. Kein zusätzlicher GFZ-Zielabzug und keine vorab ausgewählte PED-Teilmenge.
-- Das Dashboard verteilt Typenflächen für eine separate Analyse auf die empirische GFZ-Verteilung 2021 je Geometrie. Es vergleicht den unveränderten PEI_saldo_project mit dem negativen Dichtefaktor der Kohorte, insbesondere für PV70/PV90. Parameter stammen aus dem Parquet; Zielwerte und Projektsalden beziehen sich auf NGF. Die Strombilanz bleibt unverändert.
-- Flächenkalibrierung ist keine empirische Validierung der Energieperformance. Die wissenschaftliche Aufbereitung benötigt Quellenbegründung, Unsicherheits- und Sensitivitätsanalyse sowie eine dokumentierte Übertragung der GFZ-Verteilung.
-- Das interne Dashboard verwendet nun die konsolidierten Daten mit Transition 2040 als Startansicht. Es zeigt PEI_balance, Szenario-/Typenvergleiche und den nationalen Stromvergleich; die alte Zielersetzung ist entfernt. Die nationale Stromgrafik mit Bedarf/Deckung, MIV-Allokation und zentraler Restdeckung ist wiederhergestellt. Die übrigen Website-Kapitel bleiben offen.
+| Ebene | Aktiver Stand | Herkunft |
+|---|---|---|
+| Simulation | [scenarios_v4.parquet](Gebaeudesektor_konsolidiert/data/simulation/scenarios_v4.parquet), 43.200 Typen | Raphael, 97f9cef vom 02.12. |
+| Gewichtung 2024 | [Bestand_2024_v4_2red](Gebaeudesektor_konsolidiert/results/szenarien/Bestand_2024_v4_2red/) | 9bd1c18 vom 04.12. |
+| Gewichtung 2040 | [Transition_2040_v4_2_HighDH](Gebaeudesektor_konsolidiert/results/szenarien/Transition_2040_v4_2_HighDH/) | 9bd1c18 vom 04.12. |
+| National | [Mastertabellen](../../Daten/sektorenmodell/), WEM/WAM 2023 und 2025, Transition 2023 für 2040 | [Fundstellen](outputs/konsolidierung/fundstellen.csv) |
+| Allokation | [Referenzfall](../sektorenmodell/outputs/allokation/referenzfall.csv) | allokation.ipynb, 80 % MIV, 0 % Freiflächen, 5 PJ Nettoexport im Modell, 7 PJ in der Quelle |
+| Dichte | [Bestandsdaten 2021](../gfz_at/outputs/recalculated/gfz_distribution_by_province_use_storeys.csv) | gfz_zuordnung.xlsx, bestehende Zuordnung je Geometrie |
 
----
+V4 bezeichnet die Typensimulation, V4.2 die Gewichtung. Die Paketfassung 1.6.3-AP6 ist eine separate Versionsachse. Pro Zustand enthalten Verteilung.csv die Flächen, Kennwerte.csv den Kontrollwert und laufprotokoll.json die Zustands-ID. Die Eingaben des damaligen Laufs stehen unter eingaben/. Das [Manifest](outputs/konsolidierung/quellen.csv) erfasst die aktuell vorliegenden Dateien. Das alte Protokoll belegt die Parquet-Datei nur schwach über Pfad, Größe und Zeitstempel. Der aktuelle SHA-256 lässt sich nicht rückwirkend bestätigen.
 
-## Historischer Stand vom 09.11.2026 (überholt)
+## Zusatzlieferung und offene Vergleiche
+
+- [Modellbeschreibung](Gebaeudesektor_konsolidiert/docs/Modell_Gebäudesektor.docx) und [Gebäudepool](Gebaeudesektor_konsolidiert/data/referenz/gebaeudepool.xlsm) dokumentieren Annahmen und Presets. Keine Makros ausgeführt.
+- [Daten zum Gebäudesektor](Gebaeudesektor_konsolidiert/data/referenz/Daten%20Gebaeudesektor%20AT.xlsx), Blatt UBA_Transition, D7 enthält 108 PJ Strom. D8 nennt 129 PJ Wärme. [UBA REP-0880](https://www.umweltbundesamt.at/fileadmin/site/publikationen/rep0880.pdf#page=63), Tabelle 17, nennt 78 PJ Fernwärme für Gebäude. Die genaue Zusammensetzung von D8 ist zu klären. Als Fernwärmereferenz ergeben 78 PJ eine Abweichung von +4,78 TWh. Ein Vergleich mit D8 ergäbe −9,38 TWh. D5 enthält 63 PJ Biomasse inklusive Biomethan. Vor einer Bewertung ist die Trägerabgrenzung zu prüfen.
+- Die Statistik für 2024 ist separat mit Bedarf, Verbrauch, Wetter und Sektorgrenzen zu harmonisieren. Die Kontrollsummen bestätigen die Reproduktion der Lieferung. Die angekündigte alternative NiWo-Rechnung ist kein aktiver Zustand. Die 27,37 % sind eine bedingte Reduktion des Nutzerstroms bei fixem technischem Bedarf. Eine Suffizienzannahme des UBA ist damit nicht nachgewiesen.
+
+## Interpretation und Grenzen
+
+Der Ersatz des Gebäudestroms ändert den publizierten Bedarf von 125 auf 132,98 TWh/a. Eine vollständige Neuberechnung der übrigen Sektoren findet nicht statt. Die nationale Vergleichstabelle bleibt von der darunter angezeigten Transition-Allokation getrennt. Die grafische Deckungsrechnung begrenzt Gebäude-PV auf das zugeordnete Budget, um die Freiflächen-PV nicht doppelt zu zählen. Die ungekürzte physische Erzeugung steht im Gebäudevergleich. Der Quellenrest −2 PJ und der Modellrest 0 PJ sind im Referenzfall getrennt.
+
+Die Zuordnung über PEI_balance liefert 35,24 % der NGF 2040. Unter der alternativen GFZ-Gewichtung 2021 ergeben sich 25,33 %. Die Abweichung zeigt die Sensitivität zur Dichtezuordnung. Das sind Typenflächen. Räumliche Quartiere und eine eigenständige PEQ+M-Klassifikation sind offen. Die Deckungsquote kann 100 % überschreiten, weil der gesamte positive Gruppensaldo ins Verhältnis zu den negativen Einzelsalden außerhalb der Gruppe gesetzt wird.
+
+[Flächenmodell](Gebaeudesektor_konsolidiert/notebooks/03_Flaechenstroeme.ipynb) und [Regeln](Gebaeudesektor_konsolidiert/config/flaechenstroeme/) liefern einen zulässigen Übergang. Alle zehn Maßnahmenkontrollen bestanden. Die 1,43 % thermische Sanierungsrate und 2,36 % Versorgungswechselrate beziehen sich auf die NGF von 2024 pro Jahr, gemittelt über 16 Jahre.
+
+## Technisches Prüfprotokoll
+
+Am 07.12. blockierte der reguläre nbclient-Start unter Windows beim lokalen Socketpaar in asyncio vor der ersten Zelle. Die unveränderten Rechenzellen beider Notebooks wurden direkt im IPython-Prozess in Reihenfolge ausgeführt und mit Ausgaben gespeichert. Beim Beenden meldete IPython eine schreibgeschützte History-Datenbank. Die Ergebnisse waren bereits geschrieben. Das Ergebnismanifest wird erst in der letzten Analysezelle vervollständigt. Ein während der Berechnung gestarteter Viewer meldete den fehlenden manifest_sha256 und wurde nach Abschluss erfolgreich neu ausgeführt.
+
+Die reguläre Ausführung mit Jupyter-Kernel bleibt ungeprüft. Quarto verwendet gespeicherte Ausgaben. Die GFZ-Berechnung liegt seit der Konsolidierung in Abschnitt 11 der Analyse. Die aktualisierten Zellen wurden mit dem vorhandenen Typenexport in IPython ausgeführt. Keine Veröffentlichung. Archiv und Wiederanlauf siehe [README](README.md).
 
 
-
-## Aktueller Ablauf
-Modellierung (noch leere Vorlage des Kollegen) → vollständige Typenflächen in Excel →
-Analyse mit lokalem scenarios.parquet → bestand.parquet für heute/2040 → virtuelle
-PEQ-Auswahl im Kalibrierungsdashboard.
-
-Die lokale Typologie enthält 43.200 Simulationen. Die vollständige Flächentabelle steht
-noch aus. Die derzeitige Excel enthält 900 alte PV30/noFlex-Schlüssel ohne Wetter und Masse.
-Damit liegt noch kein neu berechneter Bestand nach diesem Ablauf vor.
-
-## Fachliche Abgrenzung
-- Keine Flächenallokationsregeln und kein 20-%-PEQ-Ziel in der Analyse.
-- Keine synthetischen PV0-Varianten: ausschließlich gelieferte Simulationen.
-- Flächen in BGF, Kennwerte je NGF; Flächenbezug im Notebook sichtbar prüfen.
-- Heute bleibt ohne bestätigtes Kalenderjahr; keine Umbenennung in 2020.
-- Strom-/Endenergie sowie PE-Import/Export/Projektsaldo sind die betriebliche Betrachtung.
-- GFZ-/PEQ-Kontext ist eine getrennte virtuelle Bewertung; keine zusätzliche reale Erzeugung.
-- Nationale Referenz 2040 und heutiger Bestand sind nicht zeitgleich.
-
-## Prüfungen und Nachvollziehbarkeit
-Wenige Eingangsprüfungen: eindeutige und vollständige Typenzuordnung, Flächenerhalt und
-Einheiten. Keine separate Testsuite für die Flächenregeln, da diese hier nicht mehr
-implementiert sind. Wissenschaftliche Herleitung und Zwischenresultate stehen im Notebook.
-
-## Historischer Stand
-Die am 05.11. veröffentlichte Rechnung bleibt in outputs und archiv/2026-11-05 erhalten.
-Ihre Testgewichte und Ergebnisse sind keine aktuelle Flächenlieferung. Neue Ergebnisse
-werden getrennt unter outputs/analyse abgelegt. Die Website wurde durch dieses Refactoring
-noch nicht verändert.
-
-## Nächster Kalibrierungsschritt
-NGF zwischen PV-Varianten bei sonst gleichen Typmerkmalen umverteilen, Gesamtfläche erhalten und als eigenes Szenario neu auswerten. Die Anteilsänderung gehört zunächst ins vorgeschaltete Notebook; sie ist noch kein Dashboard-Regler. Ziel ist ein nachvollziehbarer Abgleich von Bottom-up-Strombilanz und Top-down-Allokation.
+Quarto 1.10.19 hat die Profile intern und publikation am 07.12.2026 mit gespeicherten Ausgaben gerendert. Die Ergebnisübersicht liegt unter Kapitel/forschungsstand.qmd. In 02 und 03 bleiben die historischen Register in Jupyter verfügbar. Im Buch erscheinen die Auswertungen des aktiven Paars.

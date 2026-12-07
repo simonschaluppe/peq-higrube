@@ -70,17 +70,17 @@ Mehr Freiflächen-PV verschiebt Deckung von Gebäude-PV zu zentralen Großkraftw
 Bedarf und Deckung je Variante, in PJ Strom/a. Bei negativem zentralem Rest ist der aus Gebäude-PV zu deckende zentrale Fehlbetrag bedarfsseitig gesondert ausgewiesen. [Grafik separat öffnen](../Abbildungen/methodik/allokation_deckung.html).
 :::
 
-Die vollständigen Variantentabellen und Bilanzkontrollen stehen in @sec-allokation-notebook.
+Die vollständigen Variantentabellen und Bilanzkontrollen stehen in @sec-allokation-ergebnisse.
 
 ## Übergang zur Gebäude- und Quartiersbewertung
 
-Der aktuelle typologische Gegenvergleich verwendet **Transition_2040_v3** (@sec-gebaeudebestand). Der reine Gebäude-Zielsaldo hängt vom Freiflächenanteil $f$ ab:
+Der aktuelle typologische Gegenvergleich verwendet **Transition_2040_v4_2_HighDH** (@sec-gebaeudebestand). Der reine Gebäude-Zielsaldo hängt vom Freiflächenanteil $f$ ab:
 
 $$B_T(f)=(1-f)P_N-D_T=41-149f.$$
 
 Mit dem simulierten Saldo $B_U=P_U-D_U$ lautet der Freiflächenanteil zur Saldoangleichung $f_B=1-(B_U+D_T)/P_N$. Die zur simulierten Gebäude-PV passende Zuordnung ist dagegen $f_P=1-P_U/P_N$. Ihre Differenz entspricht $(D_U-D_T)/P_N$. Diese beiden Prüfgrößen unterscheiden eine reine Bilanzangleichung von der Übereinstimmung der Erzeugungsmengen.
 
-{{< include _generated/gebaeude-v3-kalibrierung.qmd >}}
+{{< include _generated/gebaeude-v42-kalibrierung.qmd >}}
 
 Der Freiflächenanteil verschiebt Erzeugung zwischen Gebäude und zentralem System; er erhöht die nationale Erzeugung nicht. Bei identischem MIV-Bedarf und identischer zentraler Restdeckung entspricht der Abstand der gemeinsamen Bilanz dem Abstand der Gebäudesalden. Die MIV-Zuordnung kann diesen Abstand nicht eigenständig beseitigen.
 

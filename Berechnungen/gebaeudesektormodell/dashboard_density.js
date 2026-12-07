@@ -44,12 +44,12 @@ mount.innerHTML = `
   #sector-dashboard .sd-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 </style>
-<p class="sd-eyebrow">GEBÄUDESEKTOR · STROMBILANZ</p>
+<p class="sd-eyebrow">ÖSTERREICH · V4.2 · 04.12.2026</p>
 <h2>Nationales Energiesystem und Gebäudesektor</h2>
-<p class="sd-muted">Top-down-Referenz 2040 im Vergleich mit dem ausgewählten Bottom-up-Gebäudeszenario. Primärenergie- und GFZ-Bewertungen sind nicht Teil dieser Darstellung.</p>
+<div class="sd-controls"><label>Referenz für den Stromvergleich<select id="sd-ref"></select></label><label>Einheit der Übersicht<select id="sd-unit"><option>TWh</option><option>PJ</option></select></label></div><div id="sd-overview" class="sd-panel"></div>
 <div class="sd-panel">
   <div class="sd-controls">
-    <label>Sektorszenario <select id="sd-scenario" title="Gelieferte Szenarioflächen und Typenkennwerte. Bestand 2024 ist eine zeitliche Referenz; Zielvergleich ist Transition 2040 V3."></select></label>
+    <label>Sektorszenario <select id="sd-scenario" title="Gelieferte Szenarioflächen und Typenkennwerte. Bestand 2024 ist eine zeitliche Referenz; Zielvergleich ist Transition 2040 V4.2."></select></label>
     <label>Freiflächenanteil an nationaler PV: <span id="sd-pv-label"></span>
       <input id="sd-pv-share" type="range" min="0" max="100" value="0" step="0.01" title="Anteil der nationalen PV-Erzeugung außerhalb der Gebäude. Mehr Freiflächen-PV senkt die dem Gebäude zugeordnete PV und erhöht die zentrale Restdeckung; die nationale PV-Summe bleibt konstant.">
     </label>
@@ -59,21 +59,8 @@ mount.innerHTML = `
   </div>
 </div>
 <div class="sd-panel">
-<h3>Bottom Up: Versorgung, Hülle und Nutzung</h3>
-<p class="sd-muted">0 % Umstellung erhält den Ausgangszustand. 100 % bedeutet alle ursprünglich geeigneten WP-Flächen, nicht alle Gebäude. Die separate GFZ-/PE-Auswertung bleibt unverändert.</p>
-<div class="sd-controls">
-<label>WP → Fernwärme · MFH/GWB: <span id="sd-fw-label"></span><input id="sd-fw" type="range" min="0" max="100" value="0" step="1" title="Anteil der ursprünglichen Wärmepumpenfläche in MFH_2G, MFH_4G, GWB_5G und GWB_7G. Andere Versorgungen bleiben unverändert."></label>
-<label>WP → Biomasse · EFH: <span id="sd-bio-label"></span><input id="sd-bio" type="range" min="0" max="100" value="0" step="1" title="Anteil der ursprünglichen Wärmepumpenfläche in EFH_1G und EFH_2G. Keine Umstellung von Fernwärme oder anderen bestehenden Versorgungen."></label>
-<label>Zusätzliche Hüllverbesserung bis 2040: <span id="sd-hull-label"></span><input id="sd-hull" type="range" min="0" max="100" value="0" step="1" title="Anteil der noch unter dem gewählten Zielstandard liegenden Fläche. 0 % = Bottom Up; bereits bessere Hüllen bleiben erhalten. Keine Rücknahme ursprünglicher Sanierungen."></label>
-<label>Nutzerstrom · Faktor in %: <span id="sd-plug-label"></span><input id="sd-plug" type="range" min="50" max="150" value="100" step="1" title="100 % = simulierter Nutzerstrom; 50 % halbiert und 150 % erhöht ihn um die Hälfte. Nur Geräte/IT, ohne Beleuchtung oder Heizung."></label>
-<label>Beleuchtungsstrom · Faktor in %: <span id="sd-light-label"></span><input id="sd-light" type="range" min="50" max="150" value="100" step="1" title="Skaliert ausschließlich den simulierten Beleuchtungsstrom. 100 % erhält den Ausgangswert."></label>
-<label>PV-Fläche · Faktor in %: <span id="sd-pv-scale-label"></span><input id="sd-pv-scale" type="range" min="0" max="200" value="100" step="1" title="Proportionale Skalierung der Bottom-Up-PV-Erzeugung bei gleichem spezifischem Ertrag. 100 % = gelieferte PV-Ausstattung. Flächenpotenzial nicht geprüft; unabhängig von nationaler Freiflächen-Allokation."></label>
-<label>Sanierungstiefe<select id="sd-hull-target" title="Zielhülle nur für schlechtere Ausgangsklassen; bereits bessere bleiben erhalten."><option value="Neu_20cm">Neu_20cm</option><option value="Neu_30cm" selected>Neu_30cm</option></select></label>
-</div><button id="sd-reset-variants" type="button">Bottom-Up-Ausgangswerte</button>
-<p id="sd-variant-summary" class="sd-note"></p><div id="sd-thermal"></div></div>
-<div class="sd-panel">
-  <h3>Gebäude-Betriebsenergie-Bilanz [PJ Strom/a]</h3>
-  <p class="sd-muted">Bottom-Up-Szenarienlieferung · 30.11.2026 · Bestand 2024 v3red und Transition 2040 v3. Ohne Mobilität und ohne virtuelle Gutschriften. Differenz = Typologisch − Top-down; negativer Saldoabstand bedeutet eine Lücke zum zugeordneten Ziel.</p>
+  <h3>Gebäudestrom und PV · Transition als feste Referenz [PJ/a]</h3>
+  <p>Lieferung 04.12.2026 · V4.2 · Betriebsstrom ohne EV</p>
   <div id="sd-building-comparison"></div>
   <div id="sd-building-chart" class="sd-chart"></div>
   <p id="sd-calibration" class="sd-note"></p>
@@ -89,8 +76,15 @@ mount.innerHTML = `
   <p id="sd-comparison"></p>
   <p id="sd-national-note" class="sd-note"></p>
 </div>
+<div class="sd-panel"><h3>Flächen und Anwendungen</h3>
+<label>Flächen nach <select id="sd-area"><option>geometry</option><option>quality</option><option>energy</option><option>pv</option><option>weather</option></select></label><div id="sd-mix"></div>
+<label>Nutzung<select id="sd-use"><option>Gesamt</option><option>Haushalte</option><option>Nichtwohnen</option></select></label><div id="sd-anwendungen_vergleich"></div><h3>Endenergie ohne Umgebungswärme</h3><p>UBA REP-0880, Tab. 17 nennt 78 PJ Fernwärme für Gebäude 2040. Die 129 PJ „Wärme“ in UBA_Transition!D8 haben eine andere Bezeichnung und bleiben separat.</p><div id="sd-energietraeger_vergleich"></div></div>
+<details class="sd-panel"><summary>Flächenströme 2024–2040 · beide Zustände</summary><p>Ein zulässiger Pfad. Raten bezogen auf die Ausgangs-NGF, Überschneidungen möglich. Sankeys im Analyse-Notebook, Abschnitt 10.</p><div id="sd-rates"></div></details>
+<div class="sd-panel"><h3>Beitrag der Zielerreicher</h3><div id="sd-peq"></div>
+<p>NGF und PV als Anteile am gewählten Gesamtbestand. Deckungsbeitrag = positiver Gruppensaldo / Summe der Defizite außerhalb der Gruppe. Die PE-Schwelle gilt für Typenflächen. Reale Quartiersgrenzen und eine separate Mobilitätsbewertung fehlen.</p>
+<h3>Typen untersuchen</h3><div id="sd-filters" class="sd-controls"></div><p id="sd-stats" class="sd-note"></p><button id="sd-csv">Alle Treffer als CSV</button><p>Die 100 flächengrößten Treffer. Filter gelten nur für diesen Abschnitt.</p><div id="sd-hits"></div></div>
 <details class="sd-panel">
-  <summary>Quellen und Datengrundlage</summary>
+  <summary>Quellen und Datengrundlage</summary><div id="sd-refs"></div>
   <p id="sd-sources" class="sd-muted"></p>
   <pre id="sd-audit"></pre>
 </details>
@@ -117,29 +111,58 @@ const palette = {
   'Zentrale Restdeckung': '#63a47c', 'Zentraler Fehlbetrag': '#b75a46'
 };
 
-const variantIds = ['fw','bio','hull','plug','light','pv-scale'];
-function variantParameters() {
- return Object.fromEntries([...variantIds.map(id=>[id,Number(el(id).value)/100]),['hull_target',el('hull-target').value]]);
+const tab = (rows,limit=100) => {
+ if (!rows.length) return '<p>Keine Treffer</p>';
+ const keys=Object.keys(rows[0]);
+ return '<div style="overflow:auto;max-height:460px"><table><thead><tr>'+keys.map(k=>'<th>'+esc(k)+'</th>').join('')+'</tr></thead><tbody>'+rows.slice(0,limit).map(r=>'<tr>'+keys.map(k=>'<td>'+(typeof r[k]==='number'?fmt(r[k]):esc(r[k]??'–'))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+};
+const T=S.tables;
+const filters=['geometry','quality','energy','pv'];
+const options=(values)=>values.map(x=>'<option>'+esc(x)+'</option>').join('');
+const nationalRows=T.szenarienvergleich;
+el('ref').innerHTML=options(nationalRows.slice(0,-1).map(r=>r.Szenario));
+el('ref').value='transition_2040';
+el('unit').value='TWh';
+function overview(){
+ const unit=el('unit').value, factor=unit==='PJ'?3.6:1;
+ const ref=nationalRows.find(r=>r.Szenario===el('ref').value);
+ const gap=(nationalRows.at(-1).Gebäudestrom-ref.Gebäudestrom)*factor;
+ const rows=nationalRows.map(r=>Object.fromEntries(Object.entries(r).map(([k,v])=>[k,typeof v==='number'?v*factor:v])));
+ el('overview').innerHTML='<h3>Österreich 2040 · '+unit+'/a</h3><p class="sd-note">Gebäudestrom Bottom-up gegenüber '+esc(ref.Szenario)+' · '+(gap>0?'+':'')+fmt(gap)+' '+unit+'/a</p>'+tab(rows)+
+ '<p>Bottom-up ersetzt nur den Gebäudestrom in der veröffentlichten Transition-Summe. Nationale PV umfasst auch Freiflächen. Leere Felder liegen außerhalb des Vergleichs.</p>'+
+ '<h3>Implizites Nutzerstrombudget · Transition 2040</h3>'+tab(T.nutzerstrombudget)+
+ '<p class="sd-muted">Bei unverändertem technischem Strombedarf. Der berechnete Abstand lässt offen, wie viel davon auf Geräte, Effizienz oder Suffizienz entfällt.</p>';
 }
-function calculateVariant(name, params) {
- const v=S.variants[name][params.hull_target], energy={}, shares={};
- for (const c of v.corners) {
-  const w=(c.h?params.hull:1-params.hull)*(c.f?params.fw:1-params.fw)*(c.b?params.bio:1-params.bio);
-  for(const [k,x] of Object.entries(c.energy)) energy[k]=(energy[k]||0)+w*x;
-  for(const [k,x] of Object.entries(c.shares)) shares[k]=(shares[k]||0)+w*x;
- }
- energy.Strom+=(params.plug-1)*energy.EUI_plugloads+(params.light-1)*energy.EUI_lighting;
- energy.EUI_plugloads*=params.plug; energy.EUI_lighting*=params.light;
- energy.PV_total*=params['pv-scale'];
- return {energy,shares,pv_pj:energy.PV_total,demand_pj:energy.Strom};
+el('ref').onchange=el('unit').onchange=overview;
+overview();
+el('refs').innerHTML=tab(T.fundstellen)+tab(T.quellen,1000);
+el('rates').innerHTML=tab(T.massnahmenraten.filter(x=>['Rate','Extern','Summe'].includes(x.Ebene)));
+el('filters').innerHTML=filters.map((k,i)=>'<label>'+['Geometrie','Hülle','Versorgung','PV'][i]+'<select id="sd-'+k+'"><option value="">Alle</option>'+options([...new Set(S.types.map(r=>r[i+1]))].sort())+'</select></label>').join('');
+let hits=[];
+function details(name){
+ const area=el('area').value;
+ el('mix').innerHTML=tab(T.flaechenmix.filter(x=>x.Szenario===name&&x.Merkmal===area));
+ const use=el('use').value;
+ for(const k of ['anwendungen_vergleich','energietraeger_vergleich'])
+  el(k).innerHTML=tab(T[k].filter(x=>x.Szenario_ID===name&&x.Bereich===use));
+ el('peq').innerHTML=tab(T.peq_beitrag.filter(x=>x.Szenario===name));
+ const values=filters.map(k=>el(k).value);
+ hits=S.types.filter(r=>r[0]===name&&values.every((v,i)=>!v||r[i+1]===v)).sort((a,b)=>b[5]-a[5]);
+ const sum=f=>hits.reduce((s,r)=>s+f(r),0);
+ const ngf=sum(r=>r[5]);
+ el('stats').textContent=hits.length+' Typen · '+fmt(ngf/1e6)+' Mio. m² NGF · '+fmt(sum(r=>r[6])/1e9)+' TWh/a Saldo · '+fmt(100*sum(r=>r[8]>=0?r[5]:0)/ngf)+' % PE-Ziel erreicht · '+fmt(100*sum(r=>r[9]*r[5])/ngf)+' % mit GFZ-Gewichtung 2021';
+ el('hits').innerHTML=tab(hits.slice(0,100).map(r=>Object.fromEntries(S.fields.slice(1).map((k,i)=>[k,r[i+1]]))));
 }
-
+for(const k of [...filters,'area','use']) el(k).onchange=()=>details(el('scenario').value);
+el('csv').onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+[S.fields,...hits].map(r=>r.join(';')).join('\n')],{type:'text/csv;charset=utf-8'}));
+ a.download='Typen-V42.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
 function render() {
   const name = el('scenario').value;
   const original = S.scenarios[name];
-  const params=variantParameters();
-  const bu=calculateVariant(name,params);
-  for(const id of variantIds) el(id+"-label").textContent=fmt(params[id]*100)+" %";
+  const bu=original; details(name);
   const g = S.national_full.g;
   const d = S.national_full.d;
   const f = Number(el('pv-share').value) / 100;
@@ -152,9 +175,9 @@ function render() {
   const tdPV = g.pv * p;
   const tdD = d.gebaeude;
   const miv = d.verkehr * mivShare;
-  el('building-comparison').innerHTML = `<table><thead><tr><th>Größe</th><th>Top-down</th><th>Bottom Up</th><th>Variante</th><th>Δ zu Top-down</th></tr></thead><tbody>${[
+  el('building-comparison').innerHTML = `<table><thead><tr><th>Größe</th><th>Top-down</th><th>Bottom Up</th><th>Δ zu Top-down</th></tr></thead><tbody>${[
     ['Bedarf', tdD, buD, original.demand_pj], ['PV-Erzeugung', tdPV, buPV, original.pv_pj], ['Saldo: PV − Bedarf', tdPV - tdD, buPV - buD, original.pv_pj-original.demand_pj]
-  ].map(([label, td, bottom, initial]) => `<tr><th scope="row">${label}</th><td>${fmt(td)}</td><td>${fmt(initial)}</td><td>${fmt(bottom)}</td><td title="Typologisch minus Top-down: ${fmt(bottom)} − (${fmt(td)})">${fmt(bottom - td)}</td></tr>`).join('')}</tbody></table>`;
+  ].map(([label, td, bottom, initial]) => `<tr><th scope="row">${label}</th><td>${fmt(td)}</td><td>${fmt(bottom)}</td><td title="Typologisch minus Top-down: ${fmt(bottom)} − (${fmt(td)})">${fmt(bottom - td)}</td></tr>`).join('')}</tbody></table>`;
 
   const fBalance = 1 - (buPV - buD + tdD) / g.pv;
   const fPV = 1 - buPV / g.pv;
@@ -163,25 +186,21 @@ function render() {
   el('fit-pv').disabled = !feasible(fPV);
   el('fit-balance').dataset.value = fBalance * 100;
   el('fit-pv').dataset.value = fPV * 100;
-  const scope = name === 'Bestand_2024_v3red' ? 'Bestand 2024: Vergleich mit 2040 nur zur Einordnung. ' : '';
+  const scope = name === 'Bestand_2024_v4_2red' ? 'Bestand 2024: Vergleich mit 2040 nur zur Einordnung. ' : '';
   el('calibration').textContent = scope +
     `Freiflächenanteil zur Saldoangleichung: ${fmt(fBalance * 100)} %${feasible(fBalance) ? '' : ' (außerhalb 0–100 %, nicht umsetzbar)'}. ` +
     `Zur simulierten Gebäude-PV passende Zuordnung: ${fmt(fPV * 100)} %${feasible(fPV) ? '' : ' (außerhalb 0–100 %, nicht umsetzbar)'}. ` +
     `Bedarfsabstand: ${fmt(buD - tdD)} PJ/a. Die Differenz der beiden Anteile (${fmt((fBalance - fPV)*100)} Prozentpunkte) entspricht diesem Bedarfsabstand geteilt durch die nationale PV. ` +
     `Saldoangleichung ist keine Bestätigung der Effizienz oder des physischen PV-Ausbaus.`;
-  const v=S.variants[name][params.hull_target], sh=bu.shares;
-  el('variant-summary').textContent=`FW-Anteil im Geschosswohnbau: ${fmt(100*sh.MFH_FW_m2/v.mfh_area_m2)} %. Biomasseanteil EFH: ${fmt(100*sh.EFH_Bio_m2/sh.EFH_m2)} %. Gute Hülle (Neu_20/30cm): ${fmt(100*sh.Gute_Huelle_m2/original.ngf_m2)} %. Zusätzlich hüllverbessert: ${fmt(sh.Zusaetzliche_Huellverbesserung_m2/1e6)} Mio. m² NGF. `+(name==='Transition_2040_v3'?`Zusätzliche jährliche Quote 2024–2040: ${fmt(100*sh.Zusaetzliche_Huellverbesserung_m2/S.area_2024_m2/16)} % der Bestands-NGF pro Jahr (keine gesamte Sanierungsrate). `:'Bestandsvariante: keine Jahresquote abgeleitet. ')+`Stromabstand zu Top-down: ${fmt(100*(buD/tdD-1))} %.`;
-  const baseEnergy=v.corners.find(c=>!c.h&&!c.f&&!c.b).energy;
-  el('thermal').innerHTML='<table><thead><tr><th>Endenergie [PJ/a]</th><th>Bottom Up</th><th>Variante</th></tr></thead><tbody>'+[['Fernwärme','EUI_district_heating'],['Biomasse','EUI_biomass'],['Nutzerstrom','EUI_plugloads'],['Beleuchtung','EUI_lighting']].map(([label,key])=>`<tr><th>${label}</th><td>${fmt(baseEnergy[key])}</td><td>${fmt(bu.energy[key])}</td></tr>`).join('')+'</tbody></table><p class="sd-muted">Ein geringerer Strombedarf durch Versorgungswechsel verlagert Bedarf zu Wärme/Brennstoffen. Kein Nachweis von Netz- oder Biomassepotenzialen.</p>';
   // Building-only view makes the scale and signs explicit beside the national comparison.
-  const series = [['Top-down', tdD, tdPV], ['Bottom Up', original.demand_pj, original.pv_pj], ['Variante', buD, buPV]];
+  const series = [['Top-down', tdD, tdPV], ['Bottom Up', original.demand_pj, original.pv_pj]];
   const extent = Math.max(1, tdD, tdPV, buD, buPV, original.demand_pj, original.pv_pj);
   const low = Math.min(0, tdPV-tdD, buPV-buD, original.pv_pj-original.demand_pj);
   const yBuilding = value => 235 - (value-low)/(extent-low)*195;
   let buildingSVG = '<svg viewBox="0 0 720 300" role="img" aria-label="Gebäudestrom: Bedarf und PV als Säulen, Saldo als Punkt">';
   buildingSVG += `<line x1="55" x2="690" y1="${yBuilding(0)}" y2="${yBuilding(0)}" stroke="#64798d"/>`;
   series.forEach(([label, demand, pv], i) => {
-    const x = 75 + i*215;
+    const x = 165 + i*295;
     [[demand, palette['Gebäude'], 'Bedarf'], [pv, palette['Gebäude-PV'], 'PV']].forEach(([value, color, title], j) => {
       const bx = x+j*65;
       buildingSVG += `<rect x="${bx}" y="${yBuilding(value)}" width="50" height="${yBuilding(0)-yBuilding(value)}" fill="${color}"><title>${label} ${title}: ${fmt(value)} PJ/a</title></rect>`;
@@ -220,7 +239,7 @@ function render() {
       ['Gebäude', buD], ['MIV', miv], ['Zentraler Fehlbetrag', Math.max(-credit, 0)]
     ]},
     {title: 'Bottom-up Deckung', parts: [
-      ['Gebäude-PV', buPV], ['Zentrale Restdeckung', Math.max(credit, 0)]
+      ['Gebäude-PV', Math.min(buPV,tdPV)], ['Zentrale Restdeckung', Math.max(credit, 0)]
     ]}
   ];
 
@@ -263,12 +282,12 @@ function render() {
     `Gebäudesaldo: Bottom-up ${fmt(buPV - buD)} vs. Top-down ${fmt(tdPV - tdD)} PJ/a.`;
 
   const nationalBalance = totals[1] - totals[0];
-  const extra = name === 'Bestand_2024_v3red' ? 'Bestand 2024 gegenüber der Referenz 2040. ' : '';
+  const extra = name === 'Bestand_2024_v4_2red' ? 'Bestand 2024 gegenüber der Referenz 2040. ' : '';
   el('national-note').textContent = extra +
     `Nationaler Modellrest: ${fmt(nationalBalance)} PJ/a. ` +
     `Nettoexport: ${fmt(netExportAssumption)} PJ/a Modellannahme (7 PJ/a in der Quelle). ` +
     `Zentrale Restdeckung: ${fmt(credit)} PJ/a; zugeordnetes Budget, keine zusätzliche nationale Erzeugung. ` +
-    `Allokationsregler verändern Top-down; Maßnahmenregler verändern die Bottom-Up-Variante. Die gelieferten Ausgangswerte bleiben als Referenz erhalten.`;
+    `Saldo Gebäude und MIV nach Zuordnung: ${fmt(totals[3]-totals[2])} PJ/a. Für die Deckung zählt höchstens die zugeordnete Gebäude-PV. Nicht zugeordneter Überschuss: ${fmt(Math.max(0,buPV-tdPV))} PJ/a. Fehlende Gebäude-PV: ${fmt(Math.max(0,tdPV-buPV))} PJ/a. Die nationale Erzeugung bleibt fix.`;
 }
 
 el('sources').textContent = (S.sources || []).map(s =>
@@ -292,17 +311,14 @@ for (const id of ['fit-balance', 'fit-pv']) {
 }
 el('export').addEventListener('click', () => {
   const name = el('scenario').value;
-  const result = {schema_version: 2, scenario: name, free_pv_share: Number(el('pv-share').value)/100,
+  const result = {schema_version: 3, reference_overview: el('ref').value, unit: el('unit').value, scenario: name, free_pv_share: Number(el('pv-share').value)/100,
     miv_share: Number(el('miv').value)/100, net_export_pj: S.net_export_pj,
-    bottom_up: S.scenarios[name], variant_parameters: variantParameters(), variant_result: calculateVariant(name,variantParameters()), variant_rules: S.variant_rules, top_down: S.national_full, provenance: S.provenance,
-    data_sha256: S.data_sha256, interpretation: 'Flächengewichtete Typenumschichtung; separate Nutzerstrom-, Licht- und PV-Skalierung'};
+    bottom_up: S.scenarios[name], top_down: S.national_full, provenance: S.provenance,
+    data_sha256: S.data_sha256, interpretation: 'Fixe Typenflächen, variable Allokation'};
   const url = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2)], {type:'application/json'}));
   const a = document.createElement('a'); a.href = url; a.download = 'kalibrierung-' + name + '.json'; a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
-for(const id of variantIds) el(id).addEventListener('input',safeRender);
-el('hull-target').addEventListener('change',safeRender);
-el('reset-variants').addEventListener('click',()=>{for(const id of variantIds) el(id).value=['fw','bio','hull'].includes(id)?0:100; el('hull-target').value='Neu_30cm';safeRender();});
 el('scenario').addEventListener('change', safeRender);
 el('pv-share').addEventListener('input', safeRender);
 el('miv').addEventListener('input', safeRender);

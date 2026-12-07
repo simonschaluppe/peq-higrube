@@ -1,0 +1,33 @@
+﻿Bereich,Ebene,Massnahme,Flaeche_m2,Anteil_Ausgangs_NGF_pct,Rate_pct_pro_Jahr,Flaechenbasis,Mio. m²/a
+Bestand,Rate,Thermische Sanierungsrate,203630740.46002534,22.883135189345325,1.4301959493340828,Bestandsflüsse mit als Verbesserung klassifiziertem Qualitätswechsel,12.726921278751584
+Bestand,davon,davon Zielqualität Neu_20cm,48950065.27097956,5.5007950105794325,0.34379968816121453,Sanierungsflüsse nach Zielqualität,3.0593790794362223
+Bestand,davon,davon Zielqualität Neu_30cm,154680675.18904576,17.38234017876589,1.0863962611728681,Sanierungsflüsse nach Zielqualität,9.66754219931536
+Bestand,Rückwärts,Qualitätswechsel nicht als Sanierung klassifiziert,77135037.87179431,8.668099401239692,0.5417562125774807,"getrennt ausgewiesen, nicht mit Sanierung verrechnet",4.820939866987144
+Bestand,Rate,Versorgungswechselrate,336371826.92378616,37.79999999997598,2.362499999998499,Bestandsflüsse mit Änderung der Versorgungskategorie (umgangssprachlich „Kesseltauschrate“),21.023239182736635
+Bestand,davon,davon nach Wärmepumpe,152479471.40927684,17.13497849085002,1.0709361556781263,Versorgungswechsel nach Zielgruppe,9.529966963079803
+Bestand,davon,davon nach Fernwärme,120206972.50049959,13.508335707156352,0.844270981697272,Versorgungswechsel nach Zielgruppe,7.512935781281224
+Bestand,davon,davon nach Biomasse,63685383.01400975,7.1566858019696085,0.44729286262310053,Versorgungswechsel nach Zielgruppe,3.9803364383756095
+Bestand,davon,davon nach Fossil (Erdgas/Öl),0.0,0.0,0.0,Versorgungswechsel nach Zielgruppe,0.0
+Bestand,davon,davon nach Strom direkt,0.0,0.0,0.0,Versorgungswechsel nach Zielgruppe,0.0
+Bestand,davon,davon aus Wärmepumpe,0.0,0.0,0.0,Versorgungswechsel nach Herkunftsgruppe,0.0
+Bestand,davon,davon aus Fernwärme,0.0,0.0,0.0,Versorgungswechsel nach Herkunftsgruppe,0.0
+Bestand,davon,davon aus Biomasse,0.0,0.0,0.0,Versorgungswechsel nach Herkunftsgruppe,0.0
+Bestand,davon,davon aus Fossil (Erdgas/Öl),284140922.3473394,31.93051856615849,1.9956574103849056,Versorgungswechsel nach Herkunftsgruppe,17.75880764670871
+Bestand,davon,davon aus Strom direkt,52230904.5764468,5.869481433817494,0.3668425896135934,Versorgungswechsel nach Herkunftsgruppe,3.2644315360279252
+Bestand,Rate,Dekarbonisierungsrate,284140922.3473394,31.93051856615849,1.9956574103849056,"Bestandsflüsse fossil (Erdgas, Oel) → erneuerbar bzw. nicht fossil; Teilmenge der Versorgungswechsel",17.75880764670871
+Bestand,davon,davon fossil → Wärmepumpe,120878372.81649423,13.583784748702662,0.8489865467939164,Dekarbonisierung nach Zielgruppe,7.554898301030889
+Bestand,davon,davon fossil → Fernwärme,99577166.51683539,11.190048015486214,0.6993780009678884,Dekarbonisierung nach Zielgruppe,6.223572907302212
+Bestand,davon,davon fossil → Biomasse,63685383.01400975,7.1566858019696085,0.44729286262310053,Dekarbonisierung nach Zielgruppe,3.9803364383756095
+Bestand,davon,davon fossil → Strom direkt,0.0,0.0,0.0,Dekarbonisierung nach Zielgruppe,0.0
+Bestand,davon,davon aus Erdgas,179419781.95956895,20.162413184514563,1.2601508240321602,Dekarbonisierung nach fossilem Ausgangsenergieträger,11.21373637247306
+Bestand,davon,davon aus Oel,104721140.38777041,11.768105381643924,0.7355065863527452,Dekarbonisierung nach fossilem Ausgangsenergieträger,6.545071274235651
+Bestand,Rückwärts,Wechsel erneuerbar → fossil,0.0,0.0,0.0,"getrennt ausgewiesen, nicht mit Dekarbonisierung verrechnet",0.0
+Bestand,Rate,PV-Ausbaurate,346353867.1887899,38.921738183187124,2.4326086364491952,"Bestandsflüsse mit höherer PV-Kategorie (NGF, nicht kWp)",21.647116699299367
+Bestand,davon,davon Erstausstattung (PV0 → PV > 0),292606806.96258235,32.881877784861686,2.0551173615538554,PV-Ausbau ohne vorherige PV,18.287925435161398
+Bestand,Rückwärts,PV-Rückbau (niedrigere PV-Kategorie),0.0,0.0,0.0,getrennt ausgewiesen,0.0
+Bestand,Rate,Flexibilisierungsrate,0.0,0.0,0.0,Bestandsflüsse noFlex → Flex,0.0
+Bestand,Rückwärts,Flex-Rückbau (Flex → noFlex),0.0,0.0,0.0,getrennt ausgewiesen,0.0
+Bestand,Summe,Bestandsfläche mit mindestens einer Änderung (ohne Doppelzählung),469648694.92754364,52.77707360513344,3.29856710032084,jede Bestandsfläche höchstens einmal,29.35304343297148
+Bestand,Summe,Bestandsfläche ohne Änderung,391747941.2164561,44.02292639486656,,"vollständig unveränderter Typ (Bestandsanteil, keine Maßnahmenrate)",24.484246326028508
+Extern,Rate,Neubaurate,136947047.85600007,15.38951242229453,0.9618445263934081,explizite Neubau-NGF (getrennt vom Bestand),8.559190491000004
+Extern,Rate,Abrissrate,28475921.856000006,3.200000000000001,0.20000000000000007,explizite Abriss-NGF,1.7797451160000004

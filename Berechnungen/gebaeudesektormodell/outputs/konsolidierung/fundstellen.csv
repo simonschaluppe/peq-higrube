@@ -1,0 +1,21 @@
+﻿scenario,year,metric,value_pj,energy_basis,source_id,source_location,Datei,notes
+wem_2023,2040,gebaeude,134,electricity_demand,UBA2023,"Tabelle 12, S. 39",strombedarf_2040.csv,
+wam_2023,2040,gebaeude,122,electricity_demand,UBA2023,"Tabelle 12, S. 39",strombedarf_2040.csv,
+transition_2040,2040,gebaeude,108,electricity_demand,TRANSITION,"Tabelle 15, S. 60",strombedarf_2040.csv,
+wem_2025,2040,gebaeude,132,electricity_demand,UBA2025,"Tabelle 18, S. 62",strombedarf_2040.csv,
+wam_2025,2040,gebaeude,123,electricity_demand,UBA2025,"Tabelle 18, S. 62",strombedarf_2040.csv,
+wem_2023,2040,electricity_demand_published_total,367,electricity_demand,UBA2023,"Tabelle 12, S. 39",strombedarf_2040.csv,
+wam_2023,2040,electricity_demand_published_total,407,electricity_demand,UBA2023,"Tabelle 12, S. 39",strombedarf_2040.csv,
+transition_2040,2040,electricity_demand_published_total,450,electricity_demand,TRANSITION,"Tabelle 15, S. 60",strombedarf_2040.csv,
+wem_2025,2040,electricity_demand_published_total,376,electricity_demand,UBA2025,"Tabelle 18, S. 62",strombedarf_2040.csv,
+wam_2025,2040,electricity_demand_published_total,394,electricity_demand,UBA2025,"Tabelle 18, S. 62",strombedarf_2040.csv,
+wem_2023,2040,pv,54,electricity_generation_or_net_import,UBA2023_SUM,"Tabelle D, S. 8",stromerzeugung_2040.csv,
+wam_2023,2040,pv,107,electricity_generation_or_net_import,UBA2023_SUM,"Tabelle D, S. 8",stromerzeugung_2040.csv,
+transition_2040,2040,pv,149,electricity_generation_or_net_import,TRANSITION,"Tabelle 16, S. 63",stromerzeugung_2040.csv,
+wem_2025,2040,pv,53,electricity_generation_or_net_import,UBA2025,"Tabelle E, S. 12",stromerzeugung_2040.csv, Maßgeblich ist die übergebene Normierung aus Tabelle E; Tabelle 19 S. 64 enthält abweichende Werte.
+wam_2025,2040,pv,107,electricity_generation_or_net_import,UBA2025,"Tabelle E, S. 12",stromerzeugung_2040.csv, Maßgeblich ist die übergebene Normierung aus Tabelle E; Tabelle 19 S. 64 enthält abweichende Werte.
+wem_2023,2040,gebaeude,393,energetic_final,UBA2023_SUM,"Tabelle B, S. 5",endenergie_2040.csv,
+wam_2023,2040,gebaeude,347,energetic_final,UBA2023_SUM,"Tabelle B, S. 5",endenergie_2040.csv,
+transition_2040,2040,gebaeude,300,energetic_final,TRANSITION,"Tabelle A, S. 7",endenergie_2040.csv,
+wem_2025,2040,gebaeude,364,energetic_final,UBA2025,"Tabelle B, S. 10",endenergie_2040.csv,
+wam_2025,2040,gebaeude,348,energetic_final,UBA2025,"Tabelle B, S. 10",endenergie_2040.csv,

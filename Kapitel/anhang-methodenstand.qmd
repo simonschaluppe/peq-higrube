@@ -5,7 +5,6 @@
 
 Dieser Teil bündelt die Grundlagen der Anforderungen an Quartiere: nationale Zukunftsszenarien, sektorale Budgets und deren Verteilung auf Flächen und Nutzungen. Die Herleitung steht in @sec-allokation und @sec-zielwert-thg, die Anwendung in @sec-kontext. Die Annahmen zur Berechnung der Quartiersbilanz folgen in @sec-anhang-quartiersbilanzierung.
 
-**Noch zu ergänzen** kennzeichnet eine für die vollständige Darstellung benötigte Angabe, die in dieser Fassung fehlt. **Weiterzuentwickeln** bezeichnet eine bestehende Annahme mit ausstehender methodischer Absicherung oder Aktualisierung. Fehlende Angaben sind keine Nullwerte.
 
 ## Zeit-, Flächen- und Bewertungsbezüge
 
@@ -22,9 +21,9 @@ Dieser Teil bündelt die Grundlagen der Anforderungen an Quartiere: nationale Zu
 
 : Zeit- und Bezugsgrößen nach @schneider2026thesis, Abschn. 3.2, und @schneider2025declaration, Abschn. 2.3–2.4 und Tab. A1.
 
-## Energiebilanzen der Zukunftsszenarien
+## Historische Energieallokation 2023
 
-Die folgende Tabelle dokumentiert die historische Energieallokation von 2023. Die aktuelle UBA-Transition-2040-Zuordnung steht in @sec-allokation; sie enthält auch die dort ausgewiesenen H₂- und fossilen Erzeugungsmengen. Die historischen Werte werden nicht als heutige Top-down-Referenz des V3-Vergleichs verwendet.
+Die folgende Tabelle dokumentiert die historische Energieallokation von 2023. Die aktuelle UBA-Transition-2040-Zuordnung steht in @sec-allokation; sie enthält auch die dort ausgewiesenen H₂- und fossilen Erzeugungsmengen. Die historischen Werte werden nicht als heutige Top-down-Referenz des V4.2-Vergleichs verwendet.
 
 | Größe | Referenzansatz | Grundlage / Stand |
 |---|---|---|
@@ -34,14 +33,10 @@ Die folgende Tabelle dokumentiert die historische Energieallokation von 2023. Di
 | Dem MIV zugeteilter Strom | 6,30 TWh/a | @schneider2023context, Tab. 8 |
 | Dem MIV zugeteilte Biomasse | 0,36 TWh/a | @schneider2023context, Tab. 8 |
 | Primärenergiebudget des MIV | 10,68 TWh PE/a | Gewichtete Zuteilung, @schneider2023context, Tab. 8 |
-| Vollständige nationale Energiebilanz | **Noch zu ergänzen** | Erzeugung und Bedarf nach Energieträger und Sektor, einschließlich Umwandlungsverlusten, Importen/Exporten und zentraler/dezentraler Versorgung |
-| Nationale PV-Aufteilung | **Noch zu ergänzen** | Zuordnung von Gebäude-PV, Freiflächen-PV und weiteren Anlagen zum Potenzial und zu den Sektoren |
-| Umrechnung der sektoralen Energiegrößen in PE | **Noch zu ergänzen** | Zusammenhängende Faktortabelle mit Energieträger, Bezugsjahr und Allokationsregel |
-| Entwicklung bis zum Zieljahr | **Noch zu ergänzen** | Stützjahre für Bedarf, Erzeugung und Elektrifizierung mit Zuordnung zum Szenario |
 
 ## Gebäudebestand und Dichteallokation
 
-Die folgende Tabelle dokumentiert die **historische Kalibrierung**. Der aktuelle typologische Gebäudesektor verwendet die gelieferten V3-Szenarien (@sec-gebaeudesektormodell). Seine BGF beträgt 1.112,341 Mio. m² im Bestand und 1.247,930 Mio. m² in Transition_2040_v3. Die historischen Anteile 40/20/20/20 sind keine Gewichte dieser Szenarien; die separate THG-Budgetfläche wird durch den Energievergleich nicht geändert.
+Die folgende Tabelle dokumentiert die **historische Kalibrierung**. Der aktuelle typologische Gebäudesektor verwendet die gelieferten V4.2-Szenarien (@sec-gebaeudebestand). Seine BGF beträgt 1.112,341 Mio. m² im Bestand und 1.247,930 Mio. m² in Transition_2040_v4_2_HighDH. Die historischen Anteile 40/20/20/20 sind keine Gewichte dieser Szenarien; die separate THG-Budgetfläche wird durch den Energievergleich nicht geändert.
 
 | Annahme | Ansatz | Grundlage / Stand |
 |---|---|---|
@@ -51,9 +46,8 @@ Die folgende Tabelle dokumentiert die **historische Kalibrierung**. Der aktuelle
 | PEQ-Neubau | 20 % | Anteil im kalibrierten Zielzustand |
 | Unsanierter Bestand | 0 % | Annahme des Zielzustands, keine Beschreibung des heutigen Bestands |
 | Nationale Aggregation | Flächengewichtung nach Gebäudetyp und Dichteklasse | @eq-sektor-aggregation |
-| Dichteverteilung des Bestands | Hochrechnung 2021 und bestehende Geometriezuordnung | Separate Diagnose in @sec-gfz-verteilung; Zuordnung zu V3-Herkunftskohorten fachlich offen |
-| Dichteabhängige Anforderung | PE-Dichtefunktion der V3-Simulation | Parameter und Erwartungswertdefinition in @sec-kalibrierung; keine zusätzliche physische Stromdeckung |
-| Flächenentwicklung bis 2040 | Nationale Bezugsfläche 906,7 Mio. m² BGF | **Noch zu ergänzen:** Aufteilung nach Nutzung, Bestand, Neubau, Abbruch und Sanierung mit Stützjahren |
+| Dichteverteilung des Bestands | Hochrechnung 2021 und bestehende Geometriezuordnung | Separate Diagnose in @sec-gfz-verteilung; Zuordnung zu V4.2-Herkunftskohorten fachlich offen |
+| Dichteabhängige Anforderung | PE-Dichtefunktion der V4.2-Simulation | Parameter und Erwartungswertdefinition in @sec-kalibrierung; keine zusätzliche physische Stromdeckung |
 
 : Bestandsanteile und Dichtekalibrierung nach @schneider2023context, Tab. 5 und Abb. 8; Flächenbezug der THG-Allokation nach @schneider2025declaration, Tab. A1. Die jeweiligen Bezugsflächen sind getrennt zu führen.
 
@@ -70,7 +64,6 @@ Die folgende Tabelle dokumentiert die **historische Kalibrierung**. Der aktuelle
 
 | Annahme | Ansatz | Ergänzungs- oder Entwicklungsbedarf |
 |---|---|---|
-| Verkehrszuordnung | Zielverkehr nach Nutzung; Datenbasis 2013/2014 | **Noch zu ergänzen:** vollständige Zuordnung der Verkehrsanteile zu den nationalen Nutzflächen; **weiterzuentwickeln:** Aktualisierung mit neuer Mobilitätserhebung |
 | Gemischte Nutzung | Flächengewichteter Mittelwert der Gutschriften | Berechnung nach @eq-mobilitaet-mischnutzung |
 | Sanierungsgutschrift | 15 kWh PE/(m² NGF a), gewichtet mit dem Sanierungsanteil | Normative Festlegung nach @klimaaktiv2026peq, S. 14; **weiterzuentwickeln:** quantitative Kalibrierung und gegebenenfalls Differenzierung nach Sanierungserschwernis |
 
@@ -97,17 +90,11 @@ Die 50 Senkenjahre bleiben auch bei späterer Deklaration auf 2025–2075 bezoge
 
 | Gegenstand | Ansatz im Verfahren | Noch benötigte Konkretisierung |
 |---|---|---|
-| Vollständige Dekarbonisierung | Ab 2050 keine zusätzlichen Emissionen der betrachteten Prozesse | **Noch zu ergänzen:** zusammenhängende Pfadtabelle 2025–2050 mit Stützjahren und Interpolationsregel; der Endpunkt allein legt keinen Verlauf fest |
-| Betriebsenergie | Zeitabhängige Emissionsfaktoren der Energieträger | **Noch zu ergänzen:** Ausgangswerte und Absenkpfade für Strom, Wärme und Brennstoffe samt Quellen |
-| Bauliche Emissionen | Bewertung zum Zeitpunkt von Errichtung, Ersatz und Erneuerung | **Noch zu ergänzen:** material-/prozessbezogene Absenkpfade und Abgleich mit europäischen Gebäudestudien |
-| Mobilität | Flottenentwicklung und Dekarbonisierung der zugeordneten Prozesse | **Noch zu ergänzen:** Antriebsanteile, Energieverbräuche und Herstellungsemissionen nach Stützjahren |
-| Etappen eines Renovierungsfahrplans | Zeitliche Erfassung von Maßnahmen und verbleibenden Betriebsemissionen | **Weiterzuentwickeln:** quantitative Zwischenziele; noch keine festgelegten Deklarationsstufen |
-| PV-Errichtung | Zuordnung zum Energieversorgungssektor, außerhalb der Quartiers-THG-Bilanz | **Weiterzuentwickeln:** konsistente Alternative mit Einbeziehung von PV-Emissionen und zugehörigem Budget im Gebäudesektor |
 
 Die Pfadannahmen gelten auch für die zeitliche Bewertung der Quartiersbilanz. Technische Nutzungsdauern bleiben davon unabhängig: Ersatzvorgänge bleiben erforderlich, auch wenn sie im Szenario keine zusätzlichen Emissionen mehr verursachen. Bilanzumfang und biogene Anrechnung stehen in @sec-bilanzregeln [@schneider2025declaration, Abschn. 2.4–2.5].
 
 :::
 
-## Gebäudesektor: Szenariobezug 30.11.2026
+## Gebäudesektor: Szenariobezug 04.12.2026
 
-Für den typologischen Energievergleich gelten `Bestand_2024_v3red` und `Transition_2040_v3` mit den gelieferten Typenflächen und V3-Simulationen. Die Analyse rekonstruiert die Summen und prüft sie gegen die mitgelieferten Kennwerte (@sec-gebaeudesektormodell). Die freie PV-Zuordnung ist von Änderungen der tatsächlichen Typenkennwerte zu unterscheiden. Der aktuelle Ergebnisvergleich steht in @sec-gebaeude-abgleich. Die bestehenden THG-Budgetannahmen werden durch diesen Stromvergleich nicht automatisch geändert.
+Für den typologischen Energievergleich gelten `Bestand_2024_v4_2red` und `Transition_2040_v4_2_HighDH` mit den gelieferten Typenflächen und V4.2-Simulationen. Die Analyse rekonstruiert die Summen und prüft sie gegen die mitgelieferten Kennwerte (@sec-gebaeudebestand). Die freie PV-Zuordnung ist von Änderungen der tatsächlichen Typenkennwerte zu unterscheiden. Der aktuelle Ergebnisvergleich steht in @sec-gebaeude-abgleich. Die bestehenden THG-Budgetannahmen werden durch diesen Stromvergleich nicht automatisch geändert.

@@ -14,7 +14,7 @@ if __name__=='__main__':
     args=parser.parse_args()
     path=Path(__file__).with_name(('Internes_Kalibrierungsdashboard.ipynb' if args.dashboard else 'Gebaeudesektormodell_Analyse.ipynb'))
     notebook=nbformat.read(path,as_version=4)
-    NotebookClient(notebook,timeout=240,kernel_name='python3',resources={'metadata':{'path':str(path.parents[2])}}).execute()
+    NotebookClient(notebook,timeout=900,on_cell_start=lambda cell,cell_index: print(cell_index,flush=True),kernel_name='python3',resources={'metadata':{'path':str(path.parents[2])}}).execute()
     # Quarto must receive HTML, not only the editor-specific Plotly MIME bundle.
     for cell in notebook.cells:
         for output in cell.get('outputs', []):

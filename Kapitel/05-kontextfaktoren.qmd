@@ -19,7 +19,7 @@ Die Typologieparameter werden in einer versionierten Tabelle zusammengeführt. Z
 | Parameter | Bedeutung | Status |
 |---|---|---|
 | $k$, $A_{k,j}^{2040}$ | Gebäudetyp und Fläche nach GFZ-Klasse | Aus @sec-gebaeudebestand |
-| $e_k$, $p_k$ | Typologiebezogener Energiebedarf und lokale Erzeugung | Gelieferte V3-Kennwerte einschließlich der PV- und Flexibilitätsvarianten in @sec-gebaeudesektormodell |
+| $e_k$, $p_k$ | Typologiebezogener Energiebedarf und lokale Erzeugung | Gelieferte V4.2-Kennwerte einschließlich der PV- und Flexibilitätsvarianten in @sec-gebaeudebestand |
 | $b_{k,j}^{\mathrm{ref}}$ | Modellierter Referenzsaldo für Nicht-PEQ-Klassen | Aus Szenarioannahmen zu bestimmen |
 | $t_{k,j}^{\mathrm{PEQ}}$ | Zu kalibrierender Mindestbeitrag für PEQ-Klassen | Neu zu kalibrieren |
 | $c_{\mathrm{S},k}$ | **Typologiespezifische Sanierungsanpassung** für die jeweils berechtigte PEQ-Klasse | Neu zu kalibrieren |
@@ -62,7 +62,7 @@ $$
 
 Dabei ist $t_{k,0}^{\mathrm{PE}}$ das einheitlich definierte Basiskriterium der betroffenen PEQ-Klasse; bei einem Nullmaßstab ist es null. Diese Gleichungen definieren die **Parameterstruktur** des Entwurfs. Vor einer Festlegung sind Dichteachsenverschiebung, Begrenzungen, Typologiezuordnung und Nebenbedingungen abzustimmen. Für Nicht-PEQ-Klassen werden stattdessen die prognostizierten Bilanzbeiträge dokumentiert. Mobilität wird nicht als frei wählbarer Kalibrierrest in die Dichtefunktion eingerechnet: Das nationale MIV-Budget entsteht in @sec-allokation und wird in @sec-kontext-mobilitaet verwendet.
 
-Für die Sanierungsanpassung gilt ausdrücklich: **kein einheitlicher Faktor für sämtliche sanierten Flächen**. Der Wert $c_{\mathrm{S},k}$ hängt von der zugewiesenen Typologie ab und wird mit deren energetischen Annahmen und nationalem Flächenanteil gemeinsam kalibriert. Ob für bestimmte Klassen der Anpassungswert null ist und wie unterschiedliche Sanierungsintensitäten bewertet werden, ist anhand der gelieferten V3-Typologien fachlich zu begründen.
+Für die Sanierungsanpassung gilt ausdrücklich: **kein einheitlicher Faktor für sämtliche sanierten Flächen**. Der Wert $c_{\mathrm{S},k}$ hängt von der zugewiesenen Typologie ab und wird mit deren energetischen Annahmen und nationalem Flächenanteil gemeinsam kalibriert. Ob für bestimmte Klassen der Anpassungswert null ist und wie unterschiedliche Sanierungsintensitäten bewertet werden, ist anhand der gelieferten V4.2-Typologien fachlich zu begründen.
 
 ## Nationale Aggregation und Kalibrierbedingung
 
@@ -87,17 +87,17 @@ Die Bilanzgleichheit allein legt die Parameter nicht notwendigerweise eindeutig 
 
 ## Kalibrierungsstand und Ergebnisvergleich
 
-Die aktuelle Datengrundlage besteht aus **Bestand_2024_v3red** und **Transition_2040_v3**. Die physischen Typenbeiträge werden mit den gelieferten NGF gewichtet und gegen die exportierten Kennwerte geprüft (@sec-gebaeudesektormodell). Eine automatische Ersetzung ihrer Salden durch Dichtezielwerte erfolgt dabei nicht.
+Die aktuelle Datengrundlage besteht aus **Bestand_2024_v4_2red** und **Transition_2040_v4_2_HighDH**. Die physischen Typenbeiträge werden mit den gelieferten NGF gewichtet und gegen die exportierten Kennwerte geprüft (@sec-gebaeudebestand). Eine automatische Ersetzung ihrer Salden durch Dichtezielwerte erfolgt dabei nicht.
 
-{{< include _generated/gebaeude-v3-kalibrierung.qmd >}}
+{{< include _generated/gebaeude-v42-kalibrierung.qmd >}}
 
 Für die mitgelieferte PE-Dichtebewertung lautet der Zielwert je GFZ $d$:
 
 $$t_{\mathrm{PE}}(d)=\min\left[1{,}63\left(\frac{38}{d+0{,}15}-33\right),125\right].$$
 
-Die Parameter stammen aus `scenarios_v3.parquet`; der Zielwert ist in kWh PE/(m² NGF·a) auszuwerten. Die separate GFZ-Diagnose vergleicht den unveränderten Projekt-PE-Saldo mit dieser Kurve. Für eine Geometrie $g$ wird der Erwartungswert als $\mathbb{E}[t\mid g]=\sum_j w_{gj}t(d_j)$ berechnet, wobei $w_{gj}$ die normierten Flächengewichte ihrer GFZ-Verteilung bezeichnet. Diese PE-Diagnose ersetzt nicht die oben definierte elektrische Kalibrierbedingung.
+Die Parameter stammen aus `scenarios_v4.parquet`; der Zielwert ist in kWh PE/(m² NGF·a) auszuwerten. Die separate GFZ-Diagnose vergleicht den unveränderten Projekt-PE-Saldo mit dieser Kurve. Für eine Geometrie $g$ wird der Erwartungswert als $\mathbb{E}[t\mid g]=\sum_j w_{gj}t(d_j)$ berechnet, wobei $w_{gj}$ die normierten Flächengewichte ihrer GFZ-Verteilung bezeichnet. Diese PE-Diagnose ersetzt nicht die oben definierte elektrische Kalibrierbedingung.
 
-Die bestehende GFZ-Zuordnung verwendet eine Bestandsverteilung von 2021. Ihre Anpassung an die V3-Herkunftskohorten sowie PEQ-Flächenanteile und typologische Sanierungsanforderungen sind gesonderte fachliche Entscheidungen. Die aktuelle Strombilanz bleibt von diesen virtuellen Bewertungen unabhängig.
+Die bestehende GFZ-Zuordnung verwendet eine Bestandsverteilung von 2021. Ihre Anpassung an die V4.2-Herkunftskohorten sowie PEQ-Flächenanteile und typologische Sanierungsanforderungen sind gesonderte fachliche Entscheidungen. Die aktuelle Strombilanz bleibt von diesen virtuellen Bewertungen unabhängig.
 
 ## Sensitivitäten und normative Entscheidungen
 

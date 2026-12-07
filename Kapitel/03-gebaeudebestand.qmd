@@ -1,10 +1,10 @@
 # Gebäudebestand und Entwicklungsszenario 2040 {#sec-gebaeudebestand}
 
-Der typologische Gebäudesektor verbindet nationale Flächenverteilungen mit simulierten Energiekennwerten. Ausgewertet werden die von RaphaelD gelieferten Szenarien **Bestand_2024_v3red** und **Transition_2040_v3**. Sie beschreiben den Ausgangsbestand 2024 und das Entwicklungsszenario 2040. Die unabhängige Nachrechnung, Quellenprüfung und Typologieauswertung stehen im [wissenschaftlichen Methodenanhang](../Berechnungen/gebaeudesektormodell/Gebaeudesektormodell_Analyse.ipynb).
+Der typologische Gebäudesektor verbindet nationale Flächenverteilungen mit simulierten Energiekennwerten. Ausgewertet werden die von RaphaelD gelieferten Szenarien **Bestand_2024_v4_2red** und **Transition_2040_v4_2_HighDH**. Sie beschreiben den Ausgangsbestand 2024 und das Entwicklungsszenario 2040. Die nationalen Referenzen sind in den [Szenariotabellen](anhang-szenariotabellen.qmd) dokumentiert.
 
 ## Datenbasis und Typologie {#sec-gebaeudetypologien}
 
-Die Simulation `scenarios_v3.parquet` umfasst 43.200 Varianten des Building Sector V3. Ein Typ wird durch Geometrie, Hüllqualität, Versorgung, PV-Ausstattung, Flexibilität, Wetter und Speichermasse bestimmt. Die Zahl der Varianten ist nicht mit ihrem nationalen Flächenanteil gleichzusetzen. Die Szenariodateien enthalten auch explizit mit null gewichtete Typen.
+Die Simulation `scenarios_v4.parquet` umfasst 43.200 Varianten des Building Sector V4.2. Ein Typ wird durch Geometrie, Hüllqualität, Versorgung, PV-Ausstattung, Flexibilität, Wetter und Speichermasse bestimmt. Die Zahl der Varianten ist nicht mit ihrem nationalen Flächenanteil gleichzusetzen. Die Szenariodateien enthalten auch explizit mit null gewichtete Typen.
 
 Die nationale Gewichtung stammt aus den mitgelieferten `Verteilung.csv`-Dateien und ihren Eingabesnapshots. Statistik, Verteilungsannahmen und Zustands-IDs sind in den Laufprotokollen dokumentiert. Die Analyse übernimmt diese Flächen unverändert und verknüpft sie über den normalisierten Typenschlüssel mit der Simulation. Fehlende Kennwerte auf belegten Flächen werden als Fehler behandelt; eine nachträgliche Skalierung findet nicht statt.
 
@@ -22,21 +22,21 @@ $$D=\sum_k A_k e_k,\qquad P=\sum_k A_k p_k,\qquad B=P-D.$$
 
 $A_k$ ist in m² NGF, $e_k$ und $p_k$ in kWh/(m² NGF·a) angegeben. Der Bedarf entspricht `EUI_el_total − EUIev_el`, die PV-Erzeugung dem simulierten `PV_total`. Eigenverbrauch und Einspeisung sind in der PV-Jahreserzeugung enthalten. Ein positiver Saldo kennzeichnet einen Erzeugungsüberschuss. Mobilität wird in diesem Gebäudevergleich nicht mitgerechnet.
 
-{{< include _generated/gebaeude-v3-ergebnisse.qmd >}}
+{{< include _generated/gebaeude-v42-ergebnisse.qmd >}}
 
 ```{=html}
-<iframe src="../Abbildungen/methodik/gebaeude_v3_strom.html" title="Strombedarf, PV und Saldo der V3-Szenarien" style="width:100%;height:650px;border:0" loading="lazy"></iframe>
+<iframe src="../Abbildungen/methodik/gebaeude_v42_strom.html" title="Strombedarf, PV und Saldo der V4.2-Szenarien" style="width:100%;height:650px;border:0" loading="lazy"></iframe>
 ```
 
 Die spezifischen Beiträge zeigen, welche Geometrien den aggregierten Bedarf und die Erzeugung prägen. Innerhalb jeder Geometrie sind die technischen Varianten mit ihren jeweiligen Szenarioflächen gewichtet.
 
 ```{=html}
-<iframe src="../Abbildungen/methodik/gebaeude_v3_geometrien.html" title="Spezifische Strombilanz nach Geometrie in Transition 2040 V3" style="width:100%;height:650px;border:0" loading="lazy"></iframe>
+<iframe src="../Abbildungen/methodik/gebaeude_v42_geometrien.html" title="Spezifische Strombilanz nach Geometrie in Transition 2040 V4.2" style="width:100%;height:650px;border:0" loading="lazy"></iframe>
 ```
 
 ## Abgleich mit der nationalen Allokation {#sec-gebaeude-abgleich}
 
-{{< include _generated/gebaeude-v3-kalibrierung.qmd >}}
+{{< include _generated/gebaeude-v42-kalibrierung.qmd >}}
 
 Die Freiflächen-PV wird innerhalb der nationalen PV-Summe zugeordnet (@sec-allokation). Eine rechnerische Saldoangleichung kann höhere Bedarfe und höhere Erzeugungszuordnungen gegeneinander ausgleichen. Deshalb sind Bedarf, Erzeugung und Saldo gemeinsam zu beurteilen. Die Wirkungen von Flächenentwicklung, Versorgung und Typenkennwerten sind die nächsten fachlichen Ansatzpunkte; zusätzliche physische Erzeugung benötigt eine eigene Potenzialannahme.
 
@@ -46,4 +46,4 @@ Die dargestellte Strombilanz ist eine Teilbilanz. RaphaelDs Kennwerttabellen ent
 
 Die Analyse weist die gelieferten PE-Kennwerte getrennt aus: `PEI_saldo_project` beschreibt den Projekt-PE-Saldo, `PEI_balance` den bereits kontextbewerteten Zielabstand. Die virtuelle Bewertung wird nicht als physische Stromerzeugung hinzugefügt. Die nationale Kalibrierungslogik wird in @sec-kalibrierung erläutert.
 
-Die bestehende GFZ-Verteilung auf Basis des Bestands 2021 bleibt eine eigenständige Modellquelle (@sec-gfz-methodenanhang). Ihre bisherige Zuordnung zu Geometrien liefert eine zusätzliche Diagnose. Eine erneute Zuordnung anhand der geänderten V3-Herkunftskohorten und eine normative Neukalibrierung der Dichtefunktion sind noch nicht in den hier dargestellten Stromsummen enthalten.
+Die bestehende GFZ-Verteilung auf Basis des Bestands 2021 bleibt eine eigenständige Modellquelle (@sec-anhang). Ihre bisherige Zuordnung zu Geometrien liefert eine zusätzliche Diagnose. Eine erneute Zuordnung anhand der geänderten V4.2-Herkunftskohorten und eine normative Neukalibrierung der Dichtefunktion sind noch nicht in den hier dargestellten Stromsummen enthalten.

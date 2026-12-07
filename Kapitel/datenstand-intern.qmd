@@ -1,0 +1,31 @@
+# Datenstand und offene Entscheidungen
+
+[Ergebnisübersicht](forschungsstand.qmd) · [Interaktiver Vergleich](../Berechnungen/gebaeudesektormodell/Internes_Kalibrierungsdashboard.ipynb#sector-dashboard)
+
+## Was ist aktiv?
+
+| Baustein | Stand und Fundstelle |
+|---|---|
+| Simulation | 43.200 Typen in scenarios_v4.parquet, [97f9cef](https://github.com/simonschaluppe/peq-higrube/commit/97f9cef) |
+| Flächen und Anlagen | Bestand_2024_v4_2red und Transition_2040_v4_2_HighDH, [9bd1c18](https://github.com/simonschaluppe/peq-higrube/commit/9bd1c18) vom 04.12.2026 |
+| Aggregation | [Analyse und Quellenmanifest](../Berechnungen/gebaeudesektormodell/Gebaeudesektormodell_Analyse.ipynb#quellen-und-wiederauffindbarkeit), Abschnitte 1–4 und 12 |
+| Wärmeversorgung und Verbrauch | [Szenarienvergleich](../Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/notebooks/02_Szenarienvergleich.ipynb) |
+| Bestandsentwicklung | [Flächenrechner](../Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/notebooks/03_Flaechenstroeme.ipynb). Die Ausgaben stammen aus Raphaels gespeichertem Lauf. Die Übersicht liest die erneute Rekonstruktion im Analyse-Notebook. |
+| Bebauungsdichte | [GFZ-Analyse Österreich](../Berechnungen/gfz_at/GFZ_AT_Analyse_Anhang.ipynb), Hochrechnung des Bestands 2021 |
+| Nationale Referenzen | [Szenariotabellen](anhang-szenariotabellen.qmd), [Allokation](../Berechnungen/sektorenmodell/allokation.ipynb), [THG-Budget 2025](../Berechnungen/thg_budget/03_zielwert_thg_ableitung_2025.ipynb) |
+
+Die Notebooks zeigen gespeicherte Ergebnisse. Die Regler im Dashboard ändern die Zuordnung von Strommengen. Sie lösen keinen neuen Simulationslauf aus. „Intern“ kennzeichnet den Bearbeitungsstand. Bei einem öffentlichen Webauftritt können alle Besucher diese Seiten lesen.
+
+## Entscheidungen für die Besprechung
+
+1. **Fernwärme.** In Daten Gebaeudesektor AT.xlsx steht unter UBA_Transition!D8 „Wärme“ mit 129 PJ. [UBA REP-0880, Tabelle 17](https://www.umweltbundesamt.at/fileadmin/site/publikationen/rep0880.pdf#page=63) nennt 78 PJ Fernwärme für Gebäude. Welche Wärmequellen umfasst D8?
+2. **Bestand.** Wie werden Wetterjahr, Verbrauch und berechneter Bedarf für Haushalte und Dienstleistungen abgegrenzt? Die Reproduktion der Exportwerte allein validiert keinen Verbrauch.
+3. **Nutzerstrom.** Welche Annahmen zu Gerätebestand, Effizienz und Nutzung belegt die Quelle? Die rechnerische Budgetlücke lässt keine eindeutige Ursache erkennen.
+4. **GFZ.** Soll die Typologie oder die je Geometrie zugeordnete Verteilung von 2021 maßgeblich sein? Wie repräsentativ ist diese Verteilung für 2040?
+5. **Quartiersbildung.** Welche räumliche Aggregation erlaubt einen Ausgleich zwischen Gebäuden? Derzeit messen wir Flächenanteile.
+6. **Mobilität.** Welche Zuordnung rechtfertigt eine separate PEQ+M-Klassifikation?
+7. **PV.** Wie viel nationale Erzeugung entfällt auf Gebäude, Infrastruktur und Freiflächen?
+
+## Versionsgeschichte
+
+Die historische Operationalisierung 2023 bleibt im [Anhang](anhang-methodenstand.qmd) als Ausgangspunkt nachvollziehbar. V3-Auswertungen und frühere Kalibrierungsversuche liegen im Repository unter `Berechnungen/gebaeudesektormodell/archiv/`. Die eingehenden Originale liegen unter `Gebaeudesektor_konsolidiert/docs/` und `data/referenz/`. Die Dateipfade und Prüfsummen stehen im Quellenmanifest.

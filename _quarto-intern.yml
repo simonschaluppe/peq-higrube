@@ -1,4 +1,19 @@
-# Nur während der internen Redaktion standardmäßig aktiv.
+project:
+  pre-render:
+    - python Berechnungen/gebaeudesektormodell/forschungsstand.py
 book:
-  appendices:
-    - Berechnungen/gebaeudesektormodell/Internes_Kalibrierungsdashboard.ipynb
+  chapters:
+    - part: "Intern"
+      chapters:
+        - Kapitel/forschungsstand.qmd
+        - Berechnungen/gebaeudesektormodell/Internes_Kalibrierungsdashboard.ipynb
+        - Berechnungen/sektorenmodell/allokation.ipynb
+        - Berechnungen/gebaeudesektormodell/Gebaeudesektormodell_Analyse.ipynb
+        - Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/notebooks/02_Szenarienvergleich.ipynb
+        - Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/notebooks/03_Flaechenstroeme.ipynb
+        - Berechnungen/gfz_at/GFZ_AT_Analyse_Anhang.ipynb
+        - Berechnungen/thg_budget/03_zielwert_thg_ableitung_2025.ipynb
+        - Kapitel/datenstand-intern.qmd
+  navbar:
+    left:
+      - {href: Kapitel/forschungsstand.qmd, text: "Intern"}

@@ -1,0 +1,11 @@
+﻿Pruefung,Status,Detail
+Nenner T_A = Bestandsflüsse + Abriss,OK,"T_A = 889,872,558.00 m²"
+Nenner T_A = NGF des Ausgangszustands,OK,"889,872,558.00 vs. 889,872,558.00 m²"
+Kombinationen decken die Bestandsfläche genau einmal ab,OK,"861,396,636.14 vs. 861,396,636.14 m²"
+Mindestens eine Änderung + ohne Änderung = Bestandsflüsse,OK,"469,648,694.93 + 391,747,941.22 m²"
+Jede Einzelmaßnahme ≤ mindestens eine Änderung,OK,"Sanierung 203,630,740; Versorgungswechsel 336,371,827; PV_Ausbau 346,353,867; Flexibilisierung 0"
+Dekarbonisierung ≤ Versorgungswechsel,OK,"284,140,922 ≤ 336,371,827 m²"
+Fossilbilanz Verbleib F_A geschlossen,OK,"311,455,395.30 vs. 311,455,395.30 m²"
+Fossilbilanz Herkunft F_B geschlossen,OK,0.00 vs. 0.00 m²
+Unveränderliche Merkmale ohne Wechsel,OK,"Geometrie, Wetter, Speichermasse"
+Zeitspanne für Jahresraten,OK,16 Jahre
