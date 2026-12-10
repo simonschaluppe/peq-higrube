@@ -1,0 +1,181 @@
+# PED building stock paper
+
+**Status:** Quarto working manuscript and initial result handoff. The register identifies the saved research inputs and the exports still needed for publication.
+
+**Working title:** The Role of Positive Energy Districts in the Future Energy System: A Bottom-Up Building Stock Modelling Approach for Austria
+
+**Target:** Frontiers research topic [Enabling Positive Energy District and Climate-Neutral Cities: Data, Governance and Flexibility](https://www.frontiersin.org/research-topics/80823/enabling-positive-energy-district-and-climate-neutral-cities-data-governance-and-flexibility). The topic lists Original Research among its article types. Apply the current [author guidelines](https://www.frontiersin.org/guidelines/author-guidelines) and [AI disclosure policy](https://www.frontiersin.org/guidelines/policies-and-publication-ethics) at submission.
+
+**Manuscript source:** `Paper_A_PED_Building_Stock_Manuscript.docx` (the agreed, prefilled English working manuscript; supplied separately). See `AGENTS.md` for binding publication-specific working rules.
+
+## 1. Scientific concept
+
+The paper connects three scales: (1) hourly archetype simulations and positive energy potential, (2) bottom-up aggregation to the future Austrian building stock, and (3) contribution to energy demand reduction, renewable generation and temporal energy system interaction.
+
+- **RQ1:** Under which building and energy system configurations can positive annual electricity and primary energy balances be achieved?
+- **RQ2:** How can archetype-based hourly simulations be aggregated to represent the future building stock under different transformation scenarios?
+- **RQ3:** To what extent can a transformation towards positive energy buildings and districts contribute to future energy demand reduction, renewable energy generation and energy system integration?
+
+Use the existing Transition 2040 scenario as the central application, rather than inventing a dedicated PED policy scenario. Treat both electricity and primary energy balances explicitly and retain the conventional positive annual balance criterion. A building stock aggregate is not itself proof of district-level PED implementation. Exclude LCA and mobility from the core scope. Additional thermal flexibility scenarios are optional; describe only effects actually modelled. Verify the availability of scenario comparisons before making comparative claims about additional PED contributions.
+
+### Outline
+
+| Section | Content |
+|---|---|
+| Abstract | Motivation, multiscale methodology, quantitative findings, contribution |
+| 1 Introduction | Energy transition; PEDs; gap between individual districts and building stock modelling; research questions |
+| 2.1 Overall modelling framework | PEXL and scale transition |
+| 2.2 Building and district archetypes | Geometry, use, envelope, renovation, supply systems, PV, storage |
+| 2.3 Hourly energy simulation | Energy demand, supply, operation, validation, database |
+| 2.4 Energy balance and performance indicators | Electricity, primary energy, demand/generation, grid interaction |
+| 2.5 Bottom-up building stock modelling | Statistics, archetype assignment, weighting, aggregation |
+| 2.6 Building stock transformation scenarios | Reference and Transition 2040, assumptions |
+| 2.7 Assessment of energy system contribution | Comparable national energy targets, boundaries, residual demand |
+| 3.1 Energy performance of building archetypes | Demand and PV potential |
+| 3.2 Positive energy potential | Electricity and primary energy target achievement |
+| 3.3 Determinants of positive energy performance | Geometry, renovation, heating, PV, interactions |
+| 3.4 Transformation of national building stock | Composition, carriers, demand, aggregated balances |
+| 3.5 Contribution to future energy system targets | Renewable generation, demand, surpluses and deficits |
+| 3.6 Temporal interaction with the energy system | Seasonal/hourly profiles, residual load, optional flexibility |
+| 4 Discussion | Feasibility, balance methods, scalability, system integration, limitations |
+| 5 Conclusions | Answers to RQ1–3 |
+
+Use the supplied DOCX for the full manuscript text and detailed placeholders. If it is unavailable in the checkout, use this outline as a fallback and flag the missing source rather than inventing its text.
+
+## 2. Lightweight publication structure
+
+The [book home page](../../index.qmd#publikationen) links to the working manuscript under **Publikationen**. Both the internal and publication profiles render the same QMD source as a book chapter. This folder also supports a standalone manuscript preview. The paper shares the repository's bibliography and the existing model exports.
+
+```text
+references.bib                         # shared with the book
+Berechnungen/gebaeudesektormodell/      # notebooks, model package, data and results
+publications/ped-building-stock/
+  AGENTS.md
+  README.md
+  Paper_A_PED_Building_Stock_Manuscript.docx  # original manuscript and Word style reference
+  _quarto.yml
+  manuscript.qmd                      # metadata, abstract, chapter includes, declarations
+  sections/
+    _introduction.qmd
+    _methods.qmd
+    _results.qmd
+    _discussion.qmd
+    _conclusions.qmd
+  _preview/                            # local HTML and DOCX builds, ignored by Git
+```
+
+Keep the saved research outputs in place. Add `results/figures/` and `results/tables/` here when the first manuscript-specific exports are ready. Quarto renders the current draft with numbered TODOs for the eight planned figures and the missing simulation matrix.
+
+## 3. Everyday workflow and handoff
+
+The analysis author works in the existing Jupyter notebooks. The writing author works in Quarto, using the notebooks' Markdown explanations and exported results as scientific sources. Both can use AI agents in their respective environments. A colleague does not need to use Quarto to contribute scientific content.
+
+1. Agree on the result/question in the mapping below.
+2. The analysis author computes the result and documents method, assumptions and interpretation in the existing notebook. Give the relevant section a stable descriptive heading.
+3. Export publication-ready plots and numerical tables (including underlying figure data where practical) to the agreed stable paths. Reuse existing exports if suitable; do not copy by hand if a reproducible reference suffices.
+4. Update the mapping with source, filters/units and status, then commit or share the changes via the normal repository workflow. The analysis author flags scientific uncertainties and changed results.
+5. The writing author reads the notebook and data, integrates results with automatic cross-references, and verifies all numerical statements. If anything is missing, request it or mark TODO rather than guessing.
+6. The analysis author reviews the resulting interpretation and figures/tables; the writing author renders the manuscript. Repeat as needed.
+
+### Example of a notebook export
+
+Reuse the notebook's resolved `REPO` path and export from the existing result objects. In the analysis notebook, `AUSGABE` already points to the shared consolidation exports. For a paper-specific figure and its source table, use the same Matplotlib and pandas methods as §6 of the analysis. Run the following only after reviewing the data and figure. Here `fig` and `df_summary` stand for the reviewed outputs.
+
+```python
+paper_results = REPO / "publications" / "ped-building-stock" / "results"
+figures = paper_results / "figures"
+tables = paper_results / "tables"
+figures.mkdir(parents=True, exist_ok=True)
+tables.mkdir(parents=True, exist_ok=True)
+
+fig.savefig(figures / "energy_balances_by_archetype.png", dpi=300, bbox_inches="tight")
+df_summary.to_csv(tables / "energy_balances_by_archetype.csv", index=False, encoding="utf-8-sig")
+```
+
+Use descriptive filenames, English axis labels, explicit units and documented CSV columns. The manuscript can use the existing machine-readable outputs directly when their scope matches the paper.
+
+### Example of manuscript integration
+
+```markdown
+The annual electricity and primary energy balances are compared in
+@fig-energy-balances-by-archetype.
+
+![Annual energy balances by building archetype.](results/figures/energy_balances_by_archetype.png){#fig-energy-balances-by-archetype}
+```
+
+Replace the matching TODO block when the result is available and retain its existing identifier. Paths resolve from `manuscript.qmd`. Use a native Markdown table for short reviewed summaries so that Word tables remain editable, and retain the CSV as the numerical source.
+
+## 4. Result handoff register
+
+### Active data and notebook entry points
+
+The active stock pair is **`Bestand_2024_v4_2red`** and **`Transition_2040_v4_2_HighDH`**, delivered at `9bd1c18`. V4 is the simulation version. V4.2 refers to the stock weights. The configured [V4 Parquet](../../Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/data/simulation/scenarios_v4.parquet) has 43,200 rows with distinct `scenario_name` values and reports `tool_version=1.13.1_dev` and `input_version_number=9`. The paper's eligible denominator still depends on the agreed filters. The two stock snapshots and their inputs are kept under the [scenario results](../../Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/results/szenarien/). The [provenance JSON](../../Berechnungen/gebaeudesektormodell/outputs/konsolidierung/herkunft.json) and [file manifest](../../Berechnungen/gebaeudesektormodell/outputs/konsolidierung/quellen.csv) record the current hashes and state IDs. The historical simulation log has a weaker path and size record. See [METHODENSTAND.md](../../Berechnungen/gebaeudesektormodell/METHODENSTAND.md).
+
+| Notebook | Manuscript use |
+|---|---|
+| [Gebaeudesektormodell_Analyse.ipynb](../../Berechnungen/gebaeudesektormodell/Gebaeudesektormodell_Analyse.ipynb) (**Analysis** below) | Primary source for the active pair. §§1–6 link scenario weights, simulation indicators and control totals. §§7–9 cover national comparisons and energy carriers, §10 stock flows, §11 criterion-specific contributions and §12 provenance. |
+| [Internes_Kalibrierungsdashboard.ipynb](../../Berechnungen/gebaeudesektormodell/Internes_Kalibrierungsdashboard.ipynb) | Internal visual check for §§3.4–3.5. “Nationaler Vergleich und Beiträge” reads the saved results. “Separate GFZ-Zielbewertung” is a contextual sensitivity to keep outside the core PED criterion. |
+| [00_Start.ipynb](../../Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/notebooks/00_Start.ipynb) and [01_Szenario.ipynb](../../Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/notebooks/01_Szenario.ipynb) | §§2.1–2.6. “Projektprüfung”, “Eingaben”, “Zustand bilden und Bilanzkontrollen”, “Eigenschaften und Energie” and “Gespeichertes Ergebnis laden” document the configuration, stock formation and validation workflow. |
+| [02_Szenarienvergleich.ipynb](../../Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/notebooks/02_Szenarienvergleich.ipynb) | §§2.6, 3.4–3.5. “Vergleichbarkeit je Kennwert”, “Referenzvergleich” and “Paarvergleich” document multi-state comparison. Its saved `V4_Vergleich` selector includes historical variants. Use the Analysis exports for the active pair and verify boundaries before selecting any sensitivity case. |
+| [03_Flaechenstroeme.ipynb](../../Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/notebooks/03_Flaechenstroeme.ipynb) | §§2.6, 3.4 and 4.3. “Flüsse laden oder rekonstruieren”, “Flüsse, Matrizen und Sankey” and “Maßnahmenraten und Maßnahmenkombinationen” document a feasible transition between fixed states. Rates use initial NFA over 16 years. |
+| [04_Szenariolauf.ipynb](../../Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/notebooks/04_Szenariolauf.ipynb) | §2.6. The saved batch reads the scenario table in `config/szenarien.xlsx` and records the active Transition state and checks. The saved settings for 03 and 04 can start calculations. The paper uses their saved results. |
+| [allokation.ipynb](../../Berechnungen/sektorenmodell/allokation.ipynb) | §§2.7 and 3.5. “Quellbilanz vor Allokation” and “Modellannahmen” distinguish the UBA source balance from the allocation case, which includes private motorised transport. Use the source benchmarks and the building-only boundary for the core comparison. |
+
+### Existing outputs and publication exports
+
+In the table, `outputs/konsolidierung/` is the [current research export directory](../../Berechnungen/gebaeudesektormodell/outputs/konsolidierung/). New filenames under `results/` are publication handoff paths relative to this README. **Draft** indicates a saved source or partly supported result. **TODO** indicates that the specific result or evidence is still needed. All results require author review.
+
+| Paper section | Existing result and source | Publication handoff | Status |
+|---|---|---|---|
+| 2.1–2.3, Fig. 1, Tables 1–2 | Analysis §§1–3, 12; 00 “Projektprüfung”; 01 “Eingaben”. V4 Parquet and [typology catalogue](../../Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/data/referenz/typologien_43200.csv) cover geometry, quality, heat supply, PV, flex, weather and mass. | Export `results/tables/archetypes.csv` with areas, storeys and use shares, plus `results/tables/scenario_matrix.csv` with factor levels, units, exclusions and eligible counts. Prepare `results/figures/modelling_framework.png`. Confirm input weather, algorithms, validation and the simulation's PEXL commit. | Draft |
+| 2.4 | Analysis §§3–5, 11. Annual building electricity demand is `EUI_el_total − EUIev_el`, annual PV is `PV_total`, and the positive electricity criterion is `Stromsaldo > 0` with saldo defined as PV minus demand. The conventional annual primary energy balance is `PEI_saldo_project`. Values are specific to NFA before scaling. The existing contextual target criterion uses `PEI_balance ≥ 0`. | Document the carrier and mobility flows, primary energy factors, time dependence, export credits and threshold/tolerance. | Draft |
+| 2.5–2.6, Fig. 2, Table 4 | Analysis §§1–4, 10 and 12; 01 “Zustand bilden und Bilanzkontrollen”; 03 §§1–8; 04 scenario table. Reuse `typenflaechen.parquet`, each state's `Verteilung.csv`, `Kennwerte.csv` and `laufprotokoll.json`, plus `flaechenmix.csv`, `flaechenstroeme.csv`, `massnahmenraten.csv` and `flusskontrollen.csv`. Weights use NGF/NFA, with BGF/GFA = 1.25 × NFA in the delivered stock. | Fill Table 4 from the saved scenario assumptions. Add `results/figures/stock_mapping.png` showing statistical classes, configuration keys and state-specific weights. Keep the existing weight files as the source. | Draft |
+| 3.1, Fig. 3 | Analysis §§2–3; V4 fields `UED_heating`, `EUI_el_total`, `EUIev_el` and `PV_total`. Filter the configuration library explicitly and use kWh/(m² NFA·a). | Export `results/figures/energy_demand_and_pv.png` and `results/tables/energy_demand_and_pv.csv` with filters, counts and distributions by geometry and selected envelope/PV/supply combinations. | TODO |
+| 3.2, Fig. 4 | Analysis §§3, 5 and 11. `typenflaechen.parquet` joins `Stromsaldo` and `PEI_saldo_project` with stock area. `peq_beitrag.csv` provides separate weighted electricity and contextual PE shares, including a GFZ sensitivity. | Export `results/figures/energy_balances_by_archetype.png` and `results/tables/energy_balances_by_archetype.csv`. Include signed balances and all four joint categories using the conventional PE balance. Report eligible unweighted counts and NFA-weighted stock shares with separate denominators. | TODO |
+| 3.3, Fig. 5 | Analysis §§2, 5 and 7 provides grouped diagnostics and `geometrien_transition_v42.csv`; V4 holds the factor combinations. | Export `results/figures/positive_energy_determinants.png` and `results/tables/positive_energy_determinants.csv` from matched subsets. Document held-constant factors and exclusions. | TODO |
+| 3.4, Fig. 6 | Analysis §§2, 9–11 and 03 §§6–8. `flaechenmix.csv` covers the active pair in m² NFA, `energietraeger_vergleich.csv` gives demand by carrier, and `massnahmenraten.csv` gives reconstruction-based rates. | Reuse the CSVs and export `results/figures/stock_transformation.png` for the two states. Add weighted conventional criterion shares from §3.2 after review. | Draft |
+| 2.7, 3.5, Fig. 7 | Analysis §§3–4, 7–9 and 11. Reuse `szenariosummen.csv`, including `PEI_saldo_project_kWh_a`, and use `szenarienvergleich.csv`, `energietraeger_vergleich.csv`, `anwendungen_vergleich.csv` and `fundstellen.csv` for the carrier quantities and UBA references. `szenariovergleich.png` includes the contextual PE metric. National totals are in TWh/a in the scenario comparison and in PJ/a in `strombilanz_national.csv`. | Export `results/figures/stock_energy_balances.png` with matched annual boundaries and the conventional PE series. Document denominators and separate simulated building PV from national PV including ground-mounted generation. Harmonise 2024 demand/consumption, ambient heat and Transition district heat/biomass definitions before claiming validation or target contributions. | Draft |
+| 3.6, Fig. 8 | Analysis §§3, 6 and 9 and the V4 Parquet supply annual quantities. The inspected V4 schema has no hourly time axis or profile arrays, and the active stock exports have no stock-level hourly series. | Locate and verify saved hourly configuration output before aggregation. Export `results/figures/temporal_energy_interaction.png` with `results/tables/temporal_energy_interaction.csv` or a durable data reference. Record calendar, weather, sampling, scenario coverage, NFA weights and units. Report summed local imports/exports separately from the stock-wide residual load and check against annual totals. | TODO |
+| Abstract, 4–5 | Discussion and conclusions depend on the verified result rows above. | Confirm literature, validation and scenario comparability. Use quantified results only after author review. Describe configuration potential, stock-level outcomes and spatial PED implementation at their respective scales. | TODO |
+
+## 5. Editing and rendering
+
+From the repository root, preview the book's publication profile to check the home-page entry.
+
+```bash
+quarto preview --profile publikation --to html --no-execute
+```
+
+For a standalone HTML preview, run from this directory. Generate a Word review copy when needed.
+
+```bash
+quarto render manuscript.qmd --to html
+quarto preview manuscript.qmd --to html
+quarto render manuscript.qmd --to docx
+```
+
+Outputs are [`_preview/manuscript.html`](_preview/manuscript.html) and [`_preview/manuscript.docx`](_preview/manuscript.docx). Only Quarto is needed to render. Computation is disabled in this project. Make edits in the QMD sources. The supplied Word draft is kept as the conversion source and style reference. Numbered figure and table placeholders use Quarto cross-references, the three supplied tables are editable, and the three illustrative equations use native Word maths in the DOCX. Cite verified references from the [shared bibliography](../../references.bib) with Pandoc citation keys.
+
+The initial standalone build passed with Quarto 1.10.19. The HTML had local assets, native MathML and working internal links. The initial ten-page DOCX was checked against the source text in Microsoft Word.
+
+The GitHub origin is public. Review unpublished manuscript content, simulation inputs and licences before any external sharing. The preview directory is local and Git-ignored. For the AI disclosure record, Codex converted the supplied manuscript, established the Quarto project and drafted the notebook-to-manuscript register from existing files. The authors are responsible for reviewing the paper's citations, claims and interpretation.
+
+## 6. Reproducibility / FAIR at submission
+
+Development remains within the existing research repository. At submission or publication, fix a reproducible research snapshot and prepare a DOI-backed archive (for example Zenodo), subject to approval and licensing. A DOI is not a substitute for reproducibility.
+
+Record: exact repository revision and PEXL version, Parquet dataset versions and stable references or checksums, scenario assumptions and stock weights, notebook execution order and software versions, source-to-output mapping, and the generated publication figures/tables. Document access conditions, licences and data dictionary/units. If large or restricted data cannot be archived, provide durable references, access procedures and clearly describe what cannot be reproduced without them. Aim to reproduce figures and tables from the archived simulation inputs; describe the upstream simulation process and its own dependencies separately. Preserve the final manuscript source and relevant references. Archive only the approved publication snapshot, not unrelated private project material.
+
+## 7. Initial implementation record
+
+The checklist records the publication setup. The outstanding analyses are listed in §4.
+
+- [x] Inspect the repository, notebook sources and saved outputs, path conventions, Quarto profiles and repository visibility.
+- [x] Establish the publication project in the supplied directory and convert the complete Word draft into Quarto chapters.
+- [x] Configure HTML and DOCX rendering with the shared bibliography and numbered placeholders.
+- [x] Map the notebooks and saved results to the manuscript, record outstanding exports and adapt the example to the existing export methods.
+- [x] Keep generated previews local and document repository visibility and access considerations.
+- [x] Verify the rendered content, Word tables and equations, citation, cross-references and assets.
+- [x] Document the render commands, scope and remaining scientific work.
+
+**Acceptance criteria:** a usable English manuscript draft, a documented minimal handoff interface, a mapping to the existing research environment, a verified render or explicit render blocker, and no unnecessary changes to the existing research structure.

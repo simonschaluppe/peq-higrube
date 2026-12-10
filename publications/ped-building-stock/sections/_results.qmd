@@ -1,0 +1,97 @@
+# 3 Results
+
+## 3.1 Energy performance of building archetypes
+
+The simulated configurations are first compared in terms of their energy demand and renewable generation potential. The comparison establishes the range of energy performance that can be achieved across the archetype library and provides the basis for the subsequent positive energy assessment.
+
+::: {custom-style="Placeholder"}
+*TODO: \[Report dataset size and coverage. Insert ranges and median values of heating demand, electricity demand and PV generation. Describe differences by geometry, refurbishment condition and supply system; identify the major drivers supported by the data.\]*
+:::
+
+::: {#fig-energy-demand-and-pv}
+
+*TODO: Add the planned figure.*
+
+Specific energy demand and PV generation by archetype, with selected envelope and PV configurations; use kWh/m² NFA·a and comparable scales.
+
+:::
+
+## 3.2 Positive energy potential of building archetypes
+
+The annual electricity and primary energy balances are evaluated for each configuration. The comparison of both indicators identifies configurations that meet either or both positive energy criteria and provides insight into the influence of the selected accounting method.
+
+::: {custom-style="Placeholder"}
+*TODO: \[Report n/N and share meeting each criterion, overlap of the two criteria, and results by building category. Describe the distribution of surpluses and deficits and identify representative cases of disagreement. Use consistent denominators; do not interpret unweighted scenario shares as stock shares.\]*
+:::
+
+::: {#fig-energy-balances-by-archetype}
+
+*TODO: Add the planned figure.*
+
+Electricity balance versus primary energy balance, with zero reference lines and four outcome categories; colour or facet by building geometry or heat supply.
+
+:::
+
+## 3.3 Determinants of positive energy performance
+
+::: {custom-style="Placeholder"}
+*TODO: \[Compare geometry, envelope standard, heat supply and PV deployment through matched scenario subsets. Quantify the change in each balance associated with selected parameter changes. Identify configurations that consistently reach both criteria and cases in which increasing PV alone is insufficient. Report storage effects only where the relevant variants are available.\]*
+:::
+
+::: {#fig-positive-energy-determinants}
+
+*TODO: Add the planned figure.*
+
+Positive energy target achievement across building archetypes and parameter combinations; paired heatmaps or grouped distributions for both balance criteria.
+
+:::
+
+## 3.4 Transformation of the national building stock
+
+The simulated archetypes are subsequently aggregated to the building stock using scenario-dependent weights. This enables the comparison of the energy performance of the reference stock and the future stock represented by the Transition pathway.
+
+::: {custom-style="Placeholder"}
+*TODO: \[Insert building stock totals and floor-area distributions by geometry, renovation status and heat supply for the reference year and 2040. Quantify demand by energy carrier and changes relative to the reference. Report the stock-weighted share of configurations meeting each positive energy criterion if supported by the mapping.\]*
+:::
+
+::: {#fig-stock-transformation}
+
+*TODO: Add the planned figure.*
+
+Reference and future building stock composition, including represented floor area, refurbishment condition and heat supply mix.
+
+:::
+
+## 3.5 Contribution to future energy system targets
+
+::: {custom-style="Placeholder"}
+*TODO: \[Report aggregated annual electricity demand, PV generation, net electricity balance and primary energy balance. Quantify the change in demand by carrier and the contribution of local generation to relevant national scenario quantities. Insert reference values and clearly distinguish scenario benchmarks from independent policy targets.\]*
+:::
+
+::: {custom-style="Placeholder"}
+*TODO: \[Suggested result sentence: In the Transition 2040 stock, annual electricity demand amounts to \[X\] TWh/a, while building-related PV generation amounts to \[Y\] TWh/a, resulting in an annual net balance of \[Z\] TWh/a. Compared with \[reference\], the building sector contributes \[quantified change or share\].\]*
+:::
+
+::: {#fig-stock-energy-balances}
+
+*TODO: Add the planned figure.*
+
+Aggregated annual energy demand by carrier, electricity generation and balances for the reference and 2040 stock; compare with consistent national scenario benchmarks where available.
+
+:::
+
+## 3.6 Temporal interaction with the energy system
+
+Annual energy balance attainment does not establish that renewable generation and electricity demand coincide in time. The hourly aggregated profiles are therefore analysed to identify the periods in which the building sector requires additional electricity supply and those in which it contributes surplus generation.
+
+::: {custom-style="Placeholder"}
+*TODO: \[Insert seasonal and hourly demand, PV generation, residual load and import/export metrics. Report peak residual load and surplus where available. Distinguish summed local imports/exports from exchanges after aggregation. Optional: compare existing storage or new thermal flexibility simulations with matched reference configurations; otherwise discuss flexibility as a potential response to the observed mismatch.\]*
+:::
+
+::: {#fig-temporal-energy-interaction}
+
+*TODO: Add the planned figure.*
+
+Hourly or monthly building-sector electricity demand, PV generation and residual load in 2040; include a representative winter and summer period or a residual-load duration curve.
+
+:::

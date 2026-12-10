@@ -1,0 +1,171 @@
+# 2 Materials and methods
+
+## 2.1 Overall modelling framework
+
+The modelling framework links three analytical scales. At the archetype scale, a parametric simulation dataset describes building demand, renewable energy generation and energy system operation. At the building stock scale, the simulated configurations are assigned to statistical building categories and weighted according to their occurrence in a reference or future stock. At the energy system interface, the aggregated energy demand and renewable generation are compared with sectoral and national scenario quantities, including their hourly temporal characteristics.
+
+The building-level assessment is based on the PEXL modelling platform. Simulation results are organised in a structured scenario dataset, which provides the input for the Python-based comparative analysis and building stock aggregation. The separation of simulation and aggregation allows stock transformation assumptions to be varied without necessarily repeating the underlying building simulations.
+
+::: {#fig-modelling-framework}
+
+*TODO: Add the planned figure.*
+
+Overall modelling framework: building archetypes and parameter matrix → PEXL hourly simulation → structured Parquet dataset → building stock mapping and weighting → annual and hourly sectoral indicators. Indicate where the PED assessment and the national energy scenario enter the workflow.
+
+:::
+
+::: {custom-style="Placeholder"}
+*TODO: \[Insert platform version, dataset release or commit identifier, repository and reproducibility information. Verify the actual model workflow before finalising the description.\]*
+:::
+
+## 2.2 Building and district archetypes
+
+The archetype approach represents the building stock through a finite set of geometries, use categories, envelope conditions and energy system configurations. The parameter space is intended to capture the differences in specific energy demand and renewable generation potential that are relevant to positive energy performance. The same archetype library is used for the configuration-level analysis and the subsequent building stock model.
+
+| **Category** | **Example archetype codes** | **Parameters to report** |
+|-------------------|------------------------|-----------------------------|
+| Single-family / terraced housing | EFH_1G, EFH_2G, RH_2G | Floor area, roof and facade areas, storeys |
+| Multi-family housing | MFH_2G, MFH_4G | Same parameters; dwelling assumptions |
+| Non-residential | NiWo_1G, NiWo_2G, NiWo_3G | Use profiles and floor area |
+| Mixed use | GWB_5G, GWB_7G | Residential / office use shares |
+
+: Geometric building archetypes. Provisional categories from the existing model; confirm the complete list and add quantitative parameters. {#tbl-geometric-archetypes}
+
+Each geometric archetype is combined with alternative building envelope and energy supply assumptions. Photovoltaic deployment is varied to represent different levels of renewable energy utilisation. Storage and flexible operation can be included where comparable simulation variants are available. The analysis treats the resulting combinations as a structured parameter space; their frequency in the scenario dataset does not represent their frequency in the building stock.
+
+::: {#tbl-simulation-matrix}
+
+*TODO: Complete the planned table.*
+
+Simulation parameter matrix: archetype, envelope / refurbishment standard, heat supply, roof and facade PV coverage, storage and flexibility configuration; levels, units, exclusions and total number of valid combinations.
+
+:::
+
+::: {custom-style="Placeholder"}
+*TODO: \[Complete @tbl-simulation-matrix from the current Parquet dataset. Confirm which variables are independently varied, which combinations are excluded and which simulation variants are comparable.\]*
+:::
+
+## 2.3 Hourly energy simulation and data processing
+
+Building energy performance is assessed at hourly resolution over a representative annual period (8,760 hours for a non-leap year). The model represents the relevant energy services, conversion systems, local renewable electricity generation and, where applicable, storage operation. Hourly results provide the basis for both annual energy balances and the subsequent assessment of temporal interactions between generation and demand.
+
+::: {custom-style="Placeholder"}
+*TODO: \[Document climate data and location, demand calculation for space heating, cooling, domestic hot water and other electricity uses, PV assumptions, heat supply efficiency and storage dispatch. Cite the applicable standards and model documentation. Specify the implemented temporal resolution and model validation or plausibility checks.\]*
+:::
+
+The simulation dataset is processed in Python using consistent scenario identifiers and indicator definitions. The data processing workflow must preserve the relationship between annual indicators, hourly energy flows and the configuration parameters used in the stock model.
+
+::: {custom-style="Placeholder"}
+*TODO: \[Specify Parquet tables and relevant field names, scenario identifiers, filtering and missing-data rules, and consistency checks between annual and hourly results. Report the exact number of unique eligible configurations.\]*
+:::
+
+::: {custom-style="Placeholder"}
+*TODO: Locate the hourly output for the active V4 simulation run and verify the link to `scenario_name`. The available V4 Parquet file contains annual indicators and configuration metadata.*
+:::
+
+## 2.4 Energy balance and performance indicators
+
+Positive energy feasibility is evaluated using annual electricity and primary energy balances. Both indicators are reported independently, with a common sign convention: a positive value represents a surplus. Results at archetype level are normalised by net floor area (NFA) to enable comparisons across geometries. Sectoral quantities are reported as absolute energy flows.
+
+### 2.4.1 Annual electricity balance
+
+For a configuration i, the electricity balance may be expressed as the annual net electricity exchange with the external grid, normalised by net floor area $A_i$:
+
+$$
+B_{\mathrm{el},i}=\frac{\sum_t \left(E_{\mathrm{export},i,t}-E_{\mathrm{import},i,t}\right)}{A_i}
+$$
+
+The balance is equivalent to annual local electricity generation minus electricity demand when the accounting includes all relevant losses and storage changes. Electricity-only accounting does not capture external heat or fuel demand. A positive electricity balance therefore cannot on its own establish a positive balance across all energy carriers.
+
+### 2.4.2 Annual primary energy balance
+
+The primary energy balance extends the assessment to relevant imported and exported energy carriers by applying primary energy factors. In general form:
+
+$$
+B_{\mathrm{PE},i}=\frac{\sum_t\sum_c \left(f_{\mathrm{export},c,t}\,E_{\mathrm{export},i,c,t}-f_{\mathrm{import},c,t}\,E_{\mathrm{import},i,c,t}\right)}{A_i}
+$$
+
+Here, c denotes the energy carrier and t the time step. The interpretation of the resulting balance depends on the choice of primary energy factors, the treatment of renewable generation and the accounting rules for exported energy.
+
+The conventional annual primary energy balance is the project balance `PEI_saldo_project`. The existing stock analysis uses `PEI_balance` for assessment against its context-adjusted target.
+
+::: {custom-style="Placeholder"}
+*TODO: \[Confirm whether the implemented balance uses total or non-renewable primary energy, hourly or annual factors, export credit conventions and any additional renewable generation terms. Replace the illustrative equations if necessary. Define positive versus non-negative threshold and numerical tolerance.\]*
+:::
+
+::: {custom-style="Placeholder"}
+*TODO: Verify the carrier and mobility flows recorded in `PEI_saldo_project` against the operational boundary of the study.*
+:::
+
+### 2.4.3 Energy demand, generation and temporal interaction
+
+The annual balances are complemented by the underlying energy demand, local PV generation, grid import and export. Where the required hourly flows are available, self-consumption and self-sufficiency indicators are used to describe the relation between generation and demand. These indicators provide additional information on the contribution of local energy systems to the wider electricity system.
+
+| **Indicator** | **Unit (archetype / sector)** | **Role** |
+|------------------------|------------------------|------------------------|
+| Annual electricity balance | kWh/m² NFA·a / TWh/a | Positive electricity criterion |
+| Annual primary energy balance | kWh_PE/m² NFA·a / TWh_PE/a | Positive primary energy criterion |
+| Energy demand by carrier; PV generation | kWh/m² NFA·a / TWh/a | Demand and renewable supply |
+| Grid import / export | kWh/m² NFA·a / TWh/a | External electricity exchange |
+| Self-consumption / self-sufficiency | \% | Local use / coverage of demand |
+| Hourly residual load; peak load | kW / GW | Temporal interaction |
+
+: Main performance indicators. Confirm all definitions against the implemented model. {#tbl-performance-indicators}
+
+For the comparison of the two balance criteria, configurations are assigned to four categories: both criteria met, electricity only, primary energy only, and neither criterion met. Scenario shares are reported for the simulation dataset and separately, where appropriate, as floor-area-weighted shares in the building stock.
+
+## 2.5 Bottom-up building stock modelling
+
+The building stock model establishes the connection between the parametric simulations and the future building sector. Statistical building categories are mapped to corresponding simulation archetypes and energy system configurations. The mapping reflects building use, geometry, refurbishment condition and energy supply, subject to the resolution of the available stock data. The represented stock is quantified through floor area or another compatible scaling quantity.
+
+Let $A_{i,s}$ denote the net floor area represented by configuration i in stock scenario s, and $q_{i,c,t}$ the simulated specific hourly energy flow for carrier c. A generic aggregation of hourly energy flows is given by:
+
+$$
+Q_{s,c,t}=\sum_i A_{i,s}\,q_{i,c,t}
+$$
+
+Annual energy quantities are derived from the aggregated time series. The same principle can be used to calculate the stock-weighted share of configurations meeting a defined positive energy criterion. The mapping and aggregation must preserve the stock totals and use consistent definitions of floor area, energy carriers and time steps.
+
+For the assessment of temporal electricity exchange, local grid import and export should be distinguished from the net residual load obtained after aggregating generation and demand across the stock. The latter describes the aggregate demand or surplus at each time step and may assume a level of balancing that is not available within individual buildings or districts.
+
+::: {#fig-stock-mapping}
+
+*TODO: Add the planned figure.*
+
+Building stock mapping: statistical stock classes → geometric and energy-system archetypes → scenario-dependent weights → aggregated hourly and annual energy flows.
+
+:::
+
+::: {custom-style="Placeholder"}
+*TODO: \[Describe the actual stock statistics, floor-area conversion, allocation method, treatment of mixed uses, mapping coefficients and checks against reference stock totals. Verify the implemented stock aggregation equations and treatment of electricity exchange.\]*
+:::
+
+## 2.6 Building stock transformation scenarios
+
+The future stock is represented using assumptions from the Austrian Transition 2040 scenario [@uba2023transition]. These assumptions are translated into changes in building stock composition, refurbishment condition, energy supply and renewable energy deployment. The purpose is to investigate the positive energy potential and energy system contribution associated with this transformation pathway.
+
+A reference stock provides the comparison basis for assessing changes in demand and generation. If alternative transformation assumptions are already available, they can be used to investigate the sensitivity of the results. A separate policy scenario explicitly targeting the implementation of PEDs is not required for the core analysis.
+
+| **Parameter**               | **Reference stock**  | **Transition 2040**      |
+|-------------------------|-----------------------|-----------------------|
+| Reference year / floor area | \[Year; stock size\] | \[Projected stock size\] |
+| Envelope / refurbishment    | \[Distribution\]     | \[Renovation pathway\]   |
+| Heating system mix          | \[Shares\]           | \[Future shares\]        |
+| PV deployment               | \[Capacity / area\]  | \[Scenario assumptions\] |
+| Other demand / storage      | \[Assumptions\]      | \[Assumptions\]          |
+
+: Building stock transformation assumptions and scenario sources. {#tbl-stock-scenarios}
+
+::: {custom-style="Placeholder"}
+*TODO: \[Insert original Transition scenario reference and exact values. Clarify whether the reference stock is independently modelled and whether comparison data refer to 2040 or 2050. Record any departures from the external scenario.\]*
+:::
+
+## 2.7 Assessment of energy system contribution
+
+The contribution of the future building sector is assessed in terms of energy demand reduction, changes in the energy carrier mix, local renewable electricity generation and annual net electricity exchange. Where comparable external scenario data are available, aggregated quantities are related to national energy demand and renewable generation. All comparisons require consistent temporal, geographical and accounting boundaries.
+
+Hourly aggregation additionally allows the seasonal and daily mismatch between building-sector electricity demand and generation to be characterised. The resulting residual load profile provides an indication of the interaction with the electricity system. The model does not resolve dispatch, transmission constraints, electricity market equilibrium or the response of other sectors; consequently, the analysis quantifies building-sector contributions rather than system-wide feasibility.
+
+::: {custom-style="Placeholder"}
+*TODO: \[Define reference quantities for demand reduction and renewable generation shares, including numerator, denominator and target year. Avoid comparing electricity generation directly to total final or primary energy targets without an explicit conversion and explanation.\]*
+:::

@@ -1,0 +1,50 @@
+---
+title: 'The Role of Positive Energy Districts in the Future Energy System: A Bottom-Up Building Stock Modelling Approach for Austria'
+subtitle: 'Original Research | Working manuscript | Frontiers Research Topic: Enabling Positive Energy District and Climate-Neutral Cities: Data, Governance and Flexibility'
+author: '[Authors, affiliations, corresponding author]'
+lang: en-GB
+execute:
+  enabled: false
+abstract: |
+  Positive Energy Districts (PEDs) are intended to combine energy-efficient buildings with local renewable energy generation and flexible interaction with the wider energy system. Their relevance for the energy transition depends on both the feasibility of positive energy balances in individual building configurations and the extent to which these configurations can be replicated across a heterogeneous building stock. This study develops a bottom-up approach linking hourly building energy simulations to a national building stock model for Austria. A parametric set of building archetypes is assessed with respect to annual electricity and primary energy balances, and the resulting energy profiles are aggregated using building stock and transformation scenario data. The approach enables an assessment of future building-sector energy demand, local electricity generation and temporal interaction with the electricity system.
+
+  *TODO: \[Insert number of archetypes and scenarios, principal findings on positive energy feasibility, sectoral results for 2040, and a quantified conclusion. Do not equate aggregate surpluses with the existence of individual PEDs.\]*
+---
+
+Drafting convention: italic TODO text identifies information, references or results to be completed. Equations are proposed manuscript notation and must be reconciled with the implemented model. The primary assessment year is 2040; 2050 is a broader policy context unless an explicit scenario is added.
+
+Keywords: positive energy districts; building stock modelling; building archetypes; energy transition; primary energy balance; electricity balance; energy system integration; Austria
+
+
+{{< include sections/_introduction.qmd >}}
+
+{{< include sections/_methods.qmd >}}
+
+{{< include sections/_results.qmd >}}
+
+{{< include sections/_discussion.qmd >}}
+
+{{< include sections/_conclusions.qmd >}}
+
+# Declarations and supplementary material
+
+::: {custom-style="Placeholder"}
+*TODO: \[Data availability: dataset version, accessible Parquet data or subset, repository URL, code version and licence; document any restrictions.\]*
+:::
+
+::: {custom-style="Placeholder"}
+*TODO: \[Author contributions (CRediT), funding, acknowledgements, conflict of interest and other journal-required declarations.\]*
+:::
+
+::: {custom-style="Placeholder"}
+*TODO: \[Supplementary material: full scenario matrix, detailed archetype parameters, stock mapping and weights, energy factors, validation checks, additional plots and reproduction instructions.\]*
+:::
+
+# References {.unnumbered}
+
+::: {custom-style="Placeholder"}
+*TODO: \[Insert verified references: PED definitions and assessment methods; building stock and archetype modelling; previous PEXL publications; Austrian building stock statistics and Transition 2040 scenario; relevant modelling standards; energy factors and weather data. No bibliographic entries have been fabricated.\]*
+:::
+
+::: {#refs}
+:::

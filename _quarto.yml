@@ -7,6 +7,8 @@ project:
   resources:
     - "!_publication/**"
     - "!_preview-redaktion/**"
+    - "!publications/ped-building-stock/_preview/**"
+    - "!publications/ped-building-stock/*.docx"
     - "!tmp/**"
     - Abbildungen/methodik/**
     - Abbildungen/praxis/**
@@ -63,6 +65,9 @@ book:
     - Kapitel/07-einstieg.qmd
     - references.qmd
     - about.qmd
+    - part: "Publikationen"
+      chapters:
+        - publications/ped-building-stock/manuscript.qmd
   appendices:
     - Kapitel/anhang-szenariotabellen.qmd
     - Kapitel/anhang-methodenstand.qmd
@@ -78,6 +83,7 @@ book:
       - {href: index.qmd, text: "Überblick"}
       - {href: Kapitel/07-praxisbeispiele.qmd, text: "Praxisbeispiele"}
       - {href: Kapitel/07-einstieg.qmd, text: "Einstieg und Kontakt"}
+      - {href: "index.qmd#publikationen", text: "Publikationen"}
       - text: "PEExcel-Nachweistool"
         href: https://simonschaluppe.github.io/peexcel/
         target: _blank
