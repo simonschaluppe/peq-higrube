@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en-GB" xml:lang="en-GB"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="[Authors, affiliations, corresponding author]">
+
+<title>The Role of Positive Energy Districts in the Future Energy System: A Bottom-Up Building Stock Modelling Approach for Austria – Klimaneutrale Plus-Energie-Quartiere</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../Kapitel/forschungsstand.html" rel="next">
+<link href="../../about.html" rel="prev">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script type="application/json" class="js-hypothesis-config">
+{
+  "theme": "clean",
+  "openSidebar": false
+}
+</script>
+<script async="" src="https://hypothes.is/embed.js"></script>
+<script>
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    document.body.classList.add('hypothesis-enabled');
+  });
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles/presets.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Klimaneutrale Plus-Energie-Quartiere</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../../index.html" aria-current="page"> 
+<span class="menu-text">Überblick</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../Kapitel/07-praxisbeispiele.html"> 
+<span class="menu-text">Praxisbeispiele</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../Kapitel/07-einstieg.html"> 
+<span class="menu-text">Einstieg und Kontakt</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html#publikationen"> 
+<span class="menu-text">Publikationen</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://simonschaluppe.github.io/peexcel/" target="_blank"> 
+<span class="menu-text">PEExcel-Nachweistool</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../Kapitel/forschungsstand.html"> 
+<span class="menu-text">Intern</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../files/Klimaneutrale-Plus-Energie-Quartiere.docx"> <i class="bi bi-download" role="img">
+</i> 
+<span class="menu-text">Download</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../publications/ped-building-stock/manuscript.html">Publikationen</a></li><li class="breadcrumb-item"><a href="../../publications/ped-building-stock/manuscript.html"><span class="chapter-title">The Role of Positive Energy Districts in the Future Energy System: A Bottom-Up Building Stock Modelling Approach for Austria</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Überblick</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Nutzen und Anwendung</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Kapitel/01-einführung.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Nutzen und Anwendung</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Kapitel/07-renovierungsfahrplan.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Sanierungsfahrpläne und Entwicklungspfade</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Praxisbeispiele</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Kapitel/07-praxisbeispiele.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Praxisbeispiele</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Kapitel/07-am-bichl.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Am Bichl III</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Kapitel/07-ruginnovation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">RUGInnovation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Kapitel/07-campo-breitenlee.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Campo Breitenlee</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Kapitel/02-standard.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Qualitätsstufen und Anforderungen</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Kapitel/07-anwendung.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Deklaration und Projektphasen</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Wissenschaftliche Grundlagen</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Kapitel/03-methodik.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Von nationalen Zielpfaden zur Quartiersbilanz</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Kapitel/03-zielszenario.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Nationales Zielszenario 2040</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Kapitel/03-allokation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Sektorale Energieallokation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Kapitel/03-gebaeudebestand.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Gebäudebestand und Entwicklungsszenario 2040</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Kapitel/05-kontextfaktoren.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Kalibrierung der PEQ-Energieanforderungen</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Kapitel/05-kontext-mobilitaet.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Kontextfaktor Mobilität</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Kapitel/05-kontext-sanierung.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Kontextfaktor Sanierung</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Kapitel/03-zielwert-thg.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Zielwert THG</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Kapitel/04-bilanzregeln.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Systemgrenze des Quartiers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Kapitel/07-ergebnisse.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Aussagekraft der Ergebnisse</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Kapitel/08-fortschreibung.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Methodenstand und Fortschreibung</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Kapitel/07-einstieg.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Einstieg und Kontakt</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Literatur</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Über diesen Bericht</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true">
+ <span class="menu-text">Publikationen</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../publications/ped-building-stock/manuscript.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">The Role of Positive Energy Districts in the Future Energy System: A Bottom-Up Building Stock Modelling Approach for Austria</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
+ <span class="menu-text">Intern</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Kapitel/forschungsstand.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Forschungsstand und zentrale Ergebnisse</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Berechnungen/gebaeudesektormodell/Internes_Kalibrierungsdashboard.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Gebäudesektor Österreich · Vergleich V4.2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Berechnungen/sektorenmodell/allokation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Sektorale Energieallokation – Transition 2040</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Berechnungen/gebaeudesektormodell/Gebaeudesektormodell_Analyse.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Gebäudesektormodell – Analyse der V4.2-Szenarien</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/notebooks/02_Szenarienvergleich.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Szenarienvergleich 2024 und 2040</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/notebooks/03_Flaechenstroeme.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Flächenströme und Maßnahmenraten</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Berechnungen/gfz_at/GFZ_AT_Analyse_Anhang.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ableitung der GFZ-Dichteverteilung des österreichischen Gebäudebestands 2021</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Berechnungen/thg_budget/03_zielwert_thg_ableitung_2025.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">THG-Zielwert – Ableitung mit Bezugsjahr 2025</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Kapitel/datenstand-intern.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Datenstand und offene Entscheidungen</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
+ <span class="menu-text">Anhang</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Kapitel/anhang-szenariotabellen.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Nationale Energie- und Stromtabellen</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Kapitel/anhang-methodenstand.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Annahmen der Zielwertberechnung</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../Kapitel/anhang-quartiersbilanzierung.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Annahmen der Quartiersbilanzierung</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">1 Introduction</a>
+  <ul class="collapse">
+  <li><a href="#the-role-of-the-building-sector-in-the-energy-transition" id="toc-the-role-of-the-building-sector-in-the-energy-transition" class="nav-link" data-scroll-target="#the-role-of-the-building-sector-in-the-energy-transition">1.1 The role of the building sector in the energy transition</a></li>
+  <li><a href="#positive-energy-districts-as-a-transformation-strategy" id="toc-positive-energy-districts-as-a-transformation-strategy" class="nav-link" data-scroll-target="#positive-energy-districts-as-a-transformation-strategy">1.2 Positive Energy Districts as a transformation strategy</a></li>
+  <li><a href="#research-gap-and-scientific-contribution" id="toc-research-gap-and-scientific-contribution" class="nav-link" data-scroll-target="#research-gap-and-scientific-contribution">1.3 Research gap and scientific contribution</a></li>
+  <li><a href="#research-objectives-and-questions" id="toc-research-objectives-and-questions" class="nav-link" data-scroll-target="#research-objectives-and-questions">1.4 Research objectives and questions</a></li>
+  </ul></li>
+  <li><a href="#materials-and-methods" id="toc-materials-and-methods" class="nav-link" data-scroll-target="#materials-and-methods">2 Materials and methods</a>
+  <ul class="collapse">
+  <li><a href="#overall-modelling-framework" id="toc-overall-modelling-framework" class="nav-link" data-scroll-target="#overall-modelling-framework">2.1 Overall modelling framework</a></li>
+  <li><a href="#building-and-district-archetypes" id="toc-building-and-district-archetypes" class="nav-link" data-scroll-target="#building-and-district-archetypes">2.2 Building and district archetypes</a></li>
+  <li><a href="#hourly-energy-simulation-and-data-processing" id="toc-hourly-energy-simulation-and-data-processing" class="nav-link" data-scroll-target="#hourly-energy-simulation-and-data-processing">2.3 Hourly energy simulation and data processing</a></li>
+  <li><a href="#energy-balance-and-performance-indicators" id="toc-energy-balance-and-performance-indicators" class="nav-link" data-scroll-target="#energy-balance-and-performance-indicators">2.4 Energy balance and performance indicators</a>
+  <ul class="collapse">
+  <li><a href="#annual-electricity-balance" id="toc-annual-electricity-balance" class="nav-link" data-scroll-target="#annual-electricity-balance">2.4.1 Annual electricity balance</a></li>
+  <li><a href="#annual-primary-energy-balance" id="toc-annual-primary-energy-balance" class="nav-link" data-scroll-target="#annual-primary-energy-balance">2.4.2 Annual primary energy balance</a></li>
+  <li><a href="#energy-demand-generation-and-temporal-interaction" id="toc-energy-demand-generation-and-temporal-interaction" class="nav-link" data-scroll-target="#energy-demand-generation-and-temporal-interaction">2.4.3 Energy demand, generation and temporal interaction</a></li>
+  </ul></li>
+  <li><a href="#bottom-up-building-stock-modelling" id="toc-bottom-up-building-stock-modelling" class="nav-link" data-scroll-target="#bottom-up-building-stock-modelling">2.5 Bottom-up building stock modelling</a></li>
+  <li><a href="#building-stock-transformation-scenarios" id="toc-building-stock-transformation-scenarios" class="nav-link" data-scroll-target="#building-stock-transformation-scenarios">2.6 Building stock transformation scenarios</a></li>
+  <li><a href="#assessment-of-energy-system-contribution" id="toc-assessment-of-energy-system-contribution" class="nav-link" data-scroll-target="#assessment-of-energy-system-contribution">2.7 Assessment of energy system contribution</a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">3 Results</a>
+  <ul class="collapse">
+  <li><a href="#energy-performance-of-building-archetypes" id="toc-energy-performance-of-building-archetypes" class="nav-link" data-scroll-target="#energy-performance-of-building-archetypes">3.1 Energy performance of building archetypes</a></li>
+  <li><a href="#positive-energy-potential-of-building-archetypes" id="toc-positive-energy-potential-of-building-archetypes" class="nav-link" data-scroll-target="#positive-energy-potential-of-building-archetypes">3.2 Positive energy potential of building archetypes</a></li>
+  <li><a href="#determinants-of-positive-energy-performance" id="toc-determinants-of-positive-energy-performance" class="nav-link" data-scroll-target="#determinants-of-positive-energy-performance">3.3 Determinants of positive energy performance</a></li>
+  <li><a href="#transformation-of-the-national-building-stock" id="toc-transformation-of-the-national-building-stock" class="nav-link" data-scroll-target="#transformation-of-the-national-building-stock">3.4 Transformation of the national building stock</a></li>
+  <li><a href="#contribution-to-future-energy-system-targets" id="toc-contribution-to-future-energy-system-targets" class="nav-link" data-scroll-target="#contribution-to-future-energy-system-targets">3.5 Contribution to future energy system targets</a></li>
+  <li><a href="#temporal-interaction-with-the-energy-system" id="toc-temporal-interaction-with-the-energy-system" class="nav-link" data-scroll-target="#temporal-interaction-with-the-energy-system">3.6 Temporal interaction with the energy system</a></li>
+  </ul></li>
+  <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">4 Discussion</a>
+  <ul class="collapse">
+  <li><a href="#technical-feasibility-of-positive-energy-buildings-and-districts" id="toc-technical-feasibility-of-positive-energy-buildings-and-districts" class="nav-link" data-scroll-target="#technical-feasibility-of-positive-energy-buildings-and-districts">4.1 Technical feasibility of positive energy buildings and districts</a></li>
+  <li><a href="#implications-of-different-energy-balance-methodologies" id="toc-implications-of-different-energy-balance-methodologies" class="nav-link" data-scroll-target="#implications-of-different-energy-balance-methodologies">4.2 Implications of different energy balance methodologies</a></li>
+  <li><a href="#scalability-of-positive-energy-districts" id="toc-scalability-of-positive-energy-districts" class="nav-link" data-scroll-target="#scalability-of-positive-energy-districts">4.3 Scalability of Positive Energy Districts</a></li>
+  <li><a href="#the-building-sector-as-an-active-component-of-the-energy-system" id="toc-the-building-sector-as-an-active-component-of-the-energy-system" class="nav-link" data-scroll-target="#the-building-sector-as-an-active-component-of-the-energy-system">4.4 The building sector as an active component of the energy system</a></li>
+  <li><a href="#limitations-and-transferability" id="toc-limitations-and-transferability" class="nav-link" data-scroll-target="#limitations-and-transferability">4.5 Limitations and transferability</a></li>
+  </ul></li>
+  <li><a href="#conclusions" id="toc-conclusions" class="nav-link" data-scroll-target="#conclusions">5 Conclusions</a></li>
+  <li><a href="#declarations-and-supplementary-material" id="toc-declarations-and-supplementary-material" class="nav-link" data-scroll-target="#declarations-and-supplementary-material">Declarations and supplementary material</a></li>
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../publications/ped-building-stock/manuscript.html">Publikationen</a></li><li class="breadcrumb-item"><a href="../../publications/ped-building-stock/manuscript.html"><span class="chapter-title">The Role of Positive Energy Districts in the Future Energy System: A Bottom-Up Building Stock Modelling Approach for Austria</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">The Role of Positive Energy Districts in the Future Energy System: A Bottom-Up Building Stock Modelling Approach for Austria</span></h1>
+<p class="subtitle lead">Original Research | Working manuscript | Frontiers Research Topic: Enabling Positive Energy District and Climate-Neutral Cities: Data, Governance and Flexibility</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>[Authors, affiliations, corresponding author] </p>
+          </div>
+  </div>
+    
+  
+    
+  </div>
+  
+<div>
+  <div class="abstract">
+    <div class="block-title">Abstract</div>
+    <p>Positive Energy Districts (PEDs) are intended to combine energy-efficient buildings with local renewable energy generation and flexible interaction with the wider energy system. Their relevance for the energy transition depends on both the feasibility of positive energy balances in individual building configurations and the extent to which these configurations can be replicated across a heterogeneous building stock. This study develops a bottom-up approach linking hourly building energy simulations to a national building stock model for Austria. A parametric set of building archetypes is assessed with respect to annual electricity and primary energy balances, and the resulting energy profiles are aggregated using building stock and transformation scenario data. The approach enables an assessment of future building-sector energy demand, local electricity generation and temporal interaction with the electricity system.</p>
+    <p><em>TODO: [Insert number of archetypes and scenarios, principal findings on positive energy feasibility, sectoral results for 2040, and a quantified conclusion. Do not equate aggregate surpluses with the existence of individual PEDs.]</em></p>
+  </div>
+</div>
+
+
+</header>
+
+
+<p>Drafting convention: italic TODO text identifies information, references or results to be completed. Equations are proposed manuscript notation and must be reconciled with the implemented model. The primary assessment year is 2040; 2050 is a broader policy context unless an explicit scenario is added.</p>
+<p>Keywords: positive energy districts; building stock modelling; building archetypes; energy transition; primary energy balance; electricity balance; energy system integration; Austria</p>
+<section id="introduction" class="level1">
+<h1>1 Introduction</h1>
+<section id="the-role-of-the-building-sector-in-the-energy-transition" class="level2">
+<h2 class="anchored" data-anchor-id="the-role-of-the-building-sector-in-the-energy-transition">1.1 The role of the building sector in the energy transition</h2>
+<p>The transformation of the building sector is closely linked to the transformation of the energy system. Energy efficiency and refurbishment can reduce the demand for heat, while the electrification of heat supply shifts part of the remaining demand towards electricity. At the same time, building-integrated and building-mounted renewable energy systems can increase decentralised electricity generation. These developments change both the annual energy balance of the building sector and its temporal demand on the electricity system.</p>
+<p>The Austrian building stock provides a relevant case for investigating these interactions in the context of long-term energy and climate objectives. The assessment of building-sector transformation requires a representation of the diversity of building types, existing energy systems and future refurbishment and technology deployment pathways.</p>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Quantify current Austrian building-sector demand and relevant 2040/2050 objectives. Introduce the Transition 2040 scenario and cite the original scenario publication; distinguish scenario assumptions from binding targets.]</em></p>
+</div>
+</section>
+<section id="positive-energy-districts-as-a-transformation-strategy" class="level2">
+<h2 class="anchored" data-anchor-id="positive-energy-districts-as-a-transformation-strategy">1.2 Positive Energy Districts as a transformation strategy</h2>
+<p>The PED concept provides a framework for combining demand reduction, renewable energy generation and energy system interaction at the local scale. Positive annual energy balances can serve as a measurable design objective. The feasibility of reaching such a balance depends on the energy services included, the available renewable energy potential and the accounting method applied. In particular, an electricity balance and a primary energy balance capture different aspects of building energy performance and may lead to different assessments of the same configuration.</p>
+<p>The wider relevance of PEDs depends on how far their underlying building and energy system configurations can be applied across the building stock. Even configurations that cannot individually reach a positive annual balance may reduce energy demand or contribute renewable electricity to a district or to the wider energy system.</p>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Review PED definitions, operational energy boundaries and the relationship between local energy balances and energy system integration. Cite previous PED assessment and PEXL work.]</em></p>
+</div>
+</section>
+<section id="research-gap-and-scientific-contribution" class="level2">
+<h2 class="anchored" data-anchor-id="research-gap-and-scientific-contribution">1.3 Research gap and scientific contribution</h2>
+<p>Case-specific PED assessments can provide detailed information on local energy systems, but their results are difficult to extrapolate without a consistent representation of the building stock. Conversely, national building stock models may not explicitly address the feasibility of positive energy balances across individual building configurations. This study connects these perspectives through a common simulation dataset and a bottom-up aggregation procedure.</p>
+<p>The contribution is threefold: a systematic comparison of positive electricity and primary energy balances across building archetypes; a reproducible procedure for translating archetype simulations into a future building stock; and a quantitative assessment of the building sector’s contribution to energy demand reduction, renewable electricity generation and temporal energy system interaction.</p>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Substantiate the research gap with literature on PED replication, archetype-based building stock modelling and hourly sectoral energy analysis. Explain novelty relative to earlier PEXL publications.]</em></p>
+</div>
+</section>
+<section id="research-objectives-and-questions" class="level2">
+<h2 class="anchored" data-anchor-id="research-objectives-and-questions">1.4 Research objectives and questions</h2>
+<p>RQ1. Under which building and energy system configurations can positive annual electricity and primary energy balances be achieved?</p>
+<p>RQ2. How can archetype-based hourly simulations be aggregated to represent the future building stock under different transformation assumptions?</p>
+<p>RQ3. To what extent can a transformation towards positive energy building and district configurations contribute to future energy demand reduction, renewable energy generation and energy system integration?</p>
+<p>The study uses Austria as a case study and focuses on the operational energy performance of buildings and the aggregated building sector. A conventional annual positive energy criterion is applied without density-dependent target adjustments. Mobility and embodied greenhouse gas emissions are outside the core assessment boundary.</p>
+</section>
+</section>
+<section id="materials-and-methods" class="level1">
+<h1>2 Materials and methods</h1>
+<section id="overall-modelling-framework" class="level2">
+<h2 class="anchored" data-anchor-id="overall-modelling-framework">2.1 Overall modelling framework</h2>
+<p>The modelling framework links three analytical scales. At the archetype scale, a parametric simulation dataset describes building demand, renewable energy generation and energy system operation. At the building stock scale, the simulated configurations are assigned to statistical building categories and weighted according to their occurrence in a reference or future stock. At the energy system interface, the aggregated energy demand and renewable generation are compared with sectoral and national scenario quantities, including their hourly temporal characteristics.</p>
+<p>The building-level assessment is based on the PEXL modelling platform. Simulation results are organised in a structured scenario dataset, which provides the input for the Python-based comparative analysis and building stock aggregation. The separation of simulation and aggregation allows stock transformation assumptions to be varied without necessarily repeating the underlying building simulations.</p>
+<div id="fig-modelling-framework" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-modelling-framework-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p><em>TODO: Add the planned figure.</em></p>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-modelling-framework-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;23.1: Overall modelling framework: building archetypes and parameter matrix → PEXL hourly simulation → structured Parquet dataset → building stock mapping and weighting → annual and hourly sectoral indicators. Indicate where the PED assessment and the national energy scenario enter the workflow.
+</figcaption>
+</figure>
+</div>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Insert platform version, dataset release or commit identifier, repository and reproducibility information. Verify the actual model workflow before finalising the description.]</em></p>
+</div>
+</section>
+<section id="building-and-district-archetypes" class="level2">
+<h2 class="anchored" data-anchor-id="building-and-district-archetypes">2.2 Building and district archetypes</h2>
+<p>The archetype approach represents the building stock through a finite set of geometries, use categories, envelope conditions and energy system configurations. The parameter space is intended to capture the differences in specific energy demand and renewable generation potential that are relevant to positive energy performance. The same archetype library is used for the configuration-level analysis and the subsequent building stock model.</p>
+<div id="tbl-geometric-archetypes" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-geometric-archetypes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;23.1: Geometric building archetypes. Provisional categories from the existing model; confirm the complete list and add quantitative parameters.
+</figcaption>
+<div aria-describedby="tbl-geometric-archetypes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 33%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Category</strong></th>
+<th><strong>Example archetype codes</strong></th>
+<th><strong>Parameters to report</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Single-family / terraced housing</td>
+<td>EFH_1G, EFH_2G, RH_2G</td>
+<td>Floor area, roof and facade areas, storeys</td>
+</tr>
+<tr class="even">
+<td>Multi-family housing</td>
+<td>MFH_2G, MFH_4G</td>
+<td>Same parameters; dwelling assumptions</td>
+</tr>
+<tr class="odd">
+<td>Non-residential</td>
+<td>NiWo_1G, NiWo_2G, NiWo_3G</td>
+<td>Use profiles and floor area</td>
+</tr>
+<tr class="even">
+<td>Mixed use</td>
+<td>GWB_5G, GWB_7G</td>
+<td>Residential / office use shares</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Each geometric archetype is combined with alternative building envelope and energy supply assumptions. Photovoltaic deployment is varied to represent different levels of renewable energy utilisation. Storage and flexible operation can be included where comparable simulation variants are available. The analysis treats the resulting combinations as a structured parameter space; their frequency in the scenario dataset does not represent their frequency in the building stock.</p>
+<div id="tbl-simulation-matrix" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-simulation-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;23.2: Simulation parameter matrix: archetype, envelope / refurbishment standard, heat supply, roof and facade PV coverage, storage and flexibility configuration; levels, units, exclusions and total number of valid combinations.
+</figcaption>
+<div aria-describedby="tbl-simulation-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p><em>TODO: Complete the planned table.</em></p>
+</div>
+</figure>
+</div>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Complete <a href="#tbl-simulation-matrix" class="quarto-xref">Table&nbsp;<span>23.2</span></a> from the current Parquet dataset. Confirm which variables are independently varied, which combinations are excluded and which simulation variants are comparable.]</em></p>
+</div>
+</section>
+<section id="hourly-energy-simulation-and-data-processing" class="level2">
+<h2 class="anchored" data-anchor-id="hourly-energy-simulation-and-data-processing">2.3 Hourly energy simulation and data processing</h2>
+<p>Building energy performance is assessed at hourly resolution over a representative annual period (8,760 hours for a non-leap year). The model represents the relevant energy services, conversion systems, local renewable electricity generation and, where applicable, storage operation. Hourly results provide the basis for both annual energy balances and the subsequent assessment of temporal interactions between generation and demand.</p>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Document climate data and location, demand calculation for space heating, cooling, domestic hot water and other electricity uses, PV assumptions, heat supply efficiency and storage dispatch. Cite the applicable standards and model documentation. Specify the implemented temporal resolution and model validation or plausibility checks.]</em></p>
+</div>
+<p>The simulation dataset is processed in Python using consistent scenario identifiers and indicator definitions. The data processing workflow must preserve the relationship between annual indicators, hourly energy flows and the configuration parameters used in the stock model.</p>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Specify Parquet tables and relevant field names, scenario identifiers, filtering and missing-data rules, and consistency checks between annual and hourly results. Report the exact number of unique eligible configurations.]</em></p>
+</div>
+<div data-custom-style="Placeholder">
+<p><em>TODO: Locate the hourly output for the active V4 simulation run and verify the link to <code>scenario_name</code>. The available V4 Parquet file contains annual indicators and configuration metadata.</em></p>
+</div>
+</section>
+<section id="energy-balance-and-performance-indicators" class="level2">
+<h2 class="anchored" data-anchor-id="energy-balance-and-performance-indicators">2.4 Energy balance and performance indicators</h2>
+<p>Positive energy feasibility is evaluated using annual electricity and primary energy balances. Both indicators are reported independently, with a common sign convention: a positive value represents a surplus. Results at archetype level are normalised by net floor area (NFA) to enable comparisons across geometries. Sectoral quantities are reported as absolute energy flows.</p>
+<section id="annual-electricity-balance" class="level3">
+<h3 class="anchored" data-anchor-id="annual-electricity-balance">2.4.1 Annual electricity balance</h3>
+<p>For a configuration i, the electricity balance may be expressed as the annual net electricity exchange with the external grid, normalised by net floor area <span class="math inline">\(A_i\)</span>:</p>
+<p><span class="math display">\[
+B_{\mathrm{el},i}=\frac{\sum_t \left(E_{\mathrm{export},i,t}-E_{\mathrm{import},i,t}\right)}{A_i}
+\]</span></p>
+<p>The balance is equivalent to annual local electricity generation minus electricity demand when the accounting includes all relevant losses and storage changes. Electricity-only accounting does not capture external heat or fuel demand. A positive electricity balance therefore cannot on its own establish a positive balance across all energy carriers.</p>
+</section>
+<section id="annual-primary-energy-balance" class="level3">
+<h3 class="anchored" data-anchor-id="annual-primary-energy-balance">2.4.2 Annual primary energy balance</h3>
+<p>The primary energy balance extends the assessment to relevant imported and exported energy carriers by applying primary energy factors. In general form:</p>
+<p><span class="math display">\[
+B_{\mathrm{PE},i}=\frac{\sum_t\sum_c \left(f_{\mathrm{export},c,t}\,E_{\mathrm{export},i,c,t}-f_{\mathrm{import},c,t}\,E_{\mathrm{import},i,c,t}\right)}{A_i}
+\]</span></p>
+<p>Here, c denotes the energy carrier and t the time step. The interpretation of the resulting balance depends on the choice of primary energy factors, the treatment of renewable generation and the accounting rules for exported energy.</p>
+<p>The conventional annual primary energy balance is the project balance <code>PEI_saldo_project</code>. The existing stock analysis uses <code>PEI_balance</code> for assessment against its context-adjusted target.</p>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Confirm whether the implemented balance uses total or non-renewable primary energy, hourly or annual factors, export credit conventions and any additional renewable generation terms. Replace the illustrative equations if necessary. Define positive versus non-negative threshold and numerical tolerance.]</em></p>
+</div>
+<div data-custom-style="Placeholder">
+<p><em>TODO: Verify the carrier and mobility flows recorded in <code>PEI_saldo_project</code> against the operational boundary of the study.</em></p>
+</div>
+</section>
+<section id="energy-demand-generation-and-temporal-interaction" class="level3">
+<h3 class="anchored" data-anchor-id="energy-demand-generation-and-temporal-interaction">2.4.3 Energy demand, generation and temporal interaction</h3>
+<p>The annual balances are complemented by the underlying energy demand, local PV generation, grid import and export. Where the required hourly flows are available, self-consumption and self-sufficiency indicators are used to describe the relation between generation and demand. These indicators provide additional information on the contribution of local energy systems to the wider electricity system.</p>
+<div id="tbl-performance-indicators" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-performance-indicators-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;23.3: Main performance indicators. Confirm all definitions against the implemented model.
+</figcaption>
+<div aria-describedby="tbl-performance-indicators-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Indicator</strong></th>
+<th><strong>Unit (archetype / sector)</strong></th>
+<th><strong>Role</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Annual electricity balance</td>
+<td>kWh/m² NFA·a / TWh/a</td>
+<td>Positive electricity criterion</td>
+</tr>
+<tr class="even">
+<td>Annual primary energy balance</td>
+<td>kWh_PE/m² NFA·a / TWh_PE/a</td>
+<td>Positive primary energy criterion</td>
+</tr>
+<tr class="odd">
+<td>Energy demand by carrier; PV generation</td>
+<td>kWh/m² NFA·a / TWh/a</td>
+<td>Demand and renewable supply</td>
+</tr>
+<tr class="even">
+<td>Grid import / export</td>
+<td>kWh/m² NFA·a / TWh/a</td>
+<td>External electricity exchange</td>
+</tr>
+<tr class="odd">
+<td>Self-consumption / self-sufficiency</td>
+<td>%</td>
+<td>Local use / coverage of demand</td>
+</tr>
+<tr class="even">
+<td>Hourly residual load; peak load</td>
+<td>kW / GW</td>
+<td>Temporal interaction</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>For the comparison of the two balance criteria, configurations are assigned to four categories: both criteria met, electricity only, primary energy only, and neither criterion met. Scenario shares are reported for the simulation dataset and separately, where appropriate, as floor-area-weighted shares in the building stock.</p>
+</section>
+</section>
+<section id="bottom-up-building-stock-modelling" class="level2">
+<h2 class="anchored" data-anchor-id="bottom-up-building-stock-modelling">2.5 Bottom-up building stock modelling</h2>
+<p>The building stock model establishes the connection between the parametric simulations and the future building sector. Statistical building categories are mapped to corresponding simulation archetypes and energy system configurations. The mapping reflects building use, geometry, refurbishment condition and energy supply, subject to the resolution of the available stock data. The represented stock is quantified through floor area or another compatible scaling quantity.</p>
+<p>Let <span class="math inline">\(A_{i,s}\)</span> denote the net floor area represented by configuration i in stock scenario s, and <span class="math inline">\(q_{i,c,t}\)</span> the simulated specific hourly energy flow for carrier c.&nbsp;A generic aggregation of hourly energy flows is given by:</p>
+<p><span class="math display">\[
+Q_{s,c,t}=\sum_i A_{i,s}\,q_{i,c,t}
+\]</span></p>
+<p>Annual energy quantities are derived from the aggregated time series. The same principle can be used to calculate the stock-weighted share of configurations meeting a defined positive energy criterion. The mapping and aggregation must preserve the stock totals and use consistent definitions of floor area, energy carriers and time steps.</p>
+<p>For the assessment of temporal electricity exchange, local grid import and export should be distinguished from the net residual load obtained after aggregating generation and demand across the stock. The latter describes the aggregate demand or surplus at each time step and may assume a level of balancing that is not available within individual buildings or districts.</p>
+<div id="fig-stock-mapping" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-stock-mapping-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p><em>TODO: Add the planned figure.</em></p>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-stock-mapping-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;23.2: Building stock mapping: statistical stock classes → geometric and energy-system archetypes → scenario-dependent weights → aggregated hourly and annual energy flows.
+</figcaption>
+</figure>
+</div>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Describe the actual stock statistics, floor-area conversion, allocation method, treatment of mixed uses, mapping coefficients and checks against reference stock totals. Verify the implemented stock aggregation equations and treatment of electricity exchange.]</em></p>
+</div>
+</section>
+<section id="building-stock-transformation-scenarios" class="level2">
+<h2 class="anchored" data-anchor-id="building-stock-transformation-scenarios">2.6 Building stock transformation scenarios</h2>
+<p>The future stock is represented using assumptions from the Austrian Transition 2040 scenario <span class="citation" data-cites="uba2023transition">(<a href="../../references.html#ref-uba2023transition" role="doc-biblioref">Umweltbundesamt 2024</a>)</span>. These assumptions are translated into changes in building stock composition, refurbishment condition, energy supply and renewable energy deployment. The purpose is to investigate the positive energy potential and energy system contribution associated with this transformation pathway.</p>
+<p>A reference stock provides the comparison basis for assessing changes in demand and generation. If alternative transformation assumptions are already available, they can be used to investigate the sensitivity of the results. A separate policy scenario explicitly targeting the implementation of PEDs is not required for the core analysis.</p>
+<div id="tbl-stock-scenarios" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-stock-scenarios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;23.4: Building stock transformation assumptions and scenario sources.
+</figcaption>
+<div aria-describedby="tbl-stock-scenarios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 35%">
+<col style="width: 32%">
+<col style="width: 32%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Parameter</strong></th>
+<th><strong>Reference stock</strong></th>
+<th><strong>Transition 2040</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Reference year / floor area</td>
+<td>[Year; stock size]</td>
+<td>[Projected stock size]</td>
+</tr>
+<tr class="even">
+<td>Envelope / refurbishment</td>
+<td>[Distribution]</td>
+<td>[Renovation pathway]</td>
+</tr>
+<tr class="odd">
+<td>Heating system mix</td>
+<td>[Shares]</td>
+<td>[Future shares]</td>
+</tr>
+<tr class="even">
+<td>PV deployment</td>
+<td>[Capacity / area]</td>
+<td>[Scenario assumptions]</td>
+</tr>
+<tr class="odd">
+<td>Other demand / storage</td>
+<td>[Assumptions]</td>
+<td>[Assumptions]</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Insert original Transition scenario reference and exact values. Clarify whether the reference stock is independently modelled and whether comparison data refer to 2040 or 2050. Record any departures from the external scenario.]</em></p>
+</div>
+</section>
+<section id="assessment-of-energy-system-contribution" class="level2">
+<h2 class="anchored" data-anchor-id="assessment-of-energy-system-contribution">2.7 Assessment of energy system contribution</h2>
+<p>The contribution of the future building sector is assessed in terms of energy demand reduction, changes in the energy carrier mix, local renewable electricity generation and annual net electricity exchange. Where comparable external scenario data are available, aggregated quantities are related to national energy demand and renewable generation. All comparisons require consistent temporal, geographical and accounting boundaries.</p>
+<p>Hourly aggregation additionally allows the seasonal and daily mismatch between building-sector electricity demand and generation to be characterised. The resulting residual load profile provides an indication of the interaction with the electricity system. The model does not resolve dispatch, transmission constraints, electricity market equilibrium or the response of other sectors; consequently, the analysis quantifies building-sector contributions rather than system-wide feasibility.</p>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Define reference quantities for demand reduction and renewable generation shares, including numerator, denominator and target year. Avoid comparing electricity generation directly to total final or primary energy targets without an explicit conversion and explanation.]</em></p>
+</div>
+</section>
+</section>
+<section id="results" class="level1">
+<h1>3 Results</h1>
+<section id="energy-performance-of-building-archetypes" class="level2">
+<h2 class="anchored" data-anchor-id="energy-performance-of-building-archetypes">3.1 Energy performance of building archetypes</h2>
+<p>The simulated configurations are first compared in terms of their energy demand and renewable generation potential. The comparison establishes the range of energy performance that can be achieved across the archetype library and provides the basis for the subsequent positive energy assessment.</p>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Report dataset size and coverage. Insert ranges and median values of heating demand, electricity demand and PV generation. Describe differences by geometry, refurbishment condition and supply system; identify the major drivers supported by the data.]</em></p>
+</div>
+<div id="fig-energy-demand-and-pv" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-energy-demand-and-pv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p><em>TODO: Add the planned figure.</em></p>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-energy-demand-and-pv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;24.1: Specific energy demand and PV generation by archetype, with selected envelope and PV configurations; use kWh/m² NFA·a and comparable scales.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="positive-energy-potential-of-building-archetypes" class="level2">
+<h2 class="anchored" data-anchor-id="positive-energy-potential-of-building-archetypes">3.2 Positive energy potential of building archetypes</h2>
+<p>The annual electricity and primary energy balances are evaluated for each configuration. The comparison of both indicators identifies configurations that meet either or both positive energy criteria and provides insight into the influence of the selected accounting method.</p>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Report n/N and share meeting each criterion, overlap of the two criteria, and results by building category. Describe the distribution of surpluses and deficits and identify representative cases of disagreement. Use consistent denominators; do not interpret unweighted scenario shares as stock shares.]</em></p>
+</div>
+<div id="fig-energy-balances-by-archetype" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-energy-balances-by-archetype-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p><em>TODO: Add the planned figure.</em></p>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-energy-balances-by-archetype-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;24.2: Electricity balance versus primary energy balance, with zero reference lines and four outcome categories; colour or facet by building geometry or heat supply.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="determinants-of-positive-energy-performance" class="level2">
+<h2 class="anchored" data-anchor-id="determinants-of-positive-energy-performance">3.3 Determinants of positive energy performance</h2>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Compare geometry, envelope standard, heat supply and PV deployment through matched scenario subsets. Quantify the change in each balance associated with selected parameter changes. Identify configurations that consistently reach both criteria and cases in which increasing PV alone is insufficient. Report storage effects only where the relevant variants are available.]</em></p>
+</div>
+<div id="fig-positive-energy-determinants" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-positive-energy-determinants-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p><em>TODO: Add the planned figure.</em></p>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-positive-energy-determinants-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;24.3: Positive energy target achievement across building archetypes and parameter combinations; paired heatmaps or grouped distributions for both balance criteria.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="transformation-of-the-national-building-stock" class="level2">
+<h2 class="anchored" data-anchor-id="transformation-of-the-national-building-stock">3.4 Transformation of the national building stock</h2>
+<p>The simulated archetypes are subsequently aggregated to the building stock using scenario-dependent weights. This enables the comparison of the energy performance of the reference stock and the future stock represented by the Transition pathway.</p>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Insert building stock totals and floor-area distributions by geometry, renovation status and heat supply for the reference year and 2040. Quantify demand by energy carrier and changes relative to the reference. Report the stock-weighted share of configurations meeting each positive energy criterion if supported by the mapping.]</em></p>
+</div>
+<div id="fig-stock-transformation" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-stock-transformation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p><em>TODO: Add the planned figure.</em></p>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-stock-transformation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;24.4: Reference and future building stock composition, including represented floor area, refurbishment condition and heat supply mix.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="contribution-to-future-energy-system-targets" class="level2">
+<h2 class="anchored" data-anchor-id="contribution-to-future-energy-system-targets">3.5 Contribution to future energy system targets</h2>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Report aggregated annual electricity demand, PV generation, net electricity balance and primary energy balance. Quantify the change in demand by carrier and the contribution of local generation to relevant national scenario quantities. Insert reference values and clearly distinguish scenario benchmarks from independent policy targets.]</em></p>
+</div>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Suggested result sentence: In the Transition 2040 stock, annual electricity demand amounts to [X] TWh/a, while building-related PV generation amounts to [Y] TWh/a, resulting in an annual net balance of [Z] TWh/a. Compared with [reference], the building sector contributes [quantified change or share].]</em></p>
+</div>
+<div id="fig-stock-energy-balances" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-stock-energy-balances-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p><em>TODO: Add the planned figure.</em></p>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-stock-energy-balances-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;24.5: Aggregated annual energy demand by carrier, electricity generation and balances for the reference and 2040 stock; compare with consistent national scenario benchmarks where available.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="temporal-interaction-with-the-energy-system" class="level2">
+<h2 class="anchored" data-anchor-id="temporal-interaction-with-the-energy-system">3.6 Temporal interaction with the energy system</h2>
+<p>Annual energy balance attainment does not establish that renewable generation and electricity demand coincide in time. The hourly aggregated profiles are therefore analysed to identify the periods in which the building sector requires additional electricity supply and those in which it contributes surplus generation.</p>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Insert seasonal and hourly demand, PV generation, residual load and import/export metrics. Report peak residual load and surplus where available. Distinguish summed local imports/exports from exchanges after aggregation. Optional: compare existing storage or new thermal flexibility simulations with matched reference configurations; otherwise discuss flexibility as a potential response to the observed mismatch.]</em></p>
+</div>
+<div id="fig-temporal-energy-interaction" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-temporal-energy-interaction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p><em>TODO: Add the planned figure.</em></p>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-temporal-energy-interaction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;24.6: Hourly or monthly building-sector electricity demand, PV generation and residual load in 2040; include a representative winter and summer period or a residual-load duration curve.
+</figcaption>
+</figure>
+</div>
+</section>
+</section>
+<section id="discussion" class="level1">
+<h1>4 Discussion</h1>
+<section id="technical-feasibility-of-positive-energy-buildings-and-districts" class="level2">
+<h2 class="anchored" data-anchor-id="technical-feasibility-of-positive-energy-buildings-and-districts">4.1 Technical feasibility of positive energy buildings and districts</h2>
+<p>The configuration-level assessment provides a basis for identifying the technical conditions under which positive annual energy balances are achievable. Differences in the available PV area relative to floor area, energy efficiency and energy supply influence the opportunities for local surplus generation. These differences are important when applying the PED concept across diverse urban and building contexts.</p>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Interpret the dominant observed drivers, representative configurations and trade-offs using quantitative results. Compare with previous parametric PED studies and building energy literature.]</em></p>
+</div>
+</section>
+<section id="implications-of-different-energy-balance-methodologies" class="level2">
+<h2 class="anchored" data-anchor-id="implications-of-different-energy-balance-methodologies">4.2 Implications of different energy balance methodologies</h2>
+<p>Electricity and primary energy balances serve complementary purposes. Electricity balances are relevant to the interaction with an increasingly electrified energy system, whereas primary energy accounting allows the inclusion and weighting of additional energy carriers. Their parallel assessment can reveal configurations that appear favourable under one indicator but require further investigation under the other.</p>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Discuss empirical agreement and disagreement, the influence of primary energy factors and implications for PED definition and design. Identify sensitivity to accounting choices without extrapolating beyond the evaluated factors.]</em></p>
+</div>
+</section>
+<section id="scalability-of-positive-energy-districts" class="level2">
+<h2 class="anchored" data-anchor-id="scalability-of-positive-energy-districts">4.3 Scalability of Positive Energy Districts</h2>
+<p>The building stock aggregation provides a means of relating the technical potential of individual configurations to a broader transformation pathway. A positive sectoral balance is an aggregate characteristic and can include both surplus-generating and deficit configurations. Consequently, the role of PEDs in the transition should be considered in relation to the energy performance of the wider building stock and the opportunities for spatial coordination and shared infrastructure.</p>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Discuss stock-weighted target attainment, heterogeneous building stocks, renovation feasibility and aggregation opportunities. Clearly distinguish the potential of PED-related configurations from an empirically demonstrated number of PEDs or the incremental effect of a dedicated PED policy.]</em></p>
+</div>
+</section>
+<section id="the-building-sector-as-an-active-component-of-the-energy-system" class="level2">
+<h2 class="anchored" data-anchor-id="the-building-sector-as-an-active-component-of-the-energy-system">4.4 The building sector as an active component of the energy system</h2>
+<p>The combined analysis of annual balances and hourly energy profiles provides a basis for assessing how future buildings may contribute to decentralised renewable generation while continuing to require external electricity supply during periods of insufficient local generation. This relationship is central to understanding the energy system relevance of PEDs beyond their annual accounting boundary.</p>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Interpret the calculated contribution to Austrian energy objectives, seasonal mismatch and the relevance of storage, flexibility and energy exchange. Include quantified flexibility effects only if comparable simulations are completed. Relate the reusable data framework and multiscale analysis to the Frontiers Research Topic.]</em></p>
+</div>
+</section>
+<section id="limitations-and-transferability" class="level2">
+<h2 class="anchored" data-anchor-id="limitations-and-transferability">4.5 Limitations and transferability</h2>
+<p>The results depend on the representativeness of the selected archetypes and the assumptions used for stock mapping, building renovation, future energy supply and PV deployment. The aggregation of simulated profiles simplifies spatial heterogeneity and may not capture diversity in occupancy, weather conditions and actual operating strategies. The study also does not model explicit district boundaries, shared district infrastructure or the operation of the wider national energy system. The assessment is limited to operational energy; mobility and embodied greenhouse gas emissions require separate evaluation.</p>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Add concrete validation results, uncertainty sources, scenario sensitivity and data limitations. Identify which elements of the methodology can be transferred to other countries and which require local stock statistics, climate data and energy factors.]</em></p>
+</div>
+</section>
+</section>
+<section id="conclusions" class="level1">
+<h1>5 Conclusions</h1>
+<p>This study connects a parametric, hourly assessment of building energy configurations with bottom-up building stock modelling to investigate the potential role of positive energy buildings and districts in the Austrian energy transition. The approach combines electricity and primary energy accounting with annual and temporal indicators of energy system interaction.</p>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Answer RQ1 with quantified feasibility and key drivers; RQ2 with stock mapping and its demonstrated coverage; RQ3 with quantified sectoral contribution and temporal constraints. Conclude with implications for PED replication and future energy system planning. Distinguish demonstrated findings from future research needs.]</em></p>
+</div>
+</section>
+<section id="declarations-and-supplementary-material" class="level1">
+<h1>Declarations and supplementary material</h1>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Data availability: dataset version, accessible Parquet data or subset, repository URL, code version and licence; document any restrictions.]</em></p>
+</div>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Author contributions (CRediT), funding, acknowledgements, conflict of interest and other journal-required declarations.]</em></p>
+</div>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Supplementary material: full scenario matrix, detailed archetype parameters, stock mapping and weights, energy factors, validation checks, additional plots and reproduction instructions.]</em></p>
+</div>
+</section>
+<section id="references" class="level1 unnumbered">
+<h1 class="unnumbered">References</h1>
+<div data-custom-style="Placeholder">
+<p><em>TODO: [Insert verified references: PED definitions and assessment methods; building stock and archetype modelling; previous PEXL publications; Austrian building stock statistics and Transition 2040 scenario; relevant modelling standards; energy factors and weather data. No bibliographic entries have been fabricated.]</em></p>
+</div>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-uba2023transition" class="csl-entry" role="listitem">
+Umweltbundesamt. 2024. <em>Energie- Und Treibhausgas-Szenario Transition 2040</em>. REP-0880. Reports. Umweltbundesamt. <a href="https://www.umweltbundesamt.at/fileadmin/site/publikationen/rep0880.pdf">https://www.umweltbundesamt.at/fileadmin/site/publikationen/rep0880.pdf</a>.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<!-- 1. Konfiguration -->
+
+<script type="application/json" class="js-hypothesis-config">
+
+{
+
+  "groupsAllowlist": ["dD625ED6", "Q4qRzANo"],
+
+  "openSidebar": false,
+
+  "showHighlights": false,
+
+  "commentsMode": false
+
+}
+
+</script>
+
+
+
+<!-- 2. Hypothes.is laden -->
+
+<script async="" src="https://hypothes.is/embed.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../about.html" class="pagination-link" aria-label="Über diesen Bericht">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Über diesen Bericht</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../Kapitel/forschungsstand.html" class="pagination-link" aria-label="Forschungsstand und zentrale Ergebnisse">
+        <span class="nav-page-text"><span class="chapter-title">Forschungsstand und zentrale Ergebnisse</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
