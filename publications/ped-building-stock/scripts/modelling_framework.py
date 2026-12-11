@@ -61,16 +61,16 @@ def arrow(x1, y1, x2, y2, k, label=None, lx=None, ly=None, anchor="start"):
 
 # Configuration scale
 box(0, 0, "Building pool", ["10 geometries × 9 envelopes", "10 heat supply × 4 PV levels", "2 flex × 2 climates × 3 masses", "**43,200 configurations"])
-box(1, 0, "PEXL hourly simulation", ["8,760 h reference year", "Meteonorm 8: Innsbruck, Vienna", "Roof PV profile E–W 15°", "Annual and seasonal results"])
+box(1, 0, "PEXL hourly simulation", ["8,760 h reference year", "Heating, cooling, DHW,", "electricity and roof PV", "Annual and seasonal results"])
 box(2, 0, "Simulation dataset", ["Parquet, one row", "per configuration", "Annual indicators", "kWh/(m² NFA·a)"])
 box(3, 0, "Configuration results", ["Demand and PV generation", "Annual electricity and", "primary energy balances", "PED criterion shares"], result=True)
 # Building-stock scale
 box(0, 1, "Statistical stock", ["Floor area by use,", "storeys, construction", "period and region", "Reference year 2024"])
-box(1, 1, "Stock mapping", ["Rule-based archetype", "and climate assignment", "Conditional priors + IPF", "Targets: envelope, supply, PV"])
+box(1, 1, "Stock mapping", ["Rule-based archetype assignment", "Climate: regional shares", "Conditional priors + IPF", "Targets: envelope, supply, PV"])
 box(2, 1, "Configuration weights", ["Floor area (m² NFA)", "per configuration", "Reference stock 2024", "Transition 2040 stock"])
 box(3, 1, "Stock results", ["Floor-area-weighted", "demand, generation", "and balances", "Stock shares by criterion"], result=True)
 # Sector scale
-box(1, 2, "Transformation scenario", ["Transition 2040", "Floor area, renovation,", "heat supply, PV", "deployment"])
+box(1, 2, "Transformation scenario", ["Global target distributions:", "envelope, supply, PV", "Floor area target via", "demolition and new build"])
 box(2, 2, "National energy scenario", ["Transition 2040", "Final energy by carrier", "Renewable generation", "Sectoral reference totals"])
 box(3, 2, "Sector contribution", ["Demand reduction", "Energy carrier mix", "Local PV generation", "Net electricity exchange"], result=True)
 
@@ -91,4 +91,5 @@ x1 = COLX[0] + BW / 2
 arrow(x1, bot[0] + 2, x1, top[1] - 3, 3, "archetype classes", x1 + 12, (bot[0] + top[1]) / 2 + 6)
 a(f'<text x="{W/2}" y="{H-12}" text-anchor="middle" font-family="{F}" font-size="16" fill="#546e7a">Stock scenarios reweight the simulated configurations; no additional building simulations are required.</text>')
 a('</svg>')
+OUT.parent.mkdir(parents=True, exist_ok=True)
 open(OUT, 'w', encoding='utf-8', newline='\r\n').write('\n'.join(out) + '\n')

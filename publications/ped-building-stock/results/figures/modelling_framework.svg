@@ -29,8 +29,8 @@
 <line x1="545" y1="98.0" x2="865" y2="98.0" stroke="#2f5f8a" stroke-width="1"/>
 <text x="705.0" y="83.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#2f5f8a">PEXL hourly simulation</text>
 <text x="705.0" y="132.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">8,760 h reference year</text>
-<text x="705.0" y="162.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Meteonorm 8: Innsbruck, Vienna</text>
-<text x="705.0" y="192.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Roof PV profile E–W 15°</text>
+<text x="705.0" y="162.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Heating, cooling, DHW,</text>
+<text x="705.0" y="192.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">electricity and roof PV</text>
 <text x="705.0" y="222.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Annual and seasonal results</text>
 <rect x="890" y="52.0" width="320" height="196" rx="10" fill="#ffffff" stroke="#2f5f8a" stroke-width="1.5"/>
 <path d="M890,98.0 V62.0 Q890,52.0 900,52.0 H1200 Q1210,52.0 1210,62.0 V98.0 Z" fill="#ffffff"/>
@@ -60,8 +60,8 @@
 <path d="M545,378.0 V342.0 Q545,332.0 555,332.0 H855 Q865,332.0 865,342.0 V378.0 Z" fill="#ffffff"/>
 <line x1="545" y1="378.0" x2="865" y2="378.0" stroke="#2e6b3a" stroke-width="1"/>
 <text x="705.0" y="363.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#2e6b3a">Stock mapping</text>
-<text x="705.0" y="412.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Rule-based archetype</text>
-<text x="705.0" y="442.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">and climate assignment</text>
+<text x="705.0" y="412.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Rule-based archetype assignment</text>
+<text x="705.0" y="442.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Climate: regional shares</text>
 <text x="705.0" y="472.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Conditional priors + IPF</text>
 <text x="705.0" y="502.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Targets: envelope, supply, PV</text>
 <rect x="890" y="332.0" width="320" height="196" rx="10" fill="#ffffff" stroke="#2e6b3a" stroke-width="1.5"/>
@@ -84,10 +84,10 @@
 <path d="M545,658.0 V622.0 Q545,612.0 555,612.0 H855 Q865,612.0 865,622.0 V658.0 Z" fill="#ffffff"/>
 <line x1="545" y1="658.0" x2="865" y2="658.0" stroke="#a3561c" stroke-width="1"/>
 <text x="705.0" y="643.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#a3561c">Transformation scenario</text>
-<text x="705.0" y="692.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Transition 2040</text>
-<text x="705.0" y="722.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Floor area, renovation,</text>
-<text x="705.0" y="752.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">heat supply, PV</text>
-<text x="705.0" y="782.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">deployment</text>
+<text x="705.0" y="692.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Global target distributions:</text>
+<text x="705.0" y="722.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">envelope, supply, PV</text>
+<text x="705.0" y="752.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Floor area target via</text>
+<text x="705.0" y="782.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">demolition and new build</text>
 <rect x="890" y="612.0" width="320" height="196" rx="10" fill="#ffffff" stroke="#a3561c" stroke-width="1.5"/>
 <path d="M890,658.0 V622.0 Q890,612.0 900,612.0 H1200 Q1210,612.0 1210,622.0 V658.0 Z" fill="#ffffff"/>
 <line x1="890" y1="658.0" x2="1210" y2="658.0" stroke="#a3561c" stroke-width="1"/>
