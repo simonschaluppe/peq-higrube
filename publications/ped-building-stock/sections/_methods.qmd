@@ -179,30 +179,56 @@ In the current implementation, @eq-stock-aggregation is applied to the annual sp
 
 ## 2.6 Building stock transformation scenarios
 
-The future stock is represented using assumptions from the Austrian Transition 2040 scenario [@uba2023transition]. These assumptions are translated into changes in building stock composition, refurbishment condition, energy supply and renewable energy deployment. The purpose is to investigate the positive energy potential and energy system contribution associated with this transformation pathway.
+Earlier Austrian studies assessed the feasibility of national energy self-sufficiency by 2050 and used national energy pathways to estimate the share of renewable generation needed locally and to derive district energy targets [@streicher2010energieautarkie; @schneider2020lokal; @schneider2023context]. This study uses the Austrian Environment Agency's Transition 2040 scenario as its national reference [@uba2023transition]. The building stock model translates scenario assumptions into changes in stock composition, refurbishment, heat supply and photovoltaic deployment.
 
-A reference stock provides the comparison basis for assessing changes in demand and generation. If alternative transformation assumptions are already available, they can be used to investigate the sensitivity of the results. A separate policy scenario explicitly targeting the implementation of PEDs is not required for the core analysis.
+@fig-national-electricity-scenarios compares projected electricity generation and demand in 2040 under Transition with the 2023 and 2025 editions of the With Existing Measures (WEM) and With Additional Measures (WAM) projections. WEM and WAM serve as national benchmarks. Changes in building-sector demand and generation are assessed against the modelled 2024 reference stock in @tbl-stock-scenarios.
 
-| **Parameter**               | **Reference stock**  | **Transition 2040**      |
-|-------------------------|-----------------------|-----------------------|
-| Reference year / floor area | \[Year; stock size\] | \[Projected stock size\] |
-| Envelope / refurbishment    | \[Distribution\]     | \[Renovation pathway\]   |
-| Heating system mix          | \[Shares\]           | \[Future shares\]        |
-| PV deployment               | \[Capacity / area\]  | \[Scenario assumptions\] |
-| Other demand / storage      | \[Assumptions\]      | \[Assumptions\]          |
+![Austria's annual electricity generation (G, left) and demand (D, right) in 2040 across five scenario projections. Stacks show the reported components and diamonds mark the published totals. The lower panel shows net electricity trade, with positive values for imports and negative values for exports. Data from REP-0880 (Tables 15 and 16), REP-0882 (Table 12 and summary Table D) and REP-0995 (Tables E and 18) [@uba2023transition; @uba2023szenarien; @uba2023zusammenfassung; @uba2025szenarien].](results/figures/electricity_generation_and_demand_2040.png){#fig-national-electricity-scenarios fig-alt="Paired stacked bars show published national generation and demand in 2040. Transition has the highest published totals at 457 and 450 PJ per year respectively. A separate panel shows net imports or exports for each scenario."}
 
-: Building stock transformation assumptions and scenario sources. {#tbl-stock-scenarios}
+If alternative transformation assumptions are already available, they can be used to investigate the sensitivity of the results. A separate policy scenario explicitly targeting the implementation of PEDs is not required for the core analysis.
+
+Both stock states use 2024 stock statistics as their basis. @tbl-stock-scenarios summarises the saved V4.2 stock weights and assumptions.
+
+| Parameter | Reference stock | Transition 2040 |
+|---|---|---|
+| Year and modelled floor area | 2024, 889.87 million m² NFA | 2040, 998.34 million m² NFA |
+| Age-based envelope classes (% of NFA) | Pre-1919 4.97%, 1919–44 0.84%, 1945–59 1.62%, 1960–79 17.00%, 1980–89 10.54%, 1990–99 0% | Pre-1919 2.00%, 1919–44 0.70%, 1945–59 0.70%, 1960–79 1.00%, 1980–89 2.00%, 1990–99 0% |
+| Other envelope presets (% of NFA) | `Neu_10cm` 16.47%, `Neu_20cm` 33.26%, `Neu_30cm` 15.30% | `Neu_10cm` 10.00%, `Neu_20cm` 39.22%, `Neu_30cm` 44.38% |
+| Stock-flow rates (% of 2024 NFA per year) | Starting stock for the 2024–2040 reconstruction | Thermal refurbishment 1.43%, new construction 0.96%, demolition 0.20% |
+| Heating system mix (% of NFA) | District heating 30%, heat pumps 11%, biomass 18%, natural gas 22%, oil 13%, direct electric heating 6% | District heating 45%, heat pumps 30%, biomass 25%, natural gas, oil and direct electric heating 0% each |
+| PV configuration mix (% of NFA) | `PV0` 80%, `PV30` 15%, `PV70` 3%, `PV90` 2% | `PV0` 45%, `PV30` 15%, `PV70` 20%, `PV90` 20% |
+| Installed PV capacity and module area | TODO | TODO |
+| Modelled user electricity intensity (plug loads, auxiliaries and lighting) | 29.20 kWh/(m² NFA·a) | 29.20 kWh/(m² NFA·a) |
+| Flexibility and storage | 100% of NFA assigned to `noFlex`. TODO for storage capacity and operation. | 100% of NFA assigned to `noFlex`. TODO for storage capacity and operation. |
+
+: Saved assumptions and descriptors for the 2024 reference stock (`Bestand_2024_v4_2red`) and the 2040 stock (`Transition_2040_v4_2_HighDH`). The stock-flow rates describe a feasible reconstruction between the two states, averaged over 2024–2040. {#tbl-stock-scenarios}
 
 ::: {custom-style="Placeholder"}
-*TODO: \[Insert original Transition scenario reference and exact values. Clarify whether the reference stock is independently modelled and whether comparison data refer to 2040 or 2050. Record any departures from the external scenario.\]*
+*TODO: Document differences between the modelled stock pathway and the national Transition projection.*
 :::
 
 ## 2.7 Assessment of energy system contribution
 
-The contribution of the future building sector is assessed in terms of energy demand reduction, changes in the energy carrier mix, local renewable electricity generation and annual net electricity exchange. Where comparable external scenario data are available, aggregated quantities are related to national energy demand and renewable generation. All comparisons require consistent temporal, geographical and accounting boundaries.
+We assess changes in energy demand by carrier, building PV generation and the annual electricity balance between the modelled 2024 and 2040 stocks. Relative reductions use the corresponding modelled 2024 demand as the denominator. The national scenarios provide benchmarks for Austria in 2040. @tbl-national-energy-references gives the published values used for the building-sector comparison, and @fig-national-electricity-scenarios shows national electricity generation and net trade.
 
-Hourly aggregation additionally allows the seasonal and daily mismatch between building-sector electricity demand and generation to be characterised. The resulting residual load profile provides an indication of the interaction with the electricity system. The model does not resolve dispatch, transmission constraints, electricity market equilibrium or the response of other sectors; consequently, the analysis quantifies building-sector contributions rather than system-wide feasibility.
+| Scenario | Austrian electricity demand | Building electricity demand | Austrian PV generation | Building final energy consumption |
+|---|---:|---:|---:|---:|
+| Transition 2040 | 450 | 108 | 149 | 300 |
+| WEM 2023 | 367 | 134 | 54 | 393 |
+| WAM 2023 | 407 | 122 | 107 | 347 |
+| WEM 2025 | 376 | 132 | 53 | 364 |
+| WAM 2025 | 394 | 123 | 107 | 348 |
+
+: Austrian scenario benchmarks for 2040 in PJ/a. The years in the WEM and WAM labels denote the scenario editions. Sources are REP-0880 (Tables A, 15 and 16), REP-0882 (Table 12 and summary Tables B and D) and REP-0995 (Tables B, E and 18) [@uba2023transition; @uba2023szenarien; @uba2023zusammenfassung; @uba2025szenarien]. {#tbl-national-energy-references}
+
+**Electricity demand.** The stock model aggregates operational electricity demand for residential and non-residential buildings, excluding electric mobility (`EUI_el_total − EUIev_el`) and before deduction of PV self-consumption. The direct comparison uses the UBA building category, which covers households and services. The published Austrian total also includes other sectors, energy-sector use, network losses and conversion inputs. The supplementary substitution replaces only the UBA building demand in the published total and holds the rest of the national balance fixed, including generation, losses and net trade. The separate allocation case uses an accounting boundary that also includes private motorised transport and a central electricity supply credit.
+
+**PV and the annual electricity balance.** Simulated building PV generation (`PV_total`) includes self-consumption and exports. Its contribution to the national PV benchmark is assessed against all Austrian PV in the matching scenario and year, including ground-mounted installations. The national references give a total PV figure. A building-only PV benchmark requires a documented allocation. The annual stock balance is building PV generation minus gross building electricity demand.
+
+**Final and primary energy.** The stock's reported final energy total excludes ambient heat. For Transition 2040, the cross-scenario comparison retains the 300 PJ/a building final energy value used in the national scenario dataset. The carrier breakdown in REP-0880 Table 10 reports 301 PJ/a, including 129 PJ/a under *heat* and 63 PJ/a of biomass including biomethane. Table 17 reports 78 PJ/a of district heating demand for buildings, and Table 21 reports 60 PJ/a of building biomass use under its sectoral accounting [@uba2023transition]. Carrier-level comparisons require consistent definitions. The conventional balance `PEI_saldo_project` is reported separately on a primary energy basis.
+
+Where hourly data are available, the stock-wide residual load is the difference between demand and generation after aggregation in each hour. Summed building-level grid imports and exports describe exchanges at the building boundary. Both quantities describe temporal interaction with the electricity system. Dispatch, transmission constraints, market responses and the operation of other sectors fall outside the assessment.
 
 ::: {custom-style="Placeholder"}
-*TODO: \[Define reference quantities for demand reduction and renewable generation shares, including numerator, denominator and target year. Avoid comparing electricity generation directly to total final or primary energy targets without an explicit conversion and explanation.\]*
+*TODO: Harmonise the 2024 consumption statistics with the model's building coverage, weather and demand definitions. Verify the national building-mounted PV share, the treatment of ambient heat, and the correspondence of the heat, district heating and biomass categories. Identify a national primary energy benchmark on the same accounting basis, if available. Verify the availability and coverage of hourly output before reporting residual load and grid exchanges.*
 :::
