@@ -1,0 +1,100 @@
+﻿scenario,source,target,nfa_m2,stage,share_of_stock
+Bestand_2024_v4_2red,Communal residences,GWB_5G,1608266.0000000002,use_class_to_geometry,0.00180729924250569
+Bestand_2024_v4_2red,Communal residences,GWB_7G,3861618.0,use_class_to_geometry,0.004339518018938619
+Bestand_2024_v4_2red,Communal residences,MFH_2G,2651138.0,use_class_to_geometry,0.0029792333477037065
+Bestand_2024_v4_2red,Communal residences,MFH_4G,6396553.0,use_class_to_geometry,0.007188167499373547
+Bestand_2024_v4_2red,"Culture, education, health",NiWo_1G,8382147.999999999,use_class_to_geometry,0.009419492628066862
+Bestand_2024_v4_2red,"Culture, education, health",NiWo_2G,14943628.0,use_class_to_geometry,0.01679299790251539
+Bestand_2024_v4_2red,"Culture, education, health",NiWo_3G,32094124.0,use_class_to_geometry,0.03606597788803822
+Bestand_2024_v4_2red,Hotels and similar,NiWo_1G,3050477.0,use_class_to_geometry,0.003427993112694684
+Bestand_2024_v4_2red,Hotels and similar,NiWo_2G,12227383.0,use_class_to_geometry,0.013740600145577254
+Bestand_2024_v4_2red,Hotels and similar,NiWo_3G,25912563.0,use_class_to_geometry,0.02911940902890502
+Bestand_2024_v4_2red,Industry and storage,NiWo_1G,37674445.0,use_class_to_geometry,0.04233689943723381
+Bestand_2024_v4_2red,Industry and storage,NiWo_2G,40418435.0,use_class_to_geometry,0.045420475816043776
+Bestand_2024_v4_2red,Industry and storage,NiWo_3G,25888807.0,use_class_to_geometry,0.029092713071392415
+Bestand_2024_v4_2red,Office,NiWo_1G,7122127.0,use_class_to_geometry,0.008003535940030643
+Bestand_2024_v4_2red,Office,NiWo_2G,16489586.0,use_class_to_geometry,0.01853027813000612
+Bestand_2024_v4_2red,Office,NiWo_3G,37610844.0,use_class_to_geometry,0.042265427405167845
+Bestand_2024_v4_2red,"Residential, 1 dwelling",EFH_2G,228562330.99999997,use_class_to_geometry,0.2568483868225994
+Bestand_2024_v4_2red,"Residential, 1 dwelling",GWB_5G,64507.0000000003,use_class_to_geometry,7.249015538245233e-05
+Bestand_2024_v4_2red,"Residential, 1 dwelling",GWB_7G,40480.9999999997,use_class_to_geometry,4.549078363645833e-05
+Bestand_2024_v4_2red,"Residential, 1 dwelling",MFH_2G,7379211.999999999,use_class_to_geometry,0.008292436859256425
+Bestand_2024_v4_2red,"Residential, 1 dwelling",MFH_4G,8056826.999999999,use_class_to_geometry,0.00905391106576859
+Bestand_2024_v4_2red,"Residential, 2 dwellings",GWB_5G,110097.0000000003,use_class_to_geometry,0.00012372221056849395
+Bestand_2024_v4_2red,"Residential, 2 dwellings",GWB_7G,46984.9999999997,use_class_to_geometry,5.2799695391887465e-05
+Bestand_2024_v4_2red,"Residential, 2 dwellings",MFH_2G,67071084.0,use_class_to_geometry,0.07537156123877237
+Bestand_2024_v4_2red,"Residential, 2 dwellings",MFH_4G,6780805.999999999,use_class_to_geometry,0.007619974275012985
+Bestand_2024_v4_2red,"Residential, 3+ dwellings",GWB_5G,31386603.0,use_class_to_geometry,0.03527089662203069
+Bestand_2024_v4_2red,"Residential, 3+ dwellings",GWB_7G,64738423.99999999,use_class_to_geometry,0.07275021958818513
+Bestand_2024_v4_2red,"Residential, 3+ dwellings",MFH_2G,55849154.5,use_class_to_geometry,0.0627608459187928
+Bestand_2024_v4_2red,"Residential, 3+ dwellings",MFH_4G,81072753.5,use_class_to_geometry,0.09110602722957552
+Bestand_2024_v4_2red,Transport and communication,NiWo_1G,2424859.9999999995,use_class_to_geometry,0.0027249519925076735
+Bestand_2024_v4_2red,Transport and communication,NiWo_2G,4186561.9999999995,use_class_to_geometry,0.004704675925066565
+Bestand_2024_v4_2red,Transport and communication,NiWo_3G,4160906.0,use_class_to_geometry,0.004675844830356035
+Bestand_2024_v4_2red,Wholesale and retail,NiWo_1G,13465230.999999998,use_class_to_geometry,0.015131639782513669
+Bestand_2024_v4_2red,Wholesale and retail,NiWo_2G,20210227.0,use_class_to_geometry,0.02271137234012784
+Bestand_2024_v4_2red,Wholesale and retail,NiWo_3G,17933365.0,use_class_to_geometry,0.020152734050261616
+Bestand_2024_v4_2red,EFH_2G,1919-44,1931808.7948949123,geometry_to_envelope,0.0021708825354011117
+Bestand_2024_v4_2red,EFH_2G,1945-59,3690264.8349502385,geometry_to_envelope,0.004146958799633238
+Bestand_2024_v4_2red,EFH_2G,1960-79,34704357.75137291,geometry_to_envelope,0.038999244823743534
+Bestand_2024_v4_2red,EFH_2G,1980-89,24594366.27236549,geometry_to_envelope,0.027638076993453595
+Bestand_2024_v4_2red,EFH_2G,Neu_10cm,43986599.83737394,geometry_to_envelope,0.04943022395952337
+Bestand_2024_v4_2red,EFH_2G,Neu_20cm,77190694.0285632,geometry_to_envelope,0.08674353797587635
+Bestand_2024_v4_2red,EFH_2G,Neu_30cm,34628351.33588073,geometry_to_envelope,0.03891383212637594
+Bestand_2024_v4_2red,EFH_2G,vor1919,7835888.144598555,geometry_to_envelope,0.008805629608592287
+Bestand_2024_v4_2red,GWB_5G,1919-44,352700.6145445677,geometry_to_envelope,0.00039634957991879977
+Bestand_2024_v4_2red,GWB_5G,1945-59,549793.3815153585,geometry_to_envelope,0.0006178338421301881
+Bestand_2024_v4_2red,GWB_5G,1960-79,4730540.238053992,geometry_to_envelope,0.005315974962399047
+Bestand_2024_v4_2red,GWB_5G,1980-89,2100096.515959789,geometry_to_envelope,0.0023599969423484454
+Bestand_2024_v4_2red,GWB_5G,Neu_10cm,4255061.28812922,geometry_to_envelope,0.004781652439864564
+Bestand_2024_v4_2red,GWB_5G,Neu_20cm,12029388.389815388,geometry_to_envelope,0.013518102431264535
+Bestand_2024_v4_2red,GWB_5G,Neu_30cm,5885135.74056548,geometry_to_envelope,0.006613459070804925
+Bestand_2024_v4_2red,GWB_5G,vor1919,3266756.831416203,geometry_to_envelope,0.0036710389617568184
+Bestand_2024_v4_2red,GWB_7G,1919-44,446827.59810323454,geometry_to_envelope,0.0005021253819844556
+Bestand_2024_v4_2red,GWB_7G,1945-59,1106855.92281353,geometry_to_envelope,0.0012438364492340379
+Bestand_2024_v4_2red,GWB_7G,1960-79,15089252.58284963,geometry_to_envelope,0.016956644462396864
+Bestand_2024_v4_2red,GWB_7G,1980-89,5402248.864846589,geometry_to_envelope,0.006070811844100704
+Bestand_2024_v4_2red,GWB_7G,Neu_10cm,7282337.686841805,geometry_to_envelope,0.00818357372791555
+Bestand_2024_v4_2red,GWB_7G,Neu_20cm,24232520.908282448,geometry_to_envelope,0.02723145094253199
+Bestand_2024_v4_2red,GWB_7G,Neu_30cm,11882660.328307584,geometry_to_envelope,0.013353215830156645
+Bestand_2024_v4_2red,GWB_7G,vor1919,3244804.1079551727,geometry_to_envelope,0.003646369447831847
+Bestand_2024_v4_2red,MFH_2G,1919-44,1314953.724232455,geometry_to_envelope,0.0014776876895584135
+Bestand_2024_v4_2red,MFH_2G,1945-59,2495134.478864445,geometry_to_envelope,0.0028039233892910376
+Bestand_2024_v4_2red,MFH_2G,1960-79,24563944.96680444,geometry_to_envelope,0.027603890856025753
+Bestand_2024_v4_2red,MFH_2G,1980-89,13959558.66879379,geometry_to_envelope,0.01568714367388526
+Bestand_2024_v4_2red,MFH_2G,Neu_10cm,21386733.49109054,geometry_to_envelope,0.024033479062617127
+Bestand_2024_v4_2red,MFH_2G,Neu_20cm,42634519.78782189,geometry_to_envelope,0.047910815323537484
+Bestand_2024_v4_2red,MFH_2G,Neu_30cm,19799380.820785787,geometry_to_envelope,0.02224968130861924
+Bestand_2024_v4_2red,MFH_2G,vor1919,6796362.561606648,geometry_to_envelope,0.007637456060990983
+Bestand_2024_v4_2red,MFH_4G,1919-44,927661.0031799458,geometry_to_envelope,0.001042465007871325
+Bestand_2024_v4_2red,MFH_4G,1945-59,1565506.85672003,geometry_to_envelope,0.001759248380732773
+Bestand_2024_v4_2red,MFH_4G,1960-79,14109428.81799798,geometry_to_envelope,0.015855561216214047
+Bestand_2024_v4_2red,MFH_4G,1980-89,7801973.99819827,geometry_to_envelope,0.008767518368847455
+Bestand_2024_v4_2red,MFH_4G,Neu_10cm,17129835.929589733,geometry_to_envelope,0.01924976309876244
+Bestand_2024_v4_2red,MFH_4G,Neu_20cm,37463140.55380743,geometry_to_envelope,0.04209944470925851
+Bestand_2024_v4_2red,MFH_4G,Neu_30cm,17320618.11612523,geometry_to_envelope,0.019464155805695982
+Bestand_2024_v4_2red,MFH_4G,vor1919,5988774.224381375,geometry_to_envelope,0.0067299234823481055
+Bestand_2024_v4_2red,NiWo_1G,1919-44,577792.5929446508,geometry_to_envelope,0.0006492981357277128
+Bestand_2024_v4_2red,NiWo_1G,1945-59,1015285.9899416534,geometry_to_envelope,0.0011409341492938292
+Bestand_2024_v4_2red,NiWo_1G,1960-79,13091570.38969543,geometry_to_envelope,0.014711736272797205
+Bestand_2024_v4_2red,NiWo_1G,1980-89,10301657.904395048,geometry_to_envelope,0.01157655420631035
+Bestand_2024_v4_2red,NiWo_1G,Neu_10cm,13523301.337986095,geometry_to_envelope,0.015196896697634875
+Bestand_2024_v4_2red,NiWo_1G,Neu_20cm,21939914.48287399,geometry_to_envelope,0.02465511975353441
+Bestand_2024_v4_2red,NiWo_1G,Neu_30cm,9678434.614888946,geometry_to_envelope,0.010876203033658386
+Bestand_2024_v4_2red,NiWo_1G,vor1919,1991330.6872741787,geometry_to_envelope,0.0022377706440905656
+Bestand_2024_v4_2red,NiWo_2G,1919-44,844471.3050745098,geometry_to_envelope,0.000948980050550688
+Bestand_2024_v4_2red,NiWo_2G,1945-59,1918037.8640631756,geometry_to_envelope,0.0021554073634701028
+Bestand_2024_v4_2red,NiWo_2G,1960-79,19872665.861758627,geometry_to_envelope,0.022332035843899607
+Bestand_2024_v4_2red,NiWo_2G,1980-89,13667828.219790997,geometry_to_envelope,0.01535930970892014
+Bestand_2024_v4_2red,NiWo_2G,Neu_10cm,18309962.41611805,geometry_to_envelope,0.020575937814365165
+Bestand_2024_v4_2red,NiWo_2G,Neu_20cm,33209473.55188835,geometry_to_envelope,0.03731935910747386
+Bestand_2024_v4_2red,NiWo_2G,Neu_30cm,15152343.456766179,geometry_to_envelope,0.017027543237001563
+Bestand_2024_v4_2red,NiWo_2G,vor1919,5501038.324540103,geometry_to_envelope,0.006181827133655811
+Bestand_2024_v4_2red,NiWo_3G,1919-44,1080594.0470327267,geometry_to_envelope,0.0012143244977251303
+Bestand_2024_v4_2red,NiWo_3G,1945-59,2045652.191145301,geometry_to_envelope,0.002298814782807699
+Bestand_2024_v4_2red,NiWo_3G,1960-79,25128474.331811186,geometry_to_envelope,0.028238284354208835
+Bestand_2024_v4_2red,NiWo_3G,1980-89,15953133.394792777,geometry_to_envelope,0.017927436070899472
+Bestand_2024_v4_2red,NiWo_3G,Neu_10cm,20696406.94901588,geometry_to_envelope,0.023257720179090953
+Bestand_2024_v4_2red,NiWo_3G,Neu_20cm,47236601.9171578,geometry_to_envelope,0.053082434661568485
+Bestand_2024_v4_2red,NiWo_3G,Neu_30cm,21818899.27077158,geometry_to_envelope,0.024519128132021336
+Bestand_2024_v4_2red,NiWo_3G,vor1919,9640846.898272747,geometry_to_envelope,0.010833963595799242

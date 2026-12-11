@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="780" viewBox="0 0 1600 780" role="img" aria-labelledby="title desc">
+  <title id="title">Overall modelling framework</title>
+  <desc id="desc">Framework linking building archetypes and a parameter matrix through PEXL hourly simulation and a structured Parquet dataset to building-stock mapping and weighting, and finally to annual and hourly sectoral indicators. It identifies the PED assessment and the national energy scenario.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#37474f"/>
+    </marker>
+    <marker id="arrowGreen" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#2e7d32"/>
+    </marker>
+    <marker id="arrowOrange" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#ef6c00"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="780" fill="#ffffff"/>
+  <text x="800" y="52" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="700" fill="#263238">Overall modelling framework</text>
+
+  <!-- Scale labels -->
+  <rect x="28" y="105" width="188" height="58" rx="10" fill="#e3f2fd"/>
+  <text x="122" y="140" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#1565c0">Archetype scale</text>
+
+  <rect x="28" y="300" width="188" height="58" rx="10" fill="#e8f5e9"/>
+  <text x="122" y="335" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#2e7d32">Building-stock scale</text>
+
+  <rect x="28" y="495" width="188" height="58" rx="10" fill="#fff3e0"/>
+  <text x="122" y="530" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#ef6c00">Sector / system scale</text>
+
+  <!-- Main workflow nodes -->
+  <rect x="250" y="118" width="230" height="150" rx="14" fill="#ffffff" stroke="#1565c0" stroke-width="3"/>
+  <text x="365" y="158" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#263238">Archetypes and</text>
+  <text x="365" y="190" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#263238">parameter matrix</text>
+  <text x="365" y="226" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#455a64">Geometry, envelope,</text>
+  <text x="365" y="250" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#455a64">heat supply, PV, use</text>
+
+  <rect x="530" y="118" width="220" height="150" rx="14" fill="#ffffff" stroke="#1565c0" stroke-width="3"/>
+  <text x="640" y="165" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#263238">PEXL hourly</text>
+  <text x="640" y="197" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#263238">simulation</text>
+  <text x="640" y="238" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#455a64">Hourly energy flows</text>
+
+  <rect x="800" y="118" width="230" height="150" rx="14" fill="#ffffff" stroke="#1565c0" stroke-width="3"/>
+  <text x="915" y="165" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#263238">Structured</text>
+  <text x="915" y="197" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#263238">Parquet dataset</text>
+  <text x="915" y="238" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#455a64">Configuration metadata</text>
+
+  <rect x="1080" y="118" width="230" height="150" rx="14" fill="#ffffff" stroke="#2e7d32" stroke-width="3"/>
+  <text x="1195" y="158" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#263238">Stock mapping</text>
+  <text x="1195" y="190" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="23" font-weight="700" fill="#263238">and weighting</text>
+  <text x="1195" y="226" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#455a64">Statistical classes</text>
+  <text x="1195" y="250" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#455a64">and state-specific weights</text>
+
+  <rect x="1360" y="118" width="212" height="150" rx="14" fill="#ffffff" stroke="#ef6c00" stroke-width="3"/>
+  <text x="1466" y="158" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#263238">Annual and hourly</text>
+  <text x="1466" y="190" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#263238">sectoral indicators</text>
+  <text x="1466" y="226" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#455a64">Demand, generation,</text>
+  <text x="1466" y="250" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#455a64">balances, residual load</text>
+
+  <!-- Main arrows -->
+  <line x1="480" y1="193" x2="524" y2="193" stroke="#37474f" stroke-width="4" marker-end="url(#arrow)"/>
+  <line x1="750" y1="193" x2="794" y2="193" stroke="#37474f" stroke-width="4" marker-end="url(#arrow)"/>
+  <line x1="1030" y1="193" x2="1074" y2="193" stroke="#37474f" stroke-width="4" marker-end="url(#arrow)"/>
+  <line x1="1310" y1="193" x2="1354" y2="193" stroke="#37474f" stroke-width="4" marker-end="url(#arrow)"/>
+
+  <!-- PED assessment branch -->
+  <rect x="470" y="346" width="340" height="126" rx="14" fill="#f1f8e9" stroke="#558b2f" stroke-width="3"/>
+  <text x="640" y="387" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#33691e">PED assessment</text>
+  <text x="640" y="420" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#455a64">Annual electricity and primary</text>
+  <text x="640" y="446" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#455a64">energy balances at archetype level</text>
+  <path d="M915,268 C915,310 780,316 640,340" fill="none" stroke="#558b2f" stroke-width="3" marker-end="url(#arrowGreen)" stroke-dasharray="8 7"/>
+  <path d="M810,409 C1070,409 1285,330 1410,274" fill="none" stroke="#558b2f" stroke-width="3" marker-end="url(#arrowGreen)" stroke-dasharray="8 7"/>
+
+  <!-- National scenario branch -->
+  <rect x="950" y="346" width="350" height="126" rx="14" fill="#fff8e1" stroke="#ef6c00" stroke-width="3"/>
+  <text x="1125" y="387" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#c65d00">National energy scenario</text>
+  <text x="1125" y="420" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#455a64">Transition 2040 / Austria</text>
+  <text x="1125" y="446" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#455a64">Reference for stock and sector totals</text>
+  <path d="M1125,346 C1125,310 1195,300 1195,274" fill="none" stroke="#ef6c00" stroke-width="3" marker-end="url(#arrowOrange)" stroke-dasharray="8 7"/>
+  <path d="M1300,409 C1370,409 1410,350 1466,274" fill="none" stroke="#ef6c00" stroke-width="3" marker-end="url(#arrowOrange)" stroke-dasharray="8 7"/>
+
+  <!-- Bottom analytical outcomes -->
+  <rect x="500" y="572" width="280" height="130" rx="14" fill="#f1f8e9" stroke="#558b2f" stroke-width="2"/>
+  <text x="640" y="613" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#33691e">Configuration-level result</text>
+  <text x="640" y="648" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#455a64">Specific demand and supply</text>
+  <text x="640" y="674" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#455a64">and balance criterion shares</text>
+
+  <rect x="820" y="572" width="280" height="130" rx="14" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="960" y="613" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#1b5e20">Stock-level result</text>
+  <text x="960" y="648" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#455a64">Weighted floor-area shares</text>
+  <text x="960" y="674" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#455a64">and aggregated energy flows</text>
+
+  <rect x="1140" y="572" width="360" height="130" rx="14" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <text x="1320" y="613" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#c65d00">Sector / system comparison</text>
+  <text x="1320" y="648" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#455a64">Annual and hourly quantities compared</text>
+  <text x="1320" y="674" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#455a64">with consistent national scenario boundaries</text>
+
+  <line x1="640" y1="472" x2="640" y2="566" stroke="#558b2f" stroke-width="3" marker-end="url(#arrowGreen)"/>
+  <line x1="1195" y1="268" x2="960" y2="566" stroke="#2e7d32" stroke-width="3" marker-end="url(#arrowGreen)" stroke-dasharray="8 7"/>
+  <line x1="1466" y1="268" x2="1320" y2="566" stroke="#ef6c00" stroke-width="3" marker-end="url(#arrowOrange)" stroke-dasharray="8 7"/>
+
+  <text x="800" y="746" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-style="italic" fill="#607d8b">The workflow assesses building-sector potential and contribution; it does not itself represent a district or model national system dispatch.</text>
+</svg>

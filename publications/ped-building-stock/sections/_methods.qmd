@@ -6,13 +6,7 @@ The modelling framework links three analytical scales. At the archetype scale, a
 
 The building-level assessment is based on the PEXL modelling platform. Simulation results are organised in a structured scenario dataset, which provides the input for the Python-based comparative analysis and building stock aggregation. The separation of simulation and aggregation allows stock transformation assumptions to be varied without necessarily repeating the underlying building simulations.
 
-::: {#fig-modelling-framework}
-
-*TODO: Add the planned figure.*
-
-Overall modelling framework: building archetypes and parameter matrix → PEXL hourly simulation → structured Parquet dataset → building stock mapping and weighting → annual and hourly sectoral indicators. Indicate where the PED assessment and the national energy scenario enter the workflow.
-
-:::
+![Overall modelling framework. At the configuration scale, 43,200 building configurations are simulated hourly with PEXL and stored as annual indicators. At the building-stock scale, statistical floor areas are mapped to configuration weights for the reference and Transition 2040 stocks and combined with the specific indicators. At the sector and system scale, the stock totals are compared with the national energy scenario. Bold frames mark the result levels.](results/figures/modelling_framework.svg){#fig-modelling-framework fig-alt="Diagram with three horizontal bands. Configuration scale: building pool of 43,200 configurations, PEXL hourly simulation, Parquet simulation dataset and configuration results. Building-stock scale: statistical stock, stock mapping, configuration weights and stock results; the building pool provides the archetype classes and the configuration results provide specific indicators. Sector and system scale: the Transition 2040 transformation scenario provides targets for the stock mapping, and the national energy scenario and stock totals feed into the sector contribution."}
 
 ::: {custom-style="Placeholder"}
 *TODO: \[Insert platform version, dataset release or commit identifier, repository and reproducibility information. Verify the actual model workflow before finalising the description.\]*
@@ -22,45 +16,78 @@ Overall modelling framework: building archetypes and parameter matrix → PEXL h
 
 The archetype approach represents the building stock through a finite set of geometries, use categories, envelope conditions and energy system configurations. The parameter space is intended to capture the differences in specific energy demand and renewable generation potential that are relevant to positive energy performance. The same archetype library is used for the configuration-level analysis and the subsequent building stock model.
 
-| **Category** | **Example archetype codes** | **Parameters to report** |
-|-------------------|------------------------|-----------------------------|
-| Single-family / terraced housing | EFH_1G, EFH_2G, RH_2G | Floor area, roof and facade areas, storeys |
-| Multi-family housing | MFH_2G, MFH_4G | Same parameters; dwelling assumptions |
-| Non-residential | NiWo_1G, NiWo_2G, NiWo_3G | Use profiles and floor area |
-| Mixed use | GWB_5G, GWB_7G | Residential / office use shares |
+| **Archetype** | **Building category** | **Use** | **Storeys** | **Plot area (m² plot)** | **Gross floor area (m² GFA)** | **External wall area (m²)** | **Roof area (m²)** | **Window area (m²)** |
+|-----------------|------------------------|------------------------|-------------:|-------------------------:|-------------------------------:|----------------------------:|--------------------:|---------------------:|
+| EFH_1G | Single-family house | Residential | 1 | 200.8 | 133.9 | 123.2 | 133.9 | 21.7 |
+| EFH_2G | Two-storey detached house | Residential | 2 | 201.3 | 167.8 | 195.0 | 83.9 | 34.4 |
+| RH_2G | Terraced house | Residential | 2 | 181.4 | 302.3 | 261.7 | 151.1 | 46.2 |
+| MFH_2G | Low-rise multi-family house | Residential | 2 | 371.2 | 464.0 | 324.3 | 232.0 | 57.2 |
+| MFH_4G | Medium-rise multi-family house | Residential | 4 | 869.0 | 3103.5 | 1204.9 | 775.9 | 212.6 |
+| NiWo_1G | Non-residential building | Retail and other uses | 1 | 4219.0 | 3515.9 | 631.2 | 3515.9 | 111.4 |
+| NiWo_2G | Non-residential building | Office | 2 | 1980.4 | 3300.8 | 865.0 | 1650.4 | 152.6 |
+| NiWo_3G | Non-residential building | Primary and secondary education | 3 | 1246.2 | 3115.5 | 1045.5 | 1038.5 | 184.5 |
+| GWB_5G | Multi-storey residential building | Residential | 5 | 644.7 | 3099.4 | 1477.8 | 619.9 | 260.8 |
+| GWB_7G | Multi-storey residential building | Residential | 7 | 634.2 | 3699.5 | 1910.4 | 528.5 | 337.1 |
 
-: Geometric building archetypes. Provisional categories from the existing model; confirm the complete list and add quantitative parameters. {#tbl-geometric-archetypes}
+: Geometric building archetypes and key quantitative parameters. Areas are gross floor areas (GFA) and envelope areas from the `Geometrien` sheet of the building-pool workbook. Values are rounded to one decimal place. {#tbl-geometric-archetypes}
 
-Each geometric archetype is combined with alternative building envelope and energy supply assumptions. Photovoltaic deployment is varied to represent different levels of renewable energy utilisation. Storage and flexible operation can be included where comparable simulation variants are available. The analysis treats the resulting combinations as a structured parameter space; their frequency in the scenario dataset does not represent their frequency in the building stock.
+Each geometric archetype is combined with alternative building envelope and energy supply assumptions. Photovoltaic deployment is varied across roof-area coverage levels. No façade PV or battery storage is modelled. The available flexibility variant represents operation with a PV and electricity-signal control configuration. The analysis treats the resulting combinations as a structured parameter space; their frequency in the scenario dataset does not represent their frequency in the building stock.
 
-::: {#tbl-simulation-matrix}
+| **Parameter** | **Levels** | **Unit / coding** | **Exclusions or scope** |
+|----------------|------------|--------------------|-------------------------|
+| Geometric archetype | EFH_1G, EFH_2G, RH_2G, MFH_2G, MFH_4G, NiWo_1G, NiWo_2G, NiWo_3G, GWB_5G, GWB_7G | Archetype code | None |
+| Envelope / refurbishment standard | vor1919; 1919--44; 1945--59; 1960--79; 1980--89; 1990--99; Neu_10cm; Neu_20cm; Neu_30cm | Construction period or insulation variant | Envelope presets are geometry-specific (27 presets; 9 per geometry) |
+| Heat supply | WP_Sole, WP_Wasser, WP_Luft, WP_Sole_fc, FW_Wien, FW_erneu, Bio, Erdgas, Oel, Elektro | System code | Space heating and DHW supplied by the same preset; WP_Sole and WP_Sole_fc differ only in cooling (without and with free cooling) |
+| Roof-PV coverage | PV0, PV30, PV70, PV90 | 0, 0.30, 0.70, 0.90 of roof area | Roof-only PV deployment; no façade PV is modelled |
+| Battery storage | Not used | -- | No battery in any V4 configuration |
+| Operational flexibility | noFlex, Flex | Configuration code | Flex corresponds to `PV + Signal`; no thermal or battery storage flexibility is modelled |
+| Climate location | Innsbruck, Wien | Location | Hourly Meteonorm 8 data for current climate (Section 2.3) |
+| Thermal mass | Leicht, mittel, schwer | 60, 124, 204 Wh/m²K | Effective thermal mass |
 
-*TODO: Complete the planned table.*
+: Simulation parameter matrix and V4 configuration grid. The matrix combines 10 geometries, 9 envelope/refurbishment standards, 10 heat-supply systems, 4 roof-PV coverage levels, 2 flexibility levels, 2 locations and 3 thermal-mass levels, yielding $10 \times 9 \times 10 \times 4 \times 2 \times 2 \times 3 = 43,200$ unique configurations. {#tbl-simulation-matrix}
 
-Simulation parameter matrix: archetype, envelope / refurbishment standard, heat supply, roof and facade PV coverage, storage and flexibility configuration; levels, units, exclusions and total number of valid combinations.
+The seven dimensions of @tbl-simulation-matrix are varied independently and form a full factorial grid: each of the 43,200 configurations has a distinct `scenario_name`, and every level of a dimension occurs equally often (e.g. 10,800 configurations per PV coverage level and 21,600 per climate location). Within this grid, no combinations are excluded. Constraints apply only at the level of the underlying presets: envelope presets are defined separately for each geometry, space heating and DHW are always supplied by the same system, and the cooling option (four types, including free cooling with WP_Sole_fc) is set by the presets rather than varied as a separate dimension. Further operational parameters, such as heating and cooling periods, ventilation system, airtightness and movable shading, are likewise fixed by the presets (Section 2.3).
 
-:::
+Two configurations are therefore directly comparable if they differ in a single grid dimension. Such pairs isolate the effect of that dimension, with the qualification that preset-bound parameters change with it; for example, a change of heat supply also changes the associated cooling option and generation efficiencies.
 
 ::: {custom-style="Placeholder"}
-*TODO: \[Complete @tbl-simulation-matrix from the current Parquet dataset. Confirm which variables are independently varied, which combinations are excluded and which simulation variants are comparable.\]*
+*TODO: [Confirm the assignment rule for the four cooling options and the operational presets (by use, geometry or heat supply) and document it in the supplementary material.]*
 :::
 
 ## 2.3 Hourly energy simulation and data processing
 
-Building energy performance is assessed at hourly resolution over a representative annual period (8,760 hours for a non-leap year). The model represents the relevant energy services, conversion systems, local renewable electricity generation and, where applicable, storage operation. Hourly results provide the basis for both annual energy balances and the subsequent assessment of temporal interactions between generation and demand.
+Building energy performance is calculated with PEXL, the spreadsheet-based hourly simulation tool of the PEQ assessment procedure (`ka_PEQ_Nachweistool_DEV`, tool version 1.13.1_dev, input version 9). Each configuration is simulated over the 8,760 hours of a non-leap reference year. The model represents space heating, space cooling, domestic hot water (DHW), ventilation, lighting, plug loads and auxiliary energy, the associated conversion systems and roof-mounted PV generation. Battery storage is not activated in the V4 dataset. The hourly results are aggregated within the tool to annual and seasonal indicators for each configuration.
 
 ::: {custom-style="Placeholder"}
-*TODO: \[Document climate data and location, demand calculation for space heating, cooling, domestic hot water and other electricity uses, PV assumptions, heat supply efficiency and storage dispatch. Cite the applicable standards and model documentation. Specify the implemented temporal resolution and model validation or plausibility checks.\]*
+*TODO: \[Add the citation for PEXL/PEQ assessment tool documentation and the repository commit of the simulation run.\]*
 :::
 
-The simulation dataset is processed in Python using consistent scenario identifiers and indicator definitions. The data processing workflow must preserve the relationship between annual indicators, hourly energy flows and the configuration parameters used in the stock model.
+Hourly climate data for the two locations, Innsbruck and Vienna, were generated with Meteonorm 8 for current climate conditions (Remund et al., 2020) and imported in the HELIOS-PC format. Each dataset contains global irradiance on the horizontal plane and on vertical surfaces facing east, south, west and north, outdoor air temperature and relative humidity. Annual global horizontal irradiation is 1,297 kWh/m² in Innsbruck and 1,200 kWh/m² in Vienna. The annual mean outdoor temperature is 10.2 °C and 11.1 °C, respectively, with hourly values between −12.7 and 35.5 °C in Innsbruck and between −8.8 and 32.9 °C in Vienna (@fig-weather-pv a–b).
+
+Space heating and cooling demand are calculated hourly for each combination of geometry and envelope class. The heating set point is 20 °C or 22 °C, depending on the configuration, and the cooling set point is 25 °C. Thermal mass is represented by an effective heat capacity of 60, 124 or 204 Wh/(m²K). Heating and cooling periods, ventilation system, airtightness and movable shading are defined in the presets and do not constitute additional dimensions of the configuration grid. DHW demand is specified per unit of net floor area (NFA) and use: 12.8 kWh/(m²·a) for residential use, 3.0 kWh/(m²·a) for offices, 3.4 kWh/(m²·a) for schools and 6.3 kWh/(m²·a) for retail. DHW storage operates between 60 and 70 °C. Electricity demand for plug loads, lighting, ventilation and auxiliary energy follows use-specific values and profiles.
 
 ::: {custom-style="Placeholder"}
-*TODO: \[Specify Parquet tables and relevant field names, scenario identifiers, filtering and missing-data rules, and consistency checks between annual and hourly results. Report the exact number of unique eligible configurations.\]*
+*TODO: \[Specify the calculation method for space heating and cooling demand and the applicable standard, the assignment of set points and operational presets to uses, and the source of the use-specific DHW and electricity profiles.\]*
+:::
+
+PV generation is calculated from a single normalised hourly yield profile of an east–west oriented roof array with 15° tilt (Vienna), with an annual specific yield of 1,128 kWh/kWp (@fig-weather-pv c). The same profile is used at both climate locations. Installed capacity follows from the PV-covered share of the roof area (0, 30, 70 or 90 %) and a module area of 5.0 m²/kWp; it reaches up to 633 kWp per configuration.
+
+Ten heat-supply presets are modelled: ground-source, groundwater and air-to-water heat pumps, a ground-source heat pump with free cooling, district heating (Vienna mix and renewable), biomass, natural gas, oil and direct electric heating. Each preset determines the generators for space heating and DHW jointly. The cooling option is set by the presets; free cooling occurs only with the ground-source heat pump variant WP_Sole_fc. Generation efficiencies, coefficients of performance, distribution losses (up to 5 % for heating and 2 % for cooling) and DHW storage losses are preset parameters. In the Flex variant, operation is controlled by PV surplus and an external electricity signal.
+
+::: {custom-style="Placeholder"}
+*TODO: \[State whether coefficients of performance are fixed or temperature-dependent, the dispatch order of PV electricity, grid and thermal storage, and the control logic of the Flex variant. Add plausibility checks of the simulated heating demand against reference values.\]*
+:::
+
+![Climate and PV input data of the hourly simulation. (a) Monthly mean outdoor temperature and (b) monthly global horizontal irradiation for Innsbruck and Vienna (Meteonorm 8, current climate). (c) Monthly yield of the roof PV profile (east–west, 15° tilt, Vienna) used for all configurations. Annual values in parentheses. Source data: `results/tables/simulation_weather_pv_summary.csv`.](results/figures/simulation_weather_pv.png){#fig-weather-pv fig-alt="Three panels. Panel a shows monthly mean temperatures for Innsbruck and Vienna, from about −1 and 1 °C in January to about 21 °C in July. Panel b shows monthly global horizontal irradiation as paired bars, peaking at about 175 to 180 kWh/m² in summer. Panel c shows monthly PV yield bars from about 20 kWh/kWp in December to about 170 kWh/kWp in July."}
+
+The simulation results are stored in a single Parquet table (`scenarios_v4.parquet`) with one row for each of the 43,200 configurations. The field `scenario_name` is the unique identifier and encodes geometry, envelope class, heat supply, PV coverage, flexibility, climate location and thermal mass. Fields with the prefix `preset_recorded_` document the simulation inputs. Annual indicators are specific to NFA in kWh/(m² NFA·a), with NFA = 0.8 × GFA. Excel error codes (−2146826281), which occur in the PV self-consumption indicator of configurations without PV, are treated as missing values. The tool's internal balance checks for final energy, primary energy import and export and greenhouse gas aggregation are met for all configurations. The weather and PV time series and the dataset summaries are documented in the notebook `analysen/Gebaeudepool_Analyse.ipynb` of the building sector model.
+
+::: {custom-style="Placeholder"}
+*TODO: \[Confirm that no configurations are excluded from the analysis. Convert the text reference Remund et al. (2020) into a bibliography entry.\]*
 :::
 
 ::: {custom-style="Placeholder"}
-*TODO: Locate the hourly output for the active V4 simulation run and verify the link to `scenario_name`. The available V4 Parquet file contains annual indicators and configuration metadata.*
+*TODO: The V4 Parquet file contains annual and seasonal aggregates only. Locate the hourly output for the active V4 simulation run and verify the link to `scenario_name` before hourly flows are used.*
 :::
 
 ## 2.4 Energy balance and performance indicators
@@ -122,22 +149,32 @@ Let $A_{i,s}$ denote the net floor area represented by configuration i in stock 
 
 $$
 Q_{s,c,t}=\sum_i A_{i,s}\,q_{i,c,t}
-$$
+$$ {#eq-stock-aggregation}
 
 Annual energy quantities are derived from the aggregated time series. The same principle can be used to calculate the stock-weighted share of configurations meeting a defined positive energy criterion. The mapping and aggregation must preserve the stock totals and use consistent definitions of floor area, energy carriers and time steps.
 
 For the assessment of temporal electricity exchange, local grid import and export should be distinguished from the net residual load obtained after aggregating generation and demand across the stock. The latter describes the aggregate demand or surplus at each time step and may assume a level of balancing that is not available within individual buildings or districts.
 
-::: {#fig-stock-mapping}
+The reference stock `Bestand_2024_v4_2red` is derived from the 2024 building and dwelling census of Statistics Austria (Gebäude- und Wohnungszählung, STATcube) *\[TODO: add verified reference\]*. The census reports the net floor area (NFA) of buildings by predominant use (10 classes), number of above-ground storeys (7 classes) and construction period (9 classes) for the three NUTS-1 regions. Mixed-use buildings are therefore represented by their predominant use. Of the 1,890 statistical classes, 1,679 have a positive floor area, totalling 889.9 million m² NFA. The model adopts these areas without rescaling; gross floor area is derived as GFA = 1.25 × NFA (1,112.3 million m² GFA).
 
-*TODO: Add the planned figure.*
+Each statistical class is assigned to the model attributes by fixed rules or shares (@fig-stock-mapping A). Use and storey class determine the geometric archetype; three-storey residential buildings are split equally between MFH_2G and MFH_4G. The NUTS-1 region determines the climate location (Eastern and Southern Austria: Vienna; Western Austria: Innsbruck). The use group (residential or non-residential) determines the thermal-mass distribution; communal residences are assigned to the non-residential use group. The construction period determines the envelope class through prior shares per construction period. These priors include refurbished floor area in the classes Neu_10cm to Neu_30cm. They are calibrated to a global target distribution of envelope classes, while the floor area of each construction period is preserved and zero priors remain excluded.
 
-Building stock mapping: statistical stock classes → geometric and energy-system archetypes → scenario-dependent weights → aggregated hourly and annual energy flows.
+The global envelope target is based on an overall estimate of the floor area already refurbished, taken from the draft National Building Renovation Plan (Nationaler Gebäuderenovierungsplan, NGRP) of December 2025 (OIB, 2025). For residential buildings, the estimate comprises 196 million m² GFA of major renovation between 1990 and 2020 and 4.75 million m² GFA per year of comprehensive-equivalent renovation from 2020 to 2024, giving 215 million m² GFA; single-component renovations are counted at one quarter of a comprehensive renovation. For non-residential buildings, 2.95 million m² GFA per year of comprehensive-equivalent renovation over 1990--2024 gives 100.3 million m² GFA. Relative to the stock of 1,112.3 million m² GFA, the refurbished floor area corresponds to 28 %. This share is distributed roughly across the construction periods before 1990 (pre-1919: 9 %, 1919--44: 4 %, 1945--59: 6 %, 1960--79: 7 %, 1980--89: 2 % of the total floor area). The unrefurbished floor area of each period retains the envelope class of its construction period. The refurbished floor area is assigned to the improved envelope classes Neu_20cm (50 %), Neu_30cm (35 %) and Neu_10cm (15 %). Floor area built from 1990 to 1999 is assigned to Neu_10cm, and floor area built since 2000 is split between Neu_10cm, Neu_20cm and Neu_30cm in the ratio 10/70/20. The resulting global target is 5.0 % pre-1919, 0.8 % 1919--44, 1.6 % 1945--59, 17.0 % 1960--79, 10.5 % 1980--89, 16.5 % Neu_10cm, 33.3 % Neu_20cm and 15.3 % Neu_30cm of NFA. The derivation is documented in the sheet `bestandsquali_und_sanierung` of the workbook `Daten Gebaeudesektor AT.xlsx`.
 
-:::
+The result comprises 6,636 origin cohorts, each defined by statistical class, geometric archetype, envelope class and climate location.
+
+Heat supply, PV coverage and operational flexibility are assigned through conditional distributions: heat supply conditional on geometry and envelope class, PV coverage conditional on geometry, and flexibility conditional on heat supply. The heat-supply and PV distributions are calibrated to global NFA targets by iterative proportional fitting. The cohort areas are preserved, and prior cells set to zero act as structural exclusions. The global heat-supply targets for the reference stock are 11 % heat pumps, 30 % district heating, 18 % biomass, 22 % natural gas, 13 % oil and 6 % direct electric heating. They are adopted from the status quo for private households in the Austrian Energy Agency scenario *Unsere Energiewelt 2040* (Österreichische Energieagentur, 2025). The shares presumably refer to the number of heating systems. In the absence of a comparable source for non-residential buildings, they are applied to the entire stock, including non-residential buildings. The PV target is 80/15/3/2 % for PV0/PV30/PV70/PV90. District heating is resolved into FW_Wien and FW_erneu according to the climate location.
+
+Combining cohort areas and conditional distributions yields the configuration weights $A_{i,s}$, i.e. the NFA represented by each of the 43,200 simulated configurations. In the reference stock, 9,984 configurations have a positive weight, and their sum reproduces the statistical NFA. The NFA totals of the statistics, the origin cohorts and the configuration weights agree in total and by use class, construction period and region (relative tolerance $10^{-9}$).
+
+![Building stock mapping for the reference stock `Bestand_2024_v4_2red`. (A) Mapping workflow from statistical stock classes to configuration weights and aggregated energy flows, with control totals. (B) Net floor area flows from statistical use classes to geometric archetypes and envelope classes, in million m² NFA. Source data: `results/tables/stock_mapping_flows.csv` and `results/tables/stock_mapping_summary.csv`.](results/figures/stock_mapping.png){#fig-stock-mapping fig-alt="Panel A shows five linked boxes: statistical stock classes, archetype assignment, conditional distributions, configuration weights and aggregated energy flows, each with its control totals. Panel B is an alluvial diagram of net floor area from ten statistical use classes to eight geometric archetypes and on to eight envelope classes."}
+
+Three features of the reference mapping result from deliberate simplifications. First, the geometric archetypes EFH_1G and RH_2G are part of the simulation library but receive no floor area. They were considered unnecessary for representing the stock and partly unrealistic in practice; single-dwelling buildings with one or two storeys are represented by EFH_2G. Second, the envelope class 1990--99 is not occupied, because the floor area of this construction period is assigned to Neu_10cm for practical reasons. Consequently, 8 of the 10 geometries and 8 of the 9 envelope classes carry floor area (@fig-stock-mapping B). Third, the flexibility distribution of the reference stock assigns all floor area to noFlex, so the Flex variant has a stock share of 0 %.
+
+In the current implementation, @eq-stock-aggregation is applied to the annual specific indicators of the V4 Parquet dataset (kWh/m² NFA·a), not to hourly flows. The stock electricity balance is therefore an aggregate annual net quantity (PV generation minus demand); local grid import and export cannot be separated at this level.
 
 ::: {custom-style="Placeholder"}
-*TODO: \[Describe the actual stock statistics, floor-area conversion, allocation method, treatment of mixed uses, mapping coefficients and checks against reference stock totals. Verify the implemented stock aggregation equations and treatment of electricity exchange.\]*
+*TODO: \[Add the verified Statistics Austria reference; convert the text references OIB (2025) and Österreichische Energieagentur (2025) into bibliography entries; confirm that the AEA heat-supply shares refer to the number of heating systems. Provide the full mapping coefficients (use × storey → geometry, construction period priors, supply priors) in the supplementary material. Replace the annual aggregation statement once hourly configuration output is available.\]*
 :::
 
 ## 2.6 Building stock transformation scenarios
