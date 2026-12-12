@@ -1557,11 +1557,11 @@
     ]
   },
   {
-    "objectID": "publications/ped-building-stock/manuscript.html#technical-feasibility-of-positive-energy-buildings-and-districts",
-    "href": "publications/ped-building-stock/manuscript.html#technical-feasibility-of-positive-energy-buildings-and-districts",
+    "objectID": "publications/ped-building-stock/manuscript.html#when-can-a-building-meet-both-annual-criteria",
+    "href": "publications/ped-building-stock/manuscript.html#when-can-a-building-meet-both-annual-criteria",
     "title": "The Role of Positive Energy Districts in the Future Energy System: A Bottom-Up Building Stock Modelling Approach for Austria",
-    "section": "4.1 Technical feasibility of positive energy buildings and districts",
-    "text": "4.1 Technical feasibility of positive energy buildings and districts\nThe configuration-level assessment provides a basis for identifying the technical conditions under which positive annual energy balances are achievable. Differences in the available PV area relative to floor area, energy efficiency and energy supply influence the opportunities for local surplus generation. These differences are important when applying the PED concept across diverse urban and building contexts.\n\nTODO: [Interpret the dominant observed drivers, representative configurations and trade-offs using quantitative results. Compare with previous parametric PED studies and building energy literature.]",
+    "section": "4.1 When can a building meet both annual criteria?",
+    "text": "4.1 When can a building meet both annual criteria?\nRoof area per unit of occupied floor area limits how much demand rooftop PV can cover. Of the 644 configurations meeting both surplus criteria at 30% roof coverage, 611 are single-storey buildings. Increasing coverage to 90% brings more multi-storey configurations across the threshold, yet only 41.6% of the combinations meet both criteria even at that coverage. These results extend the Austrian density analysis of Schneider et al. (2023) by showing how often the roof constraint persists across different envelopes and heating systems. For a dense district, this gives a reason to assess the contribution of neighbouring low-rise buildings alongside improvements to the buildings with the least roof area.",
     "crumbs": [
       "Überblick",
       "Publikationen",
@@ -1569,11 +1569,11 @@
     ]
   },
   {
-    "objectID": "publications/ped-building-stock/manuscript.html#implications-of-different-energy-balance-methodologies",
-    "href": "publications/ped-building-stock/manuscript.html#implications-of-different-energy-balance-methodologies",
+    "objectID": "publications/ped-building-stock/manuscript.html#what-changes-with-the-choice-of-balance",
+    "href": "publications/ped-building-stock/manuscript.html#what-changes-with-the-choice-of-balance",
     "title": "The Role of Positive Energy Districts in the Future Energy System: A Bottom-Up Building Stock Modelling Approach for Austria",
-    "section": "4.2 Implications of different energy balance methodologies",
-    "text": "4.2 Implications of different energy balance methodologies\nIn 2040, 15.27% of floor area meets the electricity criterion alone. This difference is also visible at sector scale: the stock has an annual electricity surplus of 3.3 TWh alongside a primary energy deficit of 47.7 TWh. Evaluating electricity alone would therefore change the assessment for a substantial part of the stock.\n\nTODO: [Discuss empirical agreement and disagreement, the influence of primary energy factors and implications for PED definition and design. Identify sensitivity to accounting choices without extrapolating beyond the evaluated factors.]",
+    "section": "4.2 What changes with the choice of balance?",
+    "text": "4.2 What changes with the choice of balance?\nIn the main 2040 case, 42.2% of floor area has an annual electricity surplus and 26.9% has a primary energy surplus. The 15.3 percentage points meeting the electricity criterion alone are consequential at sector scale: a 3.3 TWh electricity surplus coexists with a 47.7 TWh primary energy deficit. The electricity criterion captures the relationship between rooftop generation and electrical end uses. The primary energy criterion also charges imported heat and fuels and weights electricity imports and exports. A gas-to-heat-pump conversion illustrates the distinction: in the matched configuration pairs, additional electricity demand reduces the electricity balance while displaced gas improves the primary energy balance (Table 24.1).\nThe primary energy result also depends on the accounting convention. V4 assigns a zero primary energy factor to electricity drawn under the flexibility signal. The improvement in the primary energy indicator under flexible operation therefore combines a change in operation with the credit assigned to those imports. It cannot establish a reduction in physical generation or emissions. Reporting imported electricity alongside the weighted indicator makes that distinction visible.",
     "crumbs": [
       "Überblick",
       "Publikationen",
@@ -1581,11 +1581,11 @@
     ]
   },
   {
-    "objectID": "publications/ped-building-stock/manuscript.html#scalability-of-positive-energy-districts",
-    "href": "publications/ped-building-stock/manuscript.html#scalability-of-positive-energy-districts",
+    "objectID": "publications/ped-building-stock/manuscript.html#from-individual-configurations-to-a-national-stock",
+    "href": "publications/ped-building-stock/manuscript.html#from-individual-configurations-to-a-national-stock",
     "title": "The Role of Positive Energy Districts in the Future Energy System: A Bottom-Up Building Stock Modelling Approach for Austria",
-    "section": "4.3 Scalability of Positive Energy Districts",
-    "text": "4.3 Scalability of Positive Energy Districts\nHigh specific surpluses can have little influence on the national total. For example, a single-storey non-residential configuration with district heat, the PV90 specification and heavy construction in Vienna produces an annual electricity surplus of 200 kWh/m². Its assigned 2040 area is only 0.17 million m², giving a contribution of 0.034 TWh. Stock weights therefore matter even among the configurations with the largest surpluses. The national balance sums across sites and does not establish how many districts could meet a local target.\n\nTODO: [Discuss stock-weighted target attainment, heterogeneous building stocks, renovation feasibility and aggregation opportunities. Clearly distinguish the potential of PED-related configurations from an empirically demonstrated number of PEDs or the incremental effect of a dedicated PED policy.]",
+    "section": "4.3 From individual configurations to a national stock",
+    "text": "4.3 From individual configurations to a national stock\nA single-storey non-residential configuration in Vienna with district heat, heavy construction and 90% roof PV coverage produces an annual surplus of 200 kWh/m². Its assigned area of 0.17 million m² contributes just 0.034 TWh to the 2040 balance. Conversely, across all two-storey detached-house configurations, surplus-producing floor area contributes 7.35 TWh and deficit-producing floor area consumes 3.90 TWh more than it generates (Figure 24.6). Even a single geometric class can therefore contain substantial contributions on both sides of the balance.\nApplying floor-area weights extends the representative-building approach used in national demand studies (Mata et al. 2014) to the distribution of annual surpluses. It also exposes a limit of national aggregation. Although the stock as a whole produces an electricity surplus, 57.8% of its floor area meets neither criterion. Whether local exchanges can connect complementary buildings depends on their location, connection arrangements and simultaneous generation and demand. As district-scale studies of seasonal exchange show, an annual surplus can coexist with winter imports (Ochs et al. 2025). Counting districts that could meet a PED target would require geographically defined districts and their load profiles.",
     "crumbs": [
       "Überblick",
       "Publikationen",
@@ -1593,11 +1593,11 @@
     ]
   },
   {
-    "objectID": "publications/ped-building-stock/manuscript.html#the-building-sector-as-an-active-component-of-the-energy-system",
-    "href": "publications/ped-building-stock/manuscript.html#the-building-sector-as-an-active-component-of-the-energy-system",
+    "objectID": "publications/ped-building-stock/manuscript.html#what-do-the-transformation-and-operating-cases-imply",
+    "href": "publications/ped-building-stock/manuscript.html#what-do-the-transformation-and-operating-cases-imply",
     "title": "The Role of Positive Energy Districts in the Future Energy System: A Bottom-Up Building Stock Modelling Approach for Austria",
-    "section": "4.4 The building sector as an active component of the energy system",
-    "text": "4.4 The building sector as an active component of the energy system\nThe 2040 stock has an annual electricity surplus even though 57.8% of its floor area meets neither criterion. Whether demand and generation coincide depends on their hourly profiles. Annual totals alone cannot quantify winter supply requirements, hourly grid exports or flexibility effects.\n\nTODO: [Interpret the calculated contribution to Austrian energy objectives, seasonal mismatch and the relevance of storage, flexibility and energy exchange. Include quantified flexibility effects only if comparable simulations are completed. Relate the reusable data framework and multiscale analysis to the Frontiers Research Topic.]\n\nIn heavy new buildings, the flexible mode raises annual electricity use while serving the same floor area. Four fifths of the additional electricity at 50% participation goes to heating. The value of that operation for the grid depends on when demand moves and what generation is available during those hours.",
+    "section": "4.4 What do the transformation and operating cases imply?",
+    "text": "4.4 What do the transformation and operating cases imply?\nReduced construction and enhanced renovation both lower delivered energy demand. Changing the floor-area pathway alone saves 7.97 TWh/year, while changing the envelope targets alone saves 13.08 TWh/year. Together they save 19.88 TWh/year. The stand-alone effects thus overstate the combined saving by 1.17 TWh/year: the envelope improvement applies to a different quantity and mix of floor area under reduced growth. All four combinations admit feasible stock transitions. Feasibility here means that floor areas satisfy the model’s transition and balance rules. Costs, workforce capacity and household decisions would determine whether the assumed changes could be delivered.\nThe two heating pathways isolate a different trade-off. At equal stock size, envelope targets, PV shares and biomass share, the heat-pump-led pathway uses 7.8 TWh less final energy per year than the district-heating-led pathway. It draws 3.3 TWh more electricity, enough to bring the annual PV balance close to zero. The choice of heat supply therefore affects how much of the rooftop generation counted towards national electricity targets is absorbed by buildings themselves. Comparing the pathways on emissions or infrastructure requirements would additionally require the generation mix, network losses and loads at the relevant hours.\nFlexible operation illustrates why the denominator matters. For participating heavy new buildings with heat pumps, flexible loads account for 20.9% of annual grid imports when weighted by eligible floor area. At 50% participation they account for only 0.208% of total building-sector imports: the eligible pool is 5.76% of heat-pump floor area, and only half of that pool participates. Including minimum loads attributed to the same windows raises the sector share to 0.368%. The latter includes demand needed during those hours irrespective of the flexible action. Neither share measures how much load moved from another hour. Annual electricity use increases by 26.4 GWh in this case. Whether the timing of those purchases benefits the grid depends on the counterfactual load and subsequent recovery. The control signal used for consistency with the klimaaktiv declaration method is specified in §2.6.",
     "crumbs": [
       "Überblick",
       "Publikationen",
@@ -1605,11 +1605,11 @@
     ]
   },
   {
-    "objectID": "publications/ped-building-stock/manuscript.html#limitations-and-transferability",
-    "href": "publications/ped-building-stock/manuscript.html#limitations-and-transferability",
+    "objectID": "publications/ped-building-stock/manuscript.html#confidence-in-the-estimates-and-transfer-to-other-stocks",
+    "href": "publications/ped-building-stock/manuscript.html#confidence-in-the-estimates-and-transfer-to-other-stocks",
     "title": "The Role of Positive Energy Districts in the Future Energy System: A Bottom-Up Building Stock Modelling Approach for Austria",
-    "section": "4.5 Limitations and transferability",
-    "text": "4.5 Limitations and transferability\nThe results depend on the representativeness of the selected archetypes and the assumptions used for stock mapping, building renovation, future energy supply and PV deployment. The aggregation of simulated profiles simplifies spatial heterogeneity and may not capture diversity in occupancy, weather conditions and actual operating strategies. The study also does not model explicit district boundaries, shared district infrastructure or the operation of the wider national energy system. The assessment is limited to operational energy; mobility and embodied greenhouse gas emissions require separate evaluation.\n\nTODO: [Add concrete validation results, uncertainty sources, scenario sensitivity and data limitations. Identify which elements of the methodology can be transferred to other countries and which require local stock statistics, climate data and energy factors.]",
+    "section": "4.5 Confidence in the estimates and transfer to other stocks",
+    "text": "4.5 Confidence in the estimates and transfer to other stocks\nThe heating-demand check supports the broad magnitude of simulated demand across the stock, with median simulated-to-reference ratios of 1.08 against the renovation plan and 1.05 against TABULA. Agreement is weaker for individual classes: only 23 of 42 residential comparisons lie within the corresponding TABULA range. Compact low-rise buildings tend to exceed the range, while several larger pre-1980 buildings fall below it. These are comparisons with typological references under different climates. Metered data linked to occupancy and envelope condition would be needed to test realised renovation savings. Uncertainty in absolute demand is especially consequential for the electrification case, where a modelled deficit of 0.07 TWh/year is small relative to either annual electricity flow.\nThe matched-configuration comparisons, floor-area weighting and separation of ordinary and signal-attributed imports can be reused for another country. Their numerical results depend on local stock composition, climate, PV availability, heating technologies and energy factors. In Austria, applying household heating shares to non-residential buildings and using heavy thermal mass as a proxy for flexible new construction both affect the area assigned to each configuration. The participation levels describe assumed uptake. The model covers operational building energy; a life-cycle or district investment decision would also need embodied impacts, mobility and shared infrastructure.",
     "crumbs": [
       "Überblick",
       "Publikationen",
