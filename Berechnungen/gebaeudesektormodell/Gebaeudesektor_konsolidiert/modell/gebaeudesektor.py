@@ -898,7 +898,7 @@ def _exportiere_kompatibel(state,stage):
     OUT=stage;OUT.mkdir(parents=True,exist_ok=True)
     paths=[OUT/'Verteilung.csv',OUT/'Szenario.xlsx',OUT/'laufprotokoll.json']
     if not EXPORT_ERSETZEN and any(p.exists() for p in paths):raise FileExistsError('Ausgabe existiert; Namen oder EXPORT_ERSETZEN prüfen.')
-    Verteilung.to_csv(paths[0],sep=';',index=False,encoding='utf-8-sig',float_format='%.10f')
+    Verteilung.to_csv(paths[0],sep=';',index=False,encoding='utf-8-sig',float_format='%.17g')
     G_TABLE=pd.DataFrame([{'Nutzung':u,'Geschoss':s,**d} for u,ss in G_MAP.items() for s,d in ss.items()])
     Q_TABLE=pd.DataFrame([{'Baujahr_von':b['Baujahr_von'],'Baujahr_bis':b['Baujahr_bis'],**b['anteile']} for b in intervals])
     frames={'Verteilung':Verteilung,'Kontrollen':CHECKS,'Eigenschaften':Eigenschaften,
