@@ -77,19 +77,24 @@ The model assigns positive floor area to 9,984 configurations in 2024 and 5,376 
 | Neither | 89.28 | 57.80 |
 
 
-::: {#fig-stock-transformation}
-
-*TODO: Add the planned figure.*
-
-Reference and future building stock composition, including represented floor area, refurbishment condition and heat supply mix.
-
-:::
+![Net floor area affected over 2024–2040 in four Austrian building-stock scenarios. Renovation and heat supply change can occur on the same surviving floor area. All panels use the same scale.](results/figures/stock_transformation.svg){#fig-stock-transformation fig-alt="Efficiency combines 42.9 million square metres of construction with 256.3 million square metres of renovation. Electrification has the largest area changing heat supply."}
 
 
 
-::: {custom-style="Placeholder"}
-*TODO: Add the scenario matrix here once the new weights exist. Show which types gain or lose area and their shares in each 2040 variant alongside the existing baseline.*
-:::
+All three sensitivity cases admitted a feasible reconstruction from the same 2024 stock. In the efficiency case, 94.0 million m² less new floor area was built and 52.7 million m² more existing floor area underwent thermal renovation than in the main case. The mean renovation rate increased from 1.43% to 1.80% of 2024 net floor area per year.
+
+| 2040 case | New construction | Thermal renovation | Heat supply change | Of which to district heat | Of which to heat pumps |
+|---|---:|---:|---:|---:|---:|
+| Main Transition | 136.9 | 203.6 | 336.4 | 120.2 | 152.5 |
+| Efficiency | 42.9 | 256.3 | 338.7 | 122.8 | 159.9 |
+| District heating | 136.9 | 201.9 | 362.1 | 191.6 | 158.7 |
+| Electrification | 136.9 | 199.9 | 374.7 | 35.0 | 326.6 |
+
+: Net floor area affected over 2024–2040 (million m²). The last two columns identify destinations within the reconstructed heat supply changes in existing buildings. {#tbl-sensitivity-flows}
+
+In the main 2040 stock, configurations with a positive electricity balance contribute 22.2 TWh/year, while the combined deficit of the remaining configurations is 18.9 TWh/year. The sector surplus therefore coexists with deficits even within geometry classes whose net contribution is positive.
+
+![Contributions to the annual building electricity balance by geometry, weighted by net floor area. Positive and negative configuration balances are summed separately within each geometry before netting. Both years use the same scale.](results/figures/electricity_by_geometry.svg){#fig-geometry-contribution}
 
 ## 3.5 Contribution to future energy system targets
 
@@ -109,32 +114,58 @@ Annual final energy demand excluding ambient heat falls by 53.6 TWh (38.2%). Ele
 
 
 
-::: {#fig-stock-energy-balances}
-
-*TODO: Add the planned figure.*
-
-Aggregated annual energy demand by carrier, electricity generation and balances for the reference and 2040 stock; compare with consistent national scenario benchmarks where available.
-
-:::
+![Annual building energy in 2040. Diamonds show published Austrian projections (WEM and WAM labels denote edition years). Circles show modelled stocks. Panel B reports national building final energy as published and model values excluding ambient heat. Differences in carrier accounting limit direct comparison. Panel C pairs rooftop PV generation with gross building electricity demand excluding mobility. Net is PV minus demand, in TWh per year.](results/figures/stock_energy_balances.svg){#fig-stock-energy-balances fig-alt="National projections and four modelled stocks are compared for building electricity and final energy. At identical PV output, the district-heating case has a surplus of 3.23 TWh per year and electrification a deficit of 0.07."}
 
 
 
-::: {custom-style="Placeholder"}
-*TODO: Extend the annual comparison to the delivered 2040 variants using the same indicators and stock denominators. Compare gross demand, PV generation and the resulting balance separately. Identify the closest national projections by comparable indicator.*
-:::
+The efficiency case has the lowest final energy demand, 19.9 TWh per year below the main case. This difference includes both the smaller stock and its improved envelope mix. With the same PV area shares, the smaller stock also generates 3.8 TWh less electricity. Its annual electricity surplus therefore remains close to the main case.
 
-## 3.6 Temporal interaction with the energy system
+| 2040 case | Final energy | Electricity demand | District heat | PV generation | Electricity balance | Primary energy balance |
+|---|---:|---:|---:|---:|---:|---:|
+| Main Transition | 86.6 | 37.98 | 26.5 | 41.28 | +3.30 | −47.7 |
+| Efficiency | 66.7 | 34.45 | 17.4 | 37.49 | +3.03 | −31.7 |
+| District heating | 85.3 | 38.04 | 33.4 | 41.28 | +3.23 | −43.9 |
+| Electrification | 77.5 | 41.35 | 20.0 | 41.28 | −0.07 | −42.6 |
 
-The available configuration and stock exports contain annual flows. They do not resolve coincident demand and PV generation. Winter imports, hourly peaks and the duration of surpluses therefore remain unquantified.
+: Annual stock quantities in TWh per year (primary energy equivalent in the last column). Final energy excludes ambient heat. Electricity demand excludes mobility. Balances use unrounded inputs. {#tbl-sensitivity-energy}
 
-::: {custom-style="Placeholder"}
-*TODO: Compare matched reference and flexible operation for each delivered stock. Report shifted energy or event-level power only at the resolution supported by the outputs. Distinguish load recovery and net energy change. Construct a sector peak from coincident profiles if available.*
-:::
+At equal stock size, envelope targets and biomass share, the electrification case uses 7.8 TWh less final energy and 3.3 TWh more electricity annually than the district-heating case. With the same PV generation, its annual electricity balance is close to zero. The share of floor area with a positive annual electricity balance falls from 42.2% in the district-heating case to 39.4% under electrification. The corresponding positive primary energy shares are 27.7% and 28.0%. All four aggregate primary energy balances remain negative.
 
-::: {#fig-temporal-energy-interaction}
+Crossing the two floor-area pathways with the two envelope targets gives four feasible reconstructions from the same 2024 stock. Annual final energy is 86.62 TWh for the main case, 78.65 TWh for reduced growth alone, 73.54 TWh for enhanced envelopes alone and 66.74 TWh for both. Relative to the main case, the two single changes save 7.97 and 13.08 TWh/year, respectively. Their combined saving of 19.88 TWh/year is about 1.17 TWh/year smaller than the sum of those separate effects. The floor-area pathway changes both construction and demolition. Heat supply and PV target shares are held fixed. [Four-case results](results/tables/crossed_stock_cases.csv)
 
-*TODO: Add the planned figure.*
+## 3.6 Annual effect of flexible heat-pump operation
 
-Planned comparison of flexible and reference demand for the 2040 stock variants. Select the plot and units after confirming the available temporal outputs.
+All 137 eligible configurations use electricity for cooling in both operating modes. Each flexible configuration also records positive flexible heating and cooling energy. The corresponding flexible cooling output is zero in every reference configuration.
 
-:::
+| Eligible area participating | Participating NFA (million m²) | Thermal heating | Thermal cooling | Heating electricity | Cooling electricity |
+|---|---:|---:|---:|---:|---:|
+| 0% | 0.00 | 471.2 | 190.3 | 125.1 | 35.9 |
+| 10% | 1.73 | 487.1 | 195.9 | 129.4 | 36.9 |
+| 20% | 3.45 | 503.0 | 201.4 | 133.6 | 37.9 |
+| 50% | 8.63 | 550.7 | 218.0 | 146.4 | 41.0 |
+
+: Annual energy in GWh for the full 17.25 million m² of eligible new buildings, including those in reference operation. Electricity columns use the V4 end-use indicators EUIh_el and EUIc_el. {#tbl-flex-heat-cool}
+
+![Change in annual heating and cooling electricity demand relative to reference operation across the 17.25 million m² of eligible heavy new buildings with heat pumps. Percentages denote the share of that floor area operating flexibly.](results/figures/heat_pump_flex_electricity_change.svg){#fig-flex-electricity-change fig-alt="Additional annual heating and cooling electricity, respectively, in GWh: 0 and 0 at reference, 4.3 and 1.0 at 10%, 8.5 and 2.0 at 20%, and 21.3 and 5.1 at 50% participation."}
+
+At 50% participation, annual heating electricity increases by 21.3 GWh and cooling electricity by 5.1 GWh. Together these changes account for the 26.4 GWh increase in annual electricity demand. As the remaining stock retains its reference operation, this is also the increment to the sector total. The intermediate values scale linearly because participation changes only the area weights. Quantifying peak relief, the timing of load recovery or the duration of a shift requires coincident time series.
+
+
+### Grid imports under the wind-peak signal
+
+V4 uses the Austrian 2020 wind signal (ID 10), active for 21.1% of the reference hours. The declaration framework defines wind peaks as periods when generation exceeds 50% of nominal wind capacity [@schneider2025declaration]. We distinguish ordinary imports (`Grid_to_min`), minimum-load imports attributed to the signal (`VRGrid_to_min`) and imports serving flexible load under the signal (`VRGrid_to_flex`). Their sum reproduces total annual grid imports (`Grid_total_flexandnotflex`) for every configuration. On-site PV consumption is outside this denominator.
+
+Across the 137 eligible types in flexible operation, the flexible-load component accounts for 4.4–44.1% of each type’s annual imports. Including minimum load, the signal-attributed share ranges from 23.3% to 53.7%. Weighting by eligible floor area gives 20.9% for flexible load and 37.0% for both signal channels together. Detailed intensities in kWh/(m² NFA·year) and shares are available for [each configuration](results/tables/wind_grid_types.csv).
+
+![Annual grid imports by accounting channel. Panel A ranks eligible configurations by their combined signal share. Panel B uses all Austrian building imports in each 2040 participation case as the denominator. The two vertical scales differ.](results/figures/wind_grid_imports.svg){#fig-wind-grid}
+
+| Participation | Ordinary imports | Signal: minimum load | Signal: flexible load | Annual sector imports | Flexible load / imports | Both signal channels / imports |
+|---|---:|---:|---:|---:|---:|---:|
+| 0% | 28,323.4 | 0.0 | 0.0 | 28,323.4 | 0.000% | 0.000% |
+| 10% | 28,303.8 | 9.1 | 11.8 | 28,324.6 | 0.042% | 0.074% |
+| 20% | 28,284.2 | 18.1 | 23.5 | 28,325.9 | 0.083% | 0.147% |
+| 50% | 28,225.3 | 45.4 | 58.9 | 28,329.6 | 0.208% | 0.368% |
+
+: Annual imports in GWh/year and shares of total sector imports. V4 assigns all imports by non-participants to the ordinary channel, including electricity they may consume during wind peaks. The zero reference therefore denotes zero signal-attributed imports. Actual coincident sector imports and displaced off-peak demand would require hourly traces. {#tbl-wind-grid}
+
+The same accounting can be applied to a different control signal. Price or emissions signals can activate different hours and coincide with different thermal loads, PV output and storage availability. The declaration study illustrates this signal dependence at district scale [@schneider2025declaration]. All stock results here use the wind signal alone.

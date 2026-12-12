@@ -143,6 +143,8 @@ In the table, `outputs/konsolidierung/` is the [current research export director
 
 ## 5. Editing and rendering
 
+After each requested paper revision, render the publication profile, publish the verified HTML to GitHub Pages and check the changed content at its public URL, unless the author explicitly requests a local draft.
+
 From the repository root, preview the book's publication profile to check the home-page entry.
 
 ```bash
@@ -181,3 +183,57 @@ The checklist records the publication setup. The outstanding analyses are listed
 - [x] Document the render commands, scope and remaining scientific work.
 
 **Acceptance criteria:** a usable English manuscript draft, a documented minimal handoff interface, a mapping to the existing research environment, a verified render or explicit render blocker, and no unnecessary changes to the existing research structure.
+
+### Reproducing the 2040 stock sensitivities
+
+The input rows in the consolidated model's `config/szenarien.xlsx` are `Paper_2040_Effizienz`, `Paper_2040_Fernwaerme` and `Paper_2040_Elektrifizierung`. Select these three IDs in notebook `04_Szenariolauf.ipynb` and use full energy evaluation (`MODUS = "Voll"`, `AUSFUEHREN = True`, `ERSETZEN = False` for fresh outputs). Notebook 03 supplies the reference reconstruction for `Bestand_2024_v4_2red__Transition_2040_v4_2_HighDH`. The efficiency inputs take floor areas and envelope shares from `Transition_2040_v4_1_redBGF_SanMax_HighDH` and use the current V4.2 base and reference PV and heat supply shares. The heating cases vary only the heat supply targets. These assumptions are analyst-defined sensitivities.
+
+Run `python scripts/stock_sensitivities.py` from the paper directory after the reconstructions. The [comparison table](results/tables/stock_sensitivities_2040.csv) links each stock to its state ID. Sources are the scenario register, saved scenario indicators and weights, reconstructed measure areas, and the V4 primary energy indicator. Construction, demolition and changes in existing buildings cover 2024–2040. Annual energy quantities describe the 2040 stock. The separate planned experiment on flexible operation remains open.
+
+## 8. Editorial tasks for the next manuscript revision
+
+Defer the text reductions and any transfer to supplementary material until the results, figures and discussion are agreed. These tasks follow the review of the published draft. Word counts are approximate and include tables, captions and drafting notes. Aim for a net reduction of about one quarter of the main text while allowing room for interpretation.
+
+### First priority — settle the scope and interpret the scenarios
+
+- [ ] **Decide the scope of the flexibility claim** (§§1, 2.7, 3.6 and abstract). The recommended revision focuses the research question on annual outcomes and gives hourly load shifting one sentence under future work. If flexibility remains a research question, specify matched operating cases and supply time-resolved evidence before drawing conclusions about peaks or shifted load.
+- [ ] **Explain the heating trade-off** (§§3.5 and 4). At equal stock area, envelope targets and biomass share, the heat-pump case uses 7.8 TWh/year less final energy and 3.3 TWh/year more electricity than the district-heating case. Explain why this brings the annual PV balance close to zero.
+- [ ] **Qualify the efficiency finding** (§§3.5 and 4). Attribute the 19.9 TWh/year reduction relative to the main case to the combined change in stock size and envelope quality. Separate estimates for the two contributions would require additional controlled cases.
+
+### Second priority — shorten the text and strengthen the discussion
+
+- [ ] **Reduce Methods** (§§2.1–2.7) from about 6,800 to 3,500–4,000 words. Start with §§2.5–2.6. Retain the stock-weighting rule, transition constraints, scenario assumptions and balance definitions. Move detailed stock mappings, class parameters and national benchmark reconciliation to the supplement.
+- [ ] **Cut 600–900 words from the archetype results** (§§3.1–3.3, currently about 2,400 words). Start §3.1 with the first finding. Remove previews of the analysis and prose that repeats figure values. Keep the denominators explicit for configuration counts and floor-area-weighted shares.
+- [ ] **Preserve the stock and scenario results** (§§3.4–3.5) and keep the short introduction. Review the planned figures against the two scenario tables. Keep a figure only where it reveals an additional pattern.
+- [ ] **Rewrite the Discussion around three questions** (§4). How does stock weighting change the interpretation? Why do the electricity and primary energy criteria diverge? What do the heating pathways imply? Retain the §4.3 example of a high-surplus configuration contributing only 0.034 TWh nationally. Replace the six drafting prompts with interpretation and relevant literature.
+- [ ] **Reduce Conclusions to one paragraph** (§5). State the stock-level finding, the scenario trade-off and the temporal limit of the evidence. Remove numerical detail already carried by the results tables.
+
+### Before submission — check evidence and complete the publication record
+
+- [ ] Explain which heating-demand outputs the existing plausibility check supports and which uncertainties remain when interpreting national savings (§§2.3 and 4).
+- [ ] Resolve outstanding source references, figure placeholders and drafting notes. Complete the data and code availability statement, licensing, author contributions, funding and conflict-of-interest declarations using the reproducibility record in §6.
+- [ ] Render the revised manuscript. Compare section lengths with the review baseline, check figure and table references after moving material, and verify that the abstract and conclusions match the agreed scope and reported results.
+
+### Reproducing the V4 heat-pump operating comparison
+
+Run `python scripts/heavy_newbuild_hp_flex_v4.py` from the paper folder after reconstructing the main 2024–2040 pair in notebook 03. The script joins positive heavy heat-pump rows in the pair’s `Neubau.csv` to V4 operating pairs in `scenarios_v4.parquet` (simulation file at repository revision `1a42652`). The [annual comparison](results/tables/heavy_newbuild_hp_flex_v4.csv) provides the data for §3.6, including the participation denominator, transferred area and annual heating and cooling indicators. Section 3.6 uses the combined V4 operating mode. A separate heating-only test and a coincident hourly grid assessment remain open.
+
+### Scenario comparison figures in §§3.4–3.5
+
+Run `python scripts/stock_scenario_figures.py` from the paper folder to regenerate the SVG and PNG exports. The [energy comparison](results/figures/stock_energy_balances.svg) uses the national rows of the analysis notebook’s `outputs/konsolidierung/szenarienvergleich.csv` and the [four stock cases](results/tables/stock_sensitivities_2040.csv). National PV includes ground-mounted installations and is omitted from the building PV panel. The [area comparison](results/figures/stock_transformation.svg) uses the same stock-case export, drawing on the 2024–2040 construction inputs and reconstructed measure areas from notebook 03. Both figures retain the main Transition case as the model reference.
+`python scripts/heat_pump_flex_figure.py` generates the §3.6 electricity-change figure from `heavy_newbuild_hp_flex_v4.csv` by subtracting the unrounded 0% reference for each end use.
+
+### Wind-signal imports, geometry contributions and crossed efficiency cases
+
+Run `python scripts/wind_grid_and_geometry.py` after the reference flow reconstruction. The wind tables give kWh/(m² NFA·year) by operating type and GWh/year for the full stock; percentage columns use annual grid imports as denominator. The geometry export sums positive and negative area-weighted balances separately. Run `python scripts/crossed_stock_cases.py` for the two mixed area/envelope cases with notebook 04’s model, or use `--export-only` for saved results. Its CSV retains the feasibility status of every cell.
+
+## 9. Remaining tasks before submission
+
+- [ ] **Confirm the scope of the flexibility claim.** Align research question 3, abstract and discussion with the measured annual grid-import channels. Explain that non-participants can consume during wind peaks. Quantifying shifted electricity, rebound or coincident peak relief requires aligned hourly controls and loads. Other control signals and a heating-only run remain outside the current stock experiment.
+- [ ] **Finish the evidence trail for §§2.3–2.6.** Identify the archived PEXL build and development references, exact STATcube extraction, renovation-plan source and AEA heating-share denominator. Document the translation from a 2050 heat-demand potential to the assumed 2040 district-heating floor-area share and the rationale for heat-pump and biomass targets. Fill or remove the empty PV capacity and module-area row.
+- [ ] **Reconcile the national comparisons.** Document building coverage, ambient heat and carrier boundaries for each UBA comparison. Keep national PV and building PV explicitly labelled.
+- [ ] **Complete the discussion using the delivered results.** Interpret the two crossed efficiency cases and their interaction, geometry-specific surplus and deficit, and signal-attributed imports. Discuss the limits of standard occupancy, heating-demand validation, stock weighting and transfer to real districts.
+- [ ] **Final editorial pass after results sign-off.** Implement the deferred reductions in §8, remove drafting prompts, review the combined figure/table count and select supplementary items.
+- [ ] **Complete the author and reproducibility declarations.** Confirm authorship, contributions, funding, conflicts, AI disclosure and data licences. Record the final source revision, V4 checksum, executable versions and a tested clean-checkout reproduction sequence for notebooks 03/04 and the paper scripts. Re-render and check citations, graphics and downloadable tables before submission.
+
+The committed reference-pair `Neubau.csv` supplies the exact eligible areas used in the published flexible-operation comparison. Full solver outputs for the additional cases can be regenerated with the notebook and script instructions above.
