@@ -161,4 +161,11 @@ summary.append("| National projection | Gross building demand | National PV | Mo
                "\n".join(f"| {bench_names[name]} | {d:.1f} | {pv:.1f} | {span(matrix.demand_TWh-d)} | {span(pv-matrix.rooftop_TWh)} |"
                          for name,d,_,pv,*_ in bench.itertuples(index=False,name=None)) +
                "\n\n: Annual electricity in TWh/year. Ranges cover the verified national matrix cases. {#tbl-matrix-benchmarks}")
+matrix_panel = next(part for part in summary if "{#fig-matrix-balances}" in part)
+contrast_panel = next(part for part in summary if "{#fig-matrix-contrasts}" in part)
+summary.remove(matrix_panel)
+summary[summary.index(contrast_panel)] = "\n\n".join([
+    "::: {#fig-matrix-paired layout-ncol=1}", matrix_panel, contrast_panel,
+    "Annual building balances for the national matrix and paired effects when one assumption changes.\n:::"
+])
 (paper / "sections/_matrix_results.qmd").write_text("\n\n".join(summary)+"\n", encoding="utf-8")

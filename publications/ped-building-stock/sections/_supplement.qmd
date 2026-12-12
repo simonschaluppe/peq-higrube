@@ -102,3 +102,110 @@ The modelled stock pathway differs from the national Transition projection in fo
 | Electrification | 77.5 | 41.35 | 20.0 | 41.28 | −0.07 | −42.6 |
 
 : Annual stock quantities in TWh per year (primary energy equivalent in the last column). Final energy excludes ambient heat. Electricity demand excludes mobility. Balances use unrounded inputs. {#tbl-sensitivity-energy}
+
+## Matched archetype effects
+
+| Parameter change | Pairs | Δ electricity balance | Δ primary energy balance | Pairs gaining / losing electricity criterion (%) | Pairs gaining / losing PE criterion (%) |
+|---|---:|---:|---:|---:|---:|
+| Unrefurbished → 10 cm | 28,800 | 7.0 | 80.8 | 8.5 / 0.0 | 15.1 / 0.0 |
+| 10 cm → 20 cm | 4,800 | 1.4 | 26.9 | 2.7 / 1.7 | 7.9 / 0.0 |
+| 20 cm → 30 cm | 4,800 | 2.9 | 20.4 | 3.9 / 0.5 | 10.6 / 0.0 |
+| Gas → air-to-water heat pump | 4,320 | −54.8 | 94.8 | 0.0 / 37.2 | 11.2 / 0.0 |
+| Gas → ground-source heat pump | 4,320 | −37.5 | 123.8 | 0.0 / 30.1 | 18.3 / 0.0 |
+| Gas → groundwater heat pump | 4,320 | −33.6 | 131.0 | 0.0 / 27.7 | 20.9 / 0.0 |
+| Gas → district heating, Vienna mix | 4,320 | 0.0 | 139.7 | 0.0 / 0.0 | 21.7 / 0.0 |
+| Gas → district heating, renewable | 4,320 | 0.0 | −64.9 | 0.0 / 0.0 | 0.3 / 2.6 |
+| Gas → biomass | 4,320 | 0.0 | −16.9 | 0.0 / 0.0 | 0.0 / 1.3 |
+| Air-to-water → ground-source heat pump | 4,320 | 17.4 | 25.4 | 7.1 / 0.0 | 7.2 / 0.0 |
+| PV 0 → 30% | 10,800 | 37.5 | 55.3 | 29.0 / 0.0 | 7.3 / 0.0 |
+| PV 30 → 70% | 10,800 | 50.6 | 80.0 | 36.7 / 0.0 | 24.6 / 0.0 |
+| PV 70 → 90% | 10,800 | 25.4 | 40.7 | 11.4 / 0.0 | 11.9 / 0.0 |
+| Reference → flexible operation | 21,600 | −1.2 | 14.3 | 0.0 / 1.5 | 4.6 / 0.0 |
+| Light → heavy thermal mass | 14,400 | 0.0 | 1.9 | 0.1 / 0.1 | 0.9 / 0.0 |
+| Innsbruck → Vienna | 21,600 | 0.3 | 5.7 | 0.6 / 0.7 | 0.9 / 0.1 |
+
+: Matched parameter changes in the configuration library. Balance changes are medians over all pairs in kWh/(m² NFA·a) and kWh of primary energy/(m² NFA·a); each pair differs only in the stated parameter. “Unrefurbished” covers all six unrefurbished envelope classes. Source data: `results/tables/positive_energy_determinants_summary.csv`. {#tbl-paired-effects}
+
+## Floor area meeting annual criteria
+
+| Annual criteria met | 2024 floor area (%) | 2040 floor area (%) |
+|---|---:|---:|
+| Both | 2.36 | 26.93 |
+| Electricity only | 8.36 | 15.27 |
+| Primary energy only | 0.00 | 0.00 |
+| Neither | 89.28 | 57.80 |
+
+## Stock transformation flows
+
+| 2040 case | New construction | Thermal renovation | Heat supply change | Of which to district heat | Of which to heat pumps |
+|---|---:|---:|---:|---:|---:|
+| Main Transition | 136.9 | 203.6 | 336.4 | 120.2 | 152.5 |
+| Efficiency | 42.9 | 256.3 | 338.7 | 122.8 | 159.9 |
+| District heating | 136.9 | 201.9 | 362.1 | 191.6 | 158.7 |
+| Electrification | 136.9 | 199.9 | 374.7 | 35.0 | 326.6 |
+
+: Net floor area affected over 2024–2040 (million m²). The last two columns identify destinations within the reconstructed heat supply changes in existing buildings. {#tbl-sensitivity-flows}
+
+## Eligible heating and cooling energy
+
+| Eligible area participating | Participating NFA (million m²) | Thermal heating | Thermal cooling | Heating electricity | Cooling electricity |
+|---|---:|---:|---:|---:|---:|
+| 0% | 0.00 | 471.2 | 190.3 | 125.1 | 35.9 |
+| 10% | 1.73 | 487.1 | 195.9 | 129.4 | 36.9 |
+| 20% | 3.45 | 503.0 | 201.4 | 133.6 | 37.9 |
+| 50% | 8.63 | 550.7 | 218.0 | 146.4 | 41.0 |
+
+: Annual energy in GWh for the full 17.25 million m² of eligible new buildings, including those in reference operation. Electricity columns use the V4 end-use indicators EUIh_el and EUIc_el. {#tbl-flex-heat-cool}
+
+## Annual grid imports by accounting channel
+
+| Participation | Ordinary imports | Signal: minimum load | Signal: flexible load | Annual sector imports | Flexible load / imports | Both signal channels / imports |
+|---|---:|---:|---:|---:|---:|---:|
+| 0% | 28,323.4 | 0.0 | 0.0 | 28,323.4 | 0.000% | 0.000% |
+| 10% | 28,303.8 | 9.1 | 11.8 | 28,324.6 | 0.042% | 0.074% |
+| 20% | 28,284.2 | 18.1 | 23.5 | 28,325.9 | 0.083% | 0.147% |
+| 50% | 28,225.3 | 45.4 | 58.9 | 28,329.6 | 0.208% | 0.368% |
+
+: Annual imports in GWh/year and shares of total sector imports. V4 assigns all imports by non-participants to the ordinary channel, including electricity they may consume during flexibility windows. The zero reference therefore denotes zero signal-attributed imports. Actual coincident sector imports and displaced off-peak demand would require hourly traces. {#tbl-wind-grid}
+
+## Configuration grid
+
+| **Parameter** | **Levels** | **Unit / coding** | **Exclusions or scope** |
+|----------------|------------|--------------------|-------------------------|
+| Geometric archetype | EFH_1G, EFH_2G, RH_2G, MFH_2G, MFH_4G, NiWo_1G, NiWo_2G, NiWo_3G, GWB_5G, GWB_7G | Archetype code | None |
+| Envelope / refurbishment standard | vor1919; 1919--44; 1945--59; 1960--79; 1980--89; 1990--99; Neu_10cm; Neu_20cm; Neu_30cm | Construction period or insulation variant | Envelope presets are geometry-specific (27 presets; 9 per geometry) and fix ventilation, airtightness and movable shading |
+| Heat supply | WP_Sole, WP_Wasser, WP_Luft, WP_Sole_fc, FW_Wien, FW_erneu, Bio, Erdgas, Oel, Elektro | System code | Space heating, DHW and cooling option bound to the same preset; WP_Sole and WP_Sole_fc differ only in cooling (without and with free cooling) |
+| Roof-PV coverage | PV0, PV30, PV70, PV90 | 0, 0.30, 0.70, 0.90 of roof area | Roof-only PV deployment; no façade PV is modelled |
+| Battery storage | Not used | -- | No battery in any V4 configuration |
+| Operational flexibility | noFlex, Flex | Configuration code | Flex corresponds to `PV + Signal`; no thermal or battery storage flexibility is modelled |
+| Climate location | Innsbruck, Wien | Location | Hourly Meteonorm 8 data for current climate (Section 2.3) |
+| Thermal mass | Leicht, mittel, schwer | 60, 124, 204 Wh/m²K | Effective thermal mass |
+
+: Simulation parameter matrix and V4 configuration grid. The matrix combines 10 geometries, 9 envelope/refurbishment standards, 10 heat-supply systems, 4 roof-PV coverage levels, 2 flexibility levels, 2 locations and 3 thermal-mass levels, yielding $10 \times 9 \times 10 \times 4 \times 2 \times 2 \times 3 = 43,200$ unique configurations. {#tbl-simulation-matrix}
+
+## Stock inputs and flow rates
+
+| Parameter | Reference stock | Transition 2040 |
+|---|---|---|
+| Year and modelled floor area | 2024, 889.87 million m² NFA | 2040, 998.34 million m² NFA |
+| Age-based envelope classes (% of NFA) | Pre-1919 4.97%, 1919–44 0.84%, 1945–59 1.62%, 1960–79 17.00%, 1980–89 10.54%, 1990–99 0% | Pre-1919 2.00%, 1919–44 0.70%, 1945–59 0.70%, 1960–79 1.00%, 1980–89 2.00%, 1990–99 0% |
+| Other envelope presets (% of NFA) | `Neu_10cm` 16.47%, `Neu_20cm` 33.26%, `Neu_30cm` 15.30% | `Neu_10cm` 10.00%, `Neu_20cm` 39.22%, `Neu_30cm` 44.38% |
+| Stock-flow rates (% of 2024 NFA per year) | Starting stock for the 2024–2040 reconstruction | Thermal refurbishment 1.43%, new construction 0.96%, demolition 0.20% |
+| Heating system mix (% of NFA) | District heating 30%, heat pumps 11%, biomass 18%, natural gas 22%, oil 13%, direct electric heating 6% | District heating 45%, heat pumps 30%, biomass 25%, natural gas, oil and direct electric heating 0% each |
+| PV configuration mix (% of NFA) | `PV0` 80%, `PV30` 15%, `PV70` 3%, `PV90` 2% | `PV0` 45%, `PV30` 15%, `PV70` 20%, `PV90` 20% |
+| Installed PV capacity and module area | TODO | TODO |
+| Modelled user electricity intensity (plug loads, auxiliaries and lighting) | 29.20 kWh/(m² NFA·a) | 29.20 kWh/(m² NFA·a) |
+| Flexibility and storage | 100% of NFA assigned to `noFlex`; battery storage disabled | 100% of NFA assigned to `noFlex`; battery storage disabled |
+
+: Saved assumptions and descriptors for the 2024 reference stock (`Bestand_2024_v4_2red`) and the 2040 stock (`Transition_2040_v4_2_HighDH`). The stock-flow rates describe a feasible reconstruction between the two states, averaged over 2024–2040. {#tbl-stock-scenarios}
+
+## PV uptake assumptions
+
+| PV pathway | New area: PV0 / PV30 / PV70 / PV90 (%) | Renovated area: same order (%) | PV0 to PV30 on other surviving area (%) |
+|---|---:|---:|---:|
+| Reference | Reconstructed | Reconstructed | Reconstructed |
+| Moderate | 15 / 45 / 35 / 5 | 40 / 45 / 14 / 1 | 20 |
+| Low | 35 / 50 / 14 / 1 | 65 / 30 / 5 / 0 | 10 |
+| Stress | 55 / 40 / 5 / 0 | 80 / 19 / 1 / 0 | 0 |
+
+: Assumed PV allocations by intervention cohort. PV30 denotes 30% roof coverage on a configuration. Table entries refer to fractions of net floor area. In surviving buildings the initial PV class sets a lower bound. On other surviving area the retrofit percentage applies only to previously unequipped area. {#tbl-pv-uptake-design}

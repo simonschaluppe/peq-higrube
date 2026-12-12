@@ -2,8 +2,6 @@
 
 All 144 reported combinations satisfy the model’s floor-area transition rules. Gross building electricity demand spans 36.5 to 39.7 TWh/year and rooftop generation spans 18.0 to 41.3 TWh/year.
 
-![Annual building electricity balance by stock area and demolition rate. Within each panel, colour identifies heat supply (teal V1, orange V2), shape identifies insulation mix (circle 50:50, triangle 80:20), and fill identifies untreated area (open 0%, filled 6.4%). Values above zero indicate an annual surplus.](results/figures/matrix_balances.svg){#fig-matrix-balances}
-
 With the larger stock, 0.20% annual demolition, 6.4% untreated area, a 50:50 insulation mix, V1 heat supply and 45% without PV, the matrix gives 37.98 TWh/year of demand and 41.28 TWh/year of generation. Its balance is +3.30 TWh/year, compared with +3.30 in the original Transition pathway. These cases have the same aggregate area, heat and PV targets but different envelope allocations.
 
 | Floor area without PV | Verified cases | Gross demand (TWh/year) | Rooftop PV (TWh/year) | Annual balance (TWh/year) |
@@ -12,7 +10,14 @@ With the larger stock, 0.20% annual demolition, 6.4% untreated area, a 50:50 ins
 | 60% | 48 | 36.5 to 39.7 | 28.9 to 30.0 | -9.7 to -7.6 |
 | 75% | 48 | 36.5 to 39.7 | 18.0 to 18.8 | -20.9 to -18.5 |
 
+::: {#fig-matrix-paired layout-ncol=1}
+
+![Annual building electricity balance by stock area and demolition rate. Within each panel, colour identifies heat supply (teal V1, orange V2), shape identifies insulation mix (circle 50:50, triangle 80:20), and fill identifies untreated area (open 0%, filled 6.4%). Values above zero indicate an annual surplus.](results/figures/matrix_balances.svg){#fig-matrix-balances}
+
 ![Effect of changing one assumption at a time. Lines span the minimum and maximum across matched pairs and dots mark the median. Changes are relative to the first setting named; the smaller stock is compared with the larger.](results/figures/matrix_contrasts.svg){#fig-matrix-contrasts}
+
+Annual building balances for the national matrix and paired effects when one assumption changes.
+:::
 
 Raising the share of area without PV from 45% to 75% reduces the annual balance by 21.7 to 22.5 TWh/year at fixed stock area, demolition, envelope and heat supply. Switching the supply mix from V1 to V2 reduces it by 1.2 to 1.4 TWh/year across 72 matched pairs. The [paired results](results/tables/matrix_paired_contrasts.csv) give the changes in demand and generation separately.
 

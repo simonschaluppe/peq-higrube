@@ -12,13 +12,18 @@ Electricity demand, excluding electric mobility, is governed by the heat supply.
 
 PV generation depends only on roof coverage and geometry, because all configurations use the same yield profile. The median is 38.1, 88.8 and 114.2 kWh/(m² NFA·a) at 30, 70 and 90 % coverage. At 90 % coverage it ranges from 32.6 for the seven-storey residential geometry to 228.5 for the single-storey geometries. Coverage explains 51 % and geometry 32 % of the variance; the remainder reflects their interaction.
 
-![Specific space heating demand, electricity demand and PV generation of the configuration library. (a) Space heating demand by geometry and envelope (unrefurbished classes and insulation standards of 10, 20 and 30 cm). (b) Electricity demand excluding electric mobility by heat-supply preset. (c) PV generation by geometry and roof coverage. Points show medians; lines show the 5th–95th percentiles across all other factors. All values in kWh/(m² NFA·a), with equal weight per configuration. Source data: `results/tables/energy_demand_and_pv_summary.csv` and `results/tables/energy_performance_drivers_summary.csv`.](results/figures/energy_demand_and_pv.svg){#fig-energy-demand-and-pv fig-alt="Three panels in kWh per square metre net floor area and year. Panel a shows heating demand by geometry, falling from about 130 to 370 for unrefurbished envelopes to below 35 with 30 cm insulation. Panel b shows electricity demand by heat supply, about 28 for non-electric supply, 63 to 84 for heat pumps and 176 for direct electric heating. Panel c shows PV generation by geometry for 30, 70 and 90 percent roof coverage, up to about 229 for single-storey geometries."}
-
 The median ratio of simulated to reference heating demand is 1.08 across the 60 geometry–period combinations covered by the renovation plan and 1.05 across the 42 residential combinations covered by TABULA. By building category, the median ratios relative to the renovation plan are 1.38 for single-family houses, 1.10 for terraced houses, 1.15 for multi-family houses, 0.97 for large multi-storey residential buildings and 1.08 for non-residential buildings; relative to TABULA, they are 1.09, 1.15, 1.04 and 0.88 for the four residential categories. Of the 42 residential combinations, 23 lie within the TABULA range of their category. The simulated demand exceeds the range for ten combinations of compact low-rise geometries (EFH_1G, EFH_2G, MFH_2G and RH_2G) and falls below it for nine combinations of large geometries built before 1980 (GWB_5G, GWB_7G and MFH_4G). For the period 1990–99, the simulated demand exceeds the renovation-plan values in all geometries (ratios 1.07–1.99). The Vienna weather data yield 3–8 % lower medians than the Innsbruck data.
 
 Relative to the OIB Guideline 6 requirements, the median heating demand of the 10 cm standard exceeds the major-renovation requirement at the 20 line in nine of ten geometries; only the two-storey non-residential geometry (NiWo_2G) lies between the 14 and 20 lines. With 20 cm, seven geometries lie between the 14 and 20 lines, the single-storey non-residential geometry (NiWo_1G) lies between the 9 and 13 new-construction lines, NiWo_2G lies below the 8 line and the three-storey non-residential geometry (NiWo_3G) lies above the 20 line. With 30 cm, all geometries lie below the 8 line, which applies to new buildings from 2030. @fig-heating-plausibility shows both comparisons.
 
+::: {#fig-archetype-demand-check layout-ncol=1}
+
+![Specific space heating demand, electricity demand and PV generation of the configuration library. (a) Space heating demand by geometry and envelope (unrefurbished classes and insulation standards of 10, 20 and 30 cm). (b) Electricity demand excluding electric mobility by heat-supply preset. (c) PV generation by geometry and roof coverage. Points show medians; lines show the 5th–95th percentiles across all other factors. All values in kWh/(m² NFA·a), with equal weight per configuration. Source data: `results/tables/energy_demand_and_pv_summary.csv` and `results/tables/energy_performance_drivers_summary.csv`.](results/figures/energy_demand_and_pv.svg){#fig-energy-demand-and-pv fig-alt="Three panels in kWh per square metre net floor area and year. Panel a shows heating demand by geometry, falling from about 130 to 370 for unrefurbished envelopes to below 35 with 30 cm insulation. Panel b shows electricity demand by heat supply, about 28 for non-electric supply, 63 to 84 for heat pumps and 176 for direct electric heating. Panel c shows PV generation by geometry for 30, 70 and 90 percent roof coverage, up to about 229 for single-storey geometries."}
+
 ![Simulated space heating demand and reference values by building geometry, construction period and insulation standard (logarithmic scale). Unrefurbished classes are compared with the default values of the draft National Building Renovation Plan and the TABULA model buildings and ranges (residential only); the insulation standards of 10, 20 and 30 cm are compared with the OIB Guideline 6 requirements for major renovation (14–20 lines) and new construction (8–13 lines, dashed: 9 line). Lines show the model median, bands the 5th–95th percentiles. The comparison uses conditioned gross floor area, the reference area of the OIB requirements. Source data: `results/tables/heating_demand_plausibility_summary.csv`.](results/figures/heating_demand_plausibility.svg){#fig-heating-plausibility fig-alt="Ten panels, one per building geometry, with heating demand on a logarithmic axis. Unrefurbished construction periods lie between about 50 and 410 kilowatt hours per square metre gross floor area and year, close to the NGRP and TABULA reference values. The 10, 20 and 30 cm insulation standards decrease to about 2 to 26 and are compared with shaded OIB renovation and new-construction bands."}
+
+Simulated demand and PV output, with heating demand assessed against external references.
+:::
 
 ## 3.2 Positive energy potential of building archetypes
 
@@ -30,8 +35,6 @@ The primary energy criterion ranks the heat supply differently. It is met by 34.
 
 The share meeting both criteria rises from 11.6% for the unrefurbished envelope classes to 26.2, 33.7 and 44.1% for the 10, 20 and 30 cm standards. Across geometries it ranges from 0.1% for the seven-storey residential geometry (GWB_7G) to 47.0% for the single-storey non-residential geometry (NiWo_1G).
 
-![Annual electricity balance and primary energy balance of the 43,200 configurations by PV roof coverage. Each point is one configuration; the zero lines separate the four outcome categories. Values in kWh/(m² NFA·a) and kWh of primary energy/(m² NFA·a), with equal weight per configuration. Values beyond the axis limits are drawn at the panel edge. Source data: `results/tables/energy_balances_by_archetype_summary.csv`.](results/figures/energy_balances_by_archetype.svg){#fig-energy-balances-by-archetype fig-alt="Four scatter panels for 0, 30, 70 and 90 percent PV roof coverage with electricity balance on the horizontal axis and primary energy balance on the vertical axis. Without PV all points lie in the negative quadrant. With increasing coverage more points move into the quadrant where both balances are positive; a separate cluster has a positive electricity but strongly negative primary energy balance."}
-
 ## 3.3 Determinants of positive energy performance
 
 Matched comparisons pair configurations that differ in one parameter only and hold all other factors constant (@tbl-paired-effects). PV coverage has the largest effect on the electricity balance. Raising coverage from 0 to 30, from 30 to 70 and from 70 to 90% increases the median electricity balance by 37.5, 50.6 and 25.4 kWh/(m² NFA·a) and the median primary energy balance by 55.3, 80.0 and 40.7 kWh/(m² NFA·a). The step from 30 to 70% moves 36.7% of the pairs to a positive electricity balance and 24.6% to a positive primary energy balance.
@@ -42,56 +45,31 @@ Flexible operation reduces the median electricity balance by 1.2 kWh/(m² NFA·a
 
 More PV alone is often insufficient (@fig-positive-energy-determinants). Of the 10,800 combinations of all factors other than PV coverage, 22.9% do not reach a positive electricity balance even at 90% coverage, and 56.3% do not reach a positive primary energy balance. Both criteria are met at 90% coverage by 41.6% of the combinations; once a criterion is met, it remains met at higher coverage. Combinations that never reach a positive electricity balance occur mainly with direct electric heating (77.7%) and air-to-water heat pumps (51.1%), and in the multi-storey geometries. A positive primary energy balance is out of reach for 70.3% of the combinations with an unrefurbished envelope but only for 12.2% of those with 30 cm, and for 98.4% of the combinations with the seven-storey residential geometry. Of the 644 configurations that already meet both criteria at 30% coverage, 611 belong to the single-storey geometries EFH_1G and NiWo_1G.
 
-| Parameter change | Pairs | Δ electricity balance | Δ primary energy balance | Pairs gaining / losing electricity criterion (%) | Pairs gaining / losing PE criterion (%) |
-|---|---:|---:|---:|---:|---:|
-| Unrefurbished → 10 cm | 28,800 | 7.0 | 80.8 | 8.5 / 0.0 | 15.1 / 0.0 |
-| 10 cm → 20 cm | 4,800 | 1.4 | 26.9 | 2.7 / 1.7 | 7.9 / 0.0 |
-| 20 cm → 30 cm | 4,800 | 2.9 | 20.4 | 3.9 / 0.5 | 10.6 / 0.0 |
-| Gas → air-to-water heat pump | 4,320 | −54.8 | 94.8 | 0.0 / 37.2 | 11.2 / 0.0 |
-| Gas → ground-source heat pump | 4,320 | −37.5 | 123.8 | 0.0 / 30.1 | 18.3 / 0.0 |
-| Gas → groundwater heat pump | 4,320 | −33.6 | 131.0 | 0.0 / 27.7 | 20.9 / 0.0 |
-| Gas → district heating, Vienna mix | 4,320 | 0.0 | 139.7 | 0.0 / 0.0 | 21.7 / 0.0 |
-| Gas → district heating, renewable | 4,320 | 0.0 | −64.9 | 0.0 / 0.0 | 0.3 / 2.6 |
-| Gas → biomass | 4,320 | 0.0 | −16.9 | 0.0 / 0.0 | 0.0 / 1.3 |
-| Air-to-water → ground-source heat pump | 4,320 | 17.4 | 25.4 | 7.1 / 0.0 | 7.2 / 0.0 |
-| PV 0 → 30% | 10,800 | 37.5 | 55.3 | 29.0 / 0.0 | 7.3 / 0.0 |
-| PV 30 → 70% | 10,800 | 50.6 | 80.0 | 36.7 / 0.0 | 24.6 / 0.0 |
-| PV 70 → 90% | 10,800 | 25.4 | 40.7 | 11.4 / 0.0 | 11.9 / 0.0 |
-| Reference → flexible operation | 21,600 | −1.2 | 14.3 | 0.0 / 1.5 | 4.6 / 0.0 |
-| Light → heavy thermal mass | 14,400 | 0.0 | 1.9 | 0.1 / 0.1 | 0.9 / 0.0 |
-| Innsbruck → Vienna | 21,600 | 0.3 | 5.7 | 0.6 / 0.7 | 0.9 / 0.1 |
+::: {#fig-archetype-surplus layout-ncol=1}
 
-: Matched parameter changes in the configuration library. Balance changes are medians over all pairs in kWh/(m² NFA·a) and kWh of primary energy/(m² NFA·a); each pair differs only in the stated parameter. “Unrefurbished” covers all six unrefurbished envelope classes. Source data: `results/tables/positive_energy_determinants_summary.csv`. {#tbl-paired-effects}
+![Annual electricity balance and primary energy balance of the 43,200 configurations by PV roof coverage. Each point is one configuration; the zero lines separate the four outcome categories. Values in kWh/(m² NFA·a) and kWh of primary energy/(m² NFA·a), with equal weight per configuration. Values beyond the axis limits are drawn at the panel edge. Source data: `results/tables/energy_balances_by_archetype_summary.csv`.](results/figures/energy_balances_by_archetype.svg){#fig-energy-balances-by-archetype fig-alt="Four scatter panels for 0, 30, 70 and 90 percent PV roof coverage with electricity balance on the horizontal axis and primary energy balance on the vertical axis. Without PV all points lie in the negative quadrant. With increasing coverage more points move into the quadrant where both balances are positive; a separate cluster has a positive electricity but strongly negative primary energy balance."}
 
 ![Share of configurations with a positive annual electricity balance (a, c) and a positive annual primary energy balance (b, d), by building geometry and PV roof coverage (a, b) and by heat supply and envelope (c, d). Values in % of the configurations in each cell, with equal weight per configuration. Source data: `results/tables/positive_energy_shares_summary.csv`; minimum PV coverage per combination in `results/tables/pv_minimum_coverage_summary.csv`.](results/figures/positive_energy_determinants.svg){#fig-positive-energy-determinants fig-alt="Four heatmaps with percentages. By geometry and PV coverage, single-storey geometries reach a positive electricity balance in up to 96 percent of configurations at 90 percent coverage, the seven-storey geometry in 50 percent; primary energy shares are lower, down to 2 percent. By heat supply and envelope, non-electric systems reach the electricity criterion in about 60 percent regardless of envelope, while primary energy shares rise with insulation for all systems."}
+
+Annual balances across configurations and shares meeting the electricity and primary energy criteria.
+:::
 
 ## 3.4 Transformation of the national building stock
 
 The model assigns positive floor area to 9,984 configurations in 2024 and 5,376 in 2040. Total net floor area increases from 889.9 to 998.3 million m². The shares below use each year’s total area as the denominator. The 618 configurations meeting only the primary energy criterion receive zero area in both stocks.
 
-| Annual criteria met | 2024 floor area (%) | 2040 floor area (%) |
-|---|---:|---:|
-| Both | 2.36 | 26.93 |
-| Electricity only | 8.36 | 15.27 |
-| Primary energy only | 0.00 | 0.00 |
-| Neither | 89.28 | 57.80 |
-
-![Net floor area affected over 2024–2040 in four Austrian building-stock scenarios. Renovation and heat supply change can occur on the same surviving floor area. All panels use the same scale.](results/figures/stock_transformation.svg){#fig-stock-transformation fig-alt="Efficiency combines 42.9 million square metres of construction with 256.3 million square metres of renovation. Electrification has the largest area changing heat supply."}
-
 All three sensitivity cases admitted a feasible reconstruction from the same 2024 stock. In the efficiency case, 94.0 million m² less new floor area was built and 52.7 million m² more existing floor area underwent thermal renovation than in the main case. The mean renovation rate increased from 1.43% to 1.80% of 2024 net floor area per year.
-
-| 2040 case | New construction | Thermal renovation | Heat supply change | Of which to district heat | Of which to heat pumps |
-|---|---:|---:|---:|---:|---:|
-| Main Transition | 136.9 | 203.6 | 336.4 | 120.2 | 152.5 |
-| Efficiency | 42.9 | 256.3 | 338.7 | 122.8 | 159.9 |
-| District heating | 136.9 | 201.9 | 362.1 | 191.6 | 158.7 |
-| Electrification | 136.9 | 199.9 | 374.7 | 35.0 | 326.6 |
-
-: Net floor area affected over 2024–2040 (million m²). The last two columns identify destinations within the reconstructed heat supply changes in existing buildings. {#tbl-sensitivity-flows}
 
 In the main 2040 stock, configurations with a positive electricity balance contribute 22.2 TWh/year, while the combined deficit of the remaining configurations is 18.9 TWh/year. The sector surplus therefore coexists with deficits even within geometry classes whose net contribution is positive.
 
+::: {#fig-stock-composition-energy layout-ncol=1}
+
+![Net floor area affected over 2024–2040 in four Austrian building-stock scenarios. Renovation and heat supply change can occur on the same surviving floor area. All panels use the same scale.](results/figures/stock_transformation.svg){#fig-stock-transformation fig-alt="Efficiency combines 42.9 million square metres of construction with 256.3 million square metres of renovation. Electrification has the largest area changing heat supply."}
+
 ![Contributions to the annual building electricity balance by geometry, weighted by net floor area. Positive and negative configuration balances are summed separately within each geometry before netting. Both years use the same scale.](results/figures/electricity_by_geometry.svg){#fig-geometry-contribution}
+
+Stock transformation and the annual electricity contributions of building geometries.
+:::
 
 ## 3.5 Contribution to future energy system targets
 
@@ -133,15 +111,6 @@ With reduced floor-area growth and enhanced renovation, balances under the refer
 
 All 137 eligible configurations use electricity for cooling in both operating modes. Each flexible configuration also records positive flexible heating and cooling energy. The corresponding flexible cooling output is zero in every reference configuration.
 
-| Eligible area participating | Participating NFA (million m²) | Thermal heating | Thermal cooling | Heating electricity | Cooling electricity |
-|---|---:|---:|---:|---:|---:|
-| 0% | 0.00 | 471.2 | 190.3 | 125.1 | 35.9 |
-| 10% | 1.73 | 487.1 | 195.9 | 129.4 | 36.9 |
-| 20% | 3.45 | 503.0 | 201.4 | 133.6 | 37.9 |
-| 50% | 8.63 | 550.7 | 218.0 | 146.4 | 41.0 |
-
-: Annual energy in GWh for the full 17.25 million m² of eligible new buildings, including those in reference operation. Electricity columns use the V4 end-use indicators EUIh_el and EUIc_el. {#tbl-flex-heat-cool}
-
 ![Change in annual heating and cooling electricity demand relative to reference operation across the 17.25 million m² of eligible heavy new buildings with heat pumps. Percentages denote the share of that floor area operating flexibly.](results/figures/heat_pump_flex_electricity_change.svg){#fig-flex-electricity-change fig-alt="Additional annual heating and cooling electricity, respectively, in GWh: 0 and 0 at reference, 4.3 and 1.0 at 10%, 8.5 and 2.0 at 20%, and 21.3 and 5.1 at 50% participation."}
 
 At 50% participation, annual heating electricity increases by 21.3 GWh and cooling electricity by 5.1 GWh. Together these changes account for the 26.4 GWh increase in annual electricity demand. As the remaining stock retains its reference operation, this is also the increment to the sector total. The intermediate values scale linearly because participation changes only the area weights. Quantifying peak relief, the timing of load recovery or the duration of a shift requires coincident time series.
@@ -152,11 +121,3 @@ Across the 137 eligible types in flexible operation, the flexible-load component
 
 ![Annual grid imports by accounting channel. Panel A ranks eligible configurations by their combined signal share. Panel B uses all Austrian building imports in each 2040 participation case as the denominator. The two vertical scales differ.](results/figures/wind_grid_imports.svg){#fig-wind-grid}
 
-| Participation | Ordinary imports | Signal: minimum load | Signal: flexible load | Annual sector imports | Flexible load / imports | Both signal channels / imports |
-|---|---:|---:|---:|---:|---:|---:|
-| 0% | 28,323.4 | 0.0 | 0.0 | 28,323.4 | 0.000% | 0.000% |
-| 10% | 28,303.8 | 9.1 | 11.8 | 28,324.6 | 0.042% | 0.074% |
-| 20% | 28,284.2 | 18.1 | 23.5 | 28,325.9 | 0.083% | 0.147% |
-| 50% | 28,225.3 | 45.4 | 58.9 | 28,329.6 | 0.208% | 0.368% |
-
-: Annual imports in GWh/year and shares of total sector imports. V4 assigns all imports by non-participants to the ordinary channel, including electricity they may consume during flexibility windows. The zero reference therefore denotes zero signal-attributed imports. Actual coincident sector imports and displaced off-peak demand would require hourly traces. {#tbl-wind-grid}
