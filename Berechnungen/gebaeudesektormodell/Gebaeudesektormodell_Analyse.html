@@ -4353,6 +4353,7 @@ window.Quarto = {
   <li><a href="#flächenströme-20242040" id="toc-flächenströme-20242040" class="nav-link" data-scroll-target="#flächenströme-20242040">10. Flächenströme 2024–2040</a></li>
   <li><a href="#beitrag-der-zielerreicher" id="toc-beitrag-der-zielerreicher" class="nav-link" data-scroll-target="#beitrag-der-zielerreicher">11. Beitrag der Zielerreicher</a></li>
   <li><a href="#quellen-und-wiederauffindbarkeit" id="toc-quellen-und-wiederauffindbarkeit" class="nav-link" data-scroll-target="#quellen-und-wiederauffindbarkeit">12. Quellen und Wiederauffindbarkeit</a></li>
+  <li><a href="#publikation-stock-mapping" id="toc-publikation-stock-mapping" class="nav-link" data-scroll-target="#publikation-stock-mapping">13. Publikationsabbildung: Zuordnung des Bestands</a></li>
   </ul>
 </nav>
     </div>
@@ -8361,6 +8362,14 @@ if (outputEl) {{
 </div>
 </div>
 </div>
+</section>
+<section id="publikation-stock-mapping" class="level2">
+<h2 class="anchored" data-anchor-id="publikation-stock-mapping">13. Publikationsabbildung: Zuordnung des Bestands</h2>
+<p>Erzeugt die Abbildung <code>@fig-stock-mapping</code> des PED-Papers (Abschnitt 2.5) für das fixe Bestandsszenario <strong>Bestand_2024_v4_2red</strong>. Panel A zeigt den Zuordnungsablauf von den Statistikklassen bis zu den Konfigurationsgewichten mit Kontrollsummen. Panel B zeigt die NGF-Flüsse Nutzungsklasse → Geometrie → Hüllqualität in Mio. m² NGF.</p>
+<p>Gelesen werden nur gespeicherte Dateien: <code>data/referenz/statistik/Statistik_Austria_2024.xlsx</code> sowie <code>Herkunftskohorten.csv</code>, <code>Verteilung.csv</code> und <code>laufprotokoll.json</code> des Bestandsszenarios. Es wird keine Modellrechnung gestartet.</p>
+<p>Kontrollen: Der SHA-256 der Statistikdatei muss dem Laufprotokoll entsprechen. Die NGF aus Statistik, Kohorten und Verteilung muss übereinstimmen, gesamt und je Nutzung, Bauperiode und Region (relative Toleranz 1e-9). Außerdem muss BGF = 1,25 × NGF gelten.</p>
+<p>Bewusste Vereinfachungen, die in der Abbildung sichtbar sind: - EFH_1G und RH_2G sind nicht belegt; sie wurden als nicht notwendig und teils praktisch unrealistisch erachtet. - Die Qualitätsanteile 1990-99 stecken aus Praktikabilitätsgründen in Neu_10cm. - Der Bestand ist vollständig noFlex.</p>
+<p>Exporte nur bei <code>EXPORTIEREN = True</code>: - <code>publications/ped-building-stock/results/figures/stock_mapping.png</code> (300 dpi) und <code>stock_mapping.svg</code>. - <code>results/tables/stock_mapping_flows.csv</code> mit den Spalten <code>scenario</code>, <code>source</code>, <code>target</code>, <code>nfa_m2</code> [m² NGF], <code>stage</code> (<code>use_class_to_geometry</code> oder <code>geometry_to_envelope</code>) und <code>share_of_stock</code> [Anteil an der gesamten NGF]. - <code>results/tables/stock_mapping_summary.csv</code> mit den Kennzahlen aus Panel A und den globalen Zielen; Spalten <code>scenario</code>, <code>group</code>, <code>quantity</code>, <code>value</code>, <code>unit</code>.</p>
 
 
 </section>

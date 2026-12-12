@@ -68,6 +68,9 @@ div.csl-indent {
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../../site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -471,13 +474,7 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">1 Introduction</a>
-  <ul class="collapse">
-  <li><a href="#the-role-of-the-building-sector-in-the-energy-transition" id="toc-the-role-of-the-building-sector-in-the-energy-transition" class="nav-link" data-scroll-target="#the-role-of-the-building-sector-in-the-energy-transition">1.1 The role of the building sector in the energy transition</a></li>
-  <li><a href="#positive-energy-districts-as-a-transformation-strategy" id="toc-positive-energy-districts-as-a-transformation-strategy" class="nav-link" data-scroll-target="#positive-energy-districts-as-a-transformation-strategy">1.2 Positive Energy Districts as a transformation strategy</a></li>
-  <li><a href="#research-gap-and-scientific-contribution" id="toc-research-gap-and-scientific-contribution" class="nav-link" data-scroll-target="#research-gap-and-scientific-contribution">1.3 Research gap and scientific contribution</a></li>
-  <li><a href="#research-objectives-and-questions" id="toc-research-objectives-and-questions" class="nav-link" data-scroll-target="#research-objectives-and-questions">1.4 Research objectives and questions</a></li>
-  </ul></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">1 Introduction</a></li>
   <li><a href="#materials-and-methods" id="toc-materials-and-methods" class="nav-link" data-scroll-target="#materials-and-methods">2 Materials and methods</a>
   <ul class="collapse">
   <li><a href="#overall-modelling-framework" id="toc-overall-modelling-framework" class="nav-link" data-scroll-target="#overall-modelling-framework">2.1 Overall modelling framework</a></li>
@@ -490,7 +487,10 @@ window.Quarto = {
   <li><a href="#energy-demand-generation-and-temporal-interaction" id="toc-energy-demand-generation-and-temporal-interaction" class="nav-link" data-scroll-target="#energy-demand-generation-and-temporal-interaction">2.4.3 Energy demand, generation and temporal interaction</a></li>
   </ul></li>
   <li><a href="#bottom-up-building-stock-modelling" id="toc-bottom-up-building-stock-modelling" class="nav-link" data-scroll-target="#bottom-up-building-stock-modelling">2.5 Bottom-up building stock modelling</a></li>
-  <li><a href="#building-stock-transformation-scenarios" id="toc-building-stock-transformation-scenarios" class="nav-link" data-scroll-target="#building-stock-transformation-scenarios">2.6 Building stock transformation scenarios</a></li>
+  <li><a href="#building-stock-transformation-scenarios" id="toc-building-stock-transformation-scenarios" class="nav-link" data-scroll-target="#building-stock-transformation-scenarios">2.6 Building stock transformation scenarios</a>
+  <ul class="collapse">
+  <li><a href="#planned-floor-area-allocations-for-2040" id="toc-planned-floor-area-allocations-for-2040" class="nav-link" data-scroll-target="#planned-floor-area-allocations-for-2040">Planned floor-area allocations for 2040</a></li>
+  </ul></li>
   <li><a href="#assessment-of-energy-system-contribution" id="toc-assessment-of-energy-system-contribution" class="nav-link" data-scroll-target="#assessment-of-energy-system-contribution">2.7 Assessment of energy system contribution</a></li>
   </ul></li>
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">3 Results</a>
@@ -543,8 +543,7 @@ window.Quarto = {
 <div>
   <div class="abstract">
     <div class="block-title">Abstract</div>
-    <p>Positive Energy Districts (PEDs) are intended to combine energy-efficient buildings with local renewable energy generation and flexible interaction with the wider energy system. Their relevance for the energy transition depends on both the feasibility of positive energy balances in individual building configurations and the extent to which these configurations can be replicated across a heterogeneous building stock. This study develops a bottom-up approach linking hourly building energy simulations to a national building stock model for Austria. A parametric set of building archetypes is assessed with respect to annual electricity and primary energy balances, and the resulting energy profiles are aggregated using building stock and transformation scenario data. The approach enables an assessment of future building-sector energy demand, local electricity generation and temporal interaction with the electricity system.</p>
-    <p><em>TODO: [Insert number of archetypes and scenarios, principal findings on positive energy feasibility, sectoral results for 2040, and a quantified conclusion. Do not equate aggregate surpluses with the existence of individual PEDs.]</em></p>
+    <p>Positive Energy Districts link local renewable generation to energy demand, but the national relevance of surplus-producing configurations depends on their prevalence. We evaluate 43,200 simulated building configurations and weight their annual energy balances by net floor area for the 2024 Austrian stock and a baseline 2040 projection benchmarked against Austria’s Transition 2040 scenario. The share of floor area with a positive electricity balance rises from 10.7% to 42.2%. The corresponding shares for the modelled primary energy balance are 2.4% and 26.9%. Operational final energy demand excluding ambient heat falls from 140.2 to 86.6 TWh per year, while building PV generation rises from 8.5 to 41.3 TWh. In 2040 the stock produces 3.3 TWh more electricity than it consumes over the year, although most floor area still has an electricity deficit. The annual primary energy balance remains negative. Further stock variants are planned to assess how the floor area assigned to flexible building types affects the sector’s load-shifting potential.</p>
   </div>
 </div>
 
@@ -553,60 +552,39 @@ window.Quarto = {
 
 
 <p>Drafting convention: italic TODO text identifies information, references or results to be completed. Equations are proposed manuscript notation and must be reconciled with the implemented model. The primary assessment year is 2040; 2050 is a broader policy context unless an explicit scenario is added.</p>
+<div data-custom-style="Placeholder">
+<p><em>TODO: After the scenario comparison, replace the prospective abstract sentence with the range of stock outcomes and the supported flexibility metric. Identify the reference case, units and period.</em></p>
+</div>
 <p>Keywords: positive energy districts; building stock modelling; building archetypes; energy transition; primary energy balance; electricity balance; energy system integration; Austria</p>
 <section id="introduction" class="level1">
 <h1>1 Introduction</h1>
-<section id="the-role-of-the-building-sector-in-the-energy-transition" class="level2">
-<h2 class="anchored" data-anchor-id="the-role-of-the-building-sector-in-the-energy-transition">1.1 The role of the building sector in the energy transition</h2>
-<p>The transformation of the building sector is closely linked to the transformation of the energy system. Energy efficiency and refurbishment can reduce the demand for heat, while the electrification of heat supply shifts part of the remaining demand towards electricity. At the same time, building-integrated and building-mounted renewable energy systems can increase decentralised electricity generation. These developments change both the annual energy balance of the building sector and its temporal demand on the electricity system.</p>
-<p>The Austrian building stock provides a relevant case for investigating these interactions in the context of long-term energy and climate objectives. The assessment of building-sector transformation requires a representation of the diversity of building types, existing energy systems and future refurbishment and technology deployment pathways.</p>
-<div data-custom-style="Placeholder">
-<p><em>TODO: [Quantify current Austrian building-sector demand and relevant 2040/2050 objectives. Introduce the Transition 2040 scenario and cite the original scenario publication; distinguish scenario assumptions from binding targets.]</em></p>
-</div>
-</section>
-<section id="positive-energy-districts-as-a-transformation-strategy" class="level2">
-<h2 class="anchored" data-anchor-id="positive-energy-districts-as-a-transformation-strategy">1.2 Positive Energy Districts as a transformation strategy</h2>
-<p>The PED concept provides a framework for combining demand reduction, renewable energy generation and energy system interaction at the local scale. Positive annual energy balances can serve as a measurable design objective. The feasibility of reaching such a balance depends on the energy services included, the available renewable energy potential and the accounting method applied. In particular, an electricity balance and a primary energy balance capture different aspects of building energy performance and may lead to different assessments of the same configuration.</p>
-<p>The wider relevance of PEDs depends on how far their underlying building and energy system configurations can be applied across the building stock. Even configurations that cannot individually reach a positive annual balance may reduce energy demand or contribute renewable electricity to a district or to the wider energy system.</p>
-<div data-custom-style="Placeholder">
-<p><em>TODO: [Review PED definitions, operational energy boundaries and the relationship between local energy balances and energy system integration. Cite previous PED assessment and PEXL work.]</em></p>
-</div>
-</section>
-<section id="research-gap-and-scientific-contribution" class="level2">
-<h2 class="anchored" data-anchor-id="research-gap-and-scientific-contribution">1.3 Research gap and scientific contribution</h2>
-<p>Case-specific PED assessments can provide detailed information on local energy systems, but their results are difficult to extrapolate without a consistent representation of the building stock. Conversely, national building stock models may not explicitly address the feasibility of positive energy balances across individual building configurations. This study connects these perspectives through a common simulation dataset and a bottom-up aggregation procedure.</p>
-<p>The contribution is threefold: a systematic comparison of positive electricity and primary energy balances across building archetypes; a reproducible procedure for translating archetype simulations into a future building stock; and a quantitative assessment of the building sector’s contribution to energy demand reduction, renewable electricity generation and temporal energy system interaction.</p>
-<div data-custom-style="Placeholder">
-<p><em>TODO: [Substantiate the research gap with literature on PED replication, archetype-based building stock modelling and hourly sectoral energy analysis. Explain novelty relative to earlier PEXL publications.]</em></p>
-</div>
-</section>
-<section id="research-objectives-and-questions" class="level2">
-<h2 class="anchored" data-anchor-id="research-objectives-and-questions">1.4 Research objectives and questions</h2>
-<p>RQ1. Under which building and energy system configurations can positive annual electricity and primary energy balances be achieved?</p>
-<p>RQ2. How can archetype-based hourly simulations be aggregated to represent the future building stock under different transformation assumptions?</p>
-<p>RQ3. To what extent can a transformation towards positive energy building and district configurations contribute to future energy demand reduction, renewable energy generation and energy system integration?</p>
-<p>The study uses Austria as a case study and focuses on the operational energy performance of buildings and the aggregated building sector. A conventional annual positive energy criterion is applied without density-dependent target adjustments. Mobility and embodied greenhouse gas emissions are outside the core assessment boundary.</p>
-</section>
+<p>Austria’s building sector used 376 PJ of final energy in 2023 <span class="citation" data-cites="uba2025kontrollbericht">(<a href="../../references.html#ref-uba2025kontrollbericht" role="doc-biblioref">Umweltbundesamt 2025a</a>, table 3)</span>. Refurbishment reduces the energy required for heating. Replacing boilers with heat pumps shifts part of the remaining demand to electricity, while rooftop photovoltaics (PV) allow buildings to supply electricity locally. Positive Energy Districts (PEDs) bring these measures together with the aim of producing more energy than they consume over a year. How far this approach can contribute at national scale depends on which buildings can achieve a surplus and how common they are in the stock.</p>
+<p>European studies have examined where PV-based PEDs are feasible <span class="citation" data-cites="bruck2022locations">(<a href="../../references.html#ref-bruck2022locations" role="doc-biblioref">Bruck et al. 2022</a>)</span>. Austrian work has shown how building density limits the roof area available for PV per unit of floor area and has proposed density-dependent primary energy targets <span class="citation" data-cites="schneider2023context schneider2026thesis">(<a href="../../references.html#ref-schneider2023context" role="doc-biblioref">Schneider et al. 2023</a>; <a href="../../references.html#ref-schneider2026thesis" role="doc-biblioref">Schneider 2026</a>)</span>. Hourly assessments of individual districts show how their demand and generation interact with the grid <span class="citation" data-cites="schneider2025declaration">(<a href="../../references.html#ref-schneider2025declaration" role="doc-biblioref">Schneider et al. 2025</a>)</span>. Even a district with an annual electricity surplus may rely on imports in winter <span class="citation" data-cites="ochs2025curves">(<a href="../../references.html#ref-ochs2025curves" role="doc-biblioref">Ochs et al. 2025</a>)</span>. <span class="citation" data-cites="brunetti2026scaling">Brunetti et al. (<a href="../../references.html#ref-brunetti2026scaling" role="doc-biblioref">2026</a>)</span> used building archetypes to assess retrofit options across three European districts. At national scale, <span class="citation" data-cites="mata2014stock">Mata et al. (<a href="../../references.html#ref-mata2014stock" role="doc-biblioref">2014</a>)</span> weighted representative buildings to estimate energy demand in four countries. For Austria, the question is how much floor area the configurations with a surplus represent and how much they contribute to the sector-wide balance.</p>
+<p>We assess two annual balances for building operation. The electricity balance compares on-site PV generation with electricity demand. The primary energy balance also accounts for fuels and supplied heat and weights energy flows by their primary energy factors. Applying a common surplus threshold across densities allows us to examine how target attainment varies with building geometry. We then weight each configuration’s energy flows by the net floor area it represents.</p>
+<p>We take the 2024 stock and a baseline 2040 projection as reference cases. Further 2040 variants are planned in which different shares of floor area are assigned to building types with flexible operation. The distinction matters because a type’s ability to shift electricity demand affects the sector only to the extent that the type is represented in the stock. Austria’s <em>Transition 2040</em> scenario provides a national benchmark <span class="citation" data-cites="uba2023transition">(<a href="../../references.html#ref-uba2023transition" role="doc-biblioref">Umweltbundesamt 2024</a>)</span>. Three questions guide the analysis:</p>
+<ol type="1">
+<li>Which combinations of building geometry, envelope standard, heat supply and PV deployment achieve a positive annual electricity balance, and which achieve a positive annual primary energy balance?</li>
+<li>How does the allocation of net floor area to building configurations affect sectoral energy demand, PV generation and the share of floor area meeting each annual balance criterion?</li>
+<li>How do the annual sector balances vary across stock projections, and how much electricity demand could be shifted under the modelled operating conditions as the share of flexible building types changes?</li>
+</ol>
 </section>
 <section id="materials-and-methods" class="level1">
 <h1>2 Materials and methods</h1>
 <section id="overall-modelling-framework" class="level2">
 <h2 class="anchored" data-anchor-id="overall-modelling-framework">2.1 Overall modelling framework</h2>
-<p>The modelling framework links three analytical scales. At the archetype scale, a parametric simulation dataset describes building demand, renewable energy generation and energy system operation. At the building stock scale, the simulated configurations are assigned to statistical building categories and weighted according to their occurrence in a reference or future stock. At the energy system interface, the aggregated energy demand and renewable generation are compared with sectoral and national scenario quantities, including their hourly temporal characteristics.</p>
+<p>The modelling framework links three analytical scales. At the archetype scale, a parametric simulation dataset describes building demand, renewable energy generation and energy system operation. At the building stock scale, the simulated configurations are assigned to statistical building categories and weighted according to their occurrence in a reference or future stock. At the energy system interface, the aggregated energy demand and renewable generation are compared with sectoral and national scenario quantities, on an annual basis.</p>
 <p>The building-level assessment is based on the PEXL modelling platform. Simulation results are organised in a structured scenario dataset, which provides the input for the Python-based comparative analysis and building stock aggregation. The separation of simulation and aggregation allows stock transformation assumptions to be varied without necessarily repeating the underlying building simulations.</p>
-<div id="fig-modelling-framework" class="quarto-float quarto-figure quarto-figure-center anchored">
+<div id="fig-modelling-framework" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram with three horizontal bands. Configuration scale: building pool of 43,200 configurations, PEXL hourly simulation, Parquet simulation dataset and configuration results. Building-stock scale: statistical stock, stock mapping, configuration weights and stock results; the building pool provides the archetype classes and the configuration results provide specific indicators. Sector and system scale: the Transition 2040 transformation scenario provides targets for the stock mapping, and the national energy scenario and stock totals feed into the sector contribution.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-modelling-framework-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<p><em>TODO: Add the planned figure.</em></p>
+<a href="results/figures/modelling_framework.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figure&nbsp;23.1: Overall modelling framework. At the configuration scale, 43,200 building configurations are simulated hourly with PEXL and stored as annual indicators. At the building-stock scale, statistical floor areas are mapped to configuration weights for the reference and Transition 2040 stocks and combined with the specific indicators; the transformation scenario enters through global target distributions and a floor-area target. At the sector and system scale, the stock totals are compared with the national energy scenario. Each envelope class also fixes airtightness, ventilation and movable shading and, implicitly, the heating and cooling periods; each heat-supply preset also fixes the cooling option. Bold frames mark the result levels."><img src="results/figures/modelling_framework.svg" class="img-fluid figure-img" alt="Diagram with three horizontal bands. Configuration scale: building pool of 43,200 configurations, PEXL hourly simulation, Parquet simulation dataset and configuration results. Building-stock scale: statistical stock, stock mapping, configuration weights and stock results; the building pool provides the archetype classes and the configuration results provide specific indicators. Sector and system scale: the Transition 2040 transformation scenario provides targets for the stock mapping, and the national energy scenario and stock totals feed into the sector contribution."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-modelling-framework-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;23.1: Overall modelling framework: building archetypes and parameter matrix → PEXL hourly simulation → structured Parquet dataset → building stock mapping and weighting → annual and hourly sectoral indicators. Indicate where the PED assessment and the national energy scenario enter the workflow.
+Figure&nbsp;23.1: Overall modelling framework. At the configuration scale, 43,200 building configurations are simulated hourly with PEXL and stored as annual indicators. At the building-stock scale, statistical floor areas are mapped to configuration weights for the reference and Transition 2040 stocks and combined with the specific indicators; the transformation scenario enters through global target distributions and a floor-area target. At the sector and system scale, the stock totals are compared with the national energy scenario. Each envelope class also fixes airtightness, ventilation and movable shading and, implicitly, the heating and cooling periods; each heat-supply preset also fixes the cooling option. Bold frames mark the result levels.
 </figcaption>
 </figure>
 </div>
-<div data-custom-style="Placeholder">
-<p><em>TODO: [Insert platform version, dataset release or commit identifier, repository and reproducibility information. Verify the actual model workflow before finalising the description.]</em></p>
-</div>
+<p>The analysis uses the V4 configuration library and V4.2 stock weights. The provenance manifest (<code>outputs/konsolidierung/herkunft.json</code>) identifies both stock states and their input-file hashes; their delivery commit is <code>9bd1c18</code>.</p>
 </section>
 <section id="building-and-district-archetypes" class="level2">
 <h2 class="anchored" data-anchor-id="building-and-district-archetypes">2.2 Building and district archetypes</h2>
@@ -614,76 +592,262 @@ Figure&nbsp;23.1: Overall modelling framework: building archetypes and parameter
 <div id="tbl-geometric-archetypes" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-geometric-archetypes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;23.1: Geometric building archetypes. Provisional categories from the existing model; confirm the complete list and add quantitative parameters.
+Table&nbsp;23.1: Geometric building archetypes and key quantitative parameters. Areas are gross floor areas (GFA) and envelope areas from the <code>Geometrien</code> sheet of the building-pool workbook. Values are rounded to one decimal place.
 </figcaption>
 <div aria-describedby="tbl-geometric-archetypes-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 26%">
-<col style="width: 33%">
-<col style="width: 40%">
+<col style="width: 8%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 6%">
+<col style="width: 12%">
+<col style="width: 15%">
+<col style="width: 13%">
+<col style="width: 10%">
+<col style="width: 10%">
 </colgroup>
 <thead>
 <tr class="header">
-<th><strong>Category</strong></th>
-<th><strong>Example archetype codes</strong></th>
-<th><strong>Parameters to report</strong></th>
+<th><strong>Archetype</strong></th>
+<th><strong>Building category</strong></th>
+<th><strong>Use</strong></th>
+<th style="text-align: right;"><strong>Storeys</strong></th>
+<th style="text-align: right;"><strong>Plot area (m² plot)</strong></th>
+<th style="text-align: right;"><strong>Gross floor area (m² GFA)</strong></th>
+<th style="text-align: right;"><strong>External wall area (m²)</strong></th>
+<th style="text-align: right;"><strong>Roof area (m²)</strong></th>
+<th style="text-align: right;"><strong>Window area (m²)</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Single-family / terraced housing</td>
-<td>EFH_1G, EFH_2G, RH_2G</td>
-<td>Floor area, roof and facade areas, storeys</td>
+<td>EFH_1G</td>
+<td>Single-family house</td>
+<td>Residential</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">200.8</td>
+<td style="text-align: right;">133.9</td>
+<td style="text-align: right;">123.2</td>
+<td style="text-align: right;">133.9</td>
+<td style="text-align: right;">21.7</td>
 </tr>
 <tr class="even">
-<td>Multi-family housing</td>
-<td>MFH_2G, MFH_4G</td>
-<td>Same parameters; dwelling assumptions</td>
+<td>EFH_2G</td>
+<td>Two-storey detached house</td>
+<td>Residential</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">201.3</td>
+<td style="text-align: right;">167.8</td>
+<td style="text-align: right;">195.0</td>
+<td style="text-align: right;">83.9</td>
+<td style="text-align: right;">34.4</td>
 </tr>
 <tr class="odd">
-<td>Non-residential</td>
-<td>NiWo_1G, NiWo_2G, NiWo_3G</td>
-<td>Use profiles and floor area</td>
+<td>RH_2G</td>
+<td>Terraced house</td>
+<td>Residential</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">181.4</td>
+<td style="text-align: right;">302.3</td>
+<td style="text-align: right;">261.7</td>
+<td style="text-align: right;">151.1</td>
+<td style="text-align: right;">46.2</td>
 </tr>
 <tr class="even">
-<td>Mixed use</td>
-<td>GWB_5G, GWB_7G</td>
-<td>Residential / office use shares</td>
+<td>MFH_2G</td>
+<td>Low-rise multi-family house</td>
+<td>Residential</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">371.2</td>
+<td style="text-align: right;">464.0</td>
+<td style="text-align: right;">324.3</td>
+<td style="text-align: right;">232.0</td>
+<td style="text-align: right;">57.2</td>
+</tr>
+<tr class="odd">
+<td>MFH_4G</td>
+<td>Medium-rise multi-family house</td>
+<td>Residential</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">869.0</td>
+<td style="text-align: right;">3103.5</td>
+<td style="text-align: right;">1204.9</td>
+<td style="text-align: right;">775.9</td>
+<td style="text-align: right;">212.6</td>
+</tr>
+<tr class="even">
+<td>NiWo_1G</td>
+<td>Non-residential building</td>
+<td>Retail and other uses</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">4219.0</td>
+<td style="text-align: right;">3515.9</td>
+<td style="text-align: right;">631.2</td>
+<td style="text-align: right;">3515.9</td>
+<td style="text-align: right;">111.4</td>
+</tr>
+<tr class="odd">
+<td>NiWo_2G</td>
+<td>Non-residential building</td>
+<td>Office</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1980.4</td>
+<td style="text-align: right;">3300.8</td>
+<td style="text-align: right;">865.0</td>
+<td style="text-align: right;">1650.4</td>
+<td style="text-align: right;">152.6</td>
+</tr>
+<tr class="even">
+<td>NiWo_3G</td>
+<td>Non-residential building</td>
+<td>Primary and secondary education</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1246.2</td>
+<td style="text-align: right;">3115.5</td>
+<td style="text-align: right;">1045.5</td>
+<td style="text-align: right;">1038.5</td>
+<td style="text-align: right;">184.5</td>
+</tr>
+<tr class="odd">
+<td>GWB_5G</td>
+<td>Multi-storey residential building</td>
+<td>Residential</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">644.7</td>
+<td style="text-align: right;">3099.4</td>
+<td style="text-align: right;">1477.8</td>
+<td style="text-align: right;">619.9</td>
+<td style="text-align: right;">260.8</td>
+</tr>
+<tr class="even">
+<td>GWB_7G</td>
+<td>Multi-storey residential building</td>
+<td>Residential</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">634.2</td>
+<td style="text-align: right;">3699.5</td>
+<td style="text-align: right;">1910.4</td>
+<td style="text-align: right;">528.5</td>
+<td style="text-align: right;">337.1</td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<p>Each geometric archetype is combined with alternative building envelope and energy supply assumptions. Photovoltaic deployment is varied to represent different levels of renewable energy utilisation. Storage and flexible operation can be included where comparable simulation variants are available. The analysis treats the resulting combinations as a structured parameter space; their frequency in the scenario dataset does not represent their frequency in the building stock.</p>
+<p>Each geometric archetype is combined with alternative building envelope and energy supply assumptions. Photovoltaic deployment is varied across roof-area coverage levels. No façade PV or battery storage is modelled. The available flexibility variant represents operation with a PV and electricity-signal control configuration. The analysis treats the resulting combinations as a structured parameter space; their frequency in the scenario dataset does not represent their frequency in the building stock.</p>
 <div id="tbl-simulation-matrix" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-simulation-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;23.2: Simulation parameter matrix: archetype, envelope / refurbishment standard, heat supply, roof and facade PV coverage, storage and flexibility configuration; levels, units, exclusions and total number of valid combinations.
+Table&nbsp;23.2: Simulation parameter matrix and V4 configuration grid. The matrix combines 10 geometries, 9 envelope/refurbishment standards, 10 heat-supply systems, 4 roof-PV coverage levels, 2 flexibility levels, 2 locations and 3 thermal-mass levels, yielding <span class="math inline">\(10 \times 9 \times 10 \times 4 \times 2 \times 2 \times 3 = 43,200\)</span> unique configurations.
 </figcaption>
 <div aria-describedby="tbl-simulation-matrix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<p><em>TODO: Complete the planned table.</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 16%">
+<col style="width: 27%">
+<col style="width: 34%">
+</colgroup>
+<thead>
+<tr class="header">
+<th><strong>Parameter</strong></th>
+<th><strong>Levels</strong></th>
+<th><strong>Unit / coding</strong></th>
+<th><strong>Exclusions or scope</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Geometric archetype</td>
+<td>EFH_1G, EFH_2G, RH_2G, MFH_2G, MFH_4G, NiWo_1G, NiWo_2G, NiWo_3G, GWB_5G, GWB_7G</td>
+<td>Archetype code</td>
+<td>None</td>
+</tr>
+<tr class="even">
+<td>Envelope / refurbishment standard</td>
+<td>vor1919; 1919–44; 1945–59; 1960–79; 1980–89; 1990–99; Neu_10cm; Neu_20cm; Neu_30cm</td>
+<td>Construction period or insulation variant</td>
+<td>Envelope presets are geometry-specific (27 presets; 9 per geometry) and fix ventilation, airtightness and movable shading</td>
+</tr>
+<tr class="odd">
+<td>Heat supply</td>
+<td>WP_Sole, WP_Wasser, WP_Luft, WP_Sole_fc, FW_Wien, FW_erneu, Bio, Erdgas, Oel, Elektro</td>
+<td>System code</td>
+<td>Space heating, DHW and cooling option bound to the same preset; WP_Sole and WP_Sole_fc differ only in cooling (without and with free cooling)</td>
+</tr>
+<tr class="even">
+<td>Roof-PV coverage</td>
+<td>PV0, PV30, PV70, PV90</td>
+<td>0, 0.30, 0.70, 0.90 of roof area</td>
+<td>Roof-only PV deployment; no façade PV is modelled</td>
+</tr>
+<tr class="odd">
+<td>Battery storage</td>
+<td>Not used</td>
+<td>–</td>
+<td>No battery in any V4 configuration</td>
+</tr>
+<tr class="even">
+<td>Operational flexibility</td>
+<td>noFlex, Flex</td>
+<td>Configuration code</td>
+<td>Flex corresponds to <code>PV + Signal</code>; no thermal or battery storage flexibility is modelled</td>
+</tr>
+<tr class="odd">
+<td>Climate location</td>
+<td>Innsbruck, Wien</td>
+<td>Location</td>
+<td>Hourly Meteonorm 8 data for current climate (Section 2.3)</td>
+</tr>
+<tr class="even">
+<td>Thermal mass</td>
+<td>Leicht, mittel, schwer</td>
+<td>60, 124, 204 Wh/m²K</td>
+<td>Effective thermal mass</td>
+</tr>
+</tbody>
+</table>
 </div>
 </figure>
 </div>
-<div data-custom-style="Placeholder">
-<p><em>TODO: [Complete <a href="#tbl-simulation-matrix" class="quarto-xref">Table&nbsp;<span>23.2</span></a> from the current Parquet dataset. Confirm which variables are independently varied, which combinations are excluded and which simulation variants are comparable.]</em></p>
-</div>
+<p>The seven dimensions of <a href="#tbl-simulation-matrix" class="quarto-xref">Table&nbsp;<span>23.2</span></a> are varied independently and form a full factorial grid: each of the 43,200 configurations has a distinct <code>scenario_name</code>, and every level of a dimension occurs equally often (e.g.&nbsp;10,800 configurations per PV coverage level and 21,600 per climate location). Within this grid, no combinations are excluded. Further simulation parameters are not varied independently but are bound to a grid dimension. The envelope preset is defined separately for each geometry and also determines airtightness, the ventilation system and movable shading and, implicitly, the heating and cooling periods. The heat-supply preset determines the generators for space heating and DHW and the cooling option (four types, including free cooling with WP_Sole_fc).</p>
+<p>Two configurations are therefore directly comparable if they differ in a single grid dimension. Such pairs isolate the effect of that dimension, including the parameters bound to it: a change of envelope class also changes airtightness, ventilation and shading, and a change of heat supply also changes the cooling option and generation efficiencies.</p>
 </section>
 <section id="hourly-energy-simulation-and-data-processing" class="level2">
 <h2 class="anchored" data-anchor-id="hourly-energy-simulation-and-data-processing">2.3 Hourly energy simulation and data processing</h2>
-<p>Building energy performance is assessed at hourly resolution over a representative annual period (8,760 hours for a non-leap year). The model represents the relevant energy services, conversion systems, local renewable electricity generation and, where applicable, storage operation. Hourly results provide the basis for both annual energy balances and the subsequent assessment of temporal interactions between generation and demand.</p>
+<p>Building energy performance is calculated with PEXL, the spreadsheet-based hourly simulation tool of the PEQ assessment procedure (<code>ka_PEQ_Nachweistool_DEV</code>, tool version 1.13.1_dev, input version 9). Each configuration is simulated over the 8,760 hours of a non-leap reference year. The model represents space heating, space cooling, domestic hot water (DHW), ventilation, lighting, plug loads and auxiliary energy, the associated conversion systems and roof-mounted PV generation. Battery storage is not activated in the V4 dataset. The hourly results are aggregated within the tool to annual and seasonal indicators for each configuration; hourly results were not stored in the V4 simulation run. The calculation methods of PEXL are documented in publications on the tool development <em>[TODO: cite]</em>. The following paragraphs summarise the settings of the V4 dataset.</p>
 <div data-custom-style="Placeholder">
-<p><em>TODO: [Document climate data and location, demand calculation for space heating, cooling, domestic hot water and other electricity uses, PV assumptions, heat supply efficiency and storage dispatch. Cite the applicable standards and model documentation. Specify the implemented temporal resolution and model validation or plausibility checks.]</em></p>
+<p><em>TODO: [Cite the PEXL/PEQ tool development publications for the calculation of heating and cooling demand, use profiles, coefficients of performance, dispatch of PV electricity, grid and thermal storage and Flex control. State the archived tool file or repository commit of the V4 simulation run.]</em></p>
 </div>
-<p>The simulation dataset is processed in Python using consistent scenario identifiers and indicator definitions. The data processing workflow must preserve the relationship between annual indicators, hourly energy flows and the configuration parameters used in the stock model.</p>
-<div data-custom-style="Placeholder">
-<p><em>TODO: [Specify Parquet tables and relevant field names, scenario identifiers, filtering and missing-data rules, and consistency checks between annual and hourly results. Report the exact number of unique eligible configurations.]</em></p>
+<p>Hourly climate data for the two locations, Innsbruck and Vienna, were generated with Meteonorm 8 for current climate conditions (Remund et al., 2020) and imported in the HELIOS-PC format. Each dataset contains global irradiance on the horizontal plane and on vertical surfaces facing east, south, west and north, outdoor air temperature and relative humidity. Annual global horizontal irradiation is 1,297 kWh/m² in Innsbruck and 1,200 kWh/m² in Vienna. The annual mean outdoor temperature is 10.2 °C and 11.1 °C, respectively, with hourly values between −12.7 and 35.5 °C in Innsbruck and between −8.8 and 32.9 °C in Vienna (<a href="#fig-weather-pv" class="quarto-xref">Figure&nbsp;<span>23.3</span></a> a–b).</p>
+<p>Space heating and cooling demand are calculated hourly for each combination of geometry and envelope class. The heating set point is 20 °C or 22 °C, depending on the configuration, and the cooling set point is 25 °C. Thermal mass is represented by an effective heat capacity of 60, 124 or 204 Wh/(m²K). Airtightness, the ventilation system and movable shading are bound to the envelope class, which thereby also implicitly determines the heating and cooling periods; these parameters do not constitute additional dimensions of the configuration grid. DHW demand is specified per unit of net floor area (NFA) and use: 12.8 kWh/(m²·a) for residential use, 3.0 kWh/(m²·a) for offices, 3.4 kWh/(m²·a) for schools and 6.3 kWh/(m²·a) for retail. DHW storage operates between 60 and 70 °C. Electricity demand for plug loads, lighting, ventilation and auxiliary energy follows use-specific values and profiles.</p>
+<p>PV generation is calculated from a single normalised hourly yield profile of an east–west oriented roof array with 15° tilt (Vienna), with an annual specific yield of 1,128 kWh/kWp (<a href="#fig-weather-pv" class="quarto-xref">Figure&nbsp;<span>23.3</span></a> c). The same profile is used at both climate locations. Installed capacity follows from the PV-covered share of the roof area (0, 30, 70 or 90 %) and a module area of 5.0 m²/kWp; it reaches up to 633 kWp per configuration.</p>
+<p>Ten heat-supply presets are modelled: ground-source, groundwater and air-to-water heat pumps, a ground-source heat pump with free cooling, district heating (Vienna mix and renewable), biomass, natural gas, oil and direct electric heating. Each preset determines the generators for space heating and DHW jointly. The cooling option is bound to the heat-supply preset; free cooling occurs only with the ground-source heat pump variant WP_Sole_fc. Generation efficiencies, coefficients of performance, distribution losses (up to 5 % for heating and 2 % for cooling) and DHW storage losses are preset parameters. In the Flex variant, operation is controlled by PV surplus and an external electricity signal.</p>
+<p>The simulated space heating demand of the unrefurbished envelope classes was checked against two national references. Per geometry and construction period, the median over all configurations, converted to gross floor area (NFA/GFA = 0.8), was compared with the default reference heating demand of the draft National Building Renovation Plan of May 2025 (OIB, 2025) and with the model buildings and ranges of the Austrian TABULA/EPISCOPE residential typology (Amtmann and Altmann-Mavaddat, 2014). Single-family and terraced houses were compared with the single-family category of the renovation plan, and non-residential geometries with its service-building category; TABULA provides no values for non-residential buildings. Both references apply a reference climate, whereas the simulation uses the Innsbruck and Vienna weather data.</p>
+<p>The median ratio of simulated to reference heating demand is 1.08 across the 60 geometry–period combinations covered by the renovation plan and 1.05 across the 42 residential combinations covered by TABULA. By building category, the median ratios relative to the renovation plan are 1.38 for single-family houses, 1.10 for terraced houses, 1.15 for multi-family houses, 0.97 for large multi-storey residential buildings and 1.08 for non-residential buildings; relative to TABULA, they are 1.09, 1.15, 1.04 and 0.88 for the four residential categories. Of the 42 residential combinations, 23 lie within the TABULA range of their category. The simulated demand exceeds the range for ten combinations of compact low-rise geometries (EFH_1G, EFH_2G, MFH_2G and RH_2G) and falls below it for nine combinations of large geometries built before 1980 (GWB_5G, GWB_7G and MFH_4G). For the period 1990–99, the simulated demand exceeds the renovation-plan values in all geometries (ratios 1.07–1.99). The Vienna weather data yield 3–8 % lower medians than the Innsbruck data. <a href="#fig-heating-plausibility" class="quarto-xref">Figure&nbsp;<span>23.2</span></a> shows this comparison. It tests the plausibility of standardised heating demand by building class.</p>
+<div id="fig-heating-plausibility" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Comparison of simulated heating demand with Austrian renovation-plan and TABULA reference values by building class.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-heating-plausibility-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="results/figures/heating_demand_plausibility.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figure&nbsp;23.2: Simulated space heating demand and reference values by building geometry and construction period. The comparison uses gross floor area. TABULA covers residential buildings. Source data: results/tables/heating_demand_plausibility_summary.csv."><img src="results/figures/heating_demand_plausibility.svg" class="img-fluid figure-img" alt="Comparison of simulated heating demand with Austrian renovation-plan and TABULA reference values by building class."></a>
 </div>
-<div data-custom-style="Placeholder">
-<p><em>TODO: Locate the hourly output for the active V4 simulation run and verify the link to <code>scenario_name</code>. The available V4 Parquet file contains annual indicators and configuration metadata.</em></p>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-heating-plausibility-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;23.2: Simulated space heating demand and reference values by building geometry and construction period. The comparison uses gross floor area. TABULA covers residential buildings. Source data: <code>results/tables/heating_demand_plausibility_summary.csv</code>.
+</figcaption>
+</figure>
 </div>
+<div id="fig-weather-pv" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three panels. Panel a shows monthly mean temperatures for Innsbruck and Vienna, from about −1 and 1 °C in January to about 21 °C in July. Panel b shows monthly global horizontal irradiation as paired bars, peaking at about 175 to 180 kWh/m² in summer. Panel c shows monthly PV yield bars from about 20 kWh/kWp in December to about 170 kWh/kWp in July.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-weather-pv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="results/figures/simulation_weather_pv.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="Figure&nbsp;23.3: Climate and PV input data of the hourly simulation. (a) Monthly mean outdoor temperature and (b) monthly global horizontal irradiation for Innsbruck and Vienna (Meteonorm 8, current climate). (c) Monthly yield of the roof PV profile (east–west, 15° tilt, Vienna) used for all configurations. Annual values in parentheses. Source data: results/tables/simulation_weather_pv_summary.csv."><img src="results/figures/simulation_weather_pv.png" class="img-fluid figure-img" alt="Three panels. Panel a shows monthly mean temperatures for Innsbruck and Vienna, from about −1 and 1 °C in January to about 21 °C in July. Panel b shows monthly global horizontal irradiation as paired bars, peaking at about 175 to 180 kWh/m² in summer. Panel c shows monthly PV yield bars from about 20 kWh/kWp in December to about 170 kWh/kWp in July."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-weather-pv-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;23.3: Climate and PV input data of the hourly simulation. (a) Monthly mean outdoor temperature and (b) monthly global horizontal irradiation for Innsbruck and Vienna (Meteonorm 8, current climate). (c) Monthly yield of the roof PV profile (east–west, 15° tilt, Vienna) used for all configurations. Annual values in parentheses. Source data: <code>results/tables/simulation_weather_pv_summary.csv</code>.
+</figcaption>
+</figure>
+</div>
+<p>The simulation results are stored in a single Parquet table (<code>scenarios_v4.parquet</code>) with one row for each of the 43,200 configurations. The field <code>scenario_name</code> is the unique identifier and encodes geometry, envelope class, heat supply, PV coverage, flexibility, climate location and thermal mass. Fields with the prefix <code>preset_recorded_</code> document the simulation inputs. Annual indicators are specific to NFA in kWh/(m² NFA·a), with NFA = 0.8 × GFA. Excel error codes (−2146826281), which occur in the PV self-consumption indicator of configurations without PV, are treated as missing values. The tool’s internal balance checks for final energy, primary energy import and export and greenhouse gas aggregation are met for all configurations. The weather and PV time series and the dataset summaries are documented in the notebook <code>analysen/Gebaeudepool_Analyse.ipynb</code> of the building sector model.</p>
 </section>
 <section id="energy-balance-and-performance-indicators" class="level2">
 <h2 class="anchored" data-anchor-id="energy-balance-and-performance-indicators">2.4 Energy balance and performance indicators</h2>
@@ -694,30 +858,26 @@ Table&nbsp;23.2: Simulation parameter matrix: archetype, envelope / refurbishmen
 <p><span class="math display">\[
 B_{\mathrm{el},i}=\frac{\sum_t \left(E_{\mathrm{export},i,t}-E_{\mathrm{import},i,t}\right)}{A_i}
 \]</span></p>
-<p>The balance is equivalent to annual local electricity generation minus electricity demand when the accounting includes all relevant losses and storage changes. Electricity-only accounting does not capture external heat or fuel demand. A positive electricity balance therefore cannot on its own establish a positive balance across all energy carriers.</p>
+<p>In the V4 analysis, <code>Stromsaldo = PV_total − (EUI_el_total − EUIev_el)</code>. These annual indicators are already expressed in kWh/(m² NFA·a). The demand term includes electricity supplied by on-site PV and excludes electric mobility. We verified this identity for every configuration in both stock exports. Equivalence with annual net grid exchange requires consistent treatment of losses and changes in stored energy. Electricity-only accounting does not capture external heat or fuel demand. A positive electricity balance therefore cannot on its own establish a positive balance across all energy carriers.</p>
 </section>
 <section id="annual-primary-energy-balance" class="level3">
 <h3 class="anchored" data-anchor-id="annual-primary-energy-balance">2.4.2 Annual primary energy balance</h3>
-<p>The primary energy balance extends the assessment to relevant imported and exported energy carriers by applying primary energy factors. In general form:</p>
+<p>For configuration <span class="math inline">\(i\)</span>, the annual primary energy balance per unit of net floor area is</p>
 <p><span class="math display">\[
 B_{\mathrm{PE},i}=\frac{\sum_t\sum_c \left(f_{\mathrm{export},c,t}\,E_{\mathrm{export},i,c,t}-f_{\mathrm{import},c,t}\,E_{\mathrm{import},i,c,t}\right)}{A_i}
 \]</span></p>
-<p>Here, c denotes the energy carrier and t the time step. The interpretation of the resulting balance depends on the choice of primary energy factors, the treatment of renewable generation and the accounting rules for exported energy.</p>
-<p>The conventional annual primary energy balance is the project balance <code>PEI_saldo_project</code>. The existing stock analysis uses <code>PEI_balance</code> for assessment against its context-adjusted target.</p>
-<div data-custom-style="Placeholder">
-<p><em>TODO: [Confirm whether the implemented balance uses total or non-renewable primary energy, hourly or annual factors, export credit conventions and any additional renewable generation terms. Replace the illustrative equations if necessary. Define positive versus non-negative threshold and numerical tolerance.]</em></p>
-</div>
-<div data-custom-style="Placeholder">
-<p><em>TODO: Verify the carrier and mobility flows recorded in <code>PEI_saldo_project</code> against the operational boundary of the study.</em></p>
-</div>
+<p>Here, <span class="math inline">\(E\)</span> denotes imported or exported energy, <span class="math inline">\(f\)</span> the corresponding primary energy factor, <span class="math inline">\(c\)</span> the carrier, <span class="math inline">\(t\)</span> the hour and <span class="math inline">\(A_i\)</span> the net floor area.</p>
+<p>PEXL calculates the annual project balance (<code>PEI_saldo_project</code>) as primary energy credited to exports minus primary energy charged to imports, in kWh of primary energy per m² of net floor area. In V4 the export credit is the sum of hourly PV electricity fed to the grid multiplied by the grid factor for that hour. On-site PV use reduces grid purchases. Imports comprise grid electricity, district heat and fuels. The same monthly total primary energy factors apply to ordinary grid imports and PV exports (OIB 2023 electricity supply mix, monthly values <span class="citation" data-cites="oib2023pe">(<a href="../../references.html#ref-oib2023pe" role="doc-biblioref">Österreichisches Institut für Bautechnik 2023</a>)</span>). The annual mean of the selected grid profile is 1.794. PEXL accounts separately for electricity drawn under the flexibility signal; its primary energy factor is zero in V4.</p>
+<p>Annual primary energy divided by the corresponding delivered energy gives effective factors of 1.10 for gas, 1.13 for biomass and 1.20 for the oil preset. For district heat the ratio is 0.33 for <code>FW_Wien</code> and ranges from 0.757 to 1.706 across <code>FW_erneu</code> configurations. These are configuration-level annual ratios.</p>
+<p>We checked the import components, export credit and signed balance against the V4 export for all 43,200 configurations. The largest absolute discrepancy was below <span class="math inline">\(5 \times 10^{-13}\)</span> kWh/(m²·a). Mobility was disabled throughout: fossil travel demand, electric vehicle demand, external charging and the export credit for other travel were all zero. Density and other contextual targets enter a separate indicator. For both annual criteria we classify each configuration once, using a strictly positive unrounded project balance as the threshold.</p>
 </section>
 <section id="energy-demand-generation-and-temporal-interaction" class="level3">
 <h3 class="anchored" data-anchor-id="energy-demand-generation-and-temporal-interaction">2.4.3 Energy demand, generation and temporal interaction</h3>
-<p>The annual balances are complemented by the underlying energy demand, local PV generation, grid import and export. Where the required hourly flows are available, self-consumption and self-sufficiency indicators are used to describe the relation between generation and demand. These indicators provide additional information on the contribution of local energy systems to the wider electricity system.</p>
+<p><a href="#tbl-performance-indicators" class="quarto-xref">Table&nbsp;<span>23.3</span></a> lists the quantities used for the configuration and stock comparisons. Within the library, each of the 43,200 configurations contributes one observation. For the stocks, the four mutually exclusive outcomes (both criteria met, electricity only, primary energy only, neither) are weighted by net floor area.</p>
 <div id="tbl-performance-indicators" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-performance-indicators-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;23.3: Main performance indicators. Confirm all definitions against the implemented model.
+Table&nbsp;23.3: Indicators reported for the V4 library and the two modelled stocks.
 </figcaption>
 <div aria-describedby="tbl-performance-indicators-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -728,137 +888,314 @@ Table&nbsp;23.3: Main performance indicators. Confirm all definitions against th
 </colgroup>
 <thead>
 <tr class="header">
-<th><strong>Indicator</strong></th>
-<th><strong>Unit (archetype / sector)</strong></th>
-<th><strong>Role</strong></th>
+<th>Indicator</th>
+<th>Configuration unit</th>
+<th>Stock unit</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Annual electricity balance</td>
-<td>kWh/m² NFA·a / TWh/a</td>
-<td>Positive electricity criterion</td>
+<td>kWh/(m² NFA·a)</td>
+<td>TWh/a</td>
 </tr>
 <tr class="even">
 <td>Annual primary energy balance</td>
-<td>kWh_PE/m² NFA·a / TWh_PE/a</td>
-<td>Positive primary energy criterion</td>
+<td>kWh of primary energy/(m² NFA·a)</td>
+<td>TWh of primary energy/a</td>
 </tr>
 <tr class="odd">
-<td>Energy demand by carrier; PV generation</td>
-<td>kWh/m² NFA·a / TWh/a</td>
-<td>Demand and renewable supply</td>
+<td>Final energy demand by carrier and PV generation</td>
+<td>kWh/(m² NFA·a)</td>
+<td>TWh/a</td>
 </tr>
 <tr class="even">
-<td>Grid import / export</td>
-<td>kWh/m² NFA·a / TWh/a</td>
-<td>External electricity exchange</td>
-</tr>
-<tr class="odd">
-<td>Self-consumption / self-sufficiency</td>
-<td>%</td>
-<td>Local use / coverage of demand</td>
-</tr>
-<tr class="even">
-<td>Hourly residual load; peak load</td>
-<td>kW / GW</td>
-<td>Temporal interaction</td>
+<td>Share meeting a balance criterion</td>
+<td>% of configurations</td>
+<td>% of net floor area</td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<p>For the comparison of the two balance criteria, configurations are assigned to four categories: both criteria met, electricity only, primary energy only, and neither criterion met. Scenario shares are reported for the simulation dataset and separately, where appropriate, as floor-area-weighted shares in the building stock.</p>
 </section>
 </section>
 <section id="bottom-up-building-stock-modelling" class="level2">
 <h2 class="anchored" data-anchor-id="bottom-up-building-stock-modelling">2.5 Bottom-up building stock modelling</h2>
 <p>The building stock model establishes the connection between the parametric simulations and the future building sector. Statistical building categories are mapped to corresponding simulation archetypes and energy system configurations. The mapping reflects building use, geometry, refurbishment condition and energy supply, subject to the resolution of the available stock data. The represented stock is quantified through floor area or another compatible scaling quantity.</p>
 <p>Let <span class="math inline">\(A_{i,s}\)</span> denote the net floor area represented by configuration i in stock scenario s, and <span class="math inline">\(q_{i,c,t}\)</span> the simulated specific hourly energy flow for carrier c.&nbsp;A generic aggregation of hourly energy flows is given by:</p>
-<p><span class="math display">\[
+<p><span id="eq-stock-aggregation"><span class="math display">\[
 Q_{s,c,t}=\sum_i A_{i,s}\,q_{i,c,t}
-\]</span></p>
-<p>Annual energy quantities are derived from the aggregated time series. The same principle can be used to calculate the stock-weighted share of configurations meeting a defined positive energy criterion. The mapping and aggregation must preserve the stock totals and use consistent definitions of floor area, energy carriers and time steps.</p>
+\tag{23.1}\]</span></span></p>
+<p>For the reported results, let <span class="math inline">\(b_{i,k}\)</span> be the signed annual balance per m² NFA for criterion <span class="math inline">\(k\)</span> (electricity or primary energy). We match each configuration identifier to its assigned NFA in each stock. We calculate the annual stock balance <span class="math inline">\(B_{s,k}\)</span> and the percentage of floor area meeting the criterion <span class="math inline">\(S_{s,k}\)</span> as</p>
+<p><span id="eq-stock-attainment"><span class="math display">\[
+B_{s,k}=\sum_i A_{i,s} b_{i,k},
+\qquad
+S_{s,k}=100\,\frac{\sum_i A_{i,s}\,\mathbf{1}(b_{i,k}&gt;0)}{\sum_i A_{i,s}}.
+\tag{23.2}\]</span></span></p>
+<p>The indicator equals one for a strictly positive balance and zero otherwise. The first sum yields kWh/a on the energy basis of the criterion and is divided by <span class="math inline">\(10^9\)</span> for reporting in TWh/a. Each stock export contains one row per configuration. Configurations assigned zero area contribute to the library counts only.</p>
 <p>For the assessment of temporal electricity exchange, local grid import and export should be distinguished from the net residual load obtained after aggregating generation and demand across the stock. The latter describes the aggregate demand or surplus at each time step and may assume a level of balancing that is not available within individual buildings or districts.</p>
-<div id="fig-stock-mapping" class="quarto-float quarto-figure quarto-figure-center anchored">
+<p>The reference stock <code>Bestand_2024_v4_2red</code> is derived from the 2024 building and dwelling census of Statistics Austria (Gebäude- und Wohnungszählung, STATcube) <em>[TODO: add verified reference]</em>. The census reports the net floor area (NFA) of buildings by predominant use (10 classes), number of above-ground storeys (7 classes) and construction period (9 classes) for the three NUTS-1 regions. Mixed-use buildings are therefore represented by their predominant use. Of the 1,890 statistical classes, 1,679 have a positive floor area, totalling 889.9 million m² NFA. The model adopts these areas without rescaling; gross floor area is derived as GFA = 1.25 × NFA (1,112.3 million m² GFA).</p>
+<p>Each statistical class is assigned to the model attributes by fixed rules or shares (<a href="#fig-stock-mapping" class="quarto-xref">Figure&nbsp;<span>23.4</span></a> A). Use and storey class determine the geometric archetype; three-storey residential buildings are split equally between MFH_2G and MFH_4G. The NUTS-1 region determines the climate location (Eastern and Southern Austria: Vienna; Western Austria: Innsbruck). The use group (residential or non-residential) determines the thermal-mass distribution; communal residences are assigned to the non-residential use group. The construction period determines the envelope class through prior shares per construction period. These priors include refurbished floor area in the classes Neu_10cm to Neu_30cm. They are calibrated to a global target distribution of envelope classes, while the floor area of each construction period is preserved and zero priors remain excluded.</p>
+<p>The global envelope target is based on an overall estimate of the floor area already refurbished, taken from the draft National Building Renovation Plan (Nationaler Gebäuderenovierungsplan, NGRP) of December 2025 (OIB, 2025). For residential buildings, the estimate comprises 196 million m² GFA of major renovation between 1990 and 2020 and 4.75 million m² GFA per year of comprehensive-equivalent renovation from 2020 to 2024, giving 215 million m² GFA; single-component renovations are counted at one quarter of a comprehensive renovation. For non-residential buildings, 2.95 million m² GFA per year of comprehensive-equivalent renovation over 1990–2024 gives 100.3 million m² GFA. Relative to the stock of 1,112.3 million m² GFA, the refurbished floor area corresponds to 28 %. This share is distributed roughly across the construction periods before 1990 (pre-1919: 9 %, 1919–44: 4 %, 1945–59: 6 %, 1960–79: 7 %, 1980–89: 2 % of the total floor area). The unrefurbished floor area of each period retains the envelope class of its construction period. The refurbished floor area is assigned to the improved envelope classes Neu_20cm (50 %), Neu_30cm (35 %) and Neu_10cm (15 %). Floor area built from 1990 to 1999 is assigned to Neu_10cm, and floor area built since 2000 is split between Neu_10cm, Neu_20cm and Neu_30cm in the ratio 10/70/20. The resulting global target is 5.0 % pre-1919, 0.8 % 1919–44, 1.6 % 1945–59, 17.0 % 1960–79, 10.5 % 1980–89, 16.5 % Neu_10cm, 33.3 % Neu_20cm and 15.3 % Neu_30cm of NFA. The derivation is documented in the sheet <code>bestandsquali_und_sanierung</code> of the workbook <code>Daten Gebaeudesektor AT.xlsx</code>.</p>
+<p>The result comprises 6,636 origin cohorts, each defined by statistical class, geometric archetype, envelope class and climate location.</p>
+<p>Heat supply, PV coverage and operational flexibility are assigned through conditional distributions: heat supply conditional on geometry and envelope class, PV coverage conditional on geometry, and flexibility conditional on heat supply. The heat-supply and PV distributions are calibrated to global NFA targets by iterative proportional fitting. The cohort areas are preserved, and prior cells set to zero act as structural exclusions. The global heat-supply targets for the reference stock are 11 % heat pumps, 30 % district heating, 18 % biomass, 22 % natural gas, 13 % oil and 6 % direct electric heating. They are adopted from the status quo for private households in the Austrian Energy Agency scenario <em>Unsere Energiewelt 2040</em> (Österreichische Energieagentur, 2025). The shares presumably refer to the number of heating systems. In the absence of a comparable source for non-residential buildings, they are applied to the entire stock, including non-residential buildings. The PV target is 80/15/3/2 % for PV0/PV30/PV70/PV90. District heating is resolved into FW_Wien and FW_erneu according to the climate location.</p>
+<p>Combining cohort areas and conditional distributions yields the configuration weights <span class="math inline">\(A_{i,s}\)</span>, i.e.&nbsp;the NFA represented by each of the 43,200 simulated configurations. In the reference stock, 9,984 configurations have a positive weight, and their sum reproduces the statistical NFA. The NFA totals of the statistics, the origin cohorts and the configuration weights agree in total and by use class, construction period and region (relative tolerance <span class="math inline">\(10^{-9}\)</span>).</p>
+<div id="fig-stock-mapping" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Panel A shows five linked boxes: statistical stock classes, archetype assignment, conditional distributions, configuration weights and aggregated energy flows, each with its control totals. Panel B is an alluvial diagram of net floor area from ten statistical use classes to eight geometric archetypes and on to eight envelope classes.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-stock-mapping-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<p><em>TODO: Add the planned figure.</em></p>
+<a href="results/figures/stock_mapping.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figure&nbsp;23.4: Building stock mapping for the reference stock Bestand_2024_v4_2red. (A) Mapping workflow from statistical stock classes to configuration weights and aggregated energy flows, with control totals. (B) Net floor area flows from statistical use classes to geometric archetypes and envelope classes, in million m² NFA. Source data: results/tables/stock_mapping_flows.csv and results/tables/stock_mapping_summary.csv."><img src="results/figures/stock_mapping.png" class="img-fluid figure-img" alt="Panel A shows five linked boxes: statistical stock classes, archetype assignment, conditional distributions, configuration weights and aggregated energy flows, each with its control totals. Panel B is an alluvial diagram of net floor area from ten statistical use classes to eight geometric archetypes and on to eight envelope classes."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-stock-mapping-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;23.2: Building stock mapping: statistical stock classes → geometric and energy-system archetypes → scenario-dependent weights → aggregated hourly and annual energy flows.
+Figure&nbsp;23.4: Building stock mapping for the reference stock <code>Bestand_2024_v4_2red</code>. (A) Mapping workflow from statistical stock classes to configuration weights and aggregated energy flows, with control totals. (B) Net floor area flows from statistical use classes to geometric archetypes and envelope classes, in million m² NFA. Source data: <code>results/tables/stock_mapping_flows.csv</code> and <code>results/tables/stock_mapping_summary.csv</code>.
 </figcaption>
 </figure>
 </div>
+<p>Three features of the reference mapping result from deliberate simplifications. First, the geometric archetypes EFH_1G and RH_2G are part of the simulation library but receive no floor area. They were considered unnecessary for representing the stock and partly unrealistic in practice; single-dwelling buildings with one or two storeys are represented by EFH_2G. Second, the envelope class 1990–99 is not occupied, because the floor area of this construction period is assigned to Neu_10cm for practical reasons. Consequently, 8 of the 10 geometries and 8 of the 9 envelope classes carry floor area (<a href="#fig-stock-mapping" class="quarto-xref">Figure&nbsp;<span>23.4</span></a> B). Third, the flexibility distribution of the reference stock assigns all floor area to noFlex, so the Flex variant has a stock share of 0 %.</p>
+<p>In the current implementation, <a href="#eq-stock-aggregation" class="quarto-xref">Equation&nbsp;<span>23.1</span></a> is applied to the annual specific indicators of the V4 Parquet dataset (kWh/m² NFA·a), not to hourly flows. The stock electricity balance is therefore an aggregate annual net quantity (PV generation minus demand); local grid import and export cannot be separated at this level.</p>
 <div data-custom-style="Placeholder">
-<p><em>TODO: [Describe the actual stock statistics, floor-area conversion, allocation method, treatment of mixed uses, mapping coefficients and checks against reference stock totals. Verify the implemented stock aggregation equations and treatment of electricity exchange.]</em></p>
+<p><em>TODO: [Add the verified Statistics Austria reference; convert the text references OIB (2025) and Österreichische Energieagentur (2025) into bibliography entries; confirm that the AEA heat-supply shares refer to the number of heating systems. Provide the full mapping coefficients (use × storey → geometry, construction period priors, supply priors) in the supplementary material.]</em></p>
 </div>
 </section>
 <section id="building-stock-transformation-scenarios" class="level2">
 <h2 class="anchored" data-anchor-id="building-stock-transformation-scenarios">2.6 Building stock transformation scenarios</h2>
-<p>The future stock is represented using assumptions from the Austrian Transition 2040 scenario <span class="citation" data-cites="uba2023transition">(<a href="../../references.html#ref-uba2023transition" role="doc-biblioref">Umweltbundesamt 2024</a>)</span>. These assumptions are translated into changes in building stock composition, refurbishment condition, energy supply and renewable energy deployment. The purpose is to investigate the positive energy potential and energy system contribution associated with this transformation pathway.</p>
-<p>A reference stock provides the comparison basis for assessing changes in demand and generation. If alternative transformation assumptions are already available, they can be used to investigate the sensitivity of the results. A separate policy scenario explicitly targeting the implementation of PEDs is not required for the core analysis.</p>
+<p>Earlier Austrian studies assessed the feasibility of national energy self-sufficiency by 2050 and used national energy pathways to estimate the share of renewable generation needed locally and to derive district energy targets <span class="citation" data-cites="streicher2010energieautarkie schneider2020lokal schneider2023context">(<a href="../../references.html#ref-streicher2010energieautarkie" role="doc-biblioref">Streicher et al. 2010</a>; <a href="../../references.html#ref-schneider2020lokal" role="doc-biblioref">Schneider et al. 2020</a>, <a href="../../references.html#ref-schneider2023context" role="doc-biblioref">2023</a>)</span>. This study uses the Austrian Environment Agency’s Transition 2040 scenario as its national reference <span class="citation" data-cites="uba2023transition">(<a href="../../references.html#ref-uba2023transition" role="doc-biblioref">Umweltbundesamt 2024</a>)</span>. The building stock model translates scenario assumptions into changes in stock composition, refurbishment, heat supply and photovoltaic deployment.</p>
+<p><a href="#fig-national-electricity-scenarios" class="quarto-xref">Figure&nbsp;<span>23.5</span></a> compares projected electricity generation and demand in 2040 under Transition with the 2023 and 2025 editions of the With Existing Measures (WEM) and With Additional Measures (WAM) projections. WEM and WAM serve as national benchmarks. Changes in building-sector demand and generation are assessed against the modelled 2024 reference stock in <a href="#tbl-stock-scenarios" class="quarto-xref">Table&nbsp;<span>23.4</span></a>.</p>
+<div id="fig-national-electricity-scenarios" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Paired stacked bars show published national generation and demand in 2040. Transition has the highest published totals at 457 and 450 PJ per year respectively. A separate panel shows net imports or exports for each scenario.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-national-electricity-scenarios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="results/figures/electricity_generation_and_demand_2040.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Figure&nbsp;23.5: Austria’s annual electricity generation (G, left) and demand (D, right) in 2040 across five scenario projections. Stacks show the reported components and diamonds mark the published totals. The lower panel shows net electricity trade, with positive values for imports and negative values for exports. Data from REP-0880 (Tables 15 and 16), REP-0882 (Table 12 and summary Table D) and REP-0995 (Tables E and 18) [@uba2023transition; @uba2023szenarien; @uba2023zusammenfassung; @uba2025szenarien]."><img src="results/figures/electricity_generation_and_demand_2040.png" class="img-fluid figure-img" alt="Paired stacked bars show published national generation and demand in 2040. Transition has the highest published totals at 457 and 450 PJ per year respectively. A separate panel shows net imports or exports for each scenario."></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-national-electricity-scenarios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;23.5: Austria’s annual electricity generation (G, left) and demand (D, right) in 2040 across five scenario projections. Stacks show the reported components and diamonds mark the published totals. The lower panel shows net electricity trade, with positive values for imports and negative values for exports. Data from REP-0880 (Tables 15 and 16), REP-0882 (Table 12 and summary Table D) and REP-0995 (Tables E and 18) <span class="citation" data-cites="uba2023transition uba2023szenarien uba2023zusammenfassung uba2025szenarien">(<a href="../../references.html#ref-uba2023transition" role="doc-biblioref">Umweltbundesamt 2024</a>, <a href="../../references.html#ref-uba2023szenarien" role="doc-biblioref">2023a</a>, <a href="../../references.html#ref-uba2023zusammenfassung" role="doc-biblioref">2023b</a>, <a href="../../references.html#ref-uba2025szenarien" role="doc-biblioref">2025b</a>)</span>.
+</figcaption>
+</figure>
+</div>
+<p>If alternative transformation assumptions are already available, they can be used to investigate the sensitivity of the results. A separate policy scenario explicitly targeting the implementation of PEDs is not required for the core analysis.</p>
+<p>Both stock states use 2024 stock statistics as their basis. <a href="#tbl-stock-scenarios" class="quarto-xref">Table&nbsp;<span>23.4</span></a> summarises the saved V4.2 stock weights and assumptions. The 2040 target share of district heating (45 %) adopts the upper end of the economic district-heating potential estimated for Austria in the study Wärmewende 2040, which ranges from just under 20 % to about 45 % of heat demand for space heating and domestic hot water in 2050, depending on the achievable connection rate (Krista and Gruber-Glatzl, 2025). In the model, the target shares (district heating 45 %, heat pumps 30 %, biomass 25 %) refer to floor area <em>[TODO: document the assumption translating a 2050 heat-demand potential into a 2040 floor-area share and give the source or modelling rationale for the heat-pump and biomass shares]</em>.</p>
 <div id="tbl-stock-scenarios" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-stock-scenarios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;23.4: Building stock transformation assumptions and scenario sources.
+Table&nbsp;23.4: Saved assumptions and descriptors for the 2024 reference stock (<code>Bestand_2024_v4_2red</code>) and the 2040 stock (<code>Transition_2040_v4_2_HighDH</code>). The stock-flow rates describe a feasible reconstruction between the two states, averaged over 2024–2040.
 </figcaption>
 <div aria-describedby="tbl-stock-scenarios-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
 <colgroup>
-<col style="width: 35%">
-<col style="width: 32%">
-<col style="width: 32%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
-<th><strong>Parameter</strong></th>
-<th><strong>Reference stock</strong></th>
-<th><strong>Transition 2040</strong></th>
+<th>Parameter</th>
+<th>Reference stock</th>
+<th>Transition 2040</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Reference year / floor area</td>
-<td>[Year; stock size]</td>
-<td>[Projected stock size]</td>
+<td>Year and modelled floor area</td>
+<td>2024, 889.87 million m² NFA</td>
+<td>2040, 998.34 million m² NFA</td>
 </tr>
 <tr class="even">
-<td>Envelope / refurbishment</td>
-<td>[Distribution]</td>
-<td>[Renovation pathway]</td>
+<td>Age-based envelope classes (% of NFA)</td>
+<td>Pre-1919 4.97%, 1919–44 0.84%, 1945–59 1.62%, 1960–79 17.00%, 1980–89 10.54%, 1990–99 0%</td>
+<td>Pre-1919 2.00%, 1919–44 0.70%, 1945–59 0.70%, 1960–79 1.00%, 1980–89 2.00%, 1990–99 0%</td>
 </tr>
 <tr class="odd">
-<td>Heating system mix</td>
-<td>[Shares]</td>
-<td>[Future shares]</td>
+<td>Other envelope presets (% of NFA)</td>
+<td><code>Neu_10cm</code> 16.47%, <code>Neu_20cm</code> 33.26%, <code>Neu_30cm</code> 15.30%</td>
+<td><code>Neu_10cm</code> 10.00%, <code>Neu_20cm</code> 39.22%, <code>Neu_30cm</code> 44.38%</td>
 </tr>
 <tr class="even">
-<td>PV deployment</td>
-<td>[Capacity / area]</td>
-<td>[Scenario assumptions]</td>
+<td>Stock-flow rates (% of 2024 NFA per year)</td>
+<td>Starting stock for the 2024–2040 reconstruction</td>
+<td>Thermal refurbishment 1.43%, new construction 0.96%, demolition 0.20%</td>
 </tr>
 <tr class="odd">
-<td>Other demand / storage</td>
-<td>[Assumptions]</td>
-<td>[Assumptions]</td>
+<td>Heating system mix (% of NFA)</td>
+<td>District heating 30%, heat pumps 11%, biomass 18%, natural gas 22%, oil 13%, direct electric heating 6%</td>
+<td>District heating 45%, heat pumps 30%, biomass 25%, natural gas, oil and direct electric heating 0% each</td>
+</tr>
+<tr class="even">
+<td>PV configuration mix (% of NFA)</td>
+<td><code>PV0</code> 80%, <code>PV30</code> 15%, <code>PV70</code> 3%, <code>PV90</code> 2%</td>
+<td><code>PV0</code> 45%, <code>PV30</code> 15%, <code>PV70</code> 20%, <code>PV90</code> 20%</td>
+</tr>
+<tr class="odd">
+<td>Installed PV capacity and module area</td>
+<td>TODO</td>
+<td>TODO</td>
+</tr>
+<tr class="even">
+<td>Modelled user electricity intensity (plug loads, auxiliaries and lighting)</td>
+<td>29.20 kWh/(m² NFA·a)</td>
+<td>29.20 kWh/(m² NFA·a)</td>
+</tr>
+<tr class="odd">
+<td>Flexibility and storage</td>
+<td>100% of NFA assigned to <code>noFlex</code>; battery storage disabled</td>
+<td>100% of NFA assigned to <code>noFlex</code>; battery storage disabled</td>
 </tr>
 </tbody>
 </table>
 </div>
 </figure>
 </div>
-<div data-custom-style="Placeholder">
-<p><em>TODO: [Insert original Transition scenario reference and exact values. Clarify whether the reference stock is independently modelled and whether comparison data refer to 2040 or 2050. Record any departures from the external scenario.]</em></p>
+<p>A transformation scenario is defined as a target stock state rather than as a sequence of annual measures. Its inputs are global target distributions of envelope classes, heat supply and PV coverage, the total floor area in the target year and the separate period totals for demolished and newly constructed net floor area. The configuration weights of the target state are derived from these targets with conditional distributions calibrated by iterative proportional fitting, as for the reference stock (Section 2.5). Floor area is balanced as</p>
+<p><span id="eq-stock-balance"><span class="math display">\[
+T_B = T_A - D + N
+\tag{23.3}\]</span></span></p>
+<p>where <span class="math inline">\(T_A\)</span> and <span class="math inline">\(T_B\)</span> are the NFA of the starting and target states, <span class="math inline">\(D\)</span> is the demolished and <span class="math inline">\(N\)</span> the newly constructed NFA over the period. <span class="math inline">\(D\)</span> and <span class="math inline">\(N\)</span> are specified either as annual rates relative to <span class="math inline">\(T_A\)</span> or as period totals; at most one of them may be derived as the balance residual, and inputs that violate <a href="#eq-stock-balance" class="quarto-xref">Equation&nbsp;<span>23.3</span></a> by more than 1 m² are rejected. For <code>Transition_2040_v4_2_HighDH</code>, <span class="math inline">\(N\)</span> = 136.9 million m² and <span class="math inline">\(D\)</span> = 28.5 million m² NFA over 2024–2040. Scenarios can be defined freely within the transition rules and permissions in <a href="#tbl-stock-transitions" class="quarto-xref">Table&nbsp;<span>23.5</span></a>. Geometry, climate location and thermal mass of existing floor area are fixed. Existing floor area may retain its configuration or move to a better envelope class, a permitted heat-supply system and a higher PV coverage or flexibility level. A configuration may be demolished or newly constructed only if all seven attributes are permitted.</p>
+<div id="tbl-stock-transitions" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-stock-transitions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;23.5: Transition rules for existing floor area and permissions for demolition and new construction. Retaining the current level is permitted for all attributes. Heat pumps comprise WP_Sole, WP_Wasser, WP_Luft and WP_Sole_fc; district heating comprises FW_Wien and FW_erneu.
+</figcaption>
+<div aria-describedby="tbl-stock-transitions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Attribute</th>
+<th>Existing floor area: permitted transitions</th>
+<th>Demolition</th>
+<th>New construction</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Geometry, climate location, thermal mass</td>
+<td>Fixed</td>
+<td>All</td>
+<td>All</td>
+</tr>
+<tr class="even">
+<td>Envelope class</td>
+<td>Pre-1919 to 1990–99 and <code>Neu_10cm</code> → <code>Neu_20cm</code>, <code>Neu_30cm</code>; pre-1919 to 1945–59 → <code>Neu_10cm</code></td>
+<td>Pre-1919 to 1990–99</td>
+<td><code>Neu_20cm</code>, <code>Neu_30cm</code></td>
+</tr>
+<tr class="odd">
+<td>Heat supply</td>
+<td>Natural gas, oil, direct electric → heat pumps, district heating; natural gas, oil → biomass, direct electric; biomass → heat pumps, district heating; district heating → heat pumps</td>
+<td>All</td>
+<td>All except natural gas and oil</td>
+</tr>
+<tr class="even">
+<td>PV coverage</td>
+<td>To any higher level (<code>PV0</code> → <code>PV30</code> → <code>PV70</code> → <code>PV90</code>)</td>
+<td>All</td>
+<td>All</td>
+</tr>
+<tr class="odd">
+<td>Flexibility</td>
+<td><code>noFlex</code> → <code>Flex</code></td>
+<td>All</td>
+<td>All</td>
+</tr>
+</tbody>
+</table>
 </div>
+</figure>
+</div>
+<p>The floor-area flows between the two fixed states are reconstructed by a two-stage linear programme (SciPy <code>linprog</code> with the HiGHS solver). The decision variables are flows along permitted transitions, demolition flows from the starting state and new-construction flows into the target state. The constraints reproduce the configuration weights of both states and the period totals <span class="math inline">\(D\)</span> and <span class="math inline">\(N\)</span>. The first stage maximises the floor area that remains completely unchanged; the second stage minimises the floor area with a change of heat supply while retaining the first-stage optimum within a tolerance of 0.01 m². A feasible solution shows that the target state can be reached from the starting state under the rules of <a href="#tbl-stock-transitions" class="quarto-xref">Table&nbsp;<span>23.5</span></a>. The measure rates in <a href="#tbl-stock-scenarios" class="quarto-xref">Table&nbsp;<span>23.4</span></a> follow from the reconstructed flows as</p>
+<p><span id="eq-measure-rate"><span class="math display">\[
+r_M = \frac{100 \, A_M}{T_A \, (J_B - J_A)}
+\tag{23.4}\]</span></span></p>
+<p>in % of the starting NFA per year, where <span class="math inline">\(A_M\)</span> is the floor area affected by measure <span class="math inline">\(M\)</span> and <span class="math inline">\(J_A\)</span> and <span class="math inline">\(J_B\)</span> are the starting and target years. Thermal refurbishment comprises transitions from the classes pre-1919 to 1980–89 to <code>Neu_20cm</code> or <code>Neu_30cm</code>.</p>
+<p>The modelled stock pathway differs from the national Transition projection in four respects. First, the simulation yields standardised demand under fixed set points and full occupancy, whereas the national scenarios start from reported final energy consumption (429 PJ for buildings in 2021) <span class="citation" data-cites="uba2023szenarien">(<a href="../../references.html#ref-uba2023szenarien" role="doc-biblioref">Umweltbundesamt 2023a</a>)</span>. Measured consumption deviates systematically from calculated demand. For district-heated multi-storey residential buildings in Upper Austria, the mean ratio of heating energy consumption to calculated heating energy demand was 0.55 for 470 energy performance certificates and 0.74 after a detailed check of 66 certificates (Berger and Kernöcker, 2019). Studies of about 200,000 Dutch dwellings (Majcen et al., 2013) and 2,856 German residential buildings (BBSR, 2019) show lower-than-calculated consumption in inefficient buildings and higher-than-calculated consumption in efficient buildings. These observations indicate a possible upward bias in estimated heating demand and refurbishment savings for inefficient buildings. Its magnitude in the modelled Austrian stock is unknown. Second, each configuration is supplied monovalently, and DHW is generated by the heat-supply system, also in non-residential buildings. Compared with the real stock, final energy is therefore shifted from electricity to thermal energy carriers. Third, all floor area is treated as occupied. In 2024, 81.3 % of Austrian dwellings had a main-residence registration, 5.0 % only secondary-residence registrations and 13.7 % no registration (Statistics Austria, 2026); the effect on modelled user electricity depends on actual occupancy and consumption in these dwellings. Likewise, the draft NGRP estimates that about 10,000 of the approximately 273,000 non-residential buildings, i.e.&nbsp;about 3.7 %, are used for worship and religious purposes (OIB, 2025); the model assigns standard use profiles to them. Fourth, the shares of geometric archetypes remain constant between 2024 and 2040. Unlike the Transition scenario, which assumes more compact multi-storey construction, smaller new-build floor area per unit and a saturation of residential floor area at 50 m² per person <span class="citation" data-cites="uba2023transition">(<a href="../../references.html#ref-uba2023transition" role="doc-biblioref">Umweltbundesamt 2024</a>)</span>, the model represents no trend towards more compact buildings or densification.</p>
+<section id="planned-floor-area-allocations-for-2040" class="level3">
+<h3 class="anchored" data-anchor-id="planned-floor-area-allocations-for-2040">Planned floor-area allocations for 2040</h3>
+<p>The existing 2040 stock provides the baseline for comparing alternative distributions of net floor area. In each variant, the area assigned to a building type determines its contribution to the sector totals in <a href="#eq-stock-aggregation" class="quarto-xref">Equation&nbsp;<span>23.1</span></a> and <a href="#eq-stock-attainment" class="quarto-xref">Equation&nbsp;<span>23.2</span></a>. The V4.2 stock weights in <a href="#tbl-stock-scenarios" class="quarto-xref">Table&nbsp;<span>23.4</span></a> describe the two available states. The additional weights have yet to be constructed. National WEM, WAM and Transition projections provide external annual benchmarks for these bottom-up variants.</p>
+<div data-custom-style="Placeholder">
+<p><em>TODO: For each delivered variant, record the stock identifier, total NFA, source and destination types, transferred area, resulting flexible share and constraints. State which other assumptions change. Reconcile areas with the scenario totals and confirm a simulation result exists for every type with positive area.</em></p>
+</div>
+</section>
 </section>
 <section id="assessment-of-energy-system-contribution" class="level2">
 <h2 class="anchored" data-anchor-id="assessment-of-energy-system-contribution">2.7 Assessment of energy system contribution</h2>
-<p>The contribution of the future building sector is assessed in terms of energy demand reduction, changes in the energy carrier mix, local renewable electricity generation and annual net electricity exchange. Where comparable external scenario data are available, aggregated quantities are related to national energy demand and renewable generation. All comparisons require consistent temporal, geographical and accounting boundaries.</p>
-<p>Hourly aggregation additionally allows the seasonal and daily mismatch between building-sector electricity demand and generation to be characterised. The resulting residual load profile provides an indication of the interaction with the electricity system. The model does not resolve dispatch, transmission constraints, electricity market equilibrium or the response of other sectors; consequently, the analysis quantifies building-sector contributions rather than system-wide feasibility.</p>
+<p>We assess changes in energy demand by carrier, building PV generation and the annual electricity balance between the modelled 2024 and 2040 stocks. Relative reductions use the corresponding modelled 2024 demand as the denominator. We compare our modelled 2040 demand with the building-sector demand projected for the same year in Transition 2040 and in the 2023 and 2025 editions of WEM and WAM. The modelled 2024 stock provides the baseline for changes within our own scenario. Differences between 2040 projections are interpreted in light of each scenario’s assumptions and accounting boundaries. <a href="#tbl-national-energy-references" class="quarto-xref">Table&nbsp;<span>23.6</span></a> gives the published values used for the building-sector comparison, and <a href="#fig-national-electricity-scenarios" class="quarto-xref">Figure&nbsp;<span>23.5</span></a> shows national electricity generation and net trade.</p>
+<div id="tbl-national-energy-references" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-national-energy-references-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;23.6: Austrian scenario benchmarks for 2040 in PJ/a. The years in the WEM and WAM labels denote the scenario editions. Sources are REP-0880 (Tables A, 15 and 16), REP-0882 (Table 12 and summary Tables B and D) and REP-0995 (Tables B, E and 18) <span class="citation" data-cites="uba2023transition uba2023szenarien uba2023zusammenfassung uba2025szenarien">(<a href="../../references.html#ref-uba2023transition" role="doc-biblioref">Umweltbundesamt 2024</a>, <a href="../../references.html#ref-uba2023szenarien" role="doc-biblioref">2023a</a>, <a href="../../references.html#ref-uba2023zusammenfassung" role="doc-biblioref">2023b</a>, <a href="../../references.html#ref-uba2025szenarien" role="doc-biblioref">2025b</a>)</span>.
+</figcaption>
+<div aria-describedby="tbl-national-energy-references-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th style="text-align: right;">Austrian electricity demand</th>
+<th style="text-align: right;">Building electricity demand</th>
+<th style="text-align: right;">Austrian PV generation</th>
+<th style="text-align: right;">Building final energy consumption</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Transition 2040</td>
+<td style="text-align: right;">450</td>
+<td style="text-align: right;">108</td>
+<td style="text-align: right;">149</td>
+<td style="text-align: right;">300</td>
+</tr>
+<tr class="even">
+<td>WEM 2023</td>
+<td style="text-align: right;">367</td>
+<td style="text-align: right;">134</td>
+<td style="text-align: right;">54</td>
+<td style="text-align: right;">393</td>
+</tr>
+<tr class="odd">
+<td>WAM 2023</td>
+<td style="text-align: right;">407</td>
+<td style="text-align: right;">122</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">347</td>
+</tr>
+<tr class="even">
+<td>WEM 2025</td>
+<td style="text-align: right;">376</td>
+<td style="text-align: right;">132</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">364</td>
+</tr>
+<tr class="odd">
+<td>WAM 2025</td>
+<td style="text-align: right;">394</td>
+<td style="text-align: right;">123</td>
+<td style="text-align: right;">107</td>
+<td style="text-align: right;">348</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p><strong>Electricity demand.</strong> The stock model aggregates operational electricity demand for residential and non-residential buildings, excluding electric mobility (<code>EUI_el_total − EUIev_el</code>) and before deduction of PV self-consumption. The direct comparison uses the UBA building category, which covers households and services. The published Austrian total also includes other sectors, energy-sector use, network losses and conversion inputs. The supplementary substitution replaces only the UBA building demand in the published total and holds the rest of the national balance fixed, including generation, losses and net trade. The separate allocation case uses an accounting boundary that also includes private motorised transport and a central electricity supply credit.</p>
+<p><strong>PV and the annual electricity balance.</strong> Simulated building PV generation (<code>PV_total</code>) includes self-consumption and exports. Its contribution to the national PV benchmark is assessed against all Austrian PV in the matching scenario and year, including ground-mounted installations. The national references give a total PV figure. A building-only PV benchmark requires a documented allocation. The annual stock balance is building PV generation minus gross building electricity demand.</p>
+<p><strong>Final and primary energy.</strong> The stock’s reported final energy total excludes ambient heat. For Transition 2040, the cross-scenario comparison retains the 300 PJ/a building final energy value used in the national scenario dataset. The carrier breakdown in REP-0880 Table 10 reports 301 PJ/a, including 129 PJ/a under <em>heat</em> and 63 PJ/a of biomass including biomethane. Table 17 reports 78 PJ/a of district heating demand for buildings, and Table 21 reports 60 PJ/a of building biomass use under its sectoral accounting <span class="citation" data-cites="uba2023transition">(<a href="../../references.html#ref-uba2023transition" role="doc-biblioref">Umweltbundesamt 2024</a>)</span>. Carrier-level comparisons require consistent definitions. The conventional balance <code>PEI_saldo_project</code> is reported separately on a primary energy basis.</p>
+<p>V4 retained annual and seasonal configuration indicators. Calculating hourly stock-wide residual load would require a further simulation export. The hourly residual load is the difference between demand and generation after aggregation in each hour. Summed building-level grid imports and exports describe exchanges at the building boundary. Both quantities describe temporal interaction with the electricity system. Dispatch, transmission constraints, market responses and the operation of other sectors fall outside the assessment.</p>
 <div data-custom-style="Placeholder">
-<p><em>TODO: [Define reference quantities for demand reduction and renewable generation shares, including numerator, denominator and target year. Avoid comparing electricity generation directly to total final or primary energy targets without an explicit conversion and explanation.]</em></p>
+<p><em>TODO: Document which published 2040 projections use comparable building coverage and energy-carrier definitions, especially for ambient heat, district heating and biomass. Compare building-mounted PV and primary energy separately only where the scenario source reports a matching boundary.</em></p>
+</div>
+<div data-custom-style="Placeholder">
+<p><em>TODO: For flexibility assessment, document the new type definitions, control signal, comfort and operating limits, baseline operation, and available time series or event indicators. To isolate operation, compare flexible and reference operation using the same stock weights. Define the period and units for load reduction, subsequent recovery and any net change in demand. Verify aligned timestamps before reporting coincident sector power.</em></p>
 </div>
 </section>
 </section>
@@ -883,10 +1220,7 @@ Figure&nbsp;24.1: Specific energy demand and PV generation by archetype, with se
 </section>
 <section id="positive-energy-potential-of-building-archetypes" class="level2">
 <h2 class="anchored" data-anchor-id="positive-energy-potential-of-building-archetypes">3.2 Positive energy potential of building archetypes</h2>
-<p>The annual electricity and primary energy balances are evaluated for each configuration. The comparison of both indicators identifies configurations that meet either or both positive energy criteria and provides insight into the influence of the selected accounting method.</p>
-<div data-custom-style="Placeholder">
-<p><em>TODO: [Report n/N and share meeting each criterion, overlap of the two criteria, and results by building category. Describe the distribution of surpluses and deficits and identify representative cases of disagreement. Use consistent denominators; do not interpret unweighted scenario shares as stock shares.]</em></p>
-</div>
+<p>Across the full V4 library, 18,569 of 43,200 configurations have a positive annual electricity balance (43.0%) and 8,948 have a positive primary energy balance (20.7%). Of these configurations, 8,330 meet both criteria, 10,239 meet only the electricity criterion and 618 meet only the primary energy criterion. The remaining 24,013 meet neither. These counts give each simulated configuration equal weight.</p>
 <div id="fig-energy-balances-by-archetype" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-energy-balances-by-archetype-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -916,10 +1250,38 @@ Figure&nbsp;24.3: Positive energy target achievement across building archetypes 
 </section>
 <section id="transformation-of-the-national-building-stock" class="level2">
 <h2 class="anchored" data-anchor-id="transformation-of-the-national-building-stock">3.4 Transformation of the national building stock</h2>
-<p>The simulated archetypes are subsequently aggregated to the building stock using scenario-dependent weights. This enables the comparison of the energy performance of the reference stock and the future stock represented by the Transition pathway.</p>
-<div data-custom-style="Placeholder">
-<p><em>TODO: [Insert building stock totals and floor-area distributions by geometry, renovation status and heat supply for the reference year and 2040. Quantify demand by energy carrier and changes relative to the reference. Report the stock-weighted share of configurations meeting each positive energy criterion if supported by the mapping.]</em></p>
-</div>
+<p>The model assigns positive floor area to 9,984 configurations in 2024 and 5,376 in 2040. Total net floor area increases from 889.9 to 998.3 million m². The shares below use each year’s total area as the denominator. The 618 configurations meeting only the primary energy criterion receive zero area in both stocks.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Annual criteria met</th>
+<th style="text-align: right;">2024 floor area (%)</th>
+<th style="text-align: right;">2040 floor area (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Both</td>
+<td style="text-align: right;">2.36</td>
+<td style="text-align: right;">26.93</td>
+</tr>
+<tr class="even">
+<td>Electricity only</td>
+<td style="text-align: right;">8.36</td>
+<td style="text-align: right;">15.27</td>
+</tr>
+<tr class="odd">
+<td>Primary energy only</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">0.00</td>
+</tr>
+<tr class="even">
+<td>Neither</td>
+<td style="text-align: right;">89.28</td>
+<td style="text-align: right;">57.80</td>
+</tr>
+</tbody>
+</table>
 <div id="fig-stock-transformation" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-stock-transformation-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -930,15 +1292,69 @@ Figure&nbsp;24.4: Reference and future building stock composition, including rep
 </figcaption>
 </figure>
 </div>
+<div data-custom-style="Placeholder">
+<p><em>TODO: Add the scenario matrix here once the new weights exist. Show which types gain or lose area and their shares in each 2040 variant alongside the existing baseline.</em></p>
+</div>
 </section>
 <section id="contribution-to-future-energy-system-targets" class="level2">
 <h2 class="anchored" data-anchor-id="contribution-to-future-energy-system-targets">3.5 Contribution to future energy system targets</h2>
-<div data-custom-style="Placeholder">
-<p><em>TODO: [Report aggregated annual electricity demand, PV generation, net electricity balance and primary energy balance. Quantify the change in demand by carrier and the contribution of local generation to relevant national scenario quantities. Insert reference values and clearly distinguish scenario benchmarks from independent policy targets.]</em></p>
-</div>
-<div data-custom-style="Placeholder">
-<p><em>TODO: [Suggested result sentence: In the Transition 2040 stock, annual electricity demand amounts to [X] TWh/a, while building-related PV generation amounts to [Y] TWh/a, resulting in an annual net balance of [Z] TWh/a. Compared with [reference], the building sector contributes [quantified change or share].]</em></p>
-</div>
+<p>Annual final energy demand excluding ambient heat falls by 53.6 TWh (38.2%). Electricity demand rises by 1.9 TWh as heat supply shifts away from gas and oil. Building PV generation grows by 32.8 TWh. The 2040 stock generates 3.3 TWh more electricity than it consumes annually, while the primary energy balance remains negative.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Annual quantity</th>
+<th style="text-align: right;">2024</th>
+<th style="text-align: right;">2040</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Electricity demand excluding mobility (TWh)</td>
+<td style="text-align: right;">36.1</td>
+<td style="text-align: right;">38.0</td>
+</tr>
+<tr class="even">
+<td>District heat (TWh)</td>
+<td style="text-align: right;">21.2</td>
+<td style="text-align: right;">26.5</td>
+</tr>
+<tr class="odd">
+<td>Gas (TWh)</td>
+<td style="text-align: right;">28.6</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td>Biomass (TWh)</td>
+<td style="text-align: right;">24.7</td>
+<td style="text-align: right;">22.2</td>
+</tr>
+<tr class="odd">
+<td>Heating oil (TWh)</td>
+<td style="text-align: right;">29.7</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+<tr class="even">
+<td>Final energy excluding ambient heat (TWh)</td>
+<td style="text-align: right;">140.2</td>
+<td style="text-align: right;">86.6</td>
+</tr>
+<tr class="odd">
+<td>Building PV generation (TWh)</td>
+<td style="text-align: right;">8.5</td>
+<td style="text-align: right;">41.3</td>
+</tr>
+<tr class="even">
+<td>Net electricity balance (TWh)</td>
+<td style="text-align: right;">−27.6</td>
+<td style="text-align: right;">+3.3</td>
+</tr>
+<tr class="odd">
+<td>Primary energy balance (TWh primary)</td>
+<td style="text-align: right;">−165.2</td>
+<td style="text-align: right;">−47.7</td>
+</tr>
+</tbody>
+</table>
 <div id="fig-stock-energy-balances" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-stock-energy-balances-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -949,12 +1365,15 @@ Figure&nbsp;24.5: Aggregated annual energy demand by carrier, electricity genera
 </figcaption>
 </figure>
 </div>
+<div data-custom-style="Placeholder">
+<p><em>TODO: Extend the annual comparison to the delivered 2040 variants using the same indicators and stock denominators. Compare gross demand, PV generation and the resulting balance separately. Identify the closest national projections by comparable indicator.</em></p>
+</div>
 </section>
 <section id="temporal-interaction-with-the-energy-system" class="level2">
 <h2 class="anchored" data-anchor-id="temporal-interaction-with-the-energy-system">3.6 Temporal interaction with the energy system</h2>
-<p>Annual energy balance attainment does not establish that renewable generation and electricity demand coincide in time. The hourly aggregated profiles are therefore analysed to identify the periods in which the building sector requires additional electricity supply and those in which it contributes surplus generation.</p>
+<p>The available configuration and stock exports contain annual flows. They do not resolve coincident demand and PV generation. Winter imports, hourly peaks and the duration of surpluses therefore remain unquantified.</p>
 <div data-custom-style="Placeholder">
-<p><em>TODO: [Insert seasonal and hourly demand, PV generation, residual load and import/export metrics. Report peak residual load and surplus where available. Distinguish summed local imports/exports from exchanges after aggregation. Optional: compare existing storage or new thermal flexibility simulations with matched reference configurations; otherwise discuss flexibility as a potential response to the observed mismatch.]</em></p>
+<p><em>TODO: Compare matched reference and flexible operation for each delivered stock. Report shifted energy or event-level power only at the resolution supported by the outputs. Distinguish load recovery and net energy change. Construct a sector peak from coincident profiles if available.</em></p>
 </div>
 <div id="fig-temporal-energy-interaction" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -962,7 +1381,7 @@ Figure&nbsp;24.5: Aggregated annual energy demand by carrier, electricity genera
 <p><em>TODO: Add the planned figure.</em></p>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-temporal-energy-interaction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;24.6: Hourly or monthly building-sector electricity demand, PV generation and residual load in 2040; include a representative winter and summer period or a residual-load duration curve.
+Figure&nbsp;24.6: Planned comparison of flexible and reference demand for the 2040 stock variants. Select the plot and units after confirming the available temporal outputs.
 </figcaption>
 </figure>
 </div>
@@ -979,23 +1398,26 @@ Figure&nbsp;24.6: Hourly or monthly building-sector electricity demand, PV gener
 </section>
 <section id="implications-of-different-energy-balance-methodologies" class="level2">
 <h2 class="anchored" data-anchor-id="implications-of-different-energy-balance-methodologies">4.2 Implications of different energy balance methodologies</h2>
-<p>Electricity and primary energy balances serve complementary purposes. Electricity balances are relevant to the interaction with an increasingly electrified energy system, whereas primary energy accounting allows the inclusion and weighting of additional energy carriers. Their parallel assessment can reveal configurations that appear favourable under one indicator but require further investigation under the other.</p>
+<p>In 2040, 15.27% of floor area meets the electricity criterion alone. This difference is also visible at sector scale: the stock has an annual electricity surplus of 3.3 TWh alongside a primary energy deficit of 47.7 TWh. Evaluating electricity alone would therefore change the assessment for a substantial part of the stock.</p>
 <div data-custom-style="Placeholder">
 <p><em>TODO: [Discuss empirical agreement and disagreement, the influence of primary energy factors and implications for PED definition and design. Identify sensitivity to accounting choices without extrapolating beyond the evaluated factors.]</em></p>
 </div>
 </section>
 <section id="scalability-of-positive-energy-districts" class="level2">
 <h2 class="anchored" data-anchor-id="scalability-of-positive-energy-districts">4.3 Scalability of Positive Energy Districts</h2>
-<p>The building stock aggregation provides a means of relating the technical potential of individual configurations to a broader transformation pathway. A positive sectoral balance is an aggregate characteristic and can include both surplus-generating and deficit configurations. Consequently, the role of PEDs in the transition should be considered in relation to the energy performance of the wider building stock and the opportunities for spatial coordination and shared infrastructure.</p>
+<p>High specific surpluses can have little influence on the national total. For example, a single-storey non-residential configuration with district heat, the PV90 specification and heavy construction in Vienna produces an annual electricity surplus of 200 kWh/m². Its assigned 2040 area is only 0.17 million m², giving a contribution of 0.034 TWh. Stock weights therefore matter even among the configurations with the largest surpluses. The national balance sums across sites and does not establish how many districts could meet a local target.</p>
 <div data-custom-style="Placeholder">
 <p><em>TODO: [Discuss stock-weighted target attainment, heterogeneous building stocks, renovation feasibility and aggregation opportunities. Clearly distinguish the potential of PED-related configurations from an empirically demonstrated number of PEDs or the incremental effect of a dedicated PED policy.]</em></p>
 </div>
 </section>
 <section id="the-building-sector-as-an-active-component-of-the-energy-system" class="level2">
 <h2 class="anchored" data-anchor-id="the-building-sector-as-an-active-component-of-the-energy-system">4.4 The building sector as an active component of the energy system</h2>
-<p>The combined analysis of annual balances and hourly energy profiles provides a basis for assessing how future buildings may contribute to decentralised renewable generation while continuing to require external electricity supply during periods of insufficient local generation. This relationship is central to understanding the energy system relevance of PEDs beyond their annual accounting boundary.</p>
+<p>The 2040 stock has an annual electricity surplus even though 57.8% of its floor area meets neither criterion. Whether demand and generation coincide depends on their hourly profiles. Annual totals alone cannot quantify winter supply requirements, hourly grid exports or flexibility effects.</p>
 <div data-custom-style="Placeholder">
 <p><em>TODO: [Interpret the calculated contribution to Austrian energy objectives, seasonal mismatch and the relevance of storage, flexibility and energy exchange. Include quantified flexibility effects only if comparable simulations are completed. Relate the reusable data framework and multiscale analysis to the Frontiers Research Topic.]</em></p>
+</div>
+<div data-custom-style="Placeholder">
+<p><em>TODO: Explain which changes follow from the distribution of floor area and which follow from flexible operation. If envelope, supply or PV shares also differ, interpret the combined effect. Discuss how the assumed signal and recovery period limit the transferability of the estimated potential.</em></p>
 </div>
 </section>
 <section id="limitations-and-transferability" class="level2">
@@ -1008,9 +1430,11 @@ Figure&nbsp;24.6: Hourly or monthly building-sector electricity demand, PV gener
 </section>
 <section id="conclusions" class="level1">
 <h1>5 Conclusions</h1>
-<p>This study connects a parametric, hourly assessment of building energy configurations with bottom-up building stock modelling to investigate the potential role of positive energy buildings and districts in the Austrian energy transition. The approach combines electricity and primary energy accounting with annual and temporal indicators of energy system interaction.</p>
+<p>Across 43,200 configurations, 8,330 meet both annual surplus criteria. Joint attainment ranges from zero of 10,800 configurations without PV to 4,498 of 10,800 at the highest modelled PV level. Even at that level, fewer than half meet both criteria.</p>
+<p>Weighting by net floor area changes the interpretation. The share of the Austrian stock meeting the electricity criterion rises from 10.7% in 2024 to 42.2% in the modelled 2040 stock. The share meeting the conventional primary energy criterion rises from 2.4% to 26.9%.</p>
+<p>Between the modelled stocks, annual operational final energy demand falls by 38.2% and building PV generation rises from 8.5 to 41.3 TWh. The resulting annual electricity surplus of 3.3 TWh coexists with a primary energy deficit. The contribution of buildings to Austria’s annual electricity balance therefore depends on both the performance of individual configurations and their prevalence across the stock. Hourly matching of supply and demand remains an open question.</p>
 <div data-custom-style="Placeholder">
-<p><em>TODO: [Answer RQ1 with quantified feasibility and key drivers; RQ2 with stock mapping and its demonstrated coverage; RQ3 with quantified sectoral contribution and temporal constraints. Conclude with implications for PED replication and future energy system planning. Distinguish demonstrated findings from future research needs.]</em></p>
+<p><em>TODO: Once the new stocks have been analysed, report how their annual balances and positive area shares differ and what load shift is supported relative to the stated operating reference. Keep the existing 2040 figures identifiable as baseline results.</em></p>
 </div>
 </section>
 <section id="declarations-and-supplementary-material" class="level1">
@@ -1031,8 +1455,50 @@ Figure&nbsp;24.6: Hourly or monthly building-sector electricity demand, PV gener
 <p><em>TODO: [Insert verified references: PED definitions and assessment methods; building stock and archetype modelling; previous PEXL publications; Austrian building stock statistics and Transition 2040 scenario; relevant modelling standards; energy factors and weather data. No bibliographic entries have been fabricated.]</em></p>
 </div>
 <div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-bruck2022locations" class="csl-entry" role="listitem">
+Bruck, Axel, Santiago Díaz Ruano, and Hans Auer. 2022. <span>‘<span class="nocase">One piece of the puzzle towards 100 Positive Energy Districts (PEDs) across Europe by 2025: An open-source approach to unveil favourable locations of PV-based PEDs from a techno-economic perspective</span>’</span>. <em>Energy</em> 254: 124152. <a href="https://doi.org/10.1016/j.energy.2022.124152">https://doi.org/10.1016/j.energy.2022.124152</a>.
+</div>
+<div id="ref-brunetti2026scaling" class="csl-entry" role="listitem">
+Brunetti, Alberto, Francesco Guarino, Maurizio Cellura, and Sonia Longo. 2026. <span>‘<span class="nocase">Scaling positive energy districts: Lessons learned from European case studies and pathways to replication</span>’</span>. <em>Energy Reports</em> 16: 109759. <a href="https://doi.org/10.1016/j.egyr.2026.109759">https://doi.org/10.1016/j.egyr.2026.109759</a>.
+</div>
+<div id="ref-mata2014stock" class="csl-entry" role="listitem">
+Mata, É., A. Sasic Kalagasidis, and F. Johnsson. 2014. <span>‘<span class="nocase">Building-stock aggregation through archetype buildings: France, Germany, Spain and the UK</span>’</span>. <em>Building and Environment</em> 81: 270–82. <a href="https://doi.org/10.1016/j.buildenv.2014.06.013">https://doi.org/10.1016/j.buildenv.2014.06.013</a>.
+</div>
+<div id="ref-ochs2025curves" class="csl-entry" role="listitem">
+Ochs, Fabian, Alice Tosatto, Elisa Venturi, and Carsten Wemhöner. 2025. <span>‘<span class="nocase">Characteristic load curves of positive energy districts</span>’</span>. <em>Solar Energy Advances</em> 5: 100081. <a href="https://doi.org/10.1016/j.seja.2024.100081">https://doi.org/10.1016/j.seja.2024.100081</a>.
+</div>
+<div id="ref-oib2023pe" class="csl-entry" role="listitem">
+Österreichisches Institut für Bautechnik. 2023. <em>Erläuternde Bemerkungen Zu OIB-Richtlinie 6: Energieeinsparung Und Wärmeschutz</em>. Österreichisches Institut für Bautechnik. <a href="https://www.oib.or.at/sites/default/files/erlaeuterungen_oib-rl_6_ausgabe_mai_2023.pdf">https://www.oib.or.at/sites/default/files/erlaeuterungen_oib-rl_6_ausgabe_mai_2023.pdf</a>.
+</div>
+<div id="ref-schneider2026thesis" class="csl-entry" role="listitem">
+Schneider, Simon. 2026. <span>‘Quantitative Positive Energy District Definition, Contextualization and Assessment’</span>. PhD thesis, Universidade de Trás-os-Montes e Alto Douro.
+</div>
+<div id="ref-schneider2025declaration" class="csl-entry" role="listitem">
+Schneider, Simon, Thomas Zelger, Raphael Drexel, Manfred Schindler, Paul Krainer, and José Baptista. 2025. <span>‘Declaration-Ready Climate-Neutral <span>PEDs</span>: Budget-Based, Hourly <span>LCA</span> Including Mobility and Flexibility’</span>. <em>Designs</em> 9 (6): 123. <a href="https://doi.org/10.3390/designs9060123">https://doi.org/10.3390/designs9060123</a>.
+</div>
+<div id="ref-schneider2020lokal" class="csl-entry" role="listitem">
+Schneider, Simon, Thomas Zelger, and Lisa Klauda. 2020. <span>‘Überlegungen Zur Frage, Welcher Anteil Erneuerbarer Energie 2050 in Österreich Lokal Aufgebracht Werden Muss’</span>. <em>16. Symposium Energieinnovation</em> (Graz, Österreich), 1–10.
+</div>
+<div id="ref-schneider2023context" class="csl-entry" role="listitem">
+Schneider, Simon, Thomas Zelger, David Sengl, and José Baptista. 2023. <span>‘A Quantitative Positive Energy District Definition with Contextual Targets’</span>. <em>Buildings</em> 13 (5): 1210. <a href="https://doi.org/10.3390/buildings13051210">https://doi.org/10.3390/buildings13051210</a>.
+</div>
+<div id="ref-streicher2010energieautarkie" class="csl-entry" role="listitem">
+Streicher, Wolfgang, Hans Schnitzer, Michaela Titz, et al. 2010. <em>Energieautarkie Für Österreich 2050: Feasibility Study Endbericht</em>. Universität Innsbruck und Projektkonsortium, im Auftrag des Klima- und Energiefonds.
+</div>
+<div id="ref-uba2023szenarien" class="csl-entry" role="listitem">
+Umweltbundesamt. 2023a. <em>Energie- Und Treibhausgasszenarien 2023: WEM, WAM, Transition</em>. REP-0882. Reports. Umweltbundesamt. <a href="https://www.umweltbundesamt.at/fileadmin/site/publikationen/rep0882.pdf">https://www.umweltbundesamt.at/fileadmin/site/publikationen/rep0882.pdf</a>.
+</div>
+<div id="ref-uba2023zusammenfassung" class="csl-entry" role="listitem">
+Umweltbundesamt. 2023b. <em>Energie- Und Treibhausgasszenarien 2023: WEM, WAM Und Transition. Barrierefreie Zusammenfassung</em>. REP-0882. Umweltbundesamt. <a href="https://www.umweltbundesamt.at/fileadmin/site/publikationen/rep0882_bfz.pdf">https://www.umweltbundesamt.at/fileadmin/site/publikationen/rep0882_bfz.pdf</a>.
+</div>
 <div id="ref-uba2023transition" class="csl-entry" role="listitem">
 Umweltbundesamt. 2024. <em>Energie- Und Treibhausgas-Szenario Transition 2040</em>. REP-0880. Reports. Umweltbundesamt. <a href="https://www.umweltbundesamt.at/fileadmin/site/publikationen/rep0880.pdf">https://www.umweltbundesamt.at/fileadmin/site/publikationen/rep0880.pdf</a>.
+</div>
+<div id="ref-uba2025kontrollbericht" class="csl-entry" role="listitem">
+Umweltbundesamt. 2025a. <em>14. Umweltkontrollbericht</em>. Umweltbundesamt. <a href="https://www.umweltbundesamt.at/fileadmin/site/publikationen/ukb_2025/pdf/ukb-2025-10-energiewende.pdf">https://www.umweltbundesamt.at/fileadmin/site/publikationen/ukb_2025/pdf/ukb-2025-10-energiewende.pdf</a>.
+</div>
+<div id="ref-uba2025szenarien" class="csl-entry" role="listitem">
+Umweltbundesamt. 2025b. <em>Energie- Und Treibhausgas-Szenarien 2025: WEM Und WAM</em>. REP-0995. Reports. Umweltbundesamt. <a href="https://www.umweltbundesamt.at/fileadmin/site/publikationen/rep0995.pdf">https://www.umweltbundesamt.at/fileadmin/site/publikationen/rep0995.pdf</a>.
 </div>
 </div>
 
@@ -1481,6 +1947,38 @@ Umweltbundesamt. 2024. <em>Energie- Und Treibhausgas-Szenario Transition 2040</e
   </div>
 </nav>
 </div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
 
 
 
