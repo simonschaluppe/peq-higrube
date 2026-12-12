@@ -430,6 +430,7 @@ window.Quarto = {
   <li><a href="#building-stock-transformation-scenarios" id="toc-building-stock-transformation-scenarios" class="nav-link" data-scroll-target="#building-stock-transformation-scenarios">2.6 Building stock transformation scenarios</a>
   <ul class="collapse">
   <li><a href="#floor-area-and-heating-sensitivities" id="toc-floor-area-and-heating-sensitivities" class="nav-link" data-scroll-target="#floor-area-and-heating-sensitivities">Floor-area and heating sensitivities</a></li>
+  <li><a href="#joint-sensitivity-to-rooftop-pv-uptake-and-housing-heat-supply" id="toc-joint-sensitivity-to-rooftop-pv-uptake-and-housing-heat-supply" class="nav-link" data-scroll-target="#joint-sensitivity-to-rooftop-pv-uptake-and-housing-heat-supply">Joint sensitivity to rooftop PV uptake and housing heat supply</a></li>
   <li><a href="#heat-pump-flexibility-in-heavy-new-buildings" id="toc-heat-pump-flexibility-in-heavy-new-buildings" class="nav-link" data-scroll-target="#heat-pump-flexibility-in-heavy-new-buildings">Heat-pump flexibility in heavy new buildings</a></li>
   </ul></li>
   <li><a href="#assessment-of-energy-system-contribution" id="toc-assessment-of-energy-system-contribution" class="nav-link" data-scroll-target="#assessment-of-energy-system-contribution">2.7 Assessment of energy system contribution</a></li>
@@ -440,7 +441,10 @@ window.Quarto = {
   <li><a href="#positive-energy-potential-of-building-archetypes" id="toc-positive-energy-potential-of-building-archetypes" class="nav-link" data-scroll-target="#positive-energy-potential-of-building-archetypes">3.2 Positive energy potential of building archetypes</a></li>
   <li><a href="#determinants-of-positive-energy-performance" id="toc-determinants-of-positive-energy-performance" class="nav-link" data-scroll-target="#determinants-of-positive-energy-performance">3.3 Determinants of positive energy performance</a></li>
   <li><a href="#transformation-of-the-national-building-stock" id="toc-transformation-of-the-national-building-stock" class="nav-link" data-scroll-target="#transformation-of-the-national-building-stock">3.4 Transformation of the national building stock</a></li>
-  <li><a href="#contribution-to-future-energy-system-targets" id="toc-contribution-to-future-energy-system-targets" class="nav-link" data-scroll-target="#contribution-to-future-energy-system-targets">3.5 Contribution to future energy system targets</a></li>
+  <li><a href="#contribution-to-future-energy-system-targets" id="toc-contribution-to-future-energy-system-targets" class="nav-link" data-scroll-target="#contribution-to-future-energy-system-targets">3.5 Contribution to future energy system targets</a>
+  <ul class="collapse">
+  <li><a href="#sensitivity-to-pv-uptake-and-housing-heat-supply" id="toc-sensitivity-to-pv-uptake-and-housing-heat-supply" class="nav-link" data-scroll-target="#sensitivity-to-pv-uptake-and-housing-heat-supply">Sensitivity to PV uptake and housing heat supply</a></li>
+  </ul></li>
   <li><a href="#annual-effect-of-flexible-heat-pump-operation" id="toc-annual-effect-of-flexible-heat-pump-operation" class="nav-link" data-scroll-target="#annual-effect-of-flexible-heat-pump-operation">3.6 Annual effect of flexible heat-pump operation</a>
   <ul class="collapse">
   <li><a href="#share-of-grid-imports-used-for-flexible-operation" id="toc-share-of-grid-imports-used-for-flexible-operation" class="nav-link" data-scroll-target="#share-of-grid-imports-used-for-flexible-operation">Share of grid imports used for flexible operation</a></li>
@@ -1047,6 +1051,63 @@ r_M = \frac{100 \, A_M}{T_A \, (J_B - J_A)}
 <p>Three sensitivity cases start from the same 2024 stock and use the same V4 simulation outputs and 2040 PV area shares as the main Transition case. The efficiency case combines lower construction with a shift towards renovated envelope classes. Its 2024–2040 construction and demolition assumptions follow the existing reduced-area, high-renovation configuration (42.95 and 26.15 million m² of net floor area, respectively). In 2040 the shares assigned to the 10, 20 and 30 cm envelope classes are 12.82%, 35.00% and 52.18%. Heat supply shares remain at 30% heat pumps, 45% district heating and 25% biomass. The two heating cases retain the main case’s floor area, envelope targets, construction and demolition. Both allocate 15% to biomass. The district-heating case allocates 55% to district heating and 30% to heat pumps. The electrification case reverses those two shares. These are assumed end states for sensitivity analysis.</p>
 <p>We reconstruct feasible movements of net floor area between the 2024 and 2040 configurations under the model’s transition rules. Thermal renovation counts qualifying envelope improvements in surviving buildings. A heating-system change counts existing floor area moving between supply categories. Replacement within a category is unobservable. Renovation and heating-system change can occur on the same floor area. The reconstruction gives one feasible allocation over the sixteen-year period.</p>
 </section>
+<section id="joint-sensitivity-to-rooftop-pv-uptake-and-housing-heat-supply" class="level3">
+<h3 class="anchored" data-anchor-id="joint-sensitivity-to-rooftop-pv-uptake-and-housing-heat-supply">Joint sensitivity to rooftop PV uptake and housing heat supply</h3>
+<p>We retained the reconstructed areas for new construction, qualifying thermal renovation and all other surviving floor area in the 2040 Transition stock. For each of four PV pathways we varied two heating assumptions independently. Dense residential geometries (four to seven storeys) received district-heat targets of 80% or 95%, with heat pumps as the alternative. In detached and terraced houses we retained the district-heated area and allocated 60% or 85% of the heat-pump/biomass pool to heat pumps. Other geometries retained their reference supply. The stock cohorts identify geometry and climate region but lack a settlement or network-availability key. These are geometry-based sensitivities: urban and rural houses cannot be distinguished within the house pool. National carrier shares therefore emerge from the allocation. A geographical assessment of network feasibility would require additional data.</p>
+<p>Within each heating pool, fixed transitions were assigned first. The remaining area was split proportionally to reach the target within the permitted range. We retained existing pump technology where possible, used air-source units for conversions without an existing or reference pump type, and retained the model’s climate-specific district-heat presets. Each allocation respects the permitted heating transitions and envelope eligibility for heat pumps. These sensitivities reweight reconstructed cohorts and the simulated V4 types.</p>
+<div id="tbl-pv-uptake-design" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pv-uptake-design-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;23.6: Assumed PV allocations by intervention cohort. PV30 denotes 30% roof coverage on a configuration. Table entries refer to fractions of net floor area. In surviving buildings the initial PV class sets a lower bound. On other surviving area the retrofit percentage applies only to previously unequipped area.
+</figcaption>
+<div aria-describedby="tbl-pv-uptake-design-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>PV pathway</th>
+<th style="text-align: right;">New area: PV0 / PV30 / PV70 / PV90 (%)</th>
+<th style="text-align: right;">Renovated area: same order (%)</th>
+<th style="text-align: right;">PV0 to PV30 on other surviving area (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Reference</td>
+<td style="text-align: right;">Reconstructed</td>
+<td style="text-align: right;">Reconstructed</td>
+<td style="text-align: right;">Reconstructed</td>
+</tr>
+<tr class="even">
+<td>Moderate</td>
+<td style="text-align: right;">15 / 45 / 35 / 5</td>
+<td style="text-align: right;">40 / 45 / 14 / 1</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="odd">
+<td>Low</td>
+<td style="text-align: right;">35 / 50 / 14 / 1</td>
+<td style="text-align: right;">65 / 30 / 5 / 0</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td>Stress</td>
+<td style="text-align: right;">55 / 40 / 5 / 0</td>
+<td style="text-align: right;">80 / 19 / 1 / 0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>We also tested the stress case with PV30 retrofits on 10% of previously unequipped other surviving area. We repeated all combinations on the efficiency pathway. Each calculation conserves the reconstructed total NFA. Reapplying the original heating and PV allocations reproduced the saved annual demand and PV generation of each starting case.</p>
+</section>
 <section id="heat-pump-flexibility-in-heavy-new-buildings" class="level3">
 <h3 class="anchored" data-anchor-id="heat-pump-flexibility-in-heavy-new-buildings">Heat-pump flexibility in heavy new buildings</h3>
 <p>In the main 2040 Transition case, 17.25 million m² of net floor area built during 2024–2040 combine heat pumps with the heavy thermal-mass class (204 Wh/(m² K)). This is 5.76% of the stock’s heat-pump floor area. Heavy thermal mass serves as a proxy for construction with substantial exposed heat capacity. The model does not identify structural materials. We assign 0%, 10%, 20% or 50% of each eligible configuration’s area to its V4 flexible operating mode. Each of the 137 pairs shares the same geometry, envelope, heat supply, PV coverage, climate and thermal mass. The rest of the stock retains its original weights.</p>
@@ -1056,11 +1117,11 @@ r_M = \frac{100 \, A_M}{T_A \, (J_B - J_A)}
 </section>
 <section id="assessment-of-energy-system-contribution" class="level2">
 <h2 class="anchored" data-anchor-id="assessment-of-energy-system-contribution">2.7 Assessment of energy system contribution</h2>
-<p>We assess changes in energy demand by carrier, building PV generation and the annual electricity balance between the modelled 2024 and 2040 stocks. Relative reductions use the corresponding modelled 2024 demand as the denominator. We compare our modelled 2040 demand with the building-sector demand projected for the same year in Transition 2040 and in the 2023 and 2025 editions of WEM and WAM. The modelled 2024 stock provides the baseline for changes within our own scenario. Differences between 2040 projections are interpreted in light of each scenario’s assumptions and accounting boundaries. <a href="#tbl-national-energy-references" class="quarto-xref">Table&nbsp;<span>23.6</span></a> gives the published values used for the building-sector comparison, and <a href="#fig-national-electricity-scenarios" class="quarto-xref">Figure&nbsp;<span>23.4</span></a> shows national electricity generation and net trade.</p>
+<p>We assess changes in energy demand by carrier, building PV generation and the annual electricity balance between the modelled 2024 and 2040 stocks. Relative reductions use the corresponding modelled 2024 demand as the denominator. We compare our modelled 2040 demand with the building-sector demand projected for the same year in Transition 2040 and in the 2023 and 2025 editions of WEM and WAM. The modelled 2024 stock provides the baseline for changes within our own scenario. Differences between 2040 projections are interpreted in light of each scenario’s assumptions and accounting boundaries. <a href="#tbl-national-energy-references" class="quarto-xref">Table&nbsp;<span>23.7</span></a> gives the published values used for the building-sector comparison, and <a href="#fig-national-electricity-scenarios" class="quarto-xref">Figure&nbsp;<span>23.4</span></a> shows national electricity generation and net trade.</p>
 <div id="tbl-national-energy-references" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-national-energy-references-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;23.6: Austrian scenario benchmarks for 2040 in PJ/a. The years in the WEM and WAM labels denote the scenario editions. Sources are REP-0880 (Tables A, 15 and 16), REP-0882 (Table 12 and summary Tables B and D) and REP-0995 (Tables B, E and 18) <span class="citation" data-cites="uba2023transition uba2023szenarien uba2023zusammenfassung uba2025szenarien">(<a href="../../references.html#ref-uba2023transition" role="doc-biblioref">Umweltbundesamt 2024</a>, <a href="../../references.html#ref-uba2023szenarien" role="doc-biblioref">2023a</a>, <a href="../../references.html#ref-uba2023zusammenfassung" role="doc-biblioref">2023b</a>, <a href="../../references.html#ref-uba2025szenarien" role="doc-biblioref">2025b</a>)</span>.
+Table&nbsp;23.7: Austrian scenario benchmarks for 2040 in PJ/a. The years in the WEM and WAM labels denote the scenario editions. Sources are REP-0880 (Tables A, 15 and 16), REP-0882 (Table 12 and summary Tables B and D) and REP-0995 (Tables B, E and 18) <span class="citation" data-cites="uba2023transition uba2023szenarien uba2023zusammenfassung uba2025szenarien">(<a href="../../references.html#ref-uba2023transition" role="doc-biblioref">Umweltbundesamt 2024</a>, <a href="../../references.html#ref-uba2023szenarien" role="doc-biblioref">2023a</a>, <a href="../../references.html#ref-uba2023zusammenfassung" role="doc-biblioref">2023b</a>, <a href="../../references.html#ref-uba2025szenarien" role="doc-biblioref">2025b</a>)</span>.
 </figcaption>
 <div aria-describedby="tbl-national-energy-references-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -1619,6 +1680,32 @@ Table&nbsp;24.3: Annual stock quantities in TWh per year (primary energy equival
 </div>
 <p>At equal stock size, envelope targets and biomass share, the electrification case uses 7.8 TWh less final energy and 3.3 TWh more electricity annually than the district-heating case. With the same PV generation, its annual electricity balance is close to zero. The share of floor area with a positive annual electricity balance falls from 42.2% in the district-heating case to 39.4% under electrification. The corresponding positive primary energy shares are 27.7% and 28.0%. All four aggregate primary energy balances remain negative.</p>
 <p>Crossing the two floor-area pathways with the two envelope targets gives four feasible reconstructions from the same 2024 stock. Annual final energy is 86.62 TWh for the main case, 78.65 TWh for reduced growth alone, 73.54 TWh for enhanced envelopes alone and 66.74 TWh for both. Relative to the main case, the two single changes save 7.97 and 13.08 TWh/year, respectively. Their combined saving of 19.88 TWh/year is about 1.17 TWh/year smaller than the sum of those separate effects. The floor-area pathway changes both construction and demolition. Heat supply and PV target shares are held fixed. <a href="results/tables/crossed_stock_cases.csv">Four-case results</a></p>
+<section id="sensitivity-to-pv-uptake-and-housing-heat-supply" class="level3">
+<h3 class="anchored" data-anchor-id="sensitivity-to-pv-uptake-and-housing-heat-supply">Sensitivity to PV uptake and housing heat supply</h3>
+<p>The reference reconstruction assigns PV70 or PV90 to 44.9% of newly built area, 62.5% of renovated area and 32.0% of the remaining stock. These are shares of three different cohorts, with 136.9, 203.6 and 657.8 million m² of NFA, respectively. In the stress case, PV90 receives zero new area. Existing installations still leave 1.0% of renovated and 2.3% of other surviving area in PV90. <a href="results/tables/pv_cohort_shares.csv">Achieved cohort shares</a></p>
+<div id="fig-pv-cohort-mix" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pv-cohort-mix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="results/figures/pv_cohort_mix.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;24.8: Achieved roof-PV classes in the main 2040 stock. Each bar spans the full net floor area of its cohort. The reference allocation comes from the reconstructed flows."><img src="results/figures/pv_cohort_mix.svg" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pv-cohort-mix-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;24.8: Achieved roof-PV classes in the main 2040 stock. Each bar spans the full net floor area of its cohort. The reference allocation comes from the reconstructed flows.
+</figcaption>
+</figure>
+</div>
+<p>Across the four geometry-based heating cases, the original PV distribution gives annual electricity surpluses of 1.02–2.75 TWh. The unchanged national Transition reference gives +3.30 TWh. Under moderate PV uptake the four cases instead show deficits of 15.21–16.94 TWh, rising to 22.00–23.73 TWh under low uptake and 26.59–28.32 TWh under stress. Adding PV30 to 10% of previously unequipped surviving area outside thermal renovations reduces each stress deficit by about 1.75 TWh/year. The 80% district-heating target is reached. The 95% target yields 94.5% in the main stock and 93.9% on the efficiency pathway under the retained heat-supply constraints. Both house-pool heat-pump targets are reached.</p>
+<div id="fig-pv-heat" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pv-heat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="results/figures/pv_heat_sensitivity.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Figure&nbsp;24.9: Annual building PV generation and electricity demand in the main 2040 stock. Columns vary the district-heating target in dense housing. Rows vary the heat-pump target within the heat-pump/biomass pool in houses. Marker separation measures the annual surplus or deficit."><img src="results/figures/pv_heat_sensitivity.svg" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pv-heat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;24.9: Annual building PV generation and electricity demand in the main 2040 stock. Columns vary the district-heating target in dense housing. Rows vary the heat-pump target within the heat-pump/biomass pool in houses. Marker separation measures the annual surplus or deficit.
+</figcaption>
+</figure>
+</div>
+<p>With reduced floor-area growth and enhanced renovation, balances under the reference PV allocation range from +0.86 to +2.44 TWh/year. The stress cases yield deficits of 24.55–26.13 TWh/year. Across the tested ranges, the choice of PV pathway changes the sign in both stocks; varying the two heating targets within a given PV pathway preserves it. These cases quantify conditional outcomes and carry no probability weights. <a href="results/tables/pv_heat_sensitivity.csv">All 40 allocations and national heating shares</a></p>
+</section>
 </section>
 <section id="annual-effect-of-flexible-heat-pump-operation" class="level2">
 <h2 class="anchored" data-anchor-id="annual-effect-of-flexible-heat-pump-operation">3.6 Annual effect of flexible heat-pump operation</h2>
@@ -1689,10 +1776,10 @@ Table&nbsp;24.4: Annual energy in GWh for the full 17.25 million m² of eligible
 <div id="fig-flex-electricity-change" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Additional annual heating and cooling electricity, respectively, in GWh: 0 and 0 at reference, 4.3 and 1.0 at 10%, 8.5 and 2.0 at 20%, and 21.3 and 5.1 at 50% participation.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-flex-electricity-change-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="results/figures/heat_pump_flex_electricity_change.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Figure&nbsp;24.8: Change in annual heating and cooling electricity demand relative to reference operation across the 17.25 million m² of eligible heavy new buildings with heat pumps. Percentages denote the share of that floor area operating flexibly."><img src="results/figures/heat_pump_flex_electricity_change.svg" class="img-fluid figure-img" alt="Additional annual heating and cooling electricity, respectively, in GWh: 0 and 0 at reference, 4.3 and 1.0 at 10%, 8.5 and 2.0 at 20%, and 21.3 and 5.1 at 50% participation."></a>
+<a href="results/figures/heat_pump_flex_electricity_change.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="Figure&nbsp;24.10: Change in annual heating and cooling electricity demand relative to reference operation across the 17.25 million m² of eligible heavy new buildings with heat pumps. Percentages denote the share of that floor area operating flexibly."><img src="results/figures/heat_pump_flex_electricity_change.svg" class="img-fluid figure-img" alt="Additional annual heating and cooling electricity, respectively, in GWh: 0 and 0 at reference, 4.3 and 1.0 at 10%, 8.5 and 2.0 at 20%, and 21.3 and 5.1 at 50% participation."></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-flex-electricity-change-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;24.8: Change in annual heating and cooling electricity demand relative to reference operation across the 17.25 million m² of eligible heavy new buildings with heat pumps. Percentages denote the share of that floor area operating flexibly.
+Figure&nbsp;24.10: Change in annual heating and cooling electricity demand relative to reference operation across the 17.25 million m² of eligible heavy new buildings with heat pumps. Percentages denote the share of that floor area operating flexibly.
 </figcaption>
 </figure>
 </div>
@@ -1703,10 +1790,10 @@ Figure&nbsp;24.8: Change in annual heating and cooling electricity demand relati
 <div id="fig-wind-grid" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-wind-grid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="results/figures/wind_grid_imports.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Figure&nbsp;24.9: Annual grid imports by accounting channel. Panel A ranks eligible configurations by their combined signal share. Panel B uses all Austrian building imports in each 2040 participation case as the denominator. The two vertical scales differ."><img src="results/figures/wind_grid_imports.svg" class="img-fluid figure-img"></a>
+<a href="results/figures/wind_grid_imports.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-15" title="Figure&nbsp;24.11: Annual grid imports by accounting channel. Panel A ranks eligible configurations by their combined signal share. Panel B uses all Austrian building imports in each 2040 participation case as the denominator. The two vertical scales differ."><img src="results/figures/wind_grid_imports.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-wind-grid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;24.9: Annual grid imports by accounting channel. Panel A ranks eligible configurations by their combined signal share. Panel B uses all Austrian building imports in each 2040 participation case as the denominator. The two vertical scales differ.
+Figure&nbsp;24.11: Annual grid imports by accounting channel. Panel A ranks eligible configurations by their combined signal share. Panel B uses all Austrian building imports in each 2040 participation case as the denominator. The two vertical scales differ.
 </figcaption>
 </figure>
 </div>
@@ -1802,6 +1889,7 @@ Table&nbsp;24.5: Annual imports in GWh/year and shares of total sector imports. 
 <h2 class="anchored" data-anchor-id="what-do-the-transformation-and-operating-cases-imply">4.4 What do the transformation and operating cases imply?</h2>
 <p>Reduced construction and enhanced renovation both lower delivered energy demand. Changing the floor-area pathway alone saves 7.97 TWh/year, while changing the envelope targets alone saves 13.08 TWh/year. Together they save 19.88 TWh/year. The stand-alone effects thus overstate the combined saving by 1.17 TWh/year: the envelope improvement applies to a different quantity and mix of floor area under reduced growth. All four combinations admit feasible stock transitions. Feasibility here means that floor areas satisfy the model’s transition and balance rules. Costs, workforce capacity and household decisions would determine whether the assumed changes could be delivered.</p>
 <p>The two heating pathways isolate a different trade-off. At equal stock size, envelope targets, PV shares and biomass share, the heat-pump-led pathway uses 7.8 TWh less final energy per year than the district-heating-led pathway. It draws 3.3 TWh more electricity, enough to bring the annual PV balance close to zero. The choice of heat supply therefore affects how much of the rooftop generation counted towards national electricity targets is absorbed by buildings themselves. Comparing the pathways on emissions or infrastructure requirements would additionally require the generation mix, network losses and loads at the relevant hours.</p>
+<p>The positive balance of the main Transition case depends on substantial PV uptake in existing buildings. Some 658 million m² survive outside the qualifying thermal-renovation cohort. The retrofit control shows why this stock matters: equipping a tenth of its initially unequipped area at 30% roof coverage changes annual generation by about 1.75 TWh even without additional construction or thermal renovation. The wider spread between PV pathways reflects the chosen adoption ranges. Inferring which pathway is most likely would require observations of rooftop installation rates by construction and renovation status. Likewise, translating the dense-housing district-heat target into a deployment forecast requires network access at the building location.</p>
 <p>Flexible operation illustrates why the denominator matters. For participating heavy new buildings with heat pumps, flexible loads account for 20.9% of annual grid imports when weighted by eligible floor area. At 50% participation they account for only 0.208% of total building-sector imports: the eligible pool is 5.76% of heat-pump floor area, and only half of that pool participates. Including minimum loads attributed to the same windows raises the sector share to 0.368%. The latter includes demand needed during those hours irrespective of the flexible action. Neither share measures how much load moved from another hour. Annual electricity use increases by 26.4 GWh in this case. Whether the timing of those purchases benefits the grid depends on the counterfactual load and subsequent recovery. The control signal used for consistency with the klimaaktiv declaration method is specified in §2.6.</p>
 </section>
 <section id="confidence-in-the-estimates-and-transfer-to-other-stocks" class="level2">
