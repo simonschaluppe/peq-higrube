@@ -6,7 +6,7 @@ These instructions apply to this publication directory and its descendants. Resp
 
 ## Scientific scope
 
-Working title: **The Role of Positive Energy Districts in the Future Energy System: A Bottom-Up Building Stock Modelling Approach for Austria**.
+Working title: **Annual Energy Surpluses in Austria’s Building Stock and Their Implications for Positive Energy Districts**.
 
 - Study building archetypes and energy system configurations, their aggregation to the Austrian building stock, and the resulting contribution to future energy targets, primarily for 2040.
 - Treat annual electricity and primary energy balances as complementary, distinct indicators. Use the conventional positive annual energy balance criterion; no density-dependent targets.

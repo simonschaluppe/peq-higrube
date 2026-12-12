@@ -2,7 +2,7 @@
 
 **Status:** Quarto working manuscript and initial result handoff. The register identifies the saved research inputs and the exports still needed for publication.
 
-**Working title:** The Role of Positive Energy Districts in the Future Energy System: A Bottom-Up Building Stock Modelling Approach for Austria
+**Working title:** Annual Energy Surpluses in Austria’s Building Stock and Their Implications for Positive Energy Districts
 
 **Target:** Frontiers research topic [Enabling Positive Energy District and Climate-Neutral Cities: Data, Governance and Flexibility](https://www.frontiersin.org/research-topics/80823/enabling-positive-energy-district-and-climate-neutral-cities-data-governance-and-flexibility). The topic lists Original Research among its article types. Apply the current [author guidelines](https://www.frontiersin.org/guidelines/author-guidelines) and [AI disclosure policy](https://www.frontiersin.org/guidelines/policies-and-publication-ethics) at submission.
 
@@ -276,7 +276,7 @@ Run `python scripts/matrix_runs.py` and then `python scripts/matrix_report.py` f
 
 1. **Align title and unit of inference.** Name Austria and the floor-area-weighted building stock in the title. In the abstract, distinguish the share of floor area with an annual surplus from district performance. The analysis does not delineate districts or simulate exchange between neighbours.
 2. **Make the national comparison auditable.** Show the gross building electricity and national PV boundaries alongside each benchmark. Explain the 6.5–9.7 TWh/year demand gap against Transition 2040, distinguishing differences that can be quantified from unresolved coverage differences. Treat residual PV as conditional on each projection. Keep land area as a discussion question.
-3. **Test the baseline independently.** Add a compact observed-versus-modelled check for 2024 gross building electricity and building PV, documenting year, units, coverage and any inputs already used for calibration. Report discrepancies and their scale relative to the 3.3 TWh reference surplus. The existing heating-demand comparison tests a different quantity.
+3. **Deferred to the stock-model colleague.** An independent 2024 comparison is outside this revision. Record data coverage and calibration overlap if resumed.
 4. **Qualify the sensitivity ranking.** State the size of each parameter change next to its effect. V1 to V2 changes four carrier shares together. The ranking applies to the chosen ranges, and the 21 core cases are part of the 144. Show the core and extended cases in one scenario guide alongside the other families and their denominators.
 5. **Tighten after the results are settled.** Rebuild the abstract around the stock-weighting result and one matched sensitivity. Compress overlapping national comparisons in §§3.5 and 3.7. Retain the matrix contrast figure for attribution and let the benchmark table carry exact values. Keep all scenario outputs accessible.
 6. **Keep the flexibility claim measurable.** Put the eligible-area and sector-import denominators alongside the flexibility result. Distinguish annual demand change, imports attributed to signal windows and measured load displacement. The last requires matched hourly profiles.
