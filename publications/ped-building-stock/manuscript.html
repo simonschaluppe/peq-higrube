@@ -443,7 +443,7 @@ window.Quarto = {
   <li><a href="#contribution-to-future-energy-system-targets" id="toc-contribution-to-future-energy-system-targets" class="nav-link" data-scroll-target="#contribution-to-future-energy-system-targets">3.5 Contribution to future energy system targets</a></li>
   <li><a href="#annual-effect-of-flexible-heat-pump-operation" id="toc-annual-effect-of-flexible-heat-pump-operation" class="nav-link" data-scroll-target="#annual-effect-of-flexible-heat-pump-operation">3.6 Annual effect of flexible heat-pump operation</a>
   <ul class="collapse">
-  <li><a href="#grid-imports-under-the-wind-peak-signal" id="toc-grid-imports-under-the-wind-peak-signal" class="nav-link" data-scroll-target="#grid-imports-under-the-wind-peak-signal">Grid imports under the wind-peak signal</a></li>
+  <li><a href="#share-of-grid-imports-used-for-flexible-operation" id="toc-share-of-grid-imports-used-for-flexible-operation" class="nav-link" data-scroll-target="#share-of-grid-imports-used-for-flexible-operation">Share of grid imports used for flexible operation</a></li>
   </ul></li>
   </ul></li>
   <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">4 Discussion</a>
@@ -1051,6 +1051,7 @@ r_M = \frac{100 \, A_M}{T_A \, (J_B - J_A)}
 <h3 class="anchored" data-anchor-id="heat-pump-flexibility-in-heavy-new-buildings">Heat-pump flexibility in heavy new buildings</h3>
 <p>In the main 2040 Transition case, 17.25 million m² of net floor area built during 2024–2040 combine heat pumps with the heavy thermal-mass class (204 Wh/(m² K)). This is 5.76% of the stock’s heat-pump floor area. Heavy thermal mass serves as a proxy for construction with substantial exposed heat capacity. The model does not identify structural materials. We assign 0%, 10%, 20% or 50% of each eligible configuration’s area to its V4 flexible operating mode. Each of the 137 pairs shares the same geometry, envelope, heat supply, PV coverage, climate and thermal mass. The rest of the stock retains its original weights.</p>
 <p>The flexible mode permits a 4 K heating and a 2 K cooling set-point adjustment. We checked annual thermal cooling, cooling electricity and the flexible cooling output for each pair. The comparison measures the combined effect of the V4 operating modes. A heating-only effect would require a separately simulated operating mode.</p>
+<p>We define flexibility windows using the Austrian 2020 wind signal for consistency with the klimaaktiv declaration method <span class="citation" data-cites="schneider2025declaration">(<a href="../../references.html#ref-schneider2025declaration" role="doc-biblioref">Schneider et al. 2025</a>)</span>. The signal is active above 50% of nominal wind capacity, covering 21.1% of reference hours (V4 signal ID 10). We report two shares of total annual grid imports: electricity supplied to flexible loads during these windows (<code>VRGrid_to_flex</code>), and that quantity plus minimum-load imports attributed to the same windows (<code>VRGrid_to_min</code>). The denominator also includes ordinary imports (<code>Grid_to_min</code>) and excludes on-site PV consumption. These indicators can be calculated for other signals; the values reported here apply to the selected windows.</p>
 </section>
 </section>
 <section id="assessment-of-energy-system-contribution" class="level2">
@@ -1696,9 +1697,8 @@ Figure&nbsp;24.8: Change in annual heating and cooling electricity demand relati
 </figure>
 </div>
 <p>At 50% participation, annual heating electricity increases by 21.3 GWh and cooling electricity by 5.1 GWh. Together these changes account for the 26.4 GWh increase in annual electricity demand. As the remaining stock retains its reference operation, this is also the increment to the sector total. The intermediate values scale linearly because participation changes only the area weights. Quantifying peak relief, the timing of load recovery or the duration of a shift requires coincident time series.</p>
-<section id="grid-imports-under-the-wind-peak-signal" class="level3">
-<h3 class="anchored" data-anchor-id="grid-imports-under-the-wind-peak-signal">Grid imports under the wind-peak signal</h3>
-<p>V4 uses the Austrian 2020 wind signal (ID 10), active for 21.1% of the reference hours. The declaration framework defines wind peaks as periods when generation exceeds 50% of nominal wind capacity <span class="citation" data-cites="schneider2025declaration">(<a href="../../references.html#ref-schneider2025declaration" role="doc-biblioref">Schneider et al. 2025</a>)</span>. We distinguish ordinary imports (<code>Grid_to_min</code>), minimum-load imports attributed to the signal (<code>VRGrid_to_min</code>) and imports serving flexible load under the signal (<code>VRGrid_to_flex</code>). Their sum reproduces total annual grid imports (<code>Grid_total_flexandnotflex</code>) for every configuration. On-site PV consumption is outside this denominator.</p>
+<section id="share-of-grid-imports-used-for-flexible-operation" class="level3">
+<h3 class="anchored" data-anchor-id="share-of-grid-imports-used-for-flexible-operation">Share of grid imports used for flexible operation</h3>
 <p>Across the 137 eligible types in flexible operation, the flexible-load component accounts for 4.4–44.1% of each type’s annual imports. Including minimum load, the signal-attributed share ranges from 23.3% to 53.7%. Weighting by eligible floor area gives 20.9% for flexible load and 37.0% for both signal channels together. Detailed intensities in kWh/(m² NFA·year) and shares are available for <a href="results/tables/wind_grid_types.csv">each configuration</a>.</p>
 <div id="fig-wind-grid" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1713,7 +1713,7 @@ Figure&nbsp;24.9: Annual grid imports by accounting channel. Panel A ranks eligi
 <div id="tbl-wind-grid" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-wind-grid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Table&nbsp;24.5: Annual imports in GWh/year and shares of total sector imports. V4 assigns all imports by non-participants to the ordinary channel, including electricity they may consume during wind peaks. The zero reference therefore denotes zero signal-attributed imports. Actual coincident sector imports and displaced off-peak demand would require hourly traces.
+Table&nbsp;24.5: Annual imports in GWh/year and shares of total sector imports. V4 assigns all imports by non-participants to the ordinary channel, including electricity they may consume during flexibility windows. The zero reference therefore denotes zero signal-attributed imports. Actual coincident sector imports and displaced off-peak demand would require hourly traces.
 </figcaption>
 <div aria-describedby="tbl-wind-grid-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <table class="caption-top table">
@@ -1779,7 +1779,6 @@ Table&nbsp;24.5: Annual imports in GWh/year and shares of total sector imports. 
 </div>
 </figure>
 </div>
-<p>The same accounting can be applied to a different control signal. Price or emissions signals can activate different hours and coincide with different thermal loads, PV output and storage availability. The declaration study illustrates this signal dependence at district scale <span class="citation" data-cites="schneider2025declaration">(<a href="../../references.html#ref-schneider2025declaration" role="doc-biblioref">Schneider et al. 2025</a>)</span>. All stock results here use the wind signal alone.</p>
 </section>
 </section>
 </section>
