@@ -8,15 +8,23 @@ import matplotlib.pyplot as plt
 
 rows = pd.read_csv(tables / "matrix_inputs.csv", sep=";")
 records = []
+energy_details = []
 def add(family, case, demand, generation, **meta):
     records.append(dict(family=family, scenario=case, demand_TWh=demand,
                         rooftop_TWh=generation, balance_TWh=generation-demand, **meta))
 
-def energy(case):
+def energy(case, target_area=None, expected_state=None):
     retry = runtime / "precision_retry/szenarien" / case / "Kennwerte.csv"
     source = retry if retry.exists() else model / "results/szenarien" / case / "Kennwerte.csv"
     data = pd.read_csv(source, sep=";")
+    if expected_state is not None:
+        assert data.Zustand_ID.eq(expected_state).all(), f"State mismatch in {case}"
+    if target_area is not None:
+        floor_area = data.loc[data.Bereich.eq("Gesamt") & data.Kennwert.eq("NGF") & data.Gruppe.eq("Fläche") & data.Status.eq("OK"), "Wert"].item()
+        assert abs(floor_area-target_area) <= 1, f"Floor-area mismatch in {case}"
     values = data.loc[data.Bereich.eq("Gesamt") & data.Einheit.eq("GWh/a") & data.Status.eq("OK")]
+    if expected_state is not None:
+        energy_details.append(values[["Szenario_ID","Zustand_ID","Kennwert","Kategorie","Wert","Einheit"]])
     return tuple(values.loc[values.Kennwert.eq(k), "Wert"].item()/1000
                  for k in ["Strom-Bruttobedarf ohne Mobilität", "PV-Erzeugung"])
 
@@ -37,14 +45,18 @@ if "--preview" not in sys.argv and set(status.Szenario_ID) != set(rows.ID):
     raise ValueError("Incomplete matrix. Use --preview for an explicitly partial local review.")
 status["Hinweis"] = status.Hinweis.str.replace(str(model), "<model>", regex=False)
 status.to_csv(tables / "matrix_status.csv", index=False)
-for case in status.loc[status.Rekonstruktionsstatus.eq("MACHBAR") & status.Status.ne("FEHLER"), "Szenario_ID"]:
+targets = rows.set_index("ID").Ziel_NGF_m2
+verified = status.loc[status.Rekonstruktionsstatus.eq("MACHBAR") & status.Status.ne("FEHLER")]
+for case, state_id in verified[["Szenario_ID","Zustand_ID"]].itertuples(index=False,name=None):
     _, area, demolition, untreated, envelope, supply, pv = case.split("_")
     anchor_controls = (untreated, envelope, supply) == ("U06", "S55", "V1")
     anchor_setting = (area, demolition, pv) == ("NGRP", "A020", "P00")
     near_anchor = sum([untreated != "U06", envelope != "S55", supply != "V1"]) == 1
     tier = "Core 21" if anchor_controls or (anchor_setting and near_anchor) else "Extended 123"
-    add("National matrix", case, *energy(case), tier=tier, area=area, demolition=demolition,
+    add("National matrix", case, *energy(case, targets[case], state_id), tier=tier, area=area, demolition=demolition,
         untreated=untreated, envelope=envelope, supply=supply, pv=pv)
+pd.concat(energy_details).to_csv(tables / "matrix_annual_energy.csv.gz", index=False,
+                                 compression={"method":"gzip","mtime":0})
 ledger = pd.DataFrame(records)
 assert not ledger.duplicated(["family","scenario"]).any()
 ledger.to_csv(tables / "electricity_ledger.csv", index=False)
@@ -87,11 +99,12 @@ print(matrix[matrix.scenario.eq("T2040_NGRP_A020_U06_S55_V1_P00")].to_string(ind
 anchor_id = "T2040_NGRP_A020_U06_S55_V1_P00"
 anchor = matrix.loc[matrix.scenario.eq(anchor_id)]
 def span(values):
-    low, high = f"{values.min():.1f}", f"{values.max():.1f}"
+    digits = 3 if values.abs().max() < 0.1 else 1
+    low, high = (f"{round(float(v), digits) + 0.0:.{digits}f}" for v in (values.min(), values.max()))
     return low if low == high else f"{low} to {high}"
 summary = [
     "### Electricity balances across national scenarios {#sec-electricity-matrix}",
-    f"The factorial design contains 144 combinations. The results below cover {len(matrix)} combinations with verified floor-area flows. {len(status)} combinations have a recorded run outcome. Across the verified cases, gross building electricity demand spans {span(matrix.demand_TWh)} TWh/year and rooftop generation spans {span(matrix.rooftop_TWh)} TWh/year.",
+    f"Floor-area reconstruction validates {len(matrix)} of the 144 matrix combinations. Gross building electricity demand spans {span(matrix.demand_TWh)} TWh/year and rooftop generation spans {span(matrix.rooftop_TWh)} TWh/year.",
     "![Annual building electricity balance by stock area and demolition rate. Within each panel, colour identifies heat supply (teal V1, orange V2), shape identifies insulation mix (circle 50:50, triangle 80:20), and fill identifies untreated area (open 0%, filled 6.4%). Values above zero indicate an annual surplus.](results/figures/matrix_balances.svg){#fig-matrix-balances}",
 ]
 if len(anchor):
@@ -101,8 +114,11 @@ summary.append("| Floor area without PV | Verified cases | Gross demand (TWh/yea
 summary.extend([
     "![Gross electricity demand and building PV generation across the named pathways, area and envelope contrasts, cohort sensitivities, flexible operation cases and matrix combinations. Dotted lines show gross building electricity demand in the five national projections. Closely matched cases overlap.](results/figures/electricity_pathways.svg){#fig-electricity-pathways}",
     f"The national projections place annual building electricity demand between {bench.iloc[:,1].min():.1f} and {bench.iloc[:,1].max():.1f} TWh. Against the Transition projection alone (30.0 TWh building demand and 41.4 TWh national PV), the verified matrix cases imply a gross demand difference of {span(matrix.demand_TWh-30)} TWh/year and a residual national PV requirement of {span(bench.loc[bench.Szenario.eq('transition_2040'),'PV national'].item()-matrix.rooftop_TWh)} TWh/year. The supplementary tables give both comparisons for each case against all five benchmarks. Cases shared by two analyses retain both labels.",
-    "[All scenario balances](results/tables/electricity_ledger.csv) · [Paired national comparisons](results/tables/electricity_benchmarks.csv) · [Matrix run outcomes](results/tables/matrix_status.csv)"
+    "[All scenario balances](results/tables/electricity_ledger.csv) · [Paired national comparisons](results/tables/electricity_benchmarks.csv) · [Matrix run outcomes](results/tables/matrix_status.csv) · [Annual matrix energy indicators (CSV, gzip)](results/tables/matrix_annual_energy.csv.gz)"
 ])
+legacy = ledger.loc[ledger.family.eq("Cohort PV and heat supply")]
+operating = ledger.loc[ledger.family.eq("Heat-pump operation")]
+summary.append(f"The cohort-specific PV and heat-supply cases extend the annual balance range to {legacy.balance_TWh.min():.1f} TWh/year, below the matrix minimum of {matrix.balance_TWh.min():.1f}. In contrast, the operating cases share the same rooftop output and span only {(operating.balance_TWh.max()-operating.balance_TWh.min())*1000:.1f} GWh/year in annual balance. Their grid-import channels are reported separately in @fig-wind-grid.")
 # Matched contrasts fix every factor except the one in the first column.
 factors = ["area", "demolition", "untreated", "envelope", "supply", "pv"]
 contrasts = []
@@ -120,8 +136,23 @@ for factor, base, alternative in [
 pairs = pd.DataFrame(contrasts)
 pairs.to_csv(tables / "matrix_paired_contrasts.csv",index=False)
 if len(pairs):
+    labels = {"area":"Smaller stock area", "demolition":"Demolition 0.20% to 0.05%",
+              "untreated":"Untreated share 6.4% to 0%", "envelope":"Insulation 50:50 to 80:20",
+              "supply":"Heat supply V1 to V2", "P15":"No-PV area 45% to 60%", "P30":"No-PV area 45% to 75%"}
+    groups = pairs.factor.where(pairs.factor.ne("pv"), pairs.alternative.str.rsplit("_",n=1).str[-1])
+    changes = pairs.groupby(groups).balance_TWh.agg(["min","median","max"]).reindex(labels).dropna()
+    fig, ax = plt.subplots(figsize=(8,3.8),layout="constrained")
+    y = range(len(changes))
+    ax.hlines(y, changes["min"], changes["max"], color="#347681", linewidth=3)
+    ax.scatter(changes["median"], y, color="#15424b", s=32, zorder=3)
+    ax.set_yticks(y,[labels[k] for k in changes.index])
+    ax.axvline(0,color="0.5",lw=0.8)
+    ax.grid(axis="x",alpha=.2)
+    ax.set_xlabel("Change in annual building electricity balance (TWh/year)")
+    fig.savefig(paper / "results/figures/matrix_contrasts.svg")
+    summary.append("![Effect of changing one assumption at a time. Lines span the minimum and maximum across matched pairs and dots mark the median. Changes are relative to the first setting named; the smaller stock is compared with the larger.](results/figures/matrix_contrasts.svg){#fig-matrix-contrasts}")
     effects = []
-    for factor, label in [("supply","Changing from V1 to V2"),("envelope","Changing the insulation split from 50:50 to 80:20"),("area","Changing from the larger to the smaller stock"),("demolition","Reducing annual demolition from 0.20% to 0.05%")]:
+    for factor, label in [("supply","Switching the heat-supply mix from V1 to V2"),("envelope","Changing the insulation split from 50:50 to 80:20"),("area","Changing from the larger to the smaller stock"),("demolition","Reducing annual demolition from 0.20% to 0.05%")]:
         difference = pairs.loc[pairs.factor.eq(factor),"balance_TWh"]
         if len(difference):
             effects.append(f"{label} changes the annual balance by {span(difference)} TWh/year ({len(difference)} matched pairs).")
