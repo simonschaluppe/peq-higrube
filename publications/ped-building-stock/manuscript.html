@@ -430,7 +430,7 @@ window.Quarto = {
   <li><a href="#building-stock-transformation-scenarios" id="toc-building-stock-transformation-scenarios" class="nav-link" data-scroll-target="#building-stock-transformation-scenarios">2.6 Building stock transformation scenarios</a>
   <ul class="collapse">
   <li><a href="#floor-area-and-heating-sensitivities" id="toc-floor-area-and-heating-sensitivities" class="nav-link" data-scroll-target="#floor-area-and-heating-sensitivities">Floor-area and heating sensitivities</a></li>
-  <li><a href="#planned-floor-area-allocations-for-2040" id="toc-planned-floor-area-allocations-for-2040" class="nav-link" data-scroll-target="#planned-floor-area-allocations-for-2040">Planned floor-area allocations for 2040</a></li>
+  <li><a href="#heat-pump-flexibility-in-heavy-new-buildings" id="toc-heat-pump-flexibility-in-heavy-new-buildings" class="nav-link" data-scroll-target="#heat-pump-flexibility-in-heavy-new-buildings">Heat-pump flexibility in heavy new buildings</a></li>
   </ul></li>
   <li><a href="#assessment-of-energy-system-contribution" id="toc-assessment-of-energy-system-contribution" class="nav-link" data-scroll-target="#assessment-of-energy-system-contribution">2.7 Assessment of energy system contribution</a></li>
   </ul></li>
@@ -441,7 +441,7 @@ window.Quarto = {
   <li><a href="#determinants-of-positive-energy-performance" id="toc-determinants-of-positive-energy-performance" class="nav-link" data-scroll-target="#determinants-of-positive-energy-performance">3.3 Determinants of positive energy performance</a></li>
   <li><a href="#transformation-of-the-national-building-stock" id="toc-transformation-of-the-national-building-stock" class="nav-link" data-scroll-target="#transformation-of-the-national-building-stock">3.4 Transformation of the national building stock</a></li>
   <li><a href="#contribution-to-future-energy-system-targets" id="toc-contribution-to-future-energy-system-targets" class="nav-link" data-scroll-target="#contribution-to-future-energy-system-targets">3.5 Contribution to future energy system targets</a></li>
-  <li><a href="#temporal-interaction-with-the-energy-system" id="toc-temporal-interaction-with-the-energy-system" class="nav-link" data-scroll-target="#temporal-interaction-with-the-energy-system">3.6 Temporal interaction with the energy system</a></li>
+  <li><a href="#annual-effect-of-flexible-heat-pump-operation" id="toc-annual-effect-of-flexible-heat-pump-operation" class="nav-link" data-scroll-target="#annual-effect-of-flexible-heat-pump-operation">3.6 Annual effect of flexible heat-pump operation</a></li>
   </ul></li>
   <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">4 Discussion</a>
   <ul class="collapse">
@@ -484,7 +484,7 @@ window.Quarto = {
 <div>
   <div class="abstract">
     <div class="block-title">Abstract</div>
-    <p>Positive Energy Districts link local renewable generation to energy demand, but the national relevance of surplus-producing configurations depends on their prevalence. We evaluate 43,200 simulated building configurations and weight their annual energy balances by net floor area for the 2024 Austrian stock and a baseline 2040 projection benchmarked against Austria’s Transition 2040 scenario. The share of floor area with a positive electricity balance rises from 10.7% to 42.2%. The corresponding shares for the modelled primary energy balance are 2.4% and 26.9%. Operational final energy demand excluding ambient heat falls from 140.2 to 86.6 TWh per year, while building PV generation rises from 8.5 to 41.3 TWh. In 2040 the stock produces 3.3 TWh more electricity than it consumes over the year, although most floor area still has an electricity deficit. The annual primary energy balance remains negative. Across three additional sensitivities, lower construction combined with more renovation reduces annual final energy demand to 66.7 TWh, while stronger heat-pump uptake brings the annual electricity balance close to zero. Further stock variants are planned to assess how the floor area assigned to flexible building types affects the sector’s load-shifting potential.</p>
+    <p>Positive Energy Districts link local renewable generation to energy demand, but the national relevance of surplus-producing configurations depends on their prevalence. We evaluate 43,200 simulated building configurations and weight their annual energy balances by net floor area for the 2024 Austrian stock and a baseline 2040 projection benchmarked against Austria’s Transition 2040 scenario. The share of floor area with a positive electricity balance rises from 10.7% to 42.2%. The corresponding shares for the modelled primary energy balance are 2.4% and 26.9%. Operational final energy demand excluding ambient heat falls from 140.2 to 86.6 TWh per year, while building PV generation rises from 8.5 to 41.3 TWh. In 2040 the stock produces 3.3 TWh more electricity than it consumes over the year, although most floor area still has an electricity deficit. The annual primary energy balance remains negative. Across three additional sensitivities, lower construction combined with more renovation reduces annual final energy demand to 66.7 TWh, while stronger heat-pump uptake brings the annual electricity balance close to zero. Applying flexible heating and cooling to half the heat-pump floor area in heavy new buildings increases annual electricity demand by 26.4 GWh.</p>
   </div>
 </div>
 
@@ -499,7 +499,7 @@ window.Quarto = {
 <p>Austria’s building sector used 376 PJ of final energy in 2023 <span class="citation" data-cites="uba2025kontrollbericht">(<a href="../../references.html#ref-uba2025kontrollbericht" role="doc-biblioref">Umweltbundesamt 2025a</a>, table 3)</span>. Refurbishment reduces the energy required for heating. Replacing boilers with heat pumps shifts part of the remaining demand to electricity, while rooftop photovoltaics (PV) allow buildings to supply electricity locally. Positive Energy Districts (PEDs) bring these measures together with the aim of producing more energy than they consume over a year. How far this approach can contribute at national scale depends on which buildings can achieve a surplus and how common they are in the stock.</p>
 <p>European studies have examined where PV-based PEDs are feasible <span class="citation" data-cites="bruck2022locations">(<a href="../../references.html#ref-bruck2022locations" role="doc-biblioref">Bruck et al. 2022</a>)</span>. Austrian work has shown how building density limits the roof area available for PV per unit of floor area and has proposed density-dependent primary energy targets <span class="citation" data-cites="schneider2023context schneider2026thesis">(<a href="../../references.html#ref-schneider2023context" role="doc-biblioref">Schneider et al. 2023</a>; <a href="../../references.html#ref-schneider2026thesis" role="doc-biblioref">Schneider 2026</a>)</span>. Hourly assessments of individual districts show how their demand and generation interact with the grid <span class="citation" data-cites="schneider2025declaration">(<a href="../../references.html#ref-schneider2025declaration" role="doc-biblioref">Schneider et al. 2025</a>)</span>. Even a district with an annual electricity surplus may rely on imports in winter <span class="citation" data-cites="ochs2025curves">(<a href="../../references.html#ref-ochs2025curves" role="doc-biblioref">Ochs et al. 2025</a>)</span>. <span class="citation" data-cites="brunetti2026scaling">Brunetti et al. (<a href="../../references.html#ref-brunetti2026scaling" role="doc-biblioref">2026</a>)</span> used building archetypes to assess retrofit options across three European districts. At national scale, <span class="citation" data-cites="mata2014stock">Mata et al. (<a href="../../references.html#ref-mata2014stock" role="doc-biblioref">2014</a>)</span> weighted representative buildings to estimate energy demand in four countries. For Austria, the question is how much floor area the configurations with a surplus represent and how much they contribute to the sector-wide balance.</p>
 <p>We assess two annual balances for building operation. The electricity balance compares on-site PV generation with electricity demand. The primary energy balance also accounts for fuels and supplied heat and weights energy flows by their primary energy factors. Applying a common surplus threshold across densities allows us to examine how target attainment varies with building geometry. We then weight each configuration’s energy flows by the net floor area it represents.</p>
-<p>We take the 2024 stock and a baseline 2040 projection as reference cases. Further 2040 variants are planned in which different shares of floor area are assigned to building types with flexible operation. The distinction matters because a type’s ability to shift electricity demand affects the sector only to the extent that the type is represented in the stock. Austria’s <em>Transition 2040</em> scenario provides a national benchmark <span class="citation" data-cites="uba2023transition">(<a href="../../references.html#ref-uba2023transition" role="doc-biblioref">Umweltbundesamt 2024</a>)</span>. Three questions guide the analysis:</p>
+<p>We take the 2024 stock and a baseline 2040 projection as reference cases. Four 2040 allocations vary the share of heavy heat-pump new-build floor area assigned to flexible heating and cooling. The distinction matters because a type’s ability to shift electricity demand affects the sector only to the extent that the type is represented in the stock. Austria’s <em>Transition 2040</em> scenario provides a national benchmark <span class="citation" data-cites="uba2023transition">(<a href="../../references.html#ref-uba2023transition" role="doc-biblioref">Umweltbundesamt 2024</a>)</span>. Three questions guide the analysis:</p>
 <ol type="1">
 <li>Which combinations of building geometry, envelope standard, heat supply and PV deployment achieve a positive annual electricity balance, and which achieve a positive annual primary energy balance?</li>
 <li>How does the allocation of net floor area to building configurations affect sectoral energy demand, PV generation and the share of floor area meeting each annual balance criterion?</li>
@@ -1044,12 +1044,10 @@ r_M = \frac{100 \, A_M}{T_A \, (J_B - J_A)}
 <p>Three sensitivity cases start from the same 2024 stock and use the same V4 simulation outputs and 2040 PV area shares as the main Transition case. The efficiency case combines lower construction with a shift towards renovated envelope classes. Its 2024–2040 construction and demolition assumptions follow the existing reduced-area, high-renovation configuration (42.95 and 26.15 million m² of net floor area, respectively). In 2040 the shares assigned to the 10, 20 and 30 cm envelope classes are 12.82%, 35.00% and 52.18%. Heat supply shares remain at 30% heat pumps, 45% district heating and 25% biomass. The two heating cases retain the main case’s floor area, envelope targets, construction and demolition. Both allocate 15% to biomass. The district-heating case allocates 55% to district heating and 30% to heat pumps. The electrification case reverses those two shares. These are assumed end states for sensitivity analysis.</p>
 <p>We reconstruct feasible movements of net floor area between the 2024 and 2040 configurations under the model’s transition rules. Thermal renovation counts qualifying envelope improvements in surviving buildings. A heating-system change counts existing floor area moving between supply categories. Replacement within a category is unobservable. Renovation and heating-system change can occur on the same floor area. The reconstruction gives one feasible allocation over the sixteen-year period.</p>
 </section>
-<section id="planned-floor-area-allocations-for-2040" class="level3">
-<h3 class="anchored" data-anchor-id="planned-floor-area-allocations-for-2040">Planned floor-area allocations for 2040</h3>
-<p>The existing 2040 stock provides the baseline for comparing alternative distributions of net floor area. In each variant, the area assigned to a building type determines its contribution to the sector totals in <a href="#eq-stock-aggregation" class="quarto-xref">Equation&nbsp;<span>23.1</span></a> and <a href="#eq-stock-attainment" class="quarto-xref">Equation&nbsp;<span>23.2</span></a>. The V4.2 stock weights in <a href="#tbl-stock-scenarios" class="quarto-xref">Table&nbsp;<span>23.4</span></a> describe the two available states. Additional weights for the separate flexible-operation experiment have yet to be constructed. National WEM, WAM and Transition projections provide external annual benchmarks for these bottom-up variants.</p>
-<div data-custom-style="Placeholder">
-<p><em>TODO: For each delivered variant, record the stock identifier, total NFA, source and destination types, transferred area, resulting flexible share and constraints. State which other assumptions change. Reconcile areas with the scenario totals and confirm a simulation result exists for every type with positive area.</em></p>
-</div>
+<section id="heat-pump-flexibility-in-heavy-new-buildings" class="level3">
+<h3 class="anchored" data-anchor-id="heat-pump-flexibility-in-heavy-new-buildings">Heat-pump flexibility in heavy new buildings</h3>
+<p>In the main 2040 Transition case, 17.25 million m² of net floor area built during 2024–2040 combine heat pumps with the heavy thermal-mass class (204 Wh/(m² K)). This is 5.76% of the stock’s heat-pump floor area. Heavy thermal mass serves as a proxy for construction with substantial exposed heat capacity. The model does not identify structural materials. We assign 0%, 10%, 20% or 50% of each eligible configuration’s area to its V4 flexible operating mode. Each of the 137 pairs shares the same geometry, envelope, heat supply, PV coverage, climate and thermal mass. The rest of the stock retains its original weights.</p>
+<p>The flexible mode permits a 4 K heating and a 2 K cooling set-point adjustment. We checked annual thermal cooling, cooling electricity and the flexible cooling output for each pair. The comparison measures the combined effect of the V4 operating modes. A heating-only effect would require a separately simulated operating mode.</p>
 </section>
 </section>
 <section id="assessment-of-energy-system-contribution" class="level2">
@@ -1606,22 +1604,73 @@ Table&nbsp;24.3: Annual stock quantities in TWh per year (primary energy equival
 </div>
 <p>At equal stock size, envelope targets and biomass share, the electrification case uses 7.8 TWh less final energy and 3.3 TWh more electricity annually than the district-heating case. With the same PV generation, its annual electricity balance is close to zero. The share of floor area with a positive annual electricity balance falls from 42.2% in the district-heating case to 39.4% under electrification. The corresponding positive primary energy shares are 27.7% and 28.0%. All four aggregate primary energy balances remain negative.</p>
 </section>
-<section id="temporal-interaction-with-the-energy-system" class="level2">
-<h2 class="anchored" data-anchor-id="temporal-interaction-with-the-energy-system">3.6 Temporal interaction with the energy system</h2>
-<p>The available configuration and stock exports contain annual flows. They do not resolve coincident demand and PV generation. Winter imports, hourly peaks and the duration of surpluses therefore remain unquantified.</p>
-<div data-custom-style="Placeholder">
-<p><em>TODO: Compare matched reference and flexible operation for each delivered stock. Report shifted energy or event-level power only at the resolution supported by the outputs. Distinguish load recovery and net energy change. Construct a sector peak from coincident profiles if available.</em></p>
-</div>
-<div id="fig-temporal-energy-interaction" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-temporal-energy-interaction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<p><em>TODO: Add the planned figure.</em></p>
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-temporal-energy-interaction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;24.7: Planned comparison of flexible and reference demand for the 2040 stock variants. Select the plot and units after confirming the available temporal outputs.
+<section id="annual-effect-of-flexible-heat-pump-operation" class="level2">
+<h2 class="anchored" data-anchor-id="annual-effect-of-flexible-heat-pump-operation">3.6 Annual effect of flexible heat-pump operation</h2>
+<p>All 137 eligible configurations use electricity for cooling in both operating modes. Each flexible configuration also records positive flexible heating and cooling energy. The corresponding flexible cooling output is zero in every reference configuration.</p>
+<div id="tbl-flex-heat-cool" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-flex-heat-cool-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;24.4: Annual energy in GWh for the full 17.25 million m² of eligible new buildings, including those in reference operation. Electricity columns use the V4 end-use indicators EUIh_el and EUIc_el.
 </figcaption>
+<div aria-describedby="tbl-flex-heat-cool-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Eligible area participating</th>
+<th style="text-align: right;">Participating NFA (million m²)</th>
+<th style="text-align: right;">Thermal heating</th>
+<th style="text-align: right;">Thermal cooling</th>
+<th style="text-align: right;">Heating electricity</th>
+<th style="text-align: right;">Cooling electricity</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0%</td>
+<td style="text-align: right;">0.00</td>
+<td style="text-align: right;">471.2</td>
+<td style="text-align: right;">190.3</td>
+<td style="text-align: right;">125.1</td>
+<td style="text-align: right;">35.9</td>
+</tr>
+<tr class="even">
+<td>10%</td>
+<td style="text-align: right;">1.73</td>
+<td style="text-align: right;">487.1</td>
+<td style="text-align: right;">195.9</td>
+<td style="text-align: right;">129.4</td>
+<td style="text-align: right;">36.9</td>
+</tr>
+<tr class="odd">
+<td>20%</td>
+<td style="text-align: right;">3.45</td>
+<td style="text-align: right;">503.0</td>
+<td style="text-align: right;">201.4</td>
+<td style="text-align: right;">133.6</td>
+<td style="text-align: right;">37.9</td>
+</tr>
+<tr class="even">
+<td>50%</td>
+<td style="text-align: right;">8.63</td>
+<td style="text-align: right;">550.7</td>
+<td style="text-align: right;">218.0</td>
+<td style="text-align: right;">146.4</td>
+<td style="text-align: right;">41.0</td>
+</tr>
+</tbody>
+</table>
+</div>
 </figure>
 </div>
+<p>At 50% participation, annual heating electricity increases by 21.3 GWh and cooling electricity by 5.1 GWh. Together these changes account for the 26.4 GWh increase in annual electricity demand. As the remaining stock retains its reference operation, this is also the increment to the sector total. The intermediate values scale linearly because participation changes only the area weights. Quantifying peak relief, the timing of load recovery or the duration of a shift requires coincident time series.</p>
 </section>
 </section>
 <section id="discussion" class="level1">
@@ -1653,9 +1702,7 @@ Figure&nbsp;24.7: Planned comparison of flexible and reference demand for the 20
 <div data-custom-style="Placeholder">
 <p><em>TODO: [Interpret the calculated contribution to Austrian energy objectives, seasonal mismatch and the relevance of storage, flexibility and energy exchange. Include quantified flexibility effects only if comparable simulations are completed. Relate the reusable data framework and multiscale analysis to the Frontiers Research Topic.]</em></p>
 </div>
-<div data-custom-style="Placeholder">
-<p><em>TODO: Explain which changes follow from the distribution of floor area and which follow from flexible operation. If envelope, supply or PV shares also differ, interpret the combined effect. Discuss how the assumed signal and recovery period limit the transferability of the estimated potential.</em></p>
-</div>
+<p>In heavy new buildings, the flexible mode raises annual electricity use while serving the same floor area. Four fifths of the additional electricity at 50% participation goes to heating. The value of that operation for the grid depends on when demand moves and what generation is available during those hours.</p>
 </section>
 <section id="limitations-and-transferability" class="level2">
 <h2 class="anchored" data-anchor-id="limitations-and-transferability">4.5 Limitations and transferability</h2>
