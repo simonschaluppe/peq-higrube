@@ -6,10 +6,16 @@ lang: en-GB
 execute:
   enabled: false
 abstract: |
-  Positive Energy Districts link local renewable generation to energy demand, but the national relevance of surplus-producing configurations depends on their prevalence. We evaluate 43,200 simulated building configurations and weight their annual energy balances by net floor area in two Austrian stocks: the 2024 reference and a modelled 2040 stock benchmarked against Austria’s Transition 2040 scenario. The share of floor area with a positive electricity balance rises from 10.7% to 42.2%. The corresponding shares for the modelled primary energy balance are 2.4% and 26.9%. Operational final energy demand excluding ambient heat falls from 140.2 to 86.6 TWh per year, while building PV generation rises from 8.5 to 41.3 TWh. In 2040 the stock produces 3.3 TWh more electricity than it consumes over the year, although most floor area still has an electricity deficit. The annual primary energy balance remains negative.
+  Positive Energy Districts link local renewable generation to energy demand, but the national relevance of surplus-producing configurations depends on their prevalence. We evaluate 43,200 simulated building configurations and weight their annual energy balances by net floor area for the 2024 Austrian stock and a baseline 2040 projection benchmarked against Austria’s Transition 2040 scenario. The share of floor area with a positive electricity balance rises from 10.7% to 42.2%. The corresponding shares for the modelled primary energy balance are 2.4% and 26.9%. Operational final energy demand excluding ambient heat falls from 140.2 to 86.6 TWh per year, while building PV generation rises from 8.5 to 41.3 TWh. In 2040 the stock produces 3.3 TWh more electricity than it consumes over the year, although most floor area still has an electricity deficit. The annual primary energy balance remains negative. Further stock variants are planned to assess how the floor area assigned to flexible building types affects the sector’s load-shifting potential.
 ---
 
 Drafting convention: italic TODO text identifies information, references or results to be completed. Equations are proposed manuscript notation and must be reconciled with the implemented model. The primary assessment year is 2040; 2050 is a broader policy context unless an explicit scenario is added.
+
+
+
+::: {custom-style="Placeholder"}
+*TODO: After the scenario comparison, replace the prospective abstract sentence with the range of stock outcomes and the supported flexibility metric. Identify the reference case, units and period.*
+:::
 
 Keywords: positive energy districts; building stock modelling; building archetypes; energy transition; primary energy balance; electricity balance; energy system integration; Austria
 

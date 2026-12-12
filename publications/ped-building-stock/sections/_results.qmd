@@ -63,6 +63,12 @@ Reference and future building stock composition, including represented floor are
 
 :::
 
+
+
+::: {custom-style="Placeholder"}
+*TODO: Add the scenario matrix here once the new weights exist. Show which types gain or lose area and their shares in each 2040 variant alongside the existing baseline.*
+:::
+
 ## 3.5 Contribution to future energy system targets
 
 Annual final energy demand excluding ambient heat falls by 53.6 TWh (38.2%). Electricity demand rises by 1.9 TWh as heat supply shifts away from gas and oil. Building PV generation grows by 32.8 TWh. The 2040 stock generates 3.3 TWh more electricity than it consumes annually, while the primary energy balance remains negative.
@@ -89,18 +95,24 @@ Aggregated annual energy demand by carrier, electricity generation and balances 
 
 :::
 
+
+
+::: {custom-style="Placeholder"}
+*TODO: Extend the annual comparison to the delivered 2040 variants using the same indicators and stock denominators. Compare gross demand, PV generation and the resulting balance separately. Identify the closest national projections by comparable indicator.*
+:::
+
 ## 3.6 Temporal interaction with the energy system
 
 The available configuration and stock exports contain annual flows. They do not resolve coincident demand and PV generation. Winter imports, hourly peaks and the duration of surpluses therefore remain unquantified.
 
 ::: {custom-style="Placeholder"}
-*TODO: \[Insert seasonal and hourly demand, PV generation, residual load and import/export metrics. Report peak residual load and surplus where available. Distinguish summed local imports/exports from exchanges after aggregation. Optional: compare existing storage or new thermal flexibility simulations with matched reference configurations; otherwise discuss flexibility as a potential response to the observed mismatch.\]*
+*TODO: Compare matched reference and flexible operation for each delivered stock. Report shifted energy or event-level power only at the resolution supported by the outputs. Distinguish load recovery and net energy change. Construct a sector peak from coincident profiles if available.*
 :::
 
 ::: {#fig-temporal-energy-interaction}
 
 *TODO: Add the planned figure.*
 
-Hourly or monthly building-sector electricity demand, PV generation and residual load in 2040; include a representative winter and summer period or a residual-load duration curve.
+Planned comparison of flexible and reference demand for the 2040 stock variants. Select the plot and units after confirming the available temporal outputs.
 
 :::
