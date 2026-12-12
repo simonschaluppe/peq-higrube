@@ -8,9 +8,7 @@ The building-level assessment is based on the PEXL modelling platform. Simulatio
 
 ![Overall modelling framework. At the configuration scale, 43,200 building configurations are simulated hourly with PEXL and stored as annual indicators. At the building-stock scale, statistical floor areas are mapped to configuration weights for the reference and Transition 2040 stocks and combined with the specific indicators; the transformation scenario enters through global target distributions and a floor-area target. At the sector and system scale, the stock totals are compared with the national energy scenario. Each envelope class also fixes airtightness, ventilation and movable shading and, implicitly, the heating and cooling periods; each heat-supply preset also fixes the cooling option. Bold frames mark the result levels.](results/figures/modelling_framework.svg){#fig-modelling-framework fig-alt="Diagram with three horizontal bands. Configuration scale: building pool of 43,200 configurations, PEXL hourly simulation, Parquet simulation dataset and configuration results. Building-stock scale: statistical stock, stock mapping, configuration weights and stock results; the building pool provides the archetype classes and the configuration results provide specific indicators. Sector and system scale: the Transition 2040 transformation scenario provides targets for the stock mapping, and the national energy scenario and stock totals feed into the sector contribution."}
 
-::: {custom-style="Placeholder"}
-*TODO: \[Insert platform version, dataset release or commit identifier, repository and reproducibility information. Verify the actual model workflow before finalising the description.\]*
-:::
+The analysis uses the V4 configuration library and V4.2 stock weights. The provenance manifest (`outputs/konsolidierung/herkunft.json`) identifies both stock states and their input-file hashes; their delivery commit is `9bd1c18`.
 
 ## 2.2 Building and district archetypes
 
@@ -68,7 +66,9 @@ Ten heat-supply presets are modelled: ground-source, groundwater and air-to-wate
 
 The simulated space heating demand of the unrefurbished envelope classes was checked against two national references. Per geometry and construction period, the median over all configurations, converted to gross floor area (NFA/GFA = 0.8), was compared with the default reference heating demand of the draft National Building Renovation Plan of May 2025 (OIB, 2025) and with the model buildings and ranges of the Austrian TABULA/EPISCOPE residential typology (Amtmann and Altmann-Mavaddat, 2014). Single-family and terraced houses were compared with the single-family category of the renovation plan, and non-residential geometries with its service-building category; TABULA provides no values for non-residential buildings. Both references apply a reference climate, whereas the simulation uses the Innsbruck and Vienna weather data.
 
-Across all 60 combinations, the median ratio of simulated to reference heating demand is 1.08 for the renovation plan and 1.05 for TABULA. By building category, the median ratios relative to the renovation plan are 1.38 for single-family houses, 1.10 for terraced houses, 1.15 for multi-family houses, 0.97 for large multi-storey residential buildings and 1.08 for non-residential buildings; relative to TABULA, they are 1.09, 1.15, 1.04 and 0.88 for the four residential categories. Of the 42 residential combinations, 23 lie within the TABULA range of their category. The simulated demand exceeds the range for ten combinations of compact low-rise geometries (EFH_1G, EFH_2G, MFH_2G and RH_2G) and falls below it for nine combinations of large geometries built before 1980 (GWB_5G, GWB_7G and MFH_4G). For the period 1990–99, the simulated demand exceeds the renovation-plan values in all geometries (ratios 1.07–1.99). The Vienna weather data yield 3–8 % lower medians than the Innsbruck data. Source data: `results/tables/heating_demand_plausibility_summary.csv`.
+The median ratio of simulated to reference heating demand is 1.08 across the 60 geometry–period combinations covered by the renovation plan and 1.05 across the 42 residential combinations covered by TABULA. By building category, the median ratios relative to the renovation plan are 1.38 for single-family houses, 1.10 for terraced houses, 1.15 for multi-family houses, 0.97 for large multi-storey residential buildings and 1.08 for non-residential buildings; relative to TABULA, they are 1.09, 1.15, 1.04 and 0.88 for the four residential categories. Of the 42 residential combinations, 23 lie within the TABULA range of their category. The simulated demand exceeds the range for ten combinations of compact low-rise geometries (EFH_1G, EFH_2G, MFH_2G and RH_2G) and falls below it for nine combinations of large geometries built before 1980 (GWB_5G, GWB_7G and MFH_4G). For the period 1990–99, the simulated demand exceeds the renovation-plan values in all geometries (ratios 1.07–1.99). The Vienna weather data yield 3–8 % lower medians than the Innsbruck data. @fig-heating-plausibility shows this comparison. It tests the plausibility of standardised heating demand by building class.
+
+![Simulated space heating demand and reference values by building geometry and construction period. The comparison uses gross floor area. TABULA covers residential buildings. Source data: `results/tables/heating_demand_plausibility_summary.csv`.](results/figures/heating_demand_plausibility.svg){#fig-heating-plausibility fig-alt="Comparison of simulated heating demand with Austrian renovation-plan and TABULA reference values by building class."}
 
 ![Climate and PV input data of the hourly simulation. (a) Monthly mean outdoor temperature and (b) monthly global horizontal irradiation for Innsbruck and Vienna (Meteonorm 8, current climate). (c) Monthly yield of the roof PV profile (east–west, 15° tilt, Vienna) used for all configurations. Annual values in parentheses. Source data: `results/tables/simulation_weather_pv_summary.csv`.](results/figures/simulation_weather_pv.png){#fig-weather-pv fig-alt="Three panels. Panel a shows monthly mean temperatures for Innsbruck and Vienna, from about −1 and 1 °C in January to about 21 °C in July. Panel b shows monthly global horizontal irradiation as paired bars, peaking at about 175 to 180 kWh/m² in summer. Panel c shows monthly PV yield bars from about 20 kWh/kWp in December to about 170 kWh/kWp in July."}
 
@@ -86,7 +86,7 @@ $$
 B_{\mathrm{el},i}=\frac{\sum_t \left(E_{\mathrm{export},i,t}-E_{\mathrm{import},i,t}\right)}{A_i}
 $$
 
-The balance is equivalent to annual local electricity generation minus electricity demand when the accounting includes all relevant losses and storage changes. Electricity-only accounting does not capture external heat or fuel demand. A positive electricity balance therefore cannot on its own establish a positive balance across all energy carriers.
+In the V4 analysis, `Stromsaldo = PV_total − (EUI_el_total − EUIev_el)`. These annual indicators are already expressed in kWh/(m² NFA·a). The demand term includes electricity supplied by on-site PV and excludes electric mobility. We verified this identity for every configuration in both stock exports. Equivalence with annual net grid exchange requires consistent treatment of losses and changes in stored energy. Electricity-only accounting does not capture external heat or fuel demand. A positive electricity balance therefore cannot on its own establish a positive balance across all energy carriers.
 
 ### 2.4.2 Annual primary energy balance
 
@@ -106,20 +106,16 @@ We checked the import components, export credit and signed balance against the V
 
 ### 2.4.3 Energy demand, generation and temporal interaction
 
-The annual balances are complemented by the underlying energy demand, local PV generation, grid import and export. Where the required hourly flows are available, self-consumption and self-sufficiency indicators are used to describe the relation between generation and demand. These indicators provide additional information on the contribution of local energy systems to the wider electricity system.
+@tbl-performance-indicators lists the quantities used for the configuration and stock comparisons. Within the library, each of the 43,200 configurations contributes one observation. For the stocks, the four mutually exclusive outcomes (both criteria met, electricity only, primary energy only, neither) are weighted by net floor area.
 
-| **Indicator** | **Unit (archetype / sector)** | **Role** |
-|------------------------|------------------------|------------------------|
-| Annual electricity balance | kWh/m² NFA·a / TWh/a | Positive electricity criterion |
-| Annual primary energy balance | kWh_PE/m² NFA·a / TWh_PE/a | Positive primary energy criterion |
-| Energy demand by carrier; PV generation | kWh/m² NFA·a / TWh/a | Demand and renewable supply |
-| Grid import / export | kWh/m² NFA·a / TWh/a | External electricity exchange |
-| Self-consumption / self-sufficiency | \% | Local use / coverage of demand |
-| Hourly residual load; peak load | kW / GW | Temporal interaction |
+| Indicator | Configuration unit | Stock unit |
+|---|---|---|
+| Annual electricity balance | kWh/(m² NFA·a) | TWh/a |
+| Annual primary energy balance | kWh of primary energy/(m² NFA·a) | TWh of primary energy/a |
+| Final energy demand by carrier and PV generation | kWh/(m² NFA·a) | TWh/a |
+| Share meeting a balance criterion | % of configurations | % of net floor area |
 
-: Main performance indicators. Confirm all definitions against the implemented model. {#tbl-performance-indicators}
-
-For the comparison of the two balance criteria, configurations are assigned to four categories: both criteria met, electricity only, primary energy only, and neither criterion met. Scenario shares are reported for the simulation dataset and separately, where appropriate, as floor-area-weighted shares in the building stock.
+: Indicators reported for the V4 library and the two modelled stocks. {#tbl-performance-indicators}
 
 ## 2.5 Bottom-up building stock modelling
 
@@ -131,7 +127,15 @@ $$
 Q_{s,c,t}=\sum_i A_{i,s}\,q_{i,c,t}
 $$ {#eq-stock-aggregation}
 
-For the reported annual results we multiply each configuration’s specific annual flow by its assigned net floor area and sum across configurations. For each criterion, the denominator is the total modelled net floor area in that year. The numerator is the area assigned to configurations meeting the criterion. Configurations with zero assigned area enter the library counts only. The same principle can be used to calculate the stock-weighted share of configurations meeting a defined positive energy criterion. The mapping and aggregation must preserve the stock totals and use consistent definitions of floor area, energy carriers and time steps.
+For the reported results, let $b_{i,k}$ be the signed annual balance per m² NFA for criterion $k$ (electricity or primary energy). We match each configuration identifier to its assigned NFA in each stock. We calculate the annual stock balance $B_{s,k}$ and the percentage of floor area meeting the criterion $S_{s,k}$ as
+
+$$
+B_{s,k}=\sum_i A_{i,s} b_{i,k},
+\qquad
+S_{s,k}=100\,\frac{\sum_i A_{i,s}\,\mathbf{1}(b_{i,k}>0)}{\sum_i A_{i,s}}.
+$$ {#eq-stock-attainment}
+
+The indicator equals one for a strictly positive balance and zero otherwise. The first sum yields kWh/a on the energy basis of the criterion and is divided by $10^9$ for reporting in TWh/a. Each stock export contains one row per configuration. Configurations assigned zero area contribute to the library counts only.
 
 For the assessment of temporal electricity exchange, local grid import and export should be distinguished from the net residual load obtained after aggregating generation and demand across the stock. The latter describes the aggregate demand or surplus at each time step and may assume a level of balancing that is not available within individual buildings or districts.
 
@@ -167,7 +171,7 @@ Earlier Austrian studies assessed the feasibility of national energy self-suffic
 
 If alternative transformation assumptions are already available, they can be used to investigate the sensitivity of the results. A separate policy scenario explicitly targeting the implementation of PEDs is not required for the core analysis.
 
-Both stock states use 2024 stock statistics as their basis. @tbl-stock-scenarios summarises the saved V4.2 stock weights and assumptions. The 2040 target share of district heating (45 %) adopts the upper end of the economic district-heating potential estimated for Austria in the study Wärmewende 2040, which ranges from just under 20 % to about 45 % of heat demand for space heating and domestic hot water in 2050, depending on the achievable connection rate (Krista and Gruber-Glatzl, 2025). In the model, the target shares (district heating 45 %, heat pumps 30 %, biomass 25 %) refer to floor area *[TODO: confirm reference quantity and state the basis of the heat-pump and biomass shares]*.
+Both stock states use 2024 stock statistics as their basis. @tbl-stock-scenarios summarises the saved V4.2 stock weights and assumptions. The 2040 target share of district heating (45 %) adopts the upper end of the economic district-heating potential estimated for Austria in the study Wärmewende 2040, which ranges from just under 20 % to about 45 % of heat demand for space heating and domestic hot water in 2050, depending on the achievable connection rate (Krista and Gruber-Glatzl, 2025). In the model, the target shares (district heating 45 %, heat pumps 30 %, biomass 25 %) refer to floor area *[TODO: document the assumption translating a 2050 heat-demand potential into a 2040 floor-area share and give the source or modelling rationale for the heat-pump and biomass shares]*.
 
 | Parameter | Reference stock | Transition 2040 |
 |---|---|---|
@@ -179,11 +183,11 @@ Both stock states use 2024 stock statistics as their basis. @tbl-stock-scenarios
 | PV configuration mix (% of NFA) | `PV0` 80%, `PV30` 15%, `PV70` 3%, `PV90` 2% | `PV0` 45%, `PV30` 15%, `PV70` 20%, `PV90` 20% |
 | Installed PV capacity and module area | TODO | TODO |
 | Modelled user electricity intensity (plug loads, auxiliaries and lighting) | 29.20 kWh/(m² NFA·a) | 29.20 kWh/(m² NFA·a) |
-| Flexibility and storage | 100% of NFA assigned to `noFlex`. TODO for storage capacity and operation. | 100% of NFA assigned to `noFlex`. TODO for storage capacity and operation. |
+| Flexibility and storage | 100% of NFA assigned to `noFlex`; battery storage disabled | 100% of NFA assigned to `noFlex`; battery storage disabled |
 
 : Saved assumptions and descriptors for the 2024 reference stock (`Bestand_2024_v4_2red`) and the 2040 stock (`Transition_2040_v4_2_HighDH`). The stock-flow rates describe a feasible reconstruction between the two states, averaged over 2024–2040. {#tbl-stock-scenarios}
 
-A transformation scenario is defined as a target stock state rather than as a sequence of annual measures. Its inputs are global target distributions of envelope classes, heat supply and PV coverage, the total floor area in the target year and the gross areas of demolition and new construction. The configuration weights of the target state are derived from these targets with conditional distributions calibrated by iterative proportional fitting, as for the reference stock (Section 2.5). Floor area is balanced as
+A transformation scenario is defined as a target stock state rather than as a sequence of annual measures. Its inputs are global target distributions of envelope classes, heat supply and PV coverage, the total floor area in the target year and the separate period totals for demolished and newly constructed net floor area. The configuration weights of the target state are derived from these targets with conditional distributions calibrated by iterative proportional fitting, as for the reference stock (Section 2.5). Floor area is balanced as
 
 $$
 T_B = T_A - D + N
@@ -201,7 +205,7 @@ where $T_A$ and $T_B$ are the NFA of the starting and target states, $D$ is the 
 
 : Transition rules for existing floor area and permissions for demolition and new construction. Retaining the current level is permitted for all attributes. Heat pumps comprise WP_Sole, WP_Wasser, WP_Luft and WP_Sole_fc; district heating comprises FW_Wien and FW_erneu. {#tbl-stock-transitions}
 
-The floor-area flows between the two fixed states are reconstructed by a two-stage linear programme (SciPy `linprog` with the HiGHS solver). The decision variables are flows along permitted transitions, demolition flows from the starting state and new-construction flows into the target state. The constraints reproduce the configuration weights of both states and the gross areas $D$ and $N$. The first stage maximises the floor area that remains completely unchanged; the second stage minimises the floor area with a change of heat supply while retaining the first-stage optimum within a tolerance of 0.01 m². A feasible solution shows that the target state can be reached from the starting state under the rules of @tbl-stock-transitions. The measure rates in @tbl-stock-scenarios follow from the reconstructed flows as
+The floor-area flows between the two fixed states are reconstructed by a two-stage linear programme (SciPy `linprog` with the HiGHS solver). The decision variables are flows along permitted transitions, demolition flows from the starting state and new-construction flows into the target state. The constraints reproduce the configuration weights of both states and the period totals $D$ and $N$. The first stage maximises the floor area that remains completely unchanged; the second stage minimises the floor area with a change of heat supply while retaining the first-stage optimum within a tolerance of 0.01 m². A feasible solution shows that the target state can be reached from the starting state under the rules of @tbl-stock-transitions. The measure rates in @tbl-stock-scenarios follow from the reconstructed flows as
 
 $$
 r_M = \frac{100 \, A_M}{T_A \, (J_B - J_A)}
@@ -209,11 +213,11 @@ $$ {#eq-measure-rate}
 
 in % of the starting NFA per year, where $A_M$ is the floor area affected by measure $M$ and $J_A$ and $J_B$ are the starting and target years. Thermal refurbishment comprises transitions from the classes pre-1919 to 1980–89 to `Neu_20cm` or `Neu_30cm`.
 
-The modelled stock pathway differs from the national Transition projection in four respects. First, the simulation yields standardised demand under fixed set points and full occupancy, whereas the national scenarios start from reported final energy consumption (429 PJ for buildings in 2021) [@uba2023szenarien]. Measured consumption deviates systematically from calculated demand. For district-heated multi-storey residential buildings in Upper Austria, the mean ratio of heating energy consumption to calculated heating energy demand was 0.55 for 470 energy performance certificates and 0.74 after a detailed check of 66 certificates (Berger and Kernöcker, 2019). Studies of about 200,000 Dutch dwellings (Majcen et al., 2013) and 2,856 German residential buildings (BBSR, 2019) show lower-than-calculated consumption in inefficient buildings and higher-than-calculated consumption in efficient buildings. The model therefore tends to overestimate the heating demand of the unrefurbished stock and the savings from refurbishment. Second, each configuration is supplied monovalently, and DHW is generated by the heat-supply system, also in non-residential buildings. Compared with the real stock, final energy is therefore shifted from electricity to thermal energy carriers. Third, all floor area is treated as occupied. In 2024, 81.3 % of Austrian dwellings had a main-residence registration, 5.0 % only secondary-residence registrations and 13.7 % no registration (Statistics Austria, 2026); residential user electricity may thus be overestimated by about 15–20 %. Likewise, the draft NGRP estimates that about 10,000 of the approximately 273,000 non-residential buildings, i.e. about 3.7 %, are used for worship and religious purposes (OIB, 2025); the model assigns standard use profiles to them. Fourth, the shares of geometric archetypes remain constant between 2024 and 2040. Unlike the Transition scenario, which assumes more compact multi-storey construction, smaller new-build floor area per unit and a saturation of residential floor area at 50 m² per person [@uba2023transition], the model represents no trend towards more compact buildings or densification.
+The modelled stock pathway differs from the national Transition projection in four respects. First, the simulation yields standardised demand under fixed set points and full occupancy, whereas the national scenarios start from reported final energy consumption (429 PJ for buildings in 2021) [@uba2023szenarien]. Measured consumption deviates systematically from calculated demand. For district-heated multi-storey residential buildings in Upper Austria, the mean ratio of heating energy consumption to calculated heating energy demand was 0.55 for 470 energy performance certificates and 0.74 after a detailed check of 66 certificates (Berger and Kernöcker, 2019). Studies of about 200,000 Dutch dwellings (Majcen et al., 2013) and 2,856 German residential buildings (BBSR, 2019) show lower-than-calculated consumption in inefficient buildings and higher-than-calculated consumption in efficient buildings. These observations indicate a possible upward bias in estimated heating demand and refurbishment savings for inefficient buildings. Its magnitude in the modelled Austrian stock is unknown. Second, each configuration is supplied monovalently, and DHW is generated by the heat-supply system, also in non-residential buildings. Compared with the real stock, final energy is therefore shifted from electricity to thermal energy carriers. Third, all floor area is treated as occupied. In 2024, 81.3 % of Austrian dwellings had a main-residence registration, 5.0 % only secondary-residence registrations and 13.7 % no registration (Statistics Austria, 2026); the effect on modelled user electricity depends on actual occupancy and consumption in these dwellings. Likewise, the draft NGRP estimates that about 10,000 of the approximately 273,000 non-residential buildings, i.e. about 3.7 %, are used for worship and religious purposes (OIB, 2025); the model assigns standard use profiles to them. Fourth, the shares of geometric archetypes remain constant between 2024 and 2040. Unlike the Transition scenario, which assumes more compact multi-storey construction, smaller new-build floor area per unit and a saturation of residential floor area at 50 m² per person [@uba2023transition], the model represents no trend towards more compact buildings or densification.
 
 ## 2.7 Assessment of energy system contribution
 
-We assess changes in energy demand by carrier, building PV generation and the annual electricity balance between the modelled 2024 and 2040 stocks. Relative reductions use the corresponding modelled 2024 demand as the denominator. The national scenarios provide benchmarks for Austria in 2040. @tbl-national-energy-references gives the published values used for the building-sector comparison, and @fig-national-electricity-scenarios shows national electricity generation and net trade.
+We assess changes in energy demand by carrier, building PV generation and the annual electricity balance between the modelled 2024 and 2040 stocks. Relative reductions use the corresponding modelled 2024 demand as the denominator. We compare our modelled 2040 demand with the building-sector demand projected for the same year in Transition 2040 and in the 2023 and 2025 editions of WEM and WAM. The modelled 2024 stock provides the baseline for changes within our own scenario. Differences between 2040 projections are interpreted in light of each scenario’s assumptions and accounting boundaries. @tbl-national-energy-references gives the published values used for the building-sector comparison, and @fig-national-electricity-scenarios shows national electricity generation and net trade.
 
 | Scenario | Austrian electricity demand | Building electricity demand | Austrian PV generation | Building final energy consumption |
 |---|---:|---:|---:|---:|
@@ -234,5 +238,5 @@ We assess changes in energy demand by carrier, building PV generation and the an
 V4 retained annual and seasonal configuration indicators. Calculating hourly stock-wide residual load would require a further simulation export. The hourly residual load is the difference between demand and generation after aggregation in each hour. Summed building-level grid imports and exports describe exchanges at the building boundary. Both quantities describe temporal interaction with the electricity system. Dispatch, transmission constraints, market responses and the operation of other sectors fall outside the assessment.
 
 ::: {custom-style="Placeholder"}
-*TODO: Harmonise the 2024 consumption statistics with the model's building coverage, weather and demand definitions. Verify the national building-mounted PV share, the treatment of ambient heat, and the correspondence of the heat, district heating and biomass categories. Identify a national primary energy benchmark on the same accounting basis, if available.*
+*TODO: Document which published 2040 projections use comparable building coverage and energy-carrier definitions, especially for ambient heat, district heating and biomass. Compare building-mounted PV and primary energy separately only where the scenario source reports a matching boundary.*
 :::
