@@ -271,3 +271,12 @@ Run `python scripts/matrix_runs.py` and then `python scripts/matrix_report.py` f
 - [ ] Assess the plausible ground-mounted share of the residual PV generation using Austrian site yields and land requirements.
 - [ ] Supply authors, affiliations, contributions, funding, acknowledgements and competing interests. Confirm licences, dataset access and archival identifiers before submission.
 - [ ] For any future hourly flexibility analysis, document comfort limits and export aligned baseline, event and recovery profiles.
+
+### Editorial review priorities
+
+1. **Align title and unit of inference.** Name Austria and the floor-area-weighted building stock in the title. In the abstract, distinguish the share of floor area with an annual surplus from district performance. The analysis does not delineate districts or simulate exchange between neighbours.
+2. **Make the national comparison auditable.** Show the gross building electricity and national PV boundaries alongside each benchmark. Explain the 6.5–9.7 TWh/year demand gap against Transition 2040, distinguishing differences that can be quantified from unresolved coverage differences. Treat residual PV as conditional on each projection. Keep land area as a discussion question.
+3. **Test the baseline independently.** Add a compact observed-versus-modelled check for 2024 gross building electricity and building PV, documenting year, units, coverage and any inputs already used for calibration. Report discrepancies and their scale relative to the 3.3 TWh reference surplus. The existing heating-demand comparison tests a different quantity.
+4. **Qualify the sensitivity ranking.** State the size of each parameter change next to its effect. V1 to V2 changes four carrier shares together. The ranking applies to the chosen ranges, and the 21 core cases are part of the 144. Show the core and extended cases in one scenario guide alongside the other families and their denominators.
+5. **Tighten after the results are settled.** Rebuild the abstract around the stock-weighting result and one matched sensitivity. Compress overlapping national comparisons in §§3.5 and 3.7. Retain the matrix contrast figure for attribution and let the benchmark table carry exact values. Keep all scenario outputs accessible.
+6. **Keep the flexibility claim measurable.** Put the eligible-area and sector-import denominators alongside the flexibility result. Distinguish annual demand change, imports attributed to signal windows and measured load displacement. The last requires matched hourly profiles.
