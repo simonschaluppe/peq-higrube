@@ -90,23 +90,19 @@ The balance is equivalent to annual local electricity generation minus electrici
 
 ### 2.4.2 Annual primary energy balance
 
-The primary energy balance extends the assessment to relevant imported and exported energy carriers by applying primary energy factors. In general form:
+For configuration $i$, the annual primary energy balance per unit of net floor area is
 
 $$
 B_{\mathrm{PE},i}=\frac{\sum_t\sum_c \left(f_{\mathrm{export},c,t}\,E_{\mathrm{export},i,c,t}-f_{\mathrm{import},c,t}\,E_{\mathrm{import},i,c,t}\right)}{A_i}
 $$
 
-Here, c denotes the energy carrier and t the time step. The interpretation of the resulting balance depends on the choice of primary energy factors, the treatment of renewable generation and the accounting rules for exported energy.
+Here, $E$ denotes imported or exported energy, $f$ the corresponding primary energy factor, $c$ the carrier, $t$ the hour and $A_i$ the net floor area.
 
-For each criterion, an unrounded balance strictly greater than zero counts as positive. Zero belongs to the non-positive category. Each of the 43,200 V4 configurations enters the library comparison once. The conventional annual primary energy balance is the project balance `PEI_saldo_project`. The existing stock analysis uses `PEI_balance` for assessment against its context-adjusted target.
+PEXL calculates the annual project balance (`PEI_saldo_project`) as primary energy credited to exports minus primary energy charged to imports, in kWh of primary energy per m² of net floor area. In V4 the export credit is the sum of hourly PV electricity fed to the grid multiplied by the grid factor for that hour. On-site PV use reduces grid purchases. Imports comprise grid electricity, district heat and fuels. The same monthly total primary energy factors apply to ordinary grid imports and PV exports (OIB 2023 electricity supply mix, monthly values [@oib2023pe]). The annual mean of the selected grid profile is 1.794. PEXL accounts separately for electricity drawn under the flexibility signal; its primary energy factor is zero in V4.
 
-::: {custom-style="Placeholder"}
-*TODO: \[Confirm whether the implemented balance uses total or non-renewable primary energy, hourly or annual factors, export credit conventions and any additional renewable generation terms. Replace the illustrative equations if necessary. Document the provenance of the primary energy factors.\]*
-:::
+Annual primary energy divided by the corresponding delivered energy gives effective factors of 1.10 for gas, 1.13 for biomass and 1.20 for the oil preset. For district heat the ratio is 0.33 for `FW_Wien` and ranges from 0.757 to 1.706 across `FW_erneu` configurations. These are configuration-level annual ratios.
 
-::: {custom-style="Placeholder"}
-*TODO: Verify the carrier and mobility flows recorded in `PEI_saldo_project` against the operational boundary of the study.*
-:::
+We checked the import components, export credit and signed balance against the V4 export for all 43,200 configurations. The largest absolute discrepancy was below $5 \times 10^{-13}$ kWh/(m²·a). Mobility was disabled throughout: fossil travel demand, electric vehicle demand, external charging and the export credit for other travel were all zero. Density and other contextual targets enter a separate indicator. For both annual criteria we classify each configuration once, using a strictly positive unrounded project balance as the threshold.
 
 ### 2.4.3 Energy demand, generation and temporal interaction
 
@@ -158,7 +154,7 @@ Three features of the reference mapping result from deliberate simplifications. 
 In the current implementation, @eq-stock-aggregation is applied to the annual specific indicators of the V4 Parquet dataset (kWh/m² NFA·a), not to hourly flows. The stock electricity balance is therefore an aggregate annual net quantity (PV generation minus demand); local grid import and export cannot be separated at this level.
 
 ::: {custom-style="Placeholder"}
-*TODO: \[Add the verified Statistics Austria reference; convert the text references OIB (2025) and Österreichische Energieagentur (2025) into bibliography entries; confirm that the AEA heat-supply shares refer to the number of heating systems. Provide the full mapping coefficients (use × storey → geometry, construction period priors, supply priors) in the supplementary material. Replace the annual aggregation statement once hourly configuration output is available.\]*
+*TODO: \[Add the verified Statistics Austria reference; convert the text references OIB (2025) and Österreichische Energieagentur (2025) into bibliography entries; confirm that the AEA heat-supply shares refer to the number of heating systems. Provide the full mapping coefficients (use × storey → geometry, construction period priors, supply priors) in the supplementary material.\]*
 :::
 
 ## 2.6 Building stock transformation scenarios
@@ -235,8 +231,8 @@ We assess changes in energy demand by carrier, building PV generation and the an
 
 **Final and primary energy.** The stock's reported final energy total excludes ambient heat. For Transition 2040, the cross-scenario comparison retains the 300 PJ/a building final energy value used in the national scenario dataset. The carrier breakdown in REP-0880 Table 10 reports 301 PJ/a, including 129 PJ/a under *heat* and 63 PJ/a of biomass including biomethane. Table 17 reports 78 PJ/a of district heating demand for buildings, and Table 21 reports 60 PJ/a of building biomass use under its sectoral accounting [@uba2023transition]. Carrier-level comparisons require consistent definitions. The conventional balance `PEI_saldo_project` is reported separately on a primary energy basis.
 
-Where hourly data are available, the stock-wide residual load is the difference between demand and generation after aggregation in each hour. Summed building-level grid imports and exports describe exchanges at the building boundary. Both quantities describe temporal interaction with the electricity system. Dispatch, transmission constraints, market responses and the operation of other sectors fall outside the assessment.
+V4 retained annual and seasonal configuration indicators. Calculating hourly stock-wide residual load would require a further simulation export. The hourly residual load is the difference between demand and generation after aggregation in each hour. Summed building-level grid imports and exports describe exchanges at the building boundary. Both quantities describe temporal interaction with the electricity system. Dispatch, transmission constraints, market responses and the operation of other sectors fall outside the assessment.
 
 ::: {custom-style="Placeholder"}
-*TODO: Harmonise the 2024 consumption statistics with the model's building coverage, weather and demand definitions. Verify the national building-mounted PV share, the treatment of ambient heat, and the correspondence of the heat, district heating and biomass categories. Identify a national primary energy benchmark on the same accounting basis, if available. Verify the availability and coverage of hourly output before reporting residual load and grid exchanges.*
+*TODO: Harmonise the 2024 consumption statistics with the model's building coverage, weather and demand definitions. Verify the national building-mounted PV share, the treatment of ambient heat, and the correspondence of the heat, district heating and biomass categories. Identify a national primary energy benchmark on the same accounting basis, if available.*
 :::

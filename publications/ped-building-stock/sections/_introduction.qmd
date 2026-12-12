@@ -6,8 +6,8 @@ European studies have examined where PV-based PEDs are feasible [@bruck2022locat
 
 We assess two annual balances for building operation. The electricity balance compares on-site PV generation with electricity demand. The primary energy balance also accounts for fuels and supplied heat and weights energy flows by their primary energy factors. Applying a common surplus threshold across densities allows us to examine how target attainment varies with building geometry. We then weight each configuration’s energy flows by the net floor area it represents.
 
-We compare Austria’s 2024 building stock with its projected composition under the *Transition 2040* scenario [@uba2023transition]. Three questions guide the analysis:
+We compare Austria’s 2024 building stock with a modelled 2040 stock. Austria’s *Transition 2040* scenario provides the national benchmark [@uba2023transition]. Three questions guide the analysis:
 
 1. Which combinations of building geometry, envelope standard, heat supply and PV deployment achieve a positive annual electricity balance, and which achieve a positive annual primary energy balance?
-2. How can hourly archetype simulations be mapped to the Austrian building stock, and what share of net floor area meets each annual balance criterion in 2024 and under Transition 2040?
+2. How can hourly archetype simulations be mapped to the Austrian building stock, and what share of net floor area meets each annual balance criterion in the modelled 2024 and 2040 stocks?
 3. How do operational energy demand, building-related PV generation and the annual electricity and primary energy balances change between the two stocks?
