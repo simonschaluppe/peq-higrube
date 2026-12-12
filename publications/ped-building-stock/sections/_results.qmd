@@ -133,6 +133,18 @@ At equal stock size, envelope targets and biomass share, the electrification cas
 
 Crossing the two floor-area pathways with the two envelope targets gives four feasible reconstructions from the same 2024 stock. Annual final energy is 86.62 TWh for the main case, 78.65 TWh for reduced growth alone, 73.54 TWh for enhanced envelopes alone and 66.74 TWh for both. Relative to the main case, the two single changes save 7.97 and 13.08 TWh/year, respectively. Their combined saving of 19.88 TWh/year is about 1.17 TWh/year smaller than the sum of those separate effects. The floor-area pathway changes both construction and demolition. Heat supply and PV target shares are held fixed. [Four-case results](results/tables/crossed_stock_cases.csv)
 
+### Sensitivity to PV uptake and housing heat supply
+
+The reference reconstruction assigns PV70 or PV90 to 44.9% of newly built area, 62.5% of renovated area and 32.0% of the remaining stock. These are shares of three different cohorts, with 136.9, 203.6 and 657.8 million m² of NFA, respectively. In the stress case, PV90 receives zero new area. Existing installations still leave 1.0% of renovated and 2.3% of other surviving area in PV90. [Achieved cohort shares](results/tables/pv_cohort_shares.csv)
+
+![Achieved roof-PV classes in the main 2040 stock. Each bar spans the full net floor area of its cohort. The reference allocation comes from the reconstructed flows.](results/figures/pv_cohort_mix.svg){#fig-pv-cohort-mix}
+
+Across the four geometry-based heating cases, the original PV distribution gives annual electricity surpluses of 1.02–2.75 TWh. The unchanged national Transition reference gives +3.30 TWh. Under moderate PV uptake the four cases instead show deficits of 15.21–16.94 TWh, rising to 22.00–23.73 TWh under low uptake and 26.59–28.32 TWh under stress. Adding PV30 to 10% of previously unequipped surviving area outside thermal renovations reduces each stress deficit by about 1.75 TWh/year. The 80% district-heating target is reached. The 95% target yields 94.5% in the main stock and 93.9% on the efficiency pathway under the retained heat-supply constraints. Both house-pool heat-pump targets are reached.
+
+![Annual building PV generation and electricity demand in the main 2040 stock. Columns vary the district-heating target in dense housing. Rows vary the heat-pump target within the heat-pump/biomass pool in houses. Marker separation measures the annual surplus or deficit.](results/figures/pv_heat_sensitivity.svg){#fig-pv-heat}
+
+With reduced floor-area growth and enhanced renovation, balances under the reference PV allocation range from +0.86 to +2.44 TWh/year. The stress cases yield deficits of 24.55–26.13 TWh/year. Across the tested ranges, the choice of PV pathway changes the sign in both stocks; varying the two heating targets within a given PV pathway preserves it. These cases quantify conditional outcomes and carry no probability weights. [All 40 allocations and national heating shares](results/tables/pv_heat_sensitivity.csv)
+
 ## 3.6 Annual effect of flexible heat-pump operation
 
 All 137 eligible configurations use electricity for cooling in both operating modes. Each flexible configuration also records positive flexible heating and cooling energy. The corresponding flexible cooling output is zero in every reference configuration.

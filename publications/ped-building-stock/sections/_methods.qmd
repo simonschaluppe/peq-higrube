@@ -217,6 +217,23 @@ Three sensitivity cases start from the same 2024 stock and use the same V4 simul
 
 We reconstruct feasible movements of net floor area between the 2024 and 2040 configurations under the model's transition rules. Thermal renovation counts qualifying envelope improvements in surviving buildings. A heating-system change counts existing floor area moving between supply categories. Replacement within a category is unobservable. Renovation and heating-system change can occur on the same floor area. The reconstruction gives one feasible allocation over the sixteen-year period.
 
+### Joint sensitivity to rooftop PV uptake and housing heat supply
+
+We retained the reconstructed areas for new construction, qualifying thermal renovation and all other surviving floor area in the 2040 Transition stock. For each of four PV pathways we varied two heating assumptions independently. Dense residential geometries (four to seven storeys) received district-heat targets of 80% or 95%, with heat pumps as the alternative. In detached and terraced houses we retained the district-heated area and allocated 60% or 85% of the heat-pump/biomass pool to heat pumps. Other geometries retained their reference supply. The stock cohorts identify geometry and climate region but lack a settlement or network-availability key. These are geometry-based sensitivities: urban and rural houses cannot be distinguished within the house pool. National carrier shares therefore emerge from the allocation. A geographical assessment of network feasibility would require additional data.
+
+Within each heating pool, fixed transitions were assigned first. The remaining area was split proportionally to reach the target within the permitted range. We retained existing pump technology where possible, used air-source units for conversions without an existing or reference pump type, and retained the model’s climate-specific district-heat presets. Each allocation respects the permitted heating transitions and envelope eligibility for heat pumps. These sensitivities reweight reconstructed cohorts and the simulated V4 types.
+
+| PV pathway | New area: PV0 / PV30 / PV70 / PV90 (%) | Renovated area: same order (%) | PV0 to PV30 on other surviving area (%) |
+|---|---:|---:|---:|
+| Reference | Reconstructed | Reconstructed | Reconstructed |
+| Moderate | 15 / 45 / 35 / 5 | 40 / 45 / 14 / 1 | 20 |
+| Low | 35 / 50 / 14 / 1 | 65 / 30 / 5 / 0 | 10 |
+| Stress | 55 / 40 / 5 / 0 | 80 / 19 / 1 / 0 | 0 |
+
+: Assumed PV allocations by intervention cohort. PV30 denotes 30% roof coverage on a configuration. Table entries refer to fractions of net floor area. In surviving buildings the initial PV class sets a lower bound. On other surviving area the retrofit percentage applies only to previously unequipped area. {#tbl-pv-uptake-design}
+
+We also tested the stress case with PV30 retrofits on 10% of previously unequipped other surviving area. We repeated all combinations on the efficiency pathway. Each calculation conserves the reconstructed total NFA. Reapplying the original heating and PV allocations reproduced the saved annual demand and PV generation of each starting case.
+
 ### Heat-pump flexibility in heavy new buildings
 
 In the main 2040 Transition case, 17.25 million m² of net floor area built during 2024–2040 combine heat pumps with the heavy thermal-mass class (204 Wh/(m² K)). This is 5.76% of the stock’s heat-pump floor area. Heavy thermal mass serves as a proxy for construction with substantial exposed heat capacity. The model does not identify structural materials. We assign 0%, 10%, 20% or 50% of each eligible configuration’s area to its V4 flexible operating mode. Each of the 137 pairs shares the same geometry, envelope, heat supply, PV coverage, climate and thermal mass. The rest of the stock retains its original weights.
