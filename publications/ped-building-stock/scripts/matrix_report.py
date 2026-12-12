@@ -103,22 +103,14 @@ def span(values):
     low, high = (f"{round(float(v), digits) + 0.0:.{digits}f}" for v in (values.min(), values.max()))
     return low if low == high else f"{low} to {high}"
 summary = [
-    "### Electricity balances across national scenarios {#sec-electricity-matrix}",
-    f"Floor-area reconstruction validates {len(matrix)} of the 144 matrix combinations. Gross building electricity demand spans {span(matrix.demand_TWh)} TWh/year and rooftop generation spans {span(matrix.rooftop_TWh)} TWh/year.",
+    "## 3.7 Electricity balances across national scenarios {#sec-electricity-matrix}",
+    f"All {len(matrix)} reported combinations satisfy the model’s floor-area transition rules. Gross building electricity demand spans {span(matrix.demand_TWh)} TWh/year and rooftop generation spans {span(matrix.rooftop_TWh)} TWh/year.",
     "![Annual building electricity balance by stock area and demolition rate. Within each panel, colour identifies heat supply (teal V1, orange V2), shape identifies insulation mix (circle 50:50, triangle 80:20), and fill identifies untreated area (open 0%, filled 6.4%). Values above zero indicate an annual surplus.](results/figures/matrix_balances.svg){#fig-matrix-balances}",
 ]
 if len(anchor):
     a = anchor.iloc[0]
     summary.append(f"With the larger stock, 0.20% annual demolition, 6.4% untreated area, a 50:50 insulation mix, V1 heat supply and 45% without PV, the matrix gives {a.demand_TWh:.2f} TWh/year of demand and {a.rooftop_TWh:.2f} TWh/year of generation. Its balance is {a.balance_TWh:+.2f} TWh/year, compared with {ref.electricity_balance_TWh_a:+.2f} in the original Transition pathway. These cases have the same aggregate area, heat and PV targets but different envelope allocations.")
 summary.append("| Floor area without PV | Verified cases | Gross demand (TWh/year) | Rooftop PV (TWh/year) | Annual balance (TWh/year) |\n|---|---:|---:|---:|---:|\n" + "\n".join(f"| {label} | {len(g)} | {span(g.demand_TWh)} | {span(g.rooftop_TWh)} | {span(g.balance_TWh)} |" for pv,g in matrix.groupby("pv") for label in [{"P00":"45%","P15":"60%","P30":"75%"}[pv]]))
-summary.extend([
-    "![Gross electricity demand and building PV generation across the named pathways, area and envelope contrasts, cohort sensitivities, flexible operation cases and matrix combinations. Dotted lines show gross building electricity demand in the five national projections. Closely matched cases overlap.](results/figures/electricity_pathways.svg){#fig-electricity-pathways}",
-    f"The national projections place annual building electricity demand between {bench.iloc[:,1].min():.1f} and {bench.iloc[:,1].max():.1f} TWh. Against the Transition projection alone (30.0 TWh building demand and 41.4 TWh national PV), the verified matrix cases imply a gross demand difference of {span(matrix.demand_TWh-30)} TWh/year and a residual national PV requirement of {span(bench.loc[bench.Szenario.eq('transition_2040'),'PV national'].item()-matrix.rooftop_TWh)} TWh/year. The supplementary tables give both comparisons for each case against all five benchmarks. Cases shared by two analyses retain both labels.",
-    "[All scenario balances](results/tables/electricity_ledger.csv) · [Paired national comparisons](results/tables/electricity_benchmarks.csv) · [Matrix run outcomes](results/tables/matrix_status.csv) · [Annual matrix energy indicators (CSV, gzip)](results/tables/matrix_annual_energy.csv.gz)"
-])
-legacy = ledger.loc[ledger.family.eq("Cohort PV and heat supply")]
-operating = ledger.loc[ledger.family.eq("Heat-pump operation")]
-summary.append(f"The cohort-specific PV and heat-supply cases extend the annual balance range to {legacy.balance_TWh.min():.1f} TWh/year, below the matrix minimum of {matrix.balance_TWh.min():.1f}. In contrast, the operating cases share the same rooftop output and span only {(operating.balance_TWh.max()-operating.balance_TWh.min())*1000:.1f} GWh/year in annual balance. Their grid-import channels are reported separately in @fig-wind-grid.")
 # Matched contrasts fix every factor except the one in the first column.
 factors = ["area", "demolition", "untreated", "envelope", "supply", "pv"]
 contrasts = []
@@ -151,13 +143,18 @@ if len(pairs):
     ax.set_xlabel("Change in annual building electricity balance (TWh/year)")
     fig.savefig(paper / "results/figures/matrix_contrasts.svg")
     summary.append("![Effect of changing one assumption at a time. Lines span the minimum and maximum across matched pairs and dots mark the median. Changes are relative to the first setting named; the smaller stock is compared with the larger.](results/figures/matrix_contrasts.svg){#fig-matrix-contrasts}")
-    effects = []
-    for factor, label in [("supply","Switching the heat-supply mix from V1 to V2"),("envelope","Changing the insulation split from 50:50 to 80:20"),("area","Changing from the larger to the smaller stock"),("demolition","Reducing annual demolition from 0.20% to 0.05%")]:
-        difference = pairs.loc[pairs.factor.eq(factor),"balance_TWh"]
-        if len(difference):
-            effects.append(f"{label} changes the annual balance by {span(difference)} TWh/year ({len(difference)} matched pairs).")
-    summary.append(" ".join(effects))
-    summary.append("The [matched contrasts](results/tables/matrix_paired_contrasts.csv) compare cases that differ in one matrix factor. Positive differences denote an increase from the base to the alternative.")
+    supply = pairs.loc[pairs.factor.eq("supply"), "balance_TWh"]
+    pv_change = pairs.loc[pairs.factor.eq("pv") & pairs.alternative.str.endswith("P30"), "balance_TWh"]
+    summary.append(f"Raising the share of area without PV from 45% to 75% reduces the annual balance by {span(-pv_change)} TWh/year at fixed stock area, demolition, envelope and heat supply. Switching the supply mix from V1 to V2 reduces it by {span(-supply)} TWh/year across {len(supply)} matched pairs. The [paired results](results/tables/matrix_paired_contrasts.csv) give the changes in demand and generation separately.")
+summary.extend([
+    "### Comparison with national projections",
+    "![Gross electricity demand and building PV generation across the named pathways, area and envelope contrasts, cohort sensitivities, flexible operation cases and matrix combinations. Dotted lines show gross building electricity demand in the five national projections. Closely matched cases overlap.](results/figures/electricity_pathways.svg){#fig-electricity-pathways}",
+    f"The national projections place annual building electricity demand between {bench.iloc[:,1].min():.1f} and {bench.iloc[:,1].max():.1f} TWh. Against the Transition projection alone (30.0 TWh building demand and 41.4 TWh national PV), the verified matrix cases imply a gross demand difference of {span(matrix.demand_TWh-30)} TWh/year and a residual national PV requirement of {span(bench.loc[bench.Szenario.eq('transition_2040'),'PV national'].item()-matrix.rooftop_TWh)} TWh/year. The supplementary tables give both comparisons for each case against all five benchmarks. Cases shared by two analyses retain both labels.",
+    "[All scenario balances](results/tables/electricity_ledger.csv) · [Paired national comparisons](results/tables/electricity_benchmarks.csv) · [Matrix run outcomes](results/tables/matrix_status.csv) · [Annual matrix energy indicators (CSV, gzip)](results/tables/matrix_annual_energy.csv.gz)"
+])
+legacy = ledger.loc[ledger.family.eq("Cohort PV and heat supply")]
+operating = ledger.loc[ledger.family.eq("Heat-pump operation")]
+summary.append(f"The cohort-specific PV and heat-supply cases extend the annual balance range to {legacy.balance_TWh.min():.1f} TWh/year, below the matrix minimum of {matrix.balance_TWh.min():.1f}. In contrast, the operating cases share the same rooftop output and span only {(operating.balance_TWh.max()-operating.balance_TWh.min())*1000:.1f} GWh/year in annual balance. Their grid-import channels are reported separately in @fig-wind-grid.")
 bench_names = {"wem_2023":"WEM 2023","wam_2023":"WAM 2023","transition_2040":"Transition 2040",
                "wem_2025":"WEM 2025","wam_2025":"WAM 2025"}
 summary.append("| National projection | Gross building demand | National PV | Model minus projected demand | National PV less modelled rooftop PV |\n|---|---:|---:|---:|---:|\n" +
