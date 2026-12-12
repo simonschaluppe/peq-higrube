@@ -433,7 +433,10 @@ window.Quarto = {
   <li><a href="#joint-sensitivity-to-rooftop-pv-uptake-and-housing-heat-supply" id="toc-joint-sensitivity-to-rooftop-pv-uptake-and-housing-heat-supply" class="nav-link" data-scroll-target="#joint-sensitivity-to-rooftop-pv-uptake-and-housing-heat-supply">Joint sensitivity to rooftop PV uptake and housing heat supply</a></li>
   <li><a href="#heat-pump-flexibility-in-heavy-new-buildings" id="toc-heat-pump-flexibility-in-heavy-new-buildings" class="nav-link" data-scroll-target="#heat-pump-flexibility-in-heavy-new-buildings">Heat-pump flexibility in heavy new buildings</a></li>
   </ul></li>
-  <li><a href="#assessment-of-energy-system-contribution" id="toc-assessment-of-energy-system-contribution" class="nav-link" data-scroll-target="#assessment-of-energy-system-contribution">2.7 Assessment of energy system contribution</a></li>
+  <li><a href="#assessment-of-energy-system-contribution" id="toc-assessment-of-energy-system-contribution" class="nav-link" data-scroll-target="#assessment-of-energy-system-contribution">2.7 Assessment of energy system contribution</a>
+  <ul class="collapse">
+  <li><a href="#national-stock-variants-and-comparison-with-national-projections" id="toc-national-stock-variants-and-comparison-with-national-projections" class="nav-link" data-scroll-target="#national-stock-variants-and-comparison-with-national-projections">National stock variants and comparison with national projections</a></li>
+  </ul></li>
   </ul></li>
   <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results">3 Results</a>
   <ul class="collapse">
@@ -448,6 +451,7 @@ window.Quarto = {
   <li><a href="#annual-effect-of-flexible-heat-pump-operation" id="toc-annual-effect-of-flexible-heat-pump-operation" class="nav-link" data-scroll-target="#annual-effect-of-flexible-heat-pump-operation">3.6 Annual effect of flexible heat-pump operation</a>
   <ul class="collapse">
   <li><a href="#share-of-grid-imports-used-for-flexible-operation" id="toc-share-of-grid-imports-used-for-flexible-operation" class="nav-link" data-scroll-target="#share-of-grid-imports-used-for-flexible-operation">Share of grid imports used for flexible operation</a></li>
+  <li><a href="#sec-electricity-matrix" id="toc-sec-electricity-matrix" class="nav-link" data-scroll-target="#sec-electricity-matrix">Electricity balances across national scenarios</a></li>
   </ul></li>
   </ul></li>
   <li><a href="#discussion" id="toc-discussion" class="nav-link" data-scroll-target="#discussion">4 Discussion</a>
@@ -491,7 +495,7 @@ window.Quarto = {
 <div>
   <div class="abstract">
     <div class="block-title">Abstract</div>
-    <p>Positive Energy Districts link local renewable generation to energy demand, but the national relevance of surplus-producing configurations depends on their prevalence. We evaluate 43,200 simulated building configurations and weight their annual energy balances by net floor area for the 2024 Austrian stock and a baseline 2040 projection benchmarked against Austria’s Transition 2040 scenario. The share of floor area with a positive electricity balance rises from 10.7% to 42.2%. The corresponding shares for the modelled primary energy balance are 2.4% and 26.9%. Operational final energy demand excluding ambient heat falls from 140.2 to 86.6 TWh per year, while building PV generation rises from 8.5 to 41.3 TWh. In 2040 the stock produces 3.3 TWh more electricity than it consumes over the year, although most floor area still has an electricity deficit. The annual primary energy balance remains negative. Across three additional sensitivities, lower construction combined with more renovation reduces annual final energy demand to 66.7 TWh, while stronger heat-pump uptake brings the annual electricity balance close to zero. Applying flexible heating and cooling to half the heat-pump floor area in heavy new buildings increases annual electricity demand by 26.4 GWh.</p>
+    <p>Positive Energy Districts link local renewable generation to energy demand, but the national relevance of surplus-producing configurations depends on their prevalence. We evaluate 43,200 simulated building configurations and weight their annual energy balances by net floor area for the 2024 Austrian stock and a baseline 2040 projection benchmarked against Austria’s Transition 2040 scenario. The share of floor area with a positive electricity balance rises from 10.7% to 42.2%. The corresponding shares for the modelled primary energy balance are 2.4% and 26.9%. Operational final energy demand excluding ambient heat falls from 140.2 to 86.6 TWh per year, while building PV generation rises from 8.5 to 41.3 TWh. In 2040 the stock produces 3.3 TWh more electricity than it consumes over the year, although most floor area still has an electricity deficit. The annual primary energy balance remains negative. Across three additional sensitivities, lower construction combined with more renovation reduces annual final energy demand to 66.7 TWh, while stronger heat-pump uptake brings the annual electricity balance close to zero. Across a further 144 combinations of stock development, envelope, heat supply and PV deployment, the annual building electricity balance ranges from a deficit of 20.9 TWh to a surplus of 3.3 TWh. Applying flexible heating and cooling to half the heat-pump floor area in heavy new buildings increases annual electricity demand by 26.4 GWh.</p>
   </div>
 </div>
 
@@ -510,7 +514,7 @@ window.Quarto = {
 <ol type="1">
 <li>Which combinations of building geometry, envelope standard, heat supply and PV deployment achieve a positive annual electricity balance, and which achieve a positive annual primary energy balance?</li>
 <li>How does the allocation of net floor area to building configurations affect sectoral energy demand, PV generation and the share of floor area meeting each annual balance criterion?</li>
-<li>How do the annual sector balances vary across stock projections, and how much electricity demand could be shifted under the modelled operating conditions as the share of flexible building types changes?</li>
+<li>How do stock development, heat supply and rooftop PV assumptions affect the annual building electricity balance? How do the resulting demand and generation compare with Austrian national projections, and what share of sector imports is attributed to flexible operation?</li>
 </ol>
 </section>
 <section id="materials-and-methods" class="level1">
@@ -1192,6 +1196,11 @@ Table&nbsp;23.7: Austrian scenario benchmarks for 2040 in PJ/a. The years in the
 <div data-custom-style="Placeholder">
 <p><em>TODO: For flexibility assessment, document the new type definitions, control signal, comfort and operating limits, baseline operation, and available time series or event indicators. To isolate operation, compare flexible and reference operation using the same stock weights. Define the period and units for load reduction, subsequent recovery and any net change in demand. Verify aligned timestamps before reporting coincident sector power.</em></p>
 </div>
+<section id="national-stock-variants-and-comparison-with-national-projections" class="level3">
+<h3 class="anchored" data-anchor-id="national-stock-variants-and-comparison-with-national-projections">National stock variants and comparison with national projections</h3>
+<p>The 2040 parameter study retains the four named pathways and their area and envelope contrasts. A separate factorial design spans two stock-area assumptions (NGRP, 998.3 million m², and UBA, 960.1 million m²), three annual demolition rates (0.20%, 0.10% and 0.05%), two residual shares of untreated envelopes (0% and 6.4%), and two allocations between 20 and 30 cm insulation (50:50 and 80:20). Heat-supply mix V1 assigns 30/45/25% of floor area to heat pumps, district heating and biomass, respectively. Mix V2 assigns 39/38/20% with 2% gas and 1% oil. Three rooftop assumptions assign 45%, 60% or 75% of floor area to configurations without PV. The resulting 144 combinations share the 2024 starting stock. Within each target area, construction compensates for demolition and delivers the prescribed net change. The 10 cm target is specified separately in each input row. For a core set of 21 comparisons, we cross area, demolition and PV under the 6.4% untreated, 50:50 insulation and V1 heat assumptions (18 cases), then vary each of these three assumptions separately at the larger-area, 0.20% demolition, 45% no-PV reference. The other 123 combinations test whether the same contrasts hold under different settings. These deterministic cases carry no probability weights. <a href="results/tables/matrix_inputs.csv">Scenario definitions</a></p>
+<p>For each 2040 case we report annual building PV generation less gross building electricity demand excluding mobility. For comparison with the five national projections in <a href="#tbl-national-energy-references" class="quarto-xref">Table&nbsp;<span>23.7</span></a>, we also report gross building demand on its own and subtract simulated building PV from each projection’s total Austrian PV generation. This compares quantities with identifiable sector boundaries. The national projections used here do not specify a building-only PV balance. The cohort-specific PV and heat-supply cases and the operational flexibility cases retain their original reference allocations.</p>
+</section>
 </section>
 </section>
 <section id="results" class="level1">
@@ -1867,6 +1876,151 @@ Table&nbsp;24.5: Annual imports in GWh/year and shares of total sector imports. 
 </figure>
 </div>
 </section>
+<section id="sec-electricity-matrix" class="level3">
+<h3 class="anchored" data-anchor-id="sec-electricity-matrix">Electricity balances across national scenarios</h3>
+<p>Floor-area reconstruction validates 144 of the 144 matrix combinations. Gross building electricity demand spans 36.5 to 39.7 TWh/year and rooftop generation spans 18.0 to 41.3 TWh/year.</p>
+<div id="fig-matrix-balances" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-matrix-balances-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="results/figures/matrix_balances.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-16" title="Figure&nbsp;24.12: Annual building electricity balance by stock area and demolition rate. Within each panel, colour identifies heat supply (teal V1, orange V2), shape identifies insulation mix (circle 50:50, triangle 80:20), and fill identifies untreated area (open 0%, filled 6.4%). Values above zero indicate an annual surplus."><img src="results/figures/matrix_balances.svg" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-matrix-balances-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;24.12: Annual building electricity balance by stock area and demolition rate. Within each panel, colour identifies heat supply (teal V1, orange V2), shape identifies insulation mix (circle 50:50, triangle 80:20), and fill identifies untreated area (open 0%, filled 6.4%). Values above zero indicate an annual surplus.
+</figcaption>
+</figure>
+</div>
+<p>With the larger stock, 0.20% annual demolition, 6.4% untreated area, a 50:50 insulation mix, V1 heat supply and 45% without PV, the matrix gives 37.98 TWh/year of demand and 41.28 TWh/year of generation. Its balance is +3.30 TWh/year, compared with +3.30 in the original Transition pathway. These cases have the same aggregate area, heat and PV targets but different envelope allocations.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Floor area without PV</th>
+<th style="text-align: right;">Verified cases</th>
+<th style="text-align: right;">Gross demand (TWh/year)</th>
+<th style="text-align: right;">Rooftop PV (TWh/year)</th>
+<th style="text-align: right;">Annual balance (TWh/year)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>45%</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">36.5 to 39.7</td>
+<td style="text-align: right;">39.7 to 41.3</td>
+<td style="text-align: right;">1.5 to 3.3</td>
+</tr>
+<tr class="even">
+<td>60%</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">36.5 to 39.7</td>
+<td style="text-align: right;">28.9 to 30.0</td>
+<td style="text-align: right;">-9.7 to -7.6</td>
+</tr>
+<tr class="odd">
+<td>75%</td>
+<td style="text-align: right;">48</td>
+<td style="text-align: right;">36.5 to 39.7</td>
+<td style="text-align: right;">18.0 to 18.8</td>
+<td style="text-align: right;">-20.9 to -18.5</td>
+</tr>
+</tbody>
+</table>
+<div id="fig-electricity-pathways" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-electricity-pathways-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="results/figures/electricity_pathways.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-17" title="Figure&nbsp;24.13: Gross electricity demand and building PV generation across the named pathways, area and envelope contrasts, cohort sensitivities, flexible operation cases and matrix combinations. Dotted lines show gross building electricity demand in the five national projections. Closely matched cases overlap."><img src="results/figures/electricity_pathways.svg" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-electricity-pathways-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;24.13: Gross electricity demand and building PV generation across the named pathways, area and envelope contrasts, cohort sensitivities, flexible operation cases and matrix combinations. Dotted lines show gross building electricity demand in the five national projections. Closely matched cases overlap.
+</figcaption>
+</figure>
+</div>
+<p>The national projections place annual building electricity demand between 30.0 and 37.2 TWh. Against the Transition projection alone (30.0 TWh building demand and 41.4 TWh national PV), the verified matrix cases imply a gross demand difference of 6.5 to 9.7 TWh/year and a residual national PV requirement of 0.1 to 23.3 TWh/year. The supplementary tables give both comparisons for each case against all five benchmarks. Cases shared by two analyses retain both labels.</p>
+<p><a href="results/tables/electricity_ledger.csv">All scenario balances</a> · <a href="results/tables/electricity_benchmarks.csv">Paired national comparisons</a> · <a href="results/tables/matrix_status.csv">Matrix run outcomes</a> · <a href="results/tables/matrix_annual_energy.csv.gz">Annual matrix energy indicators (CSV, gzip)</a></p>
+<p>The cohort-specific PV and heat-supply cases extend the annual balance range to -28.3 TWh/year, below the matrix minimum of -20.9. In contrast, the operating cases share the same rooftop output and span only 26.4 GWh/year in annual balance. Their grid-import channels are reported separately in <a href="#fig-wind-grid" class="quarto-xref">Figure&nbsp;<span>24.11</span></a>.</p>
+<div id="fig-matrix-contrasts" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-matrix-contrasts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="results/figures/matrix_contrasts.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-18" title="Figure&nbsp;24.14: Effect of changing one assumption at a time. Lines span the minimum and maximum across matched pairs and dots mark the median. Changes are relative to the first setting named; the smaller stock is compared with the larger."><img src="results/figures/matrix_contrasts.svg" class="img-fluid figure-img"></a>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-matrix-contrasts-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;24.14: Effect of changing one assumption at a time. Lines span the minimum and maximum across matched pairs and dots mark the median. Changes are relative to the first setting named; the smaller stock is compared with the larger.
+</figcaption>
+</figure>
+</div>
+<p>Switching the heat-supply mix from V1 to V2 changes the annual balance by -1.4 to -1.2 TWh/year (72 matched pairs). Changing the insulation split from 50:50 to 80:20 changes the annual balance by -0.5 to -0.3 TWh/year (72 matched pairs). Changing from the larger to the smaller stock changes the annual balance by -0.1 to 0.8 TWh/year (72 matched pairs). Reducing annual demolition from 0.20% to 0.05% changes the annual balance by -0.010 to -0.002 TWh/year (48 matched pairs).</p>
+<p>The <a href="results/tables/matrix_paired_contrasts.csv">matched contrasts</a> compare cases that differ in one matrix factor. Positive differences denote an increase from the base to the alternative.</p>
+<div id="tbl-matrix-benchmarks" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-matrix-benchmarks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;24.6: Annual electricity in TWh/year. Ranges cover the verified national matrix cases.
+</figcaption>
+<div aria-describedby="tbl-matrix-benchmarks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>National projection</th>
+<th style="text-align: right;">Gross building demand</th>
+<th style="text-align: right;">National PV</th>
+<th style="text-align: right;">Model minus projected demand</th>
+<th style="text-align: right;">National PV less modelled rooftop PV</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>WEM 2023</td>
+<td style="text-align: right;">37.2</td>
+<td style="text-align: right;">15.0</td>
+<td style="text-align: right;">-0.7 to 2.5</td>
+<td style="text-align: right;">-26.3 to -3.0</td>
+</tr>
+<tr class="even">
+<td>WAM 2023</td>
+<td style="text-align: right;">33.9</td>
+<td style="text-align: right;">29.7</td>
+<td style="text-align: right;">2.6 to 5.8</td>
+<td style="text-align: right;">-11.6 to 11.7</td>
+</tr>
+<tr class="odd">
+<td>Transition 2040</td>
+<td style="text-align: right;">30.0</td>
+<td style="text-align: right;">41.4</td>
+<td style="text-align: right;">6.5 to 9.7</td>
+<td style="text-align: right;">0.1 to 23.3</td>
+</tr>
+<tr class="even">
+<td>WEM 2025</td>
+<td style="text-align: right;">36.7</td>
+<td style="text-align: right;">14.7</td>
+<td style="text-align: right;">-0.2 to 3.0</td>
+<td style="text-align: right;">-26.6 to -3.3</td>
+</tr>
+<tr class="odd">
+<td>WAM 2025</td>
+<td style="text-align: right;">34.2</td>
+<td style="text-align: right;">29.7</td>
+<td style="text-align: right;">2.3 to 5.5</td>
+<td style="text-align: right;">-11.6 to 11.7</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
 </section>
 </section>
 <section id="discussion" class="level1">
@@ -1896,6 +2050,8 @@ Table&nbsp;24.5: Annual imports in GWh/year and shares of total sector imports. 
 <h2 class="anchored" data-anchor-id="confidence-in-the-estimates-and-transfer-to-other-stocks">4.5 Confidence in the estimates and transfer to other stocks</h2>
 <p>The heating-demand check supports the broad magnitude of simulated demand across the stock, with median simulated-to-reference ratios of 1.08 against the renovation plan and 1.05 against TABULA. Agreement is weaker for individual classes: only 23 of 42 residential comparisons lie within the corresponding TABULA range. Compact low-rise buildings tend to exceed the range, while several larger pre-1980 buildings fall below it. These are comparisons with typological references under different climates. Metered data linked to occupancy and envelope condition would be needed to test realised renovation savings. Uncertainty in absolute demand is especially consequential for the electrification case, where a modelled deficit of 0.07 TWh/year is small relative to either annual electricity flow.</p>
 <p>The matched-configuration comparisons, floor-area weighting and separation of ordinary and signal-attributed imports can be reused for another country. Their numerical results depend on local stock composition, climate, PV availability, heating technologies and energy factors. In Austria, applying household heating shares to non-residential buildings and using heavy thermal mass as a proxy for flexible new construction both affect the area assigned to each configuration. The participation levels describe assumed uptake. The model covers operational building energy; a life-cycle or district investment decision would also need embodied impacts, mobility and shared infrastructure.</p>
+<p>The difference between projected national PV generation and simulated building PV provides a starting point for assessing the deployment needed elsewhere. A positive difference could be supplied by ground-mounted PV or by installations outside the modelled building stock. A negative difference means building PV alone exceeds that projection’s national total. A building electricity deficit can therefore coexist with a small residual national PV requirement, depending on gross demand and the national projection.</p>
+<p><em>Discussion TODO.</em> Assess how much of a positive residual could plausibly be supplied by ground-mounted PV in Austria. Translate annual generation into capacity and land area using documented Austrian yields, installation densities and a stated allocation to other PV sites.</p>
 </section>
 </section>
 <section id="conclusions" class="level1">
