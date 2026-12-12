@@ -151,9 +151,7 @@ All 137 eligible configurations use electricity for cooling in both operating mo
 At 50% participation, annual heating electricity increases by 21.3 GWh and cooling electricity by 5.1 GWh. Together these changes account for the 26.4 GWh increase in annual electricity demand. As the remaining stock retains its reference operation, this is also the increment to the sector total. The intermediate values scale linearly because participation changes only the area weights. Quantifying peak relief, the timing of load recovery or the duration of a shift requires coincident time series.
 
 
-### Grid imports under the wind-peak signal
-
-V4 uses the Austrian 2020 wind signal (ID 10), active for 21.1% of the reference hours. The declaration framework defines wind peaks as periods when generation exceeds 50% of nominal wind capacity [@schneider2025declaration]. We distinguish ordinary imports (`Grid_to_min`), minimum-load imports attributed to the signal (`VRGrid_to_min`) and imports serving flexible load under the signal (`VRGrid_to_flex`). Their sum reproduces total annual grid imports (`Grid_total_flexandnotflex`) for every configuration. On-site PV consumption is outside this denominator.
+### Share of grid imports used for flexible operation
 
 Across the 137 eligible types in flexible operation, the flexible-load component accounts for 4.4–44.1% of each type’s annual imports. Including minimum load, the signal-attributed share ranges from 23.3% to 53.7%. Weighting by eligible floor area gives 20.9% for flexible load and 37.0% for both signal channels together. Detailed intensities in kWh/(m² NFA·year) and shares are available for [each configuration](results/tables/wind_grid_types.csv).
 
@@ -166,6 +164,4 @@ Across the 137 eligible types in flexible operation, the flexible-load component
 | 20% | 28,284.2 | 18.1 | 23.5 | 28,325.9 | 0.083% | 0.147% |
 | 50% | 28,225.3 | 45.4 | 58.9 | 28,329.6 | 0.208% | 0.368% |
 
-: Annual imports in GWh/year and shares of total sector imports. V4 assigns all imports by non-participants to the ordinary channel, including electricity they may consume during wind peaks. The zero reference therefore denotes zero signal-attributed imports. Actual coincident sector imports and displaced off-peak demand would require hourly traces. {#tbl-wind-grid}
-
-The same accounting can be applied to a different control signal. Price or emissions signals can activate different hours and coincide with different thermal loads, PV output and storage availability. The declaration study illustrates this signal dependence at district scale [@schneider2025declaration]. All stock results here use the wind signal alone.
+: Annual imports in GWh/year and shares of total sector imports. V4 assigns all imports by non-participants to the ordinary channel, including electricity they may consume during flexibility windows. The zero reference therefore denotes zero signal-attributed imports. Actual coincident sector imports and displaced off-peak demand would require hourly traces. {#tbl-wind-grid}
