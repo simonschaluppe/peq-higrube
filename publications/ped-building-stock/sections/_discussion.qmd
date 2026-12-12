@@ -10,7 +10,7 @@ The configuration-level assessment provides a basis for identifying the technica
 
 ## 4.2 Implications of different energy balance methodologies
 
-Electricity and primary energy balances serve complementary purposes. Electricity balances are relevant to the interaction with an increasingly electrified energy system, whereas primary energy accounting allows the inclusion and weighting of additional energy carriers. Their parallel assessment can reveal configurations that appear favourable under one indicator but require further investigation under the other.
+In 2040, 15.27% of floor area meets the electricity criterion alone. This difference is also visible at sector scale: the stock has an annual electricity surplus of 3.3 TWh alongside a primary energy deficit of 47.7 TWh. Evaluating electricity alone would therefore change the assessment for a substantial part of the stock.
 
 ::: {custom-style="Placeholder"}
 *TODO: \[Discuss empirical agreement and disagreement, the influence of primary energy factors and implications for PED definition and design. Identify sensitivity to accounting choices without extrapolating beyond the evaluated factors.\]*
@@ -18,7 +18,7 @@ Electricity and primary energy balances serve complementary purposes. Electricit
 
 ## 4.3 Scalability of Positive Energy Districts
 
-The building stock aggregation provides a means of relating the technical potential of individual configurations to a broader transformation pathway. A positive sectoral balance is an aggregate characteristic and can include both surplus-generating and deficit configurations. Consequently, the role of PEDs in the transition should be considered in relation to the energy performance of the wider building stock and the opportunities for spatial coordination and shared infrastructure.
+High specific surpluses can have little influence on the national total. For example, a single-storey non-residential configuration with district heat, the PV90 specification and heavy construction in Vienna produces an annual electricity surplus of 200 kWh/m². Its assigned 2040 area is only 0.17 million m², giving a contribution of 0.034 TWh. Stock weights therefore matter even among the configurations with the largest surpluses. The national balance sums across sites and does not establish how many districts could meet a local target.
 
 ::: {custom-style="Placeholder"}
 *TODO: \[Discuss stock-weighted target attainment, heterogeneous building stocks, renovation feasibility and aggregation opportunities. Clearly distinguish the potential of PED-related configurations from an empirically demonstrated number of PEDs or the incremental effect of a dedicated PED policy.\]*
@@ -26,7 +26,7 @@ The building stock aggregation provides a means of relating the technical potent
 
 ## 4.4 The building sector as an active component of the energy system
 
-The combined analysis of annual balances and hourly energy profiles provides a basis for assessing how future buildings may contribute to decentralised renewable generation while continuing to require external electricity supply during periods of insufficient local generation. This relationship is central to understanding the energy system relevance of PEDs beyond their annual accounting boundary.
+The 2040 stock has an annual electricity surplus even though 57.8% of its floor area meets neither criterion. Whether demand and generation coincide depends on their hourly profiles. Annual totals alone cannot quantify winter supply requirements, hourly grid exports or flexibility effects.
 
 ::: {custom-style="Placeholder"}
 *TODO: \[Interpret the calculated contribution to Austrian energy objectives, seasonal mismatch and the relevance of storage, flexibility and energy exchange. Include quantified flexibility effects only if comparable simulations are completed. Relate the reusable data framework and multiscale analysis to the Frontiers Research Topic.\]*

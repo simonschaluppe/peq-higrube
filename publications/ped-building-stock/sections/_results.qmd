@@ -18,11 +18,8 @@ Specific energy demand and PV generation by archetype, with selected envelope an
 
 ## 3.2 Positive energy potential of building archetypes
 
-The annual electricity and primary energy balances are evaluated for each configuration. The comparison of both indicators identifies configurations that meet either or both positive energy criteria and provides insight into the influence of the selected accounting method.
+Across the full V4 library, 18,569 of 43,200 configurations have a positive annual electricity balance (43.0%) and 8,948 have a positive primary energy balance (20.7%). Of these configurations, 8,330 meet both criteria, 10,239 meet only the electricity criterion and 618 meet only the primary energy criterion. The remaining 24,013 meet neither. These counts give each simulated configuration equal weight.
 
-::: {custom-style="Placeholder"}
-*TODO: \[Report n/N and share meeting each criterion, overlap of the two criteria, and results by building category. Describe the distribution of surpluses and deficits and identify representative cases of disagreement. Use consistent denominators; do not interpret unweighted scenario shares as stock shares.\]*
-:::
 
 ::: {#fig-energy-balances-by-archetype}
 
@@ -48,11 +45,15 @@ Positive energy target achievement across building archetypes and parameter comb
 
 ## 3.4 Transformation of the national building stock
 
-The simulated archetypes are subsequently aggregated to the building stock using scenario-dependent weights. This enables the comparison of the energy performance of the reference stock and the future stock represented by the Transition pathway.
+The model assigns positive floor area to 9,984 configurations in 2024 and 5,376 in 2040. Total net floor area increases from 889.9 to 998.3 million m². The shares below use each year’s total area as the denominator. The 618 configurations meeting only the primary energy criterion receive zero area in both stocks.
 
-::: {custom-style="Placeholder"}
-*TODO: \[Insert building stock totals and floor-area distributions by geometry, renovation status and heat supply for the reference year and 2040. Quantify demand by energy carrier and changes relative to the reference. Report the stock-weighted share of configurations meeting each positive energy criterion if supported by the mapping.\]*
-:::
+| Annual criteria met | 2024 floor area (%) | 2040 floor area (%) |
+|---|---:|---:|
+| Both | 2.36 | 26.93 |
+| Electricity only | 8.36 | 15.27 |
+| Primary energy only | 0.00 | 0.00 |
+| Neither | 89.28 | 57.80 |
+
 
 ::: {#fig-stock-transformation}
 
@@ -64,13 +65,21 @@ Reference and future building stock composition, including represented floor are
 
 ## 3.5 Contribution to future energy system targets
 
-::: {custom-style="Placeholder"}
-*TODO: \[Report aggregated annual electricity demand, PV generation, net electricity balance and primary energy balance. Quantify the change in demand by carrier and the contribution of local generation to relevant national scenario quantities. Insert reference values and clearly distinguish scenario benchmarks from independent policy targets.\]*
-:::
+Annual final energy demand excluding ambient heat falls by 53.6 TWh (38.2%). Electricity demand rises by 1.9 TWh as heat supply shifts away from gas and oil. Building PV generation grows by 32.8 TWh. The 2040 stock generates 3.3 TWh more electricity than it consumes annually, while the primary energy balance remains negative.
 
-::: {custom-style="Placeholder"}
-*TODO: \[Suggested result sentence: In the Transition 2040 stock, annual electricity demand amounts to \[X\] TWh/a, while building-related PV generation amounts to \[Y\] TWh/a, resulting in an annual net balance of \[Z\] TWh/a. Compared with \[reference\], the building sector contributes \[quantified change or share\].\]*
-:::
+| Annual quantity | 2024 | 2040 |
+|---|---:|---:|
+| Electricity demand excluding mobility (TWh) | 36.1 | 38.0 |
+| District heat (TWh) | 21.2 | 26.5 |
+| Gas (TWh) | 28.6 | 0.0 |
+| Biomass (TWh) | 24.7 | 22.2 |
+| Heating oil (TWh) | 29.7 | 0.0 |
+| Final energy excluding ambient heat (TWh) | 140.2 | 86.6 |
+| Building PV generation (TWh) | 8.5 | 41.3 |
+| Net electricity balance (TWh) | −27.6 | +3.3 |
+| Primary energy balance (TWh primary) | −165.2 | −47.7 |
+
+
 
 ::: {#fig-stock-energy-balances}
 
@@ -82,7 +91,7 @@ Aggregated annual energy demand by carrier, electricity generation and balances 
 
 ## 3.6 Temporal interaction with the energy system
 
-Annual energy balance attainment does not establish that renewable generation and electricity demand coincide in time. The hourly aggregated profiles are therefore analysed to identify the periods in which the building sector requires additional electricity supply and those in which it contributes surplus generation.
+The available configuration and stock exports contain annual flows. They do not resolve coincident demand and PV generation. Winter imports, hourly peaks and the duration of surpluses therefore remain unquantified.
 
 ::: {custom-style="Placeholder"}
 *TODO: \[Insert seasonal and hourly demand, PV generation, residual load and import/export metrics. Report peak residual load and surplus where available. Distinguish summed local imports/exports from exchanges after aggregation. Optional: compare existing storage or new thermal flexibility simulations with matched reference configurations; otherwise discuss flexibility as a potential response to the observed mismatch.\]*

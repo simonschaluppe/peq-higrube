@@ -6,17 +6,19 @@
 
 **Target:** Frontiers research topic [Enabling Positive Energy District and Climate-Neutral Cities: Data, Governance and Flexibility](https://www.frontiersin.org/research-topics/80823/enabling-positive-energy-district-and-climate-neutral-cities-data-governance-and-flexibility). The topic lists Original Research among its article types. Apply the current [author guidelines](https://www.frontiersin.org/guidelines/author-guidelines) and [AI disclosure policy](https://www.frontiersin.org/guidelines/policies-and-publication-ethics) at submission.
 
-**Manuscript source:** `Paper_A_PED_Building_Stock_Manuscript.docx` (the agreed, prefilled English working manuscript; supplied separately). See `AGENTS.md` for binding publication-specific working rules.
+**Working manuscript:** `manuscript.qmd` and the files in `sections/`. **Original draft:** `Paper_A_PED_Building_Stock_Manuscript.docx` (the agreed, prefilled English working manuscript; supplied separately). See `AGENTS.md` for binding publication-specific working rules.
 
 ## 1. Scientific concept
 
 The paper connects three scales: (1) hourly archetype simulations and positive energy potential, (2) bottom-up aggregation to the future Austrian building stock, and (3) contribution to energy demand reduction, renewable generation and temporal energy system interaction.
 
-- **RQ1:** Under which building and energy system configurations can positive annual electricity and primary energy balances be achieved?
-- **RQ2:** How can archetype-based hourly simulations be aggregated to represent the future building stock under different transformation scenarios?
-- **RQ3:** To what extent can a transformation towards positive energy buildings and districts contribute to future energy demand reduction, renewable energy generation and energy system integration?
+- **RQ1:** Which combinations of building geometry, envelope standard, heat supply and PV deployment achieve a positive annual electricity balance, and which achieve a positive annual primary energy balance?
+- **RQ2:** How can hourly archetype simulations be mapped to the Austrian building stock, and what share of net floor area meets each annual balance criterion in 2024 and under Transition 2040?
+- **RQ3:** How do operational energy demand, building-related PV generation and the annual electricity and primary energy balances change between the two stocks?
 
 Use the existing Transition 2040 scenario as the central application, rather than inventing a dedicated PED policy scenario. Treat both electricity and primary energy balances explicitly and retain the conventional positive annual balance criterion. A building stock aggregate is not itself proof of district-level PED implementation. Exclude LCA and mobility from the core scope. Additional thermal flexibility scenarios are optional; describe only effects actually modelled. Verify the availability of scenario comparisons before making comparative claims about additional PED contributions.
+
+The 2023 final energy statistic provides national context. The modelled reference stock is 2024. RQ3 uses annual outputs. The active exports provide no verified stock-wide hourly series. The [annual balance attainment table](results/tables/annual_balance_attainment.csv) groups the active typology export by year and the signs of Stromsaldo and PEI_saldo_project. It reports configuration counts and represented net floor area for all four outcomes.
 
 ### Outline
 
@@ -52,7 +54,7 @@ Berechnungen/gebaeudesektormodell/      # notebooks, model package, data and res
 publications/ped-building-stock/
   AGENTS.md
   README.md
-  Paper_A_PED_Building_Stock_Manuscript.docx  # original manuscript and Word style reference
+  Paper_A_PED_Building_Stock_Manuscript.docx  # original manuscript for reference
   _quarto.yml
   manuscript.qmd                      # metadata, abstract, chapter includes, declarations
   sections/
@@ -61,7 +63,7 @@ publications/ped-building-stock/
     _results.qmd
     _discussion.qmd
     _conclusions.qmd
-  _preview/                            # local HTML and DOCX builds, ignored by Git
+  _preview/                            # local HTML preview, ignored by Git
 ```
 
 Keep the saved research outputs in place. Add `results/figures/` and `results/tables/` here when the first manuscript-specific exports are ready. Quarto renders the current draft with numbered TODOs for the eight planned figures and the missing simulation matrix.
@@ -103,7 +105,7 @@ The annual electricity and primary energy balances are compared in
 ![Annual energy balances by building archetype.](results/figures/energy_balances_by_archetype.png){#fig-energy-balances-by-archetype}
 ```
 
-Replace the matching TODO block when the result is available and retain its existing identifier. Paths resolve from `manuscript.qmd`. Use a native Markdown table for short reviewed summaries so that Word tables remain editable, and retain the CSV as the numerical source.
+Replace the matching TODO block when the result is available and retain its existing identifier. Paths resolve from `manuscript.qmd`. Use a native Markdown table for short reviewed summaries, and retain the CSV as the numerical source.
 
 ## 4. Result handoff register
 
@@ -129,12 +131,13 @@ In the table, `outputs/konsolidierung/` is the [current research export director
 |---|---|---|---|
 | 2.1–2.3, Figs. 1–2, Tables 1–2 | Analysis §§1–3, 12; [Gebaeudepool_Analyse.ipynb](../../Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/analysen/Gebaeudepool_Analyse.ipynb) §§2–9 (weather and PV series from `data/simulation/ka_PEQ_Nachweistool_DEV.xlsb`, sheets `Wetter` and `PV-Import`; dataset summaries from the V4 Parquet; §8 heating-demand plausibility check against `data/referenz/heizwaermebedarf_referenz.csv`, built from the draft NGRP of May 2025, Table 53, and the AEA TABULA/EPISCOPE typology brochure 2014, Tables 2–5 and model-building sheets); 00 “Projektprüfung”; 01 “Eingaben”. V4 Parquet and [typology catalogue](../../Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/data/referenz/typologien_43200.csv) cover geometry, quality, heat supply, PV, flex, weather and mass. | `results/figures/modelling_framework.svg` (Fig. 1) shows the three scales and their links; it is a schematic generated by `scripts/modelling_framework.py` (no data input). Fig. 2: `results/figures/simulation_weather_pv.png` and `.svg` with source data `results/tables/simulation_weather_pv_summary.csv` (annual weather indicators for Innsbruck 2020 and Wien 2020, Meteonorm 8; PV profile `Dach Ost-West 15° (Wien, 1130 kWh/kWp)`, 5.0 m²/kWp), exported by Gebaeudepool_Analyse §9. The plausibility check exports `results/figures/heating_demand_plausibility.png` and `.svg` and `results/tables/heating_demand_plausibility_summary.csv` (§9), exported locally on 11.12.2026; the §2.3 summary quotes this table. Export `results/tables/archetypes.csv` with areas, storeys and use shares, plus `results/tables/scenario_matrix.csv` with factor levels, units, exclusions and eligible counts. Confirm demand algorithms, validation and the simulation's PEXL commit. | Draft |
 | 2.4 | Analysis §§3–5, 11. Annual building electricity demand is `EUI_el_total − EUIev_el`, annual PV is `PV_total`, and the positive electricity criterion is `Stromsaldo > 0` with saldo defined as PV minus demand. The conventional annual primary energy balance is `PEI_saldo_project`. Values are specific to NFA before scaling. The existing contextual target criterion uses `PEI_balance ≥ 0`. | Document the carrier and mobility flows, primary energy factors, time dependence, export credits and threshold/tolerance. | Draft |
-| 2.5–2.6, Fig. 3, Tables 4–5 | Analysis §§1–4, 10, 12 and 13; 01 “Zustand bilden und Bilanzkontrollen”; 03 §§1–8; 04 scenario table. Reuse `typenflaechen.parquet`, each state's `Verteilung.csv`, `Kennwerte.csv` and `laufprotokoll.json`, plus `flaechenmix.csv`, `flaechenstroeme.csv`, `massnahmenraten.csv` and `flusskontrollen.csv`. Weights use NGF/NFA, with BGF/GFA = 1.25 × NFA in the delivered stock. | Fig. 3: `results/figures/stock_mapping.png` and `.svg`, with source data `results/tables/stock_mapping_flows.csv` (NFA flows use class → geometry → envelope, m² NFA) and `results/tables/stock_mapping_summary.csv` (control totals and global targets). Exported by Analysis §13 from `Bestand_2024_v4_2red`: `data/referenz/statistik/Statistik_Austria_2024.xlsx` (SHA-256 checked against `laufprotokoll.json`), `Herkunftskohorten.csv`, `Verteilung.csv` and `laufprotokoll.json`. Fill Table 4 from the saved scenario assumptions. Keep the existing weight files as the source. Table 5 and the §2.6 scenario framework text are taken from `config/flaechenstroeme/uebergaenge.json` (transition rules), `data/eingaben/Bestandsentwicklung.xlsx` (sheets `Freigaben`, `Verbindungen` and `Erlaeuterung`), `config/flaechenstroeme/massnahmen.json` (rate definitions) and `modell/flaechenstroeme.py` (two-stage LP, SciPy/HiGHS); no numbers are computed for them. The §2.6 comparison with Transition uses text references to Berger and Kernöcker (2019, WAG study, Land Oberösterreich), Majcen et al. (2013, Energy Policy 54, 125–136), BBSR-Online-Publikation 04/2019, the ÖROK Atlas residence shares 2024 (Statistics Austria GWZ) and the draft NGRP of May 2025 (p. 17); the 2040 district-heating target cites Krista and Gruber-Glatzl (2025), Wärmewende 2040 final report (EIW and AEE INTEC for Dachverband Energie-Klima), p. 10; the basis of the heat-pump and biomass shares is TODO. | Draft; Fig. 3 exported, Table 4 partly filled, Table 5 drafted |
+| 2.5–2.6, Fig. 2, Table 4 | Analysis §§1–4, 9–10 and 12; 01 “Zustand bilden und Bilanzkontrollen”; 03 §§1–8; 04 scenario table. Table 4 draws on each active state's `laufprotokoll.json` for floor area and heat-supply targets, `flaechenmix.csv` for envelope and PV shares, `Kennwerte.csv` for the flexibility mix, `anwendungen_vergleich.csv` for user electricity intensity and `massnahmenraten.csv` for the reconstructed rates. Weights use NGF/NFA, with BGF/GFA = 1.25 × NFA in the delivered stock. | Table 4 records the saved values. Installed PV capacity, module area and storage capacity and operation remain TODO. Add `results/figures/stock_mapping.png` showing statistical classes, configuration keys and state-specific weights. | Draft |
+| 2.6, Fig. 3 | First two charts in [Nationales Zielszenario 2040](../../Kapitel/03-zielszenario.qmd#stromerzeugung-und-strombedarf). Source data are [generation](../../Daten/sektorenmodell/stromerzeugung_2040.csv) and [demand](../../Daten/sektorenmodell/strombedarf_2040.csv), both in PJ/a of electricity in 2040 for Transition and the 2023 and 2025 WEM/WAM releases. | [Paired chart](results/figures/electricity_generation_and_demand_2040.png) generated from the existing CSVs. The plotted series match both original chart exports. The stacks preserve the reported components. Diamonds retain the published totals, and the lower panel retains the source sign for net trade. | Draft |
 | 3.1, Fig. 4 | Analysis §§2–3; V4 fields `UED_heating`, `EUI_el_total`, `EUIev_el` and `PV_total`. Filter the configuration library explicitly and use kWh/(m² NFA·a). | Export `results/figures/energy_demand_and_pv.png` and `results/tables/energy_demand_and_pv.csv` with filters, counts and distributions by geometry and selected envelope/PV/supply combinations. | TODO |
 | 3.2, Fig. 5 | Analysis §§3, 5 and 11. `typenflaechen.parquet` joins `Stromsaldo` and `PEI_saldo_project` with stock area. `peq_beitrag.csv` provides separate weighted electricity and contextual PE shares, including a GFZ sensitivity. | Export `results/figures/energy_balances_by_archetype.png` and `results/tables/energy_balances_by_archetype.csv`. Include signed balances and all four joint categories using the conventional PE balance. Report eligible unweighted counts and NFA-weighted stock shares with separate denominators. | TODO |
 | 3.3, Fig. 6 | Analysis §§2, 5 and 7 provides grouped diagnostics and `geometrien_transition_v42.csv`; V4 holds the factor combinations. | Export `results/figures/positive_energy_determinants.png` and `results/tables/positive_energy_determinants.csv` from matched subsets. Document held-constant factors and exclusions. | TODO |
 | 3.4, Fig. 7 | Analysis §§2, 9–11 and 03 §§6–8. `flaechenmix.csv` covers the active pair in m² NFA, `energietraeger_vergleich.csv` gives demand by carrier, and `massnahmenraten.csv` gives reconstruction-based rates. | Reuse the CSVs and export `results/figures/stock_transformation.png` for the two states. Add weighted conventional criterion shares from §3.2 after review. | Draft |
-| 2.7, 3.5, Fig. 8 | Analysis §§3–4, 7–9 and 11. Reuse `szenariosummen.csv`, including `PEI_saldo_project_kWh_a`, and use `szenarienvergleich.csv`, `energietraeger_vergleich.csv`, `anwendungen_vergleich.csv` and `fundstellen.csv` for the carrier quantities and UBA references. `szenariovergleich.png` includes the contextual PE metric. National totals are in TWh/a in the scenario comparison and in PJ/a in `strombilanz_national.csv`. | Export `results/figures/stock_energy_balances.png` with matched annual boundaries and the conventional PE series. Document denominators and separate simulated building PV from national PV including ground-mounted generation. Harmonise 2024 demand/consumption, ambient heat and Transition district heat/biomass definitions before claiming validation or target contributions. | Draft |
+| 2.7, 3.5, Fig. 8 | Analysis §§3–4, 7–9 and 11. §2.7 takes the published 2040 benchmarks in PJ/a from `fundstellen.csv`. `szenarienvergleich.csv` gives the same references in TWh/a and the saved building-demand substitution. The separate allocation with private motorised transport is recorded in `strombilanz_national.csv` in PJ/a. Use `szenariosummen.csv` (including `PEI_saldo_project_kWh_a`), `energietraeger_vergleich.csv` and `anwendungen_vergleich.csv` for the stock results. | Export `results/figures/stock_energy_balances.png` with matched annual boundaries and the conventional PE series. The scenario comparison chart uses the contextual PE metric. Confirm the building-only national PV split, harmonise 2024 consumption and the treatment of ambient heat, district heating and biomass, and identify any comparable national PE benchmark. | Draft |
 | 3.6, Fig. 9 | Analysis §§3, 6 and 9 and the V4 Parquet supply annual quantities. The inspected V4 schema has no hourly time axis or profile arrays, and the active stock exports have no stock-level hourly series. | Locate and verify saved hourly configuration output before aggregation. Export `results/figures/temporal_energy_interaction.png` with `results/tables/temporal_energy_interaction.csv` or a durable data reference. Record calendar, weather, sampling, scenario coverage, NFA weights and units. Report summed local imports/exports separately from the stock-wide residual load and check against annual totals. | TODO |
 | Abstract, 4–5 | Discussion and conclusions depend on the verified result rows above. | Confirm literature, validation and scenario comparability. Use quantified results only after author review. Describe configuration potential, stock-level outcomes and spatial PED implementation at their respective scales. | TODO |
 
@@ -146,15 +149,14 @@ From the repository root, preview the book's publication profile to check the ho
 quarto preview --profile publikation --to html --no-execute
 ```
 
-For a standalone HTML preview, run from this directory. Generate a Word review copy when needed.
+For a standalone HTML preview, run from this directory.
 
 ```bash
 quarto render manuscript.qmd --to html
 quarto preview manuscript.qmd --to html
-quarto render manuscript.qmd --to docx
 ```
 
-Outputs are [`_preview/manuscript.html`](_preview/manuscript.html) and [`_preview/manuscript.docx`](_preview/manuscript.docx). Only Quarto is needed to render. Computation is disabled in this project. Make edits in the QMD sources. The supplied Word draft is kept as the conversion source and style reference. Numbered figure and table placeholders use Quarto cross-references, the three supplied tables are editable, and the three illustrative equations use native Word maths in the DOCX. Cite verified references from the [shared bibliography](../../references.bib) with Pandoc citation keys.
+The standalone preview is [`_preview/manuscript.html`](_preview/manuscript.html). Edit the QMD sources. Rendering uses the saved results with computation disabled. Cite verified references from the [shared bibliography](../../references.bib) with Pandoc citation keys.
 
 The initial standalone build passed with Quarto 1.10.19. The HTML had local assets, native MathML and working internal links. The initial ten-page DOCX was checked against the source text in Microsoft Word.
 

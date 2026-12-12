@@ -1,41 +1,13 @@
 # 1 Introduction
 
-## 1.1 The role of the building sector in the energy transition
+Austria’s building sector used 376 PJ of final energy in 2023 [@uba2025kontrollbericht, table 3]. Refurbishment reduces the energy required for heating. Replacing boilers with heat pumps shifts part of the remaining demand to electricity, while rooftop photovoltaics (PV) allow buildings to supply electricity locally. Positive Energy Districts (PEDs) bring these measures together with the aim of producing more energy than they consume over a year. How far this approach can contribute at national scale depends on which buildings can achieve a surplus and how common they are in the stock.
 
-The transformation of the building sector is closely linked to the transformation of the energy system. Energy efficiency and refurbishment can reduce the demand for heat, while the electrification of heat supply shifts part of the remaining demand towards electricity. At the same time, building-integrated and building-mounted renewable energy systems can increase decentralised electricity generation. These developments change both the annual energy balance of the building sector and its temporal demand on the electricity system.
+European studies have examined where PV-based PEDs are feasible [@bruck2022locations]. Austrian work has shown how building density limits the roof area available for PV per unit of floor area and has proposed density-dependent primary energy targets [@schneider2023context; @schneider2026thesis]. Hourly assessments of individual districts show how their demand and generation interact with the grid [@schneider2025declaration]. Even a district with an annual electricity surplus may rely on imports in winter [@ochs2025curves]. @brunetti2026scaling used building archetypes to assess retrofit options across three European districts. At national scale, @mata2014stock weighted representative buildings to estimate energy demand in four countries. For Austria, the question is how much floor area the configurations with a surplus represent and how much they contribute to the sector-wide balance.
 
-The Austrian building stock provides a relevant case for investigating these interactions in the context of long-term energy and climate objectives. The assessment of building-sector transformation requires a representation of the diversity of building types, existing energy systems and future refurbishment and technology deployment pathways.
+We assess two annual balances for building operation. The electricity balance compares on-site PV generation with electricity demand. The primary energy balance also accounts for fuels and supplied heat and weights energy flows by their primary energy factors. Applying a common surplus threshold across densities allows us to examine how target attainment varies with building geometry. We then weight each configuration’s energy flows by the net floor area it represents.
 
-::: {custom-style="Placeholder"}
-*TODO: \[Quantify current Austrian building-sector demand and relevant 2040/2050 objectives. Introduce the Transition 2040 scenario and cite the original scenario publication; distinguish scenario assumptions from binding targets.\]*
-:::
+We compare Austria’s 2024 building stock with its projected composition under the *Transition 2040* scenario [@uba2023transition]. Three questions guide the analysis:
 
-## 1.2 Positive Energy Districts as a transformation strategy
-
-The PED concept provides a framework for combining demand reduction, renewable energy generation and energy system interaction at the local scale. Positive annual energy balances can serve as a measurable design objective. The feasibility of reaching such a balance depends on the energy services included, the available renewable energy potential and the accounting method applied. In particular, an electricity balance and a primary energy balance capture different aspects of building energy performance and may lead to different assessments of the same configuration.
-
-The wider relevance of PEDs depends on how far their underlying building and energy system configurations can be applied across the building stock. Even configurations that cannot individually reach a positive annual balance may reduce energy demand or contribute renewable electricity to a district or to the wider energy system.
-
-::: {custom-style="Placeholder"}
-*TODO: \[Review PED definitions, operational energy boundaries and the relationship between local energy balances and energy system integration. Cite previous PED assessment and PEXL work.\]*
-:::
-
-## 1.3 Research gap and scientific contribution
-
-Case-specific PED assessments can provide detailed information on local energy systems, but their results are difficult to extrapolate without a consistent representation of the building stock. Conversely, national building stock models may not explicitly address the feasibility of positive energy balances across individual building configurations. This study connects these perspectives through a common simulation dataset and a bottom-up aggregation procedure.
-
-The contribution is threefold: a systematic comparison of positive electricity and primary energy balances across building archetypes; a reproducible procedure for translating archetype simulations into a future building stock; and a quantitative assessment of the building sector's contribution to energy demand reduction, renewable electricity generation and temporal energy system interaction.
-
-::: {custom-style="Placeholder"}
-*TODO: \[Substantiate the research gap with literature on PED replication, archetype-based building stock modelling and hourly sectoral energy analysis. Explain novelty relative to earlier PEXL publications.\]*
-:::
-
-## 1.4 Research objectives and questions
-
-RQ1. Under which building and energy system configurations can positive annual electricity and primary energy balances be achieved?
-
-RQ2. How can archetype-based hourly simulations be aggregated to represent the future building stock under different transformation assumptions?
-
-RQ3. To what extent can a transformation towards positive energy building and district configurations contribute to future energy demand reduction, renewable energy generation and energy system integration?
-
-The study uses Austria as a case study and focuses on the operational energy performance of buildings and the aggregated building sector. A conventional annual positive energy criterion is applied without density-dependent target adjustments. Mobility and embodied greenhouse gas emissions are outside the core assessment boundary.
+1. Which combinations of building geometry, envelope standard, heat supply and PV deployment achieve a positive annual electricity balance, and which achieve a positive annual primary energy balance?
+2. How can hourly archetype simulations be mapped to the Austrian building stock, and what share of net floor area meets each annual balance criterion in 2024 and under Transition 2040?
+3. How do operational energy demand, building-related PV generation and the annual electricity and primary energy balances change between the two stocks?

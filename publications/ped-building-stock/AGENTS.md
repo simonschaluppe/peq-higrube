@@ -34,8 +34,8 @@ Working title: **The Role of Positive Energy Districts in the Future Energy Syst
 
 - Academic British English, concise and precise. Use standard PED terminology and consistent notation.
 - Preserve the agreed research questions and scope. Use the supplied Word manuscript as the starting text; preserve substantive material, placeholders and figure/table plans rather than rewriting the entire paper unnecessarily.
-- Separate methods, results and interpretation. Cite verified literature using `references.bib` and Pandoc citation keys. Use Quarto cross-references and real editable tables in DOCX where practical.
-- Keep chapter files small enough for parallel editing. Do not manually maintain a second Word manuscript. Render HTML for working review and DOCX for submission; PDF is optional.
+- Separate methods, results and interpretation. Cite verified literature using `references.bib` and Pandoc citation keys. Use Quarto cross-references and native Markdown tables.
+- Keep chapter files small enough for parallel editing. Maintain the paper in Quarto Markdown and render HTML for review.
 - Separate manuscript rendering from expensive analytical computation. Rendering should consume existing results and must not trigger full simulation runs. Lightweight table loading/formatting is acceptable.
 - Follow the target journal's current submission and AI-disclosure rules. Human authors must verify citations, quantitative claims and scientific interpretation. Keep a brief record of substantive AI-assisted work as needed for disclosure.
 
@@ -48,4 +48,4 @@ Working title: **The Role of Positive Energy Districts in the Future Energy Syst
 
 ## Definition of done for changes
 
-Check the affected manuscript sections and result paths, render HTML and DOCX if the local toolchain allows it, check broken citations/cross-references and missing results, and report any unverified assumptions or remaining blockers. Keep changes proportionate to the task. Never claim that a render, analysis or test was completed if it was not run.
+Check the affected manuscript sections and result paths, render HTML if the local toolchain allows it, check broken citations/cross-references and missing results, and report any unverified assumptions or remaining blockers. Keep changes proportionate to the task. Never claim that a render, analysis or test was completed if it was not run.

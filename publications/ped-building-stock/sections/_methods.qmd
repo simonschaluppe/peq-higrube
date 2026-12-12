@@ -2,7 +2,7 @@
 
 ## 2.1 Overall modelling framework
 
-The modelling framework links three analytical scales. At the archetype scale, a parametric simulation dataset describes building demand, renewable energy generation and energy system operation. At the building stock scale, the simulated configurations are assigned to statistical building categories and weighted according to their occurrence in a reference or future stock. At the energy system interface, the aggregated energy demand and renewable generation are compared with sectoral and national scenario quantities, including their hourly temporal characteristics.
+The modelling framework links three analytical scales. At the archetype scale, a parametric simulation dataset describes building demand, renewable energy generation and energy system operation. At the building stock scale, the simulated configurations are assigned to statistical building categories and weighted according to their occurrence in a reference or future stock. At the energy system interface, the aggregated energy demand and renewable generation are compared with sectoral and national scenario quantities, on an annual basis.
 
 The building-level assessment is based on the PEXL modelling platform. Simulation results are organised in a structured scenario dataset, which provides the input for the Python-based comparative analysis and building stock aggregation. The separation of simulation and aggregation allows stock transformation assumptions to be varied without necessarily repeating the underlying building simulations.
 
@@ -98,10 +98,10 @@ $$
 
 Here, c denotes the energy carrier and t the time step. The interpretation of the resulting balance depends on the choice of primary energy factors, the treatment of renewable generation and the accounting rules for exported energy.
 
-The conventional annual primary energy balance is the project balance `PEI_saldo_project`. The existing stock analysis uses `PEI_balance` for assessment against its context-adjusted target.
+For each criterion, an unrounded balance strictly greater than zero counts as positive. Zero belongs to the non-positive category. Each of the 43,200 V4 configurations enters the library comparison once. The conventional annual primary energy balance is the project balance `PEI_saldo_project`. The existing stock analysis uses `PEI_balance` for assessment against its context-adjusted target.
 
 ::: {custom-style="Placeholder"}
-*TODO: \[Confirm whether the implemented balance uses total or non-renewable primary energy, hourly or annual factors, export credit conventions and any additional renewable generation terms. Replace the illustrative equations if necessary. Define positive versus non-negative threshold and numerical tolerance.\]*
+*TODO: \[Confirm whether the implemented balance uses total or non-renewable primary energy, hourly or annual factors, export credit conventions and any additional renewable generation terms. Replace the illustrative equations if necessary. Document the provenance of the primary energy factors.\]*
 :::
 
 ::: {custom-style="Placeholder"}
@@ -135,7 +135,7 @@ $$
 Q_{s,c,t}=\sum_i A_{i,s}\,q_{i,c,t}
 $$ {#eq-stock-aggregation}
 
-Annual energy quantities are derived from the aggregated time series. The same principle can be used to calculate the stock-weighted share of configurations meeting a defined positive energy criterion. The mapping and aggregation must preserve the stock totals and use consistent definitions of floor area, energy carriers and time steps.
+For the reported annual results we multiply each configuration’s specific annual flow by its assigned net floor area and sum across configurations. For each criterion, the denominator is the total modelled net floor area in that year. The numerator is the area assigned to configurations meeting the criterion. Configurations with zero assigned area enter the library counts only. The same principle can be used to calculate the stock-weighted share of configurations meeting a defined positive energy criterion. The mapping and aggregation must preserve the stock totals and use consistent definitions of floor area, energy carriers and time steps.
 
 For the assessment of temporal electricity exchange, local grid import and export should be distinguished from the net residual load obtained after aggregating generation and demand across the stock. The latter describes the aggregate demand or surplus at each time step and may assume a level of balancing that is not available within individual buildings or districts.
 
