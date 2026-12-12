@@ -6,7 +6,7 @@ lang: en-GB
 execute:
   enabled: false
 abstract: |
-  Positive Energy Districts link local renewable generation to energy demand, but the national relevance of surplus-producing configurations depends on their prevalence. We evaluate 43,200 simulated building configurations and weight their annual energy balances by net floor area for the 2024 Austrian stock and a baseline 2040 projection benchmarked against Austria’s Transition 2040 scenario. The share of floor area with a positive electricity balance rises from 10.7% to 42.2%. The corresponding shares for the modelled primary energy balance are 2.4% and 26.9%. Operational final energy demand excluding ambient heat falls from 140.2 to 86.6 TWh per year, while building PV generation rises from 8.5 to 41.3 TWh. In 2040 the stock produces 3.3 TWh more electricity than it consumes over the year, although most floor area still has an electricity deficit. The annual primary energy balance remains negative. Across three additional sensitivities, lower construction combined with more renovation reduces annual final energy demand to 66.7 TWh, while stronger heat-pump uptake brings the annual electricity balance close to zero. Across a further 144 combinations of stock development, envelope, heat supply and PV deployment, the annual building electricity balance ranges from a deficit of 20.9 TWh to a surplus of 3.3 TWh. Gross building demand is 36.5–39.7 TWh per year, compared with 30.0 in Transition 2040. Meeting the national PV output in Transition 2040 would require a further 0.1 to 23.3 TWh per year from other sites. Applying flexible heating and cooling to half the heat-pump floor area in heavy new buildings increases annual electricity demand by 26.4 GWh.
+  How much can buildings contribute to Austria’s electricity balance in 2040? We weighted 43,200 simulated configurations by net floor area in the 2024 stock and four 2040 pathways. In the main pathway, benchmarked against Austria’s Transition 2040 scenario, annual final energy demand excluding ambient heat falls from 140.2 to 86.6 TWh. Rooftop photovoltaics generate 3.3 TWh more than buildings consume over the year, although only 42.2% of floor area has an annual electricity surplus and 26.9% has a primary energy surplus. Across 144 combinations of stock development, envelope, heat supply and PV deployment, the electricity balance ranges from a 20.9 TWh deficit to a 3.3 TWh surplus. Raising the share of floor area without PV from 45% to 75% reduces the balance by 21.7–22.5 TWh/year with other assumptions fixed. Depending on rooftop uptake, other sites would need to supply 0.1–23.3 TWh/year to reach the national PV output in Transition 2040. At 50% participation in eligible heavy new buildings, flexible heat-pump loads account for 0.208% of annual sector grid imports. The stock estimates identify the scale of flexible demand available for district coordination. Assessing its timing requires hourly district profiles.
 ---
 
 Keywords: positive energy districts; building stock modelling; building archetypes; energy transition; primary energy balance; electricity balance; energy system integration; Austria
@@ -23,6 +23,8 @@ Keywords: positive energy districts; building stock modelling; building archetyp
 {{< include sections/_discussion.qmd >}}
 
 {{< include sections/_conclusions.qmd >}}
+
+{{< include sections/_supplement.qmd >}}
 
 # Data and supplementary material
 

@@ -76,10 +76,7 @@ The model assigns positive floor area to 9,984 configurations in 2024 and 5,376 
 | Primary energy only | 0.00 | 0.00 |
 | Neither | 89.28 | 57.80 |
 
-
 ![Net floor area affected over 2024–2040 in four Austrian building-stock scenarios. Renovation and heat supply change can occur on the same surviving floor area. All panels use the same scale.](results/figures/stock_transformation.svg){#fig-stock-transformation fig-alt="Efficiency combines 42.9 million square metres of construction with 256.3 million square metres of renovation. Electrification has the largest area changing heat supply."}
-
-
 
 All three sensitivity cases admitted a feasible reconstruction from the same 2024 stock. In the efficiency case, 94.0 million m² less new floor area was built and 52.7 million m² more existing floor area underwent thermal renovation than in the main case. The mean renovation rate increased from 1.43% to 1.80% of 2024 net floor area per year.
 
@@ -100,34 +97,16 @@ In the main 2040 stock, configurations with a positive electricity balance contr
 
 Annual final energy demand excluding ambient heat falls by 53.6 TWh (38.2%). Electricity demand rises by 1.9 TWh as heat supply shifts away from gas and oil. Building PV generation grows by 32.8 TWh. The 2040 stock generates 3.3 TWh more electricity than it consumes annually, while the primary energy balance remains negative.
 
-| Annual quantity | 2024 | 2040 |
-|---|---:|---:|
-| Electricity demand excluding mobility (TWh) | 36.1 | 38.0 |
-| District heat (TWh) | 21.2 | 26.5 |
-| Gas (TWh) | 28.6 | 0.0 |
-| Biomass (TWh) | 24.7 | 22.2 |
-| Heating oil (TWh) | 29.7 | 0.0 |
-| Final energy excluding ambient heat (TWh) | 140.2 | 86.6 |
-| Building PV generation (TWh) | 8.5 | 41.3 |
-| Net electricity balance (TWh) | −27.6 | +3.3 |
-| Primary energy balance (TWh primary) | −165.2 | −47.7 |
-
-
+::: {#fig-stock-heat-comparison layout-ncol=1}
 
 ![Annual building energy in 2040. Diamonds show published Austrian projections (WEM and WAM labels denote edition years). Circles show modelled stocks. Panel B reports national building final energy as published and model values excluding ambient heat. Differences in carrier accounting limit direct comparison. Panel C pairs rooftop PV generation with gross building electricity demand excluding mobility. Net is PV minus demand, in TWh per year.](results/figures/stock_energy_balances.svg){#fig-stock-energy-balances fig-alt="National projections and four modelled stocks are compared for building electricity and final energy. At identical PV output, the district-heating case has a surplus of 3.23 TWh per year and electrification a deficit of 0.07."}
 
+![Space-heating energy relative to the main Transition case. Electricity is included in delivered energy. Both exclude ambient heat.](results/figures/space_heat_changes.svg){#fig-space-heat-changes}
 
+Annual sector balances and the contribution of space heating across the four 2040 pathways. [Space-heating source data](results/tables/space_heat_changes.csv)
+:::
 
-The efficiency case has the lowest final energy demand, 19.9 TWh per year below the main case. This difference includes both the smaller stock and its improved envelope mix. With the same PV area shares, the smaller stock also generates 3.8 TWh less electricity. Its annual electricity surplus therefore remains close to the main case.
-
-| 2040 case | Final energy | Electricity demand | District heat | PV generation | Electricity balance | Primary energy balance |
-|---|---:|---:|---:|---:|---:|---:|
-| Main Transition | 86.6 | 37.98 | 26.5 | 41.28 | +3.30 | −47.7 |
-| Efficiency | 66.7 | 34.45 | 17.4 | 37.49 | +3.03 | −31.7 |
-| District heating | 85.3 | 38.04 | 33.4 | 41.28 | +3.23 | −43.9 |
-| Electrification | 77.5 | 41.35 | 20.0 | 41.28 | −0.07 | −42.6 |
-
-: Annual stock quantities in TWh per year (primary energy equivalent in the last column). Final energy excludes ambient heat. Electricity demand excludes mobility. Balances use unrounded inputs. {#tbl-sensitivity-energy}
+Space heating explains 16.2 TWh/year of the efficiency pathway’s 19.9 TWh/year reduction in final energy relative to Transition. Electrification reduces delivered space-heating energy by 7.3 TWh/year while increasing its electricity component by 2.3 TWh/year (@fig-space-heat-changes).
 
 At equal stock size, envelope targets and biomass share, the electrification case uses 7.8 TWh less final energy and 3.3 TWh more electricity annually than the district-heating case. With the same PV generation, its annual electricity balance is close to zero. The share of floor area with a positive annual electricity balance falls from 42.2% in the district-heating case to 39.4% under electrification. The corresponding positive primary energy shares are 27.7% and 28.0%. All four aggregate primary energy balances remain negative.
 
@@ -137,11 +116,16 @@ Crossing the two floor-area pathways with the two envelope targets gives four fe
 
 The reference reconstruction assigns PV70 or PV90 to 44.9% of newly built area, 62.5% of renovated area and 32.0% of the remaining stock. These are shares of three different cohorts, with 136.9, 203.6 and 657.8 million m² of NFA, respectively. In the stress case, PV90 receives zero new area. Existing installations still leave 1.0% of renovated and 2.3% of other surviving area in PV90. [Achieved cohort shares](results/tables/pv_cohort_shares.csv)
 
+::: {#fig-cohort-sensitivities layout-ncol=1}
+
 ![Achieved roof-PV classes in the main 2040 stock. Each bar spans the full net floor area of its cohort. The reference allocation comes from the reconstructed flows.](results/figures/pv_cohort_mix.svg){#fig-pv-cohort-mix}
 
-Across the four geometry-based heating cases, the original PV distribution gives annual electricity surpluses of 1.02–2.75 TWh. The unchanged national Transition reference gives +3.30 TWh. Under moderate PV uptake the four cases instead show deficits of 15.21–16.94 TWh, rising to 22.00–23.73 TWh under low uptake and 26.59–28.32 TWh under stress. Adding PV30 to 10% of previously unequipped surviving area outside thermal renovations reduces each stress deficit by about 1.75 TWh/year. The 80% district-heating target is reached. The 95% target yields 94.5% in the main stock and 93.9% on the efficiency pathway under the retained heat-supply constraints. Both house-pool heat-pump targets are reached.
-
 ![Annual building PV generation and electricity demand in the main 2040 stock. Columns vary the district-heating target in dense housing. Rows vary the heat-pump target within the heat-pump/biomass pool in houses. Marker separation measures the annual surplus or deficit.](results/figures/pv_heat_sensitivity.svg){#fig-pv-heat}
+
+PV deployment and its electricity consequences in the main 2040 stock. The first panel shows where installations occur. The second compares their generation with demand under four heating allocations.
+:::
+
+Across the four geometry-based heating cases, the original PV distribution gives annual electricity surpluses of 1.02–2.75 TWh. The unchanged national Transition reference gives +3.30 TWh. Under moderate PV uptake the four cases instead show deficits of 15.21–16.94 TWh, rising to 22.00–23.73 TWh under low uptake and 26.59–28.32 TWh under stress. Adding PV30 to 10% of previously unequipped surviving area outside thermal renovations reduces each stress deficit by about 1.75 TWh/year. The 80% district-heating target is reached. The 95% target yields 94.5% in the main stock and 93.9% on the efficiency pathway under the retained heat-supply constraints. Both house-pool heat-pump targets are reached.
 
 With reduced floor-area growth and enhanced renovation, balances under the reference PV allocation range from +0.86 to +2.44 TWh/year. The stress cases yield deficits of 24.55–26.13 TWh/year. Across the tested ranges, the choice of PV pathway changes the sign in both stocks; varying the two heating targets within a given PV pathway preserves it. These cases quantify conditional outcomes and carry no probability weights. [All 40 allocations and national heating shares](results/tables/pv_heat_sensitivity.csv)
 
@@ -161,7 +145,6 @@ All 137 eligible configurations use electricity for cooling in both operating mo
 ![Change in annual heating and cooling electricity demand relative to reference operation across the 17.25 million m² of eligible heavy new buildings with heat pumps. Percentages denote the share of that floor area operating flexibly.](results/figures/heat_pump_flex_electricity_change.svg){#fig-flex-electricity-change fig-alt="Additional annual heating and cooling electricity, respectively, in GWh: 0 and 0 at reference, 4.3 and 1.0 at 10%, 8.5 and 2.0 at 20%, and 21.3 and 5.1 at 50% participation."}
 
 At 50% participation, annual heating electricity increases by 21.3 GWh and cooling electricity by 5.1 GWh. Together these changes account for the 26.4 GWh increase in annual electricity demand. As the remaining stock retains its reference operation, this is also the increment to the sector total. The intermediate values scale linearly because participation changes only the area weights. Quantifying peak relief, the timing of load recovery or the duration of a shift requires coincident time series.
-
 
 ### Share of grid imports used for flexible operation
 
