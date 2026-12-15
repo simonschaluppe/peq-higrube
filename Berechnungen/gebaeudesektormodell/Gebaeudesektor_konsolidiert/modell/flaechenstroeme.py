@@ -320,6 +320,9 @@ def exportiere(result,cfg,root='.',ersetzen=False):
             ab=result.get('abriss');ta=float(result['fluesse'].NGF_m2.sum())+(float(ab.NGF_m2.sum()) if isinstance(ab,pd.DataFrame) and len(ab) else 0.0)
             protocol['raten']={'nenner':'Ausgangs-NGF T_A','nenner_m2':ta,'zeitspanne_jahre':result['jahr_b']-result['jahr_a'],
                                'formel':'r_M = 100 · A_M / (T_A · (J_B − J_A)) in % der Ausgangs-NGF pro Jahr (lineare mittlere Periodenrate)'}
+            nb=result.get('neubau');tb=float(result['fluesse'].NGF_m2.sum())+(float(nb.NGF_m2.sum()) if isinstance(nb,pd.DataFrame) and len(nb) else 0.0)
+            protocol['raten'].update({'nenner_ziel_m2':tb,'nenner_mittel_m2':(ta+tb)/2,
+                                      'formel_mittlerer_bestand':'r_M,mittel = 100 · A_M / (T_M · (J_B − J_A)), T_M = (T_A + T_B)/2, T_B = Bestandsflüsse + Neubau (Zusatzspalte)'})
         protocol['ausgaben']={n.name:sha(n) for n in sorted(stage.iterdir()) if n.is_file()}
         (stage/'flussprotokoll.json').write_text(json.dumps(protocol,ensure_ascii=False,indent=2,allow_nan=False,default=str),encoding='utf-8')
         backup=None

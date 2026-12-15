@@ -7,6 +7,10 @@ Einheitlicher Nenner (Festlegung 16.11.2026): Ausgangs-NGF T_A,
     r_M = 100 · A_M / (T_A · (J_B − J_A))   in % der Ausgangs-NGF pro Jahr,
 mit A_M = der Maßnahme zugeordnete NGF im Zeitraum. Lineare mittlere Periodenrate; keine beobachtete Jahreszeitreihe,
 keine jährlich wiederholte Übergangswahrscheinlichkeit. Bei J_B − J_A ≤ 0 wird keine Rate ausgewiesen.
+
+Ergänzend (15.12.2026) wird dieselbe Rate auf den mittleren Bestand bezogen,
+    r_M,mittel = 100 · A_M / (T_M · (J_B − J_A)),   T_M = (T_A + T_B) / 2,   T_B = Bestandsflüsse + Neubau,
+entsprechend Definitionen mit dem durchschnittlichen Bestand der Periode (z. B. IIBW/UBA). Hauptkennzahl bleibt r_M (T_A).
 """
 from pathlib import Path
 import json
@@ -50,6 +54,13 @@ def validiere_definition(d):
     paare = sanierungspaare(d)
     if not paare:
         raise ValueError('massnahmen.json: thermische_sanierung.verbesserungen ist leer.')
+    arten = {}
+    for g in d['thermische_sanierung']['verbesserungen']:
+        for a in g['pre']:
+            for b in g['post']:
+                if a != b and (a, b) in arten and arten[(a, b)] != g.get('art', 'Sanierung'):
+                    raise ValueError(f'massnahmen.json: Sanierungspaar {a} → {b} in mehreren Sanierungsarten (Doppelzählung).')
+                arten[(a, b)] = g.get('art', 'Sanierung')
     for a, b in paare:
         if a not in q or b not in q:
             raise ValueError(f'massnahmen.json: unbekannte Qualität in Sanierungspaar {a} → {b}.')
@@ -75,6 +86,12 @@ def sanierungspaare(d):
     return sorted({(a, b) for g in d['thermische_sanierung'].get('verbesserungen', []) for a in g['pre'] for b in g['post'] if a != b})
 
 
+def sanierungsarten(d):
+    """Sanierungsart je Qualitätspaar {(pre, post): art}; Gruppen ohne 'art' heißen 'Sanierung'."""
+    return {(a, b): g.get('art', 'Sanierung') for g in d['thermische_sanierung'].get('verbesserungen', [])
+            for a in g['pre'] for b in g['post'] if a != b}
+
+
 def pruefe_gegen_regeln(d, regeln):
     """Vergleicht die Sanierungsklassifikation mit den zulässigen Qualitätsübergängen der Regeldatei (nur Hinweise)."""
     import flaechenstroeme as fs
@@ -98,6 +115,17 @@ def _basis(result):
     t_a = float(f.NGF_m2.sum()) + float(pd.to_numeric(a.NGF_m2).sum())
     jahre = int(result['jahr_b'] - result['jahr_a'])
     return f, n, a, t_a, jahre
+
+
+def nenner(result):
+    """Nenner der Raten: T_A (Ausgangs-NGF), T_B (Ziel-NGF = Bestandsflüsse + Neubau), T_M = (T_A + T_B) / 2."""
+    f, n, _, t_a, _ = _basis(result)
+    t_b = float(f.NGF_m2.sum()) + float(pd.to_numeric(n.NGF_m2).sum())
+    return {'T_A_m2': t_a, 'T_B_m2': t_b, 'T_M_m2': (t_a + t_b) / 2}
+
+
+def _rate(flaeche, t, jahre, rate=True):
+    return 100 * flaeche / (t * jahre) if rate and jahre > 0 and t > 0 else np.nan
 
 
 def _rang(folge, s):
@@ -129,10 +157,11 @@ def merkmale(result, d):
     return m
 
 
-def _zeile(bereich, ebene, name, flaeche, t_a, jahre, basis, rate=True):
+def _zeile(bereich, ebene, name, flaeche, t_a, jahre, basis, rate=True, t_m=np.nan):
     anteil = 100 * flaeche / t_a if t_a > 0 else np.nan
     return {'Bereich': bereich, 'Ebene': ebene, 'Massnahme': name, 'Flaeche_m2': flaeche, 'Anteil_Ausgangs_NGF_pct': anteil,
-            'Rate_pct_pro_Jahr': anteil / jahre if rate and jahre > 0 and t_a > 0 else np.nan, 'Flaechenbasis': basis}
+            'Rate_pct_pro_Jahr': anteil / jahre if rate and jahre > 0 and t_a > 0 else np.nan,
+            'Rate_mittlerer_Bestand_pct_pro_Jahr': _rate(flaeche, t_m, jahre, rate), 'Flaechenbasis': basis}
 
 
 def massnahmenraten(result, d):
@@ -141,6 +170,7 @@ def massnahmenraten(result, d):
     Ebene 'Rate' = Hauptkennzahl, 'davon' = Aufschlüsselung, 'Rückwärts' = getrennt ausgewiesene Rückentwicklung,
     'Summe' = überschneidungsfreie Kennzahlen, 'Extern' = explizite Neubau-/Abrissflüsse (Neubau getrennt vom Bestand)."""
     f, n, a, t_a, jahre = _basis(result)
+    nn = nenner(result)
     m = merkmale(result, d)
     w = f.NGF_m2
     gruppe = {e: g for g, v in d['versorgungswechsel']['gruppen'].items() for e in v}
@@ -148,12 +178,15 @@ def massnahmenraten(result, d):
     rows = []
 
     def z(bereich, ebene, name, flaeche, basis, rate=True):
-        rows.append(_zeile(bereich, ebene, name, flaeche, t_a, jahre, basis, rate))
+        rows.append(_zeile(bereich, ebene, name, flaeche, t_a, jahre, basis, rate, nn['T_M_m2']))
     z('Bestand', 'Rate', d['thermische_sanierung']['bezeichnung'], S(m.Sanierung), 'Bestandsflüsse mit als Verbesserung klassifiziertem Qualitätswechsel')
     for q in DOMAENEN['qualitaet']:
         v = S(m.Sanierung & f.post_quality.eq(q))
         if v > 0:
             z('Bestand', 'davon', f'davon Zielqualität {q}', v, 'Sanierungsflüsse nach Zielqualität')
+    art = pd.Series([sanierungsarten(d).get(p) for p in zip(f.pre_quality, f.post_quality)], index=f.index)
+    for name in dict.fromkeys(g.get('art', 'Sanierung') for g in d['thermische_sanierung']['verbesserungen']):
+        z('Bestand', 'davon', f'davon Sanierungsart {name}', S(m.Sanierung & art.eq(name)), 'Sanierungsflüsse nach Sanierungsart (getrennt ausgewiesen)')
     z('Bestand', 'Rückwärts', 'Qualitätswechsel nicht als Sanierung klassifiziert', S(m.Qualitaet_nicht_klassifiziert), 'getrennt ausgewiesen, nicht mit Sanierung verrechnet')
     z('Bestand', 'Rate', d['versorgungswechsel']['bezeichnung'], S(m.Versorgungswechsel), 'Bestandsflüsse mit Änderung der Versorgungskategorie (umgangssprachlich „Kesseltauschrate“)')
     for g in d['versorgungswechsel']['gruppen']:
@@ -183,6 +216,8 @@ def massnahmenraten(result, d):
     out = pd.DataFrame(rows)
     out.attrs['hinweis'] = HINWEIS
     out.attrs['nenner_m2'] = t_a
+    out.attrs['nenner_ziel_m2'] = nn['T_B_m2']
+    out.attrs['nenner_mittel_m2'] = nn['T_M_m2']
     out.attrs['jahre'] = jahre
     return out
 
@@ -206,7 +241,8 @@ def massnahmenkombinationen(result, d):
     t = t.rename(columns={'NGF_m2': 'Flaeche_m2'})
     t['Anteil_Ausgangs_NGF_pct'] = 100 * t.Flaeche_m2 / t_a if t_a > 0 else np.nan
     t['Rate_pct_pro_Jahr'] = t.Anteil_Ausgangs_NGF_pct / jahre if jahre > 0 else np.nan
-    t.loc[t.Kombination.eq('keine Maßnahme'), 'Rate_pct_pro_Jahr'] = np.nan   # Bestandsanteil, keine Maßnahmenrate
+    t['Rate_mittlerer_Bestand_pct_pro_Jahr'] = [_rate(v, nenner(result)['T_M_m2'], jahre) for v in t.Flaeche_m2]
+    t.loc[t.Kombination.eq('keine Maßnahme'), ['Rate_pct_pro_Jahr', 'Rate_mittlerer_Bestand_pct_pro_Jahr']] = np.nan   # Bestandsanteil, keine Maßnahmenrate
     t = t.sort_values(['Anzahl_Massnahmen', 'Flaeche_m2'], ascending=[True, False]).reset_index(drop=True)
     return t
 
@@ -265,11 +301,13 @@ def extern_merkmale(result, d, art='Neubau'):
     x, p = (n, 'post_') if art == 'Neubau' else (a, 'pre_')
     gesamt = float(pd.to_numeric(x.NGF_m2).sum()) if len(x) else 0.0
     g = {e: k for k, v in d['versorgungswechsel']['gruppen'].items() for e in v}
+    t_m = nenner(result)['T_M_m2']
     rows = []
     def add(merkmal, kat, v):
         rows.append({'Art': art, 'Merkmal': merkmal, 'Kategorie': kat, 'Flaeche_m2': v,
                      f'Anteil_{art}_pct': 100 * v / gesamt if gesamt > 0 else np.nan,
-                     'Rate_pct_pro_Jahr': 100 * v / (t_a * jahre) if jahre > 0 and t_a > 0 else np.nan})
+                     'Rate_pct_pro_Jahr': 100 * v / (t_a * jahre) if jahre > 0 and t_a > 0 else np.nan,
+                     'Rate_mittlerer_Bestand_pct_pro_Jahr': _rate(v, t_m, jahre)})
     if len(x):
         for q, v in x.groupby(p + 'quality').NGF_m2.sum().reindex(DOMAENEN['qualitaet'], fill_value=0.0).items():
             if v > 0:
@@ -296,6 +334,9 @@ def kontrollen(result, d):
     def p(name, ok, detail, sonst='FEHLER'):
         rows.append({'Pruefung': name, 'Status': 'OK' if ok else sonst, 'Detail': detail})
     p('Nenner T_A = Bestandsflüsse + Abriss', t_a > 0, f'T_A = {t_a:,.2f} m²')
+    nn = nenner(result)
+    p('Nenner T_M = (T_A + T_B) / 2, T_B = Bestandsflüsse + Neubau', nn['T_M_m2'] > 0,
+      f"T_B = {nn['T_B_m2']:,.2f} m², T_M = {nn['T_M_m2']:,.2f} m², Faktor T_A/T_M = {t_a / nn['T_M_m2']:.4f}" if nn['T_M_m2'] > 0 else 'T_M = 0')
     ngf_a = result.get('kontrollen')
     if isinstance(ngf_a, pd.DataFrame) and len(ngf_a) and 'NGF_A_m2' in ngf_a and ngf_a.Block.eq('GESAMT').any():
         soll = float(ngf_a.loc[ngf_a.Block.eq('GESAMT'), 'NGF_A_m2'].iloc[0])

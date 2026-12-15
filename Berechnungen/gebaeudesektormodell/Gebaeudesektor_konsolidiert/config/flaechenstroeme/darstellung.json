@@ -1,0 +1,142 @@
+{
+ "schema_version": "1.0",
+ "beschreibung": "Gruppen, Farben und Ansichten der Sankey-Diagramme und Maßnahmengrafiken in 03_Flaechenstroeme (nur Darstellung, keine Rechenannahme). Versorgungsgruppen kommen aus massnahmen.json (versorgungswechsel.gruppen). Farben der Einzelkategorien kommen aus styles/plotly_formatting.py (TYPOLOGY_COLORS).",
+ "gruppen": {
+  "quality": {
+   "unsaniert (bis 1989)": [
+    "vor1919",
+    "1919-44",
+    "1945-59",
+    "1960-79",
+    "1980-89"
+   ],
+   "Neu_10cm (inkl. 1990-99)": [
+    "1990-99",
+    "Neu_10cm"
+   ],
+   "Neu_20cm": [
+    "Neu_20cm"
+   ],
+   "Neu_30cm": [
+    "Neu_30cm"
+   ]
+  },
+  "geometry": {
+   "EFH/RH": [
+    "EFH_1G",
+    "EFH_2G",
+    "RH_2G"
+   ],
+   "MFH/GWB": [
+    "MFH_2G",
+    "MFH_4G",
+    "GWB_5G",
+    "GWB_7G"
+   ],
+   "Nichtwohnen": [
+    "NiWo_1G",
+    "NiWo_2G",
+    "NiWo_3G"
+   ]
+  }
+ },
+ "gruppenfarbe_aus": {
+  "quality": {
+   "unsaniert (bis 1989)": "1945-59",
+   "Neu_10cm (inkl. 1990-99)": "Neu_10cm",
+   "Neu_20cm": "Neu_20cm",
+   "Neu_30cm": "Neu_30cm"
+  },
+  "geometry": {
+   "EFH/RH": "EFH_2G",
+   "MFH/GWB": "MFH_4G",
+   "Nichtwohnen": "NiWo_2G"
+  },
+  "energy": {
+   "Wärmepumpe": "WP_Sole",
+   "Fernwärme": "FW_Wien",
+   "Biomasse": "Bio",
+   "Fossil (Erdgas/Öl)": "Erdgas",
+   "Strom direkt": "Elektro"
+  }
+ },
+ "kategoriefarbe_aus": {
+  "DH": "FW_Wien"
+ },
+ "ansichten": [
+  {
+   "name": "Qualität",
+   "merkmale": [
+    "quality"
+   ],
+   "gruppiert": []
+  },
+  {
+   "name": "Versorgung",
+   "merkmale": [
+    "energy"
+   ],
+   "gruppiert": []
+  },
+  {
+   "name": "PV",
+   "merkmale": [
+    "pv"
+   ],
+   "gruppiert": []
+  },
+  {
+   "name": "Qualitätsgruppe × Versorgungsgruppe",
+   "merkmale": [
+    "quality",
+    "energy"
+   ],
+   "gruppiert": [
+    "quality",
+    "energy"
+   ]
+  },
+  {
+   "name": "Geometriegruppe × Versorgungsgruppe",
+   "merkmale": [
+    "geometry",
+    "energy"
+   ],
+   "gruppiert": [
+    "geometry",
+    "energy"
+   ]
+  },
+  {
+   "name": "Geometriegruppe × PV",
+   "merkmale": [
+    "geometry",
+    "pv"
+   ],
+   "gruppiert": [
+    "geometry"
+   ]
+  },
+  {
+   "name": "PV × Flexibilität",
+   "merkmale": [
+    "pv",
+    "flex"
+   ],
+   "gruppiert": []
+  }
+ ],
+ "schwelle_anteil": 0.0005,
+ "beschriftung_ab_anteil": 0.008,
+ "neutralfarben": {
+  "unveraendert": "#cdd2d6",
+  "extern": "#90969b",
+  "knotenrand": "#526575",
+  "schrift": "#263b47"
+ },
+ "sanierungsart_farbe": {
+  "Tiefe Sanierung (Altbestand → Neu_20/30cm)": "Neu_30cm",
+  "Teilsanierung (Altbestand → Neu_10cm)": "Neu_10cm",
+  "Nachsanierung (1990-99/Neu_10cm → Neu_20/30cm)": "Neu_20cm"
+ }
+}
