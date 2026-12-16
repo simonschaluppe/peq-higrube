@@ -291,12 +291,16 @@ def sankey_uebersicht(result, cfg):
 # ---------------------------------------------------------------------------
 # Maßnahmenraten (Grafiken zu den Tabellen aus massnahmen.py)
 # ---------------------------------------------------------------------------
-def _zeile(raten, name):
-    r = raten.loc[raten.Massnahme.eq(name), 'Rate_pct_pro_Jahr']
+RATE_TA = 'Rate_pct_pro_Jahr'                          # % der Ausgangs-NGF T_A pro Jahr
+RATE_TM = 'Rate_mittlerer_Bestand_pct_pro_Jahr'        # % des mittleren Bestands T_M = (T_A + T_B)/2 pro Jahr
+
+
+def _zeile(raten, name, spalte=RATE_TA):
+    r = raten.loc[raten.Massnahme.eq(name), spalte]
     return float(r.iloc[0]) if len(r) and pd.notna(r.iloc[0]) else 0.0
 
 
-def _davon(raten, start, praefix):
+def _davon(raten, start, praefix, spalte=RATE_TA):
     """'davon'-Zeilen direkt unter der Hauptzeile `start` mit dem gegebenen Präfix."""
     i = raten.index[raten.Massnahme.eq(start)]
     if not len(i):
@@ -306,37 +310,37 @@ def _davon(raten, start, praefix):
         if r.Ebene not in ('davon', 'Rückwärts'):
             break
         if r.Ebene == 'davon' and r.Massnahme.startswith(praefix):
-            out.append((r.Massnahme[len(praefix):].strip(), float(r.Rate_pct_pro_Jahr or 0)))
+            out.append((r.Massnahme[len(praefix):].strip(), float(r[spalte] or 0)))
     return out
 
 
-def ratenbalken(raten, d, cfg):
-    """Daten für die Ratenübersicht: Balken × Teil × Rate (%/a der Ausgangs-NGF) und Farbschlüssel."""
+def ratenbalken(raten, d, cfg, spalte=RATE_TA):
+    """Daten für die Ratenübersicht: Balken × Teil × Rate (%/a; Spalte `spalte`, Standard Nenner T_A) und Farbschlüssel."""
     g = d['versorgungswechsel']['gruppen']; s, v, k, p, fl = (d[x]['bezeichnung'] for x in ['thermische_sanierung', 'versorgungswechsel', 'dekarbonisierung', 'pv', 'flex'])
     zeilen = []
     farbe_art = cfg.get('sanierungsart_farbe', {})
-    for teil, rate in _davon(raten, s, 'davon Sanierungsart'):
+    for teil, rate in _davon(raten, s, 'davon Sanierungsart', spalte):
         zeilen.append(('Thermische Sanierung', teil, rate, ('quality', farbe_art.get(teil, 'Neu_30cm'))))
-    for teil, rate in _davon(raten, v, 'davon nach'):
+    for teil, rate in _davon(raten, v, 'davon nach', spalte):
         zeilen.append(('Versorgungswechsel', 'nach ' + teil, rate, ('energy', teil)))
-    for teil, rate in _davon(raten, k, 'davon fossil →'):
+    for teil, rate in _davon(raten, k, 'davon fossil →', spalte):
         zeilen.append(('Dekarbonisierung', 'fossil → ' + teil, rate, ('energy', teil)))
-    erst = sum(r for _, r in _davon(raten, p, 'davon Erstausstattung'))
-    zeilen += [('PV-Ausbau', 'Erstausstattung (PV0 → PV > 0)', erst, ('pv', 'PV70')), ('PV-Ausbau', 'Aufstockung', _zeile(raten, p) - erst, ('pv', 'PV90')),
-               ('Flexibilisierung', 'noFlex → Flex', _zeile(raten, fl), ('flex', 'Flex')),
-               ('Neubau', 'Neubau', _zeile(raten, 'Neubaurate'), ('extern', 'Neubau')),
-               ('Abriss', 'Abriss', _zeile(raten, 'Abrissrate'), ('extern', 'Abriss')),
-               ('Mindestens eine Änderung', 'Bestand ohne Doppelzählung', _zeile(raten, 'Bestandsfläche mit mindestens einer Änderung (ohne Doppelzählung)'), ('extern', 'Summe'))]
+    erst = sum(r for _, r in _davon(raten, p, 'davon Erstausstattung', spalte))
+    zeilen += [('PV-Ausbau', 'Erstausstattung (PV0 → PV > 0)', erst, ('pv', 'PV70')), ('PV-Ausbau', 'Aufstockung', _zeile(raten, p, spalte) - erst, ('pv', 'PV90')),
+               ('Flexibilisierung', 'noFlex → Flex', _zeile(raten, fl, spalte), ('flex', 'Flex')),
+               ('Neubau', 'Neubau', _zeile(raten, 'Neubaurate', spalte), ('extern', 'Neubau')),
+               ('Abriss', 'Abriss', _zeile(raten, 'Abrissrate', spalte), ('extern', 'Abriss')),
+               ('Mindestens eine Änderung', 'Bestand ohne Doppelzählung', _zeile(raten, 'Bestandsfläche mit mindestens einer Änderung (ohne Doppelzählung)', spalte), ('extern', 'Summe'))]
     for _, r in raten[raten.Ebene.eq('Rückwärts')].iterrows():
-        if (r.Rate_pct_pro_Jahr or 0) > 0:
-            zeilen.append(('Nicht klassifiziert / rückwärts', r.Massnahme, float(r.Rate_pct_pro_Jahr), ('extern', 'Rueckwaerts')))
+        if (r[RATE_TA] or 0) > 0:
+            zeilen.append(('Nicht klassifiziert / rückwärts', r.Massnahme, float(r[spalte] or 0), ('extern', 'Rueckwaerts')))
     t = pd.DataFrame(zeilen, columns=['Balken', 'Teil', 'Rate_pct_pro_Jahr', 'Farbe'])
     t = t[t.Rate_pct_pro_Jahr.abs() > 1e-12].reset_index(drop=True)
     if not len(t):
         return t
     hauptzeile = {'Thermische Sanierung': s, 'Versorgungswechsel': v, 'Dekarbonisierung': k, 'PV-Ausbau': p}
     for b, name in hauptzeile.items():   # Kontrolle: Teile ergeben die Hauptzeile
-        soll, ist = _zeile(raten, name), t.loc[t.Balken.eq(b), 'Rate_pct_pro_Jahr'].sum()
+        soll, ist = _zeile(raten, name, spalte), t.loc[t.Balken.eq(b), 'Rate_pct_pro_Jahr'].sum()
         if abs(soll - ist) > 1e-9 * max(1, abs(soll)):
             raise ValueError(f'Ratenaufteilung {b} geschlossen? Soll {soll}, Teile {ist}.')
     return t
@@ -351,41 +355,89 @@ def _farbe_teil(schluessel, cfg, stil):
     return farbe(art, wert, cfg, stil)
 
 
+# Englische Bezeichnungen der Ratenabbildung (Paper-Sprache). Unbekannte Bezeichnungen (z. B. neue Sanierungsarten
+# in massnahmen.json) bleiben unverändert stehen; test_darstellung_flaechenstroeme prüft die aktuelle Konfiguration.
+RATEN_EN = {
+    'Thermische Sanierung': 'Thermal refurbishment', 'Versorgungswechsel': 'Heat supply switch',
+    'Dekarbonisierung': 'Decarbonisation', 'PV-Ausbau': 'PV expansion', 'Flexibilisierung': 'Flexibilisation',
+    'Neubau': 'New construction', 'Abriss': 'Demolition', 'Mindestens eine Änderung': 'At least one change',
+    'Nicht klassifiziert / rückwärts': 'Reverse changes',
+    'Tiefe Sanierung (Altbestand → Neu_20/30cm)': 'Deep refurbishment (old stock → Neu_20/30cm)',
+    'Teilsanierung (Altbestand → Neu_10cm)': 'Partial refurbishment (old stock → Neu_10cm)',
+    'Nachsanierung (1990-99/Neu_10cm → Neu_20/30cm)': 'Follow-up refurbishment (1990-99/Neu_10cm → Neu_20/30cm)',
+    'Wärmepumpe': 'Heat pump', 'Fernwärme': 'District heating', 'Biomasse': 'Biomass',
+    'Fossil (Erdgas/Öl)': 'Fossil (gas/oil)', 'Strom direkt': 'Direct electric',
+    'Erstausstattung (PV0 → PV > 0)': 'First installation (PV0 → PV > 0)', 'Aufstockung': 'Extension',
+    'noFlex → Flex': 'noFlex → Flex', 'Bestand ohne Doppelzählung': 'Existing stock, no double counting',
+    'Qualitätswechsel nicht als Sanierung klassifiziert': 'Quality change not classified as refurbishment',
+    'Wechsel erneuerbar → fossil': 'Renewable → fossil', 'PV-Rückbau (niedrigere PV-Kategorie)': 'PV reduction (lower PV category)',
+    'Flex-Rückbau (Flex → noFlex)': 'Flex removal (Flex → noFlex)',
+}
+NICHT_KLASSIFIZIERT = 'Qualitätswechsel nicht als Sanierung klassifiziert'
+
+
+def _en(text):
+    """Englische Bezeichnung; 'nach X' → 'to x', 'fossil → X' → 'fossil → x' (Teil klein geschrieben)."""
+    for de, en in (('nach ', 'to '), ('fossil → ', 'fossil → ')):
+        if text.startswith(de):
+            t = RATEN_EN.get(text[len(de):], text[len(de):])
+            return en + t[:1].lower() + t[1:]
+    return RATEN_EN.get(text, text)
+
+
 def _kurz(teil):
-    for p in ('nach ', 'fossil → '):
+    for p in ('to ', 'fossil → '):
         if teil.startswith(p):
-            return teil[len(p):]
+            return teil[len(p):][:1].upper() + teil[len(p):][1:]
     return teil.split(' (')[0]
 
 
+def zahl_en(wert, stellen=2):
+    """Zahl im englischen Format (Dezimalpunkt) für die englischen Paper-Abbildungen."""
+    return f'{wert:,.{stellen}f}'
+
+
 def abbildung_raten(raten, d, cfg, stil=None, titel=None):
-    """Waagrechte Balken der Maßnahmenraten (%/a der Ausgangs-NGF), gestapelt nach den 'davon'-Teilen, direkt beschriftet."""
-    t = ratenbalken(raten, d, cfg)
-    folge = list(dict.fromkeys(t.Balken))
-    summe = t.groupby('Balken', sort=False).Rate_pct_pro_Jahr.sum()
+    """Waagrechte Balken der Maßnahmenraten (englisch), gestapelt nach den 'davon'-Teilen, direkt beschriftet.
+
+    Primäre Größe: Rate bezogen auf den mittleren Bestand T_M = (T_A + T_B)/2 in %/a (Balkenlänge und Zahl);
+    in Klammern die Rate bezogen auf den Ausgangsbestand T_A. Beide Raten beruhen auf derselben Fläche."""
+    if RATE_TM not in raten or not raten.attrs.get('nenner_mittel_m2'):
+        raise ValueError('Rate bezogen auf den mittleren Bestand fehlt (Spalte ' + RATE_TM + '); massnahmenraten neu ausführen.')
+    t = ratenbalken(raten, d, cfg, spalte=RATE_TM)
+    t_a = ratenbalken(raten, d, cfg, spalte=RATE_TA)
+    if list(zip(t.Balken, t.Teil)) != list(zip(t_a.Balken, t_a.Teil)):
+        raise ValueError('Ratenbalken T_M und T_A passen nicht zusammen.')
+    nk = t.Teil.eq(NICHT_KLASSIFIZIERT)
+    t['Balken_en'] = t.Balken.map(_en); t['Teil_en'] = t.Teil.map(_en)
+    if nk.any():   # nur falls massnahmen.json einen zulässigen Qualitätswechsel nicht klassifiziert
+        t.loc[t.Balken.eq('Nicht klassifiziert / rückwärts'), 'Balken_en'] = 'Reverse or unclassified changes'
+    folge = list(dict.fromkeys(t.Balken_en))
+    summe = t.groupby('Balken_en', sort=False).Rate_pct_pro_Jahr.sum()
+    summe_a = t_a.assign(Balken_en=t.Balken_en).groupby('Balken_en', sort=False).Rate_pct_pro_Jahr.sum()
     breite = max(summe.max(), 1e-9)
     fig = go.Figure()
-    for (_, r) in t.iterrows():
-        einzeln = t.Balken.eq(r.Balken).sum() == 1
-        text = '' if einzeln or r.Rate_pct_pro_Jahr < 0.07 * breite else _kurz(r.Teil)
-        fig.add_trace(go.Bar(y=[r.Balken], x=[r.Rate_pct_pro_Jahr], orientation='h', name=r.Teil, text=[text],
+    for i, r in t.iterrows():
+        einzeln = t.Balken_en.eq(r.Balken_en).sum() == 1
+        text = '' if einzeln or r.Rate_pct_pro_Jahr < 0.07 * breite else _kurz(r.Teil_en)
+        ra = t_a.Rate_pct_pro_Jahr.iat[i]
+        fig.add_trace(go.Bar(y=[r.Balken_en], x=[r.Rate_pct_pro_Jahr], orientation='h', name=r.Teil_en, text=[text],
                              textposition='inside', insidetextanchor='middle', textfont_size=11,
                              marker=dict(color=_farbe_teil(r.Farbe, cfg, stil), line=dict(width=.6, color='white'),
-                                         pattern_shape='/' if r.Balken.startswith('Nicht klassifiziert') else ''),
-                             hovertemplate=f'{r.Balken}<br>{r.Teil}: ' + '%{x:.2f} %/a<extra></extra>', showlegend=False))
-    t_m = raten.attrs.get('nenner_mittel_m2'); t_a = raten.attrs.get('nenner_m2')
-    faktor = t_a / t_m if t_a and t_m else None   # Rate T_M = Rate T_A · T_A / T_M (gleiche Fläche, anderer Nenner)
+                                         pattern_shape='/' if r.Balken == 'Nicht klassifiziert / rückwärts' else ''),
+                             hovertemplate=(f'{r.Balken_en}<br>{r.Teil_en}: ' + '%{x:.2f} %/a (mean stock)'
+                                            + f'<br>{ra:.2f} %/a (initial stock)<extra></extra>'), showlegend=False))
     for b, v in summe.items():
-        zusatz = f' <span style="font-size:10px">(T_M: {zahl(v * faktor, 2)})</span>' if faktor else ''
-        fig.add_annotation(y=b, x=v, text=f'{zahl(v, 2)} %/a' + zusatz, showarrow=False, xanchor='left', xshift=6, font_size=12)
-    titel = titel or 'Maßnahmenraten im Bestand, Neubau und Abriss'
-    titel += ('<br><sup>Einzelraten überschneiden sich und dürfen nicht addiert werden; '
-              'maßgeblich für den Gesamtumfang ist „Mindestens eine Änderung“'
-              + ('<br>In Klammern: Rate bezogen auf den mittleren Bestand T_M = (T_A + T_B)/2' if faktor else '') + '</sup>')
+        zusatz = f' <span style="font-size:10px">({zahl_en(summe_a[b])})</span>'
+        fig.add_annotation(y=b, x=v, text=f'{zahl_en(v)} %/a' + zusatz, showarrow=False, xanchor='left', xshift=6, font_size=12)
+    titel = titel or 'Measure rates in the existing stock, new construction and demolition'
+    titel += ('<br><sup>Rates relative to the mean stock T_M = (T_A + T_B)/2; in brackets: relative to the initial stock T_A'
+              '<br>Individual rates overlap and must not be added; the total extent is given by “At least one change”</sup>')
     _layout(fig, titel, stil, cfg, 500)
-    fig.update_layout(barmode='stack', showlegend=False, yaxis=dict(categoryorder='array', categoryarray=folge[::-1], title=''),
-                      xaxis=dict(title='% der Ausgangs-NGF pro Jahr', range=[0, breite * (1.25 if faktor else 1.15)]),
-                      margin=dict(l=210, r=25, t=115 if faktor else 95, b=60))
+    fig.update_layout(barmode='stack', showlegend=False, separators='.,',
+                      yaxis=dict(categoryorder='array', categoryarray=folge[::-1], title=''),
+                      xaxis=dict(title='% of mean stock NFA per year', range=[0, breite * 1.25]),
+                      margin=dict(l=210, r=25, t=115, b=60))
     return fig
 
 

@@ -11,3 +11,6 @@ jupyter
 nbformat
 nbclient
 ipykernel
+# Optional: Gebäudepool-Analyse (analysen/Gebaeudepool_Analyse.ipynb)
+pyxlsb         # liest data/simulation/ka_PEQ_Nachweistool_DEV.xlsb
+matplotlib     # Abbildung für das Paper

@@ -4,12 +4,13 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from stock_inputs import TARGET
 
 PAPER = Path(__file__).resolve().parents[1]
 MODEL = PAPER.parents[1] / "Berechnungen/gebaeudesektormodell"
 FIGURES = PAPER / "results/figures"
 cases = pd.read_csv(PAPER / "results/tables/stock_sensitivities_2040.csv").set_index("scenario")
-cases = cases.loc[["Transition_2040_v4_2_HighDH", "Paper_2040_Effizienz",
+cases = cases.loc[[TARGET, "Paper_2040_Effizienz",
                    "Paper_2040_Fernwaerme", "Paper_2040_Elektrifizierung"]]
 labels = ["Model Transition", "Efficiency", "District heating", "Electrification"]
 national = pd.read_csv(MODEL / "outputs/konsolidierung/szenarienvergleich.csv").set_index("Szenario")

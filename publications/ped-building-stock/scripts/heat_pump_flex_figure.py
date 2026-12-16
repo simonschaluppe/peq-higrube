@@ -1,12 +1,13 @@
-"""Plot annual end-use electricity changes from the V4 participation table."""
+"""Plot annual end-use electricity changes from the participation table."""
 from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from stock_inputs import FLEX_TABLE
 
 paper = Path(__file__).resolve().parents[1]
-cases = pd.read_csv(paper / "results/tables/heavy_newbuild_hp_flex_v4.csv").set_index("participation_pct")
+cases = pd.read_csv(FLEX_TABLE).set_index("participation_pct")
 assert cases.index.is_unique and set(cases.index) == {0, 10, 20, 50}
 cases = cases.sort_index()
 change = cases.subtract(cases.loc[0])

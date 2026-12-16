@@ -1,24 +1,26 @@
-"""V4 wind-signal bookkeeping for matched types and stock-weighted balances."""
+"""Wind-signal bookkeeping for matched types and stock-weighted balances."""
 from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from stock_inputs import BASE, TARGET, SIMULATION
 
 paper = Path(__file__).resolve().parents[1]
 model = paper.parents[1] / "Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert"
 tables = paper / "results/tables"
 figures = paper / "results/figures"
-base = "Bestand_2024_v4_2red"
-target = "Transition_2040_v4_2_HighDH"
+base = BASE
+target = TARGET
 parts = ["Grid_to_min","VRGrid_to_min","VRGrid_to_flex"]
 total = "Grid_total_flexandnotflex"
 metrics = parts + [total]
 signals = ["FLEX_signal_name","flex_signal_ratio"]
-sim = pd.read_parquet(model / "data/simulation/scenarios_v4.parquet",
+sim = pd.read_parquet(SIMULATION,
                       columns=["scenario_name",*metrics,*signals,"PV_total","EUI_el_total","EUIev_el"]).set_index("scenario_name")
 assert sim.index.is_unique and sim[metrics].notna().all().all()
 np.testing.assert_allclose(sim[parts].sum(axis=1), sim[total], atol=1e-8)
-assert set(sim.FLEX_signal_name)=={"Wind AT 2020"}
+assert sim.FLEX_signal_name.nunique()==1, "Expected one flexibility signal"
+print("signal", sim.FLEX_signal_name.iloc[0])
 net = sim.PV_total - (sim.EUI_el_total-sim.EUIev_el)
 new = pd.read_csv(model / f"results/flaechenstroeme/{base}__{target}/Neubau.csv",sep=";")
 eligible = new.loc[new.post_energy.str.startswith("WP_") & new.post_mass.eq("schwer") & new.NGF_m2.gt(0)]
@@ -84,7 +86,12 @@ for case,year in [(base,2024),(target,2040)]:
     contribution=net.loc[w.index]*w/1e9
     group=contribution.index.str.split("|").str[0]
     grouped=pd.DataFrame({"surplus":contribution.clip(lower=0),"deficit":contribution.clip(upper=0)}).groupby(group).sum()
-    assert abs(grouped.to_numpy().sum()-({2024:-27.6,2040:3.3}[year]))<.06
+    # Cross-check against the stock run's own annual electricity balance.
+    kennwerte = pd.read_csv(model/f"results/szenarien/{case}/Kennwerte.csv",sep=";")
+    kennwerte = kennwerte.loc[kennwerte.Bereich.eq("Gesamt") & kennwerte.Einheit.eq("GWh/a") & kennwerte.Status.eq("OK")]
+    reported = (kennwerte.loc[kennwerte.Kennwert.eq("PV-Erzeugung"),"Wert"].item()
+                - kennwerte.loc[kennwerte.Kennwert.eq("Strom-Bruttobedarf ohne Mobilität"),"Wert"].item())/1000
+    assert abs(grouped.to_numpy().sum()-reported)<.06, (case, grouped.to_numpy().sum(), reported)
     grouped.index.name="geometry"
     rows.append(grouped.assign(year=year).reset_index())
 balance=pd.concat(rows)

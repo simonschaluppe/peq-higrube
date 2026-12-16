@@ -5,6 +5,7 @@ import sys
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from stock_inputs import BASE, TARGET, SIMULATION
 
 paper = Path(__file__).resolve().parents[1]
 model = paper.parents[1] / "Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert"
@@ -19,10 +20,10 @@ profiles = {
     "Stress": ([55,40,5,0],[80,19,1,0],0),
     "Stress + retrofit": ([55,40,5,0],[80,19,1,0],.10)}
 dims = ["geometry","quality","energy","pv","flex","weather","mass"]
-sources = {"Main":"Transition_2040_v4_2_HighDH","Efficiency":"Paper_2040_Effizienz"}
+sources = {"Main":TARGET,"Efficiency":"Paper_2040_Effizienz"}
 rules = json.loads((model/"config/flaechenstroeme/uebergaenge.json").read_text(encoding="utf8"))["regeln"]["energy"]["gruppen"]
 improvements = json.loads((model/"config/flaechenstroeme/massnahmen.json").read_text(encoding="utf8"))["thermische_sanierung"]["verbesserungen"]
-sim = pd.read_parquet(model/"data/simulation/scenarios_v4.parquet",columns=["scenario_name","PV_total","EUI_el_total","EUIev_el"])
+sim = pd.read_parquet(SIMULATION,columns=["scenario_name","PV_total","EUI_el_total","EUIev_el"])
 sim[dims]=sim.scenario_name.str.split("|",expand=True).apply(lambda c:c.str.strip())
 sim["power"]=sim.EUI_el_total-sim.EUIev_el
 lookup=sim.set_index(dims)[["PV_total","power"]]
@@ -30,7 +31,7 @@ assert lookup.index.is_unique
 
 def cohorts(pathway, case):
     cache=tables/f"pv_heat_cohorts_{pathway.lower()}.csv.gz"
-    folder=model/"results/flaechenstroeme"/("Bestand_2024_v4_2red__"+case)
+    folder=model/"results/flaechenstroeme"/(f"{BASE}__"+case)
     if not (folder/"Fluesse.csv").exists():
         return pd.read_csv(cache,keep_default_na=False)
     old=pd.read_csv(folder/"Fluesse.csv",sep=";")

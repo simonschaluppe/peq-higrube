@@ -3,17 +3,17 @@ from pathlib import Path
 import json
 
 import pandas as pd
+from stock_inputs import BASE, TARGET, SIMULATION
 
 PAPER = Path(__file__).resolve().parents[1]
 MODEL = PAPER.parents[1] / "Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert"
-BASE = "Bestand_2024_v4_2red"
-CASES = ["Transition_2040_v4_2_HighDH", "Paper_2040_Effizienz",
+CASES = [TARGET, "Paper_2040_Effizienz",
          "Paper_2040_Fernwaerme", "Paper_2040_Elektrifizierung"]
 
 
 def export():
     config = pd.read_excel(MODEL / "config/szenarien.xlsx").set_index("ID")
-    simulated = pd.read_parquet(MODEL / "data/simulation/scenarios_v4.parquet",
+    simulated = pd.read_parquet(SIMULATION,
                                 columns=["scenario_name", "PEI_saldo_project", "PV_total", "EUI_el_total", "EUIev_el"]).set_index("scenario_name")
     records = []
     for case in CASES:

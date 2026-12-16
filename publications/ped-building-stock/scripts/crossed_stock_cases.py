@@ -3,6 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import sys
 import pandas as pd
+from stock_inputs import TARGET
 
 paper = Path(__file__).resolve().parents[1]
 model = paper.parents[1] / "Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert"
@@ -11,7 +12,7 @@ import szenariolauf as sl
 
 project = sl.gs.lade_projekt(model)
 table = pd.read_excel(model / "config/szenarien.xlsx").set_index("ID")
-ref = table.loc["Transition_2040_v4_2_HighDH"]
+ref = table.loc[TARGET]
 eff = table.loc["Paper_2040_Effizienz"]
 cross = pd.DataFrame([ref.copy(),ref.copy()], index=["Paper_2040_AreaOnly","Paper_2040_EnvelopeOnly"])
 area = ["Ziel_NGF_m2","Neubau_Wert","Abriss_Wert"]

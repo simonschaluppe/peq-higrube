@@ -21,6 +21,7 @@ Alle Notebooks haben dieselbe Startzelle. Sie sucht den Projektordner über `con
 | `config/` | Projektpfade (`projekt.json`), Szenariotabelle (`szenarien.xlsx`), Szenarioregister, Vergleiche, Übergangsregeln und Rekonstruktionen |
 | `modell/` | Rechenlogik (`gebaeudesektor.py`, `distribution_to_json.py`, `szenariolauf.py` – Tabellen- und Batchsteuerung, `szenarienvergleich.py`, `flaechenstroeme.py`, `bestandsbilanz.py` – nur Bilanz Bestand/Neubau/Abriss, `massnahmen.py` – Maßnahmenraten aus gültigen Flüssen, `fassung.py` – Projekt- und Notebook-Fassung, `abnahme.py` – Abnahmestand und Wiederholbarkeit, nur lesen, `prioren.py` – optionale Ableitung leerer Prior-Zellen aus globalen Zielen und Erreichbarkeitsprüfung, Vorstufe ohne eigenen Rechenkern) |
 | `notebooks/` | Bedienung 00–04 |
+| `analysen/` | Gebäudepool-Analyse (`Gebaeudepool_Analyse.ipynb`, Logik in `modell/gebaeudepool.py`): Wetter- und PV-Zeitreihen der Simulation und Kennwerte von `scenarios_v4.parquet`; unabhängig von den Szenarien 00–04, rechnet nichts, Export nur mit `EXPORTIEREN=True` |
 | `data/eingaben/` | fachliche Eingaben (Verteilungen, Annahmen, später Bestandsentwicklung) |
 | `data/referenz/` | Statistik und Typologiekatalog |
 | `data/simulation/` | Simulationsergebnisse (`scenarios.parquet`), Pfad zentral in `config/projekt.json` |

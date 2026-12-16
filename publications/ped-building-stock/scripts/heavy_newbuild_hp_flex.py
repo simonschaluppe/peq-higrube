@@ -1,10 +1,7 @@
-"""Allocate V4 heating and cooling flexibility to heavy new-build heat-pump NFA."""
-from pathlib import Path
+"""Allocate heating and cooling flexibility to heavy new-build heat-pump NFA."""
 import pandas as pd
+from stock_inputs import MODEL as model, PAIR as pair, SIMULATION, FLEX_TABLE
 
-paper = Path(__file__).resolve().parents[1]
-model = paper.parents[1] / "Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert"
-pair = "Bestand_2024_v4_2red__Transition_2040_v4_2_HighDH"
 new = pd.read_csv(model / "results/flaechenstroeme" / pair / "Neubau.csv", sep=";")
 new = new.rename(columns=lambda c: c.removeprefix("post_"))
 keys = ["geometry", "quality", "energy", "pv", "weather", "mass"]
@@ -12,7 +9,7 @@ eligible = new.loc[new.energy.str.startswith("WP_") & new.mass.eq("schwer") & ne
 assert eligible.flex.eq("noFlex").all()
 area = eligible.groupby(keys).NGF_m2.sum()
 metrics = ["QH", "EUIh_el", "QC", "EUIc_el", "EUIc_el_aux", "QC_flex_c", "QH_flex_c", "EUI_el_total"]
-sim = pd.read_parquet(model / "data/simulation/scenarios_v4.parquet",
+sim = pd.read_parquet(SIMULATION,
                       columns=["scenario_name", *metrics])
 dims = ["geometry", "quality", "energy", "pv", "flex", "weather", "mass"]
 sim[dims] = sim.scenario_name.str.split("|", expand=True).apply(lambda col: col.str.strip())
@@ -29,5 +26,5 @@ for share in [0, 0.1, 0.2, 0.5]:
                  "participating_NGF_m2": share*area.sum(),
                  **{f"{k}_GWh_a": v for k, v in totals.items()}})
 result = pd.DataFrame(rows)
-result.to_csv(paper / "results/tables/heavy_newbuild_hp_flex_v4.csv", index=False)
+result.to_csv(FLEX_TABLE, index=False)
 print(result.round(3).to_string(index=False))

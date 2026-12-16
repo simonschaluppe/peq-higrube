@@ -2,6 +2,7 @@
 from matrix_runs import paper, tables, model, runtime
 import sys
 import pandas as pd
+from stock_inputs import TARGET, FLEX_TABLE
 
 import matplotlib.pyplot as plt
 
@@ -36,8 +37,8 @@ for case in ["Paper_2040_AreaOnly", "Paper_2040_EnvelopeOnly"]:
 for row in pd.read_csv(tables / "pv_heat_sensitivity.csv").itertuples():
     name = f"{row.pathway} / {row.pv_path} / DH {row.dense_target_pct:g} / HP {row.house_target_pct:g}"
     add("Cohort PV and heat supply", name, row.demand_TWh, row.pv_TWh)
-flex = pd.read_csv(tables / "heavy_newbuild_hp_flex_v4.csv").set_index("participation_pct")
-ref = main.set_index("scenario").loc["Transition_2040_v4_2_HighDH"]
+flex = pd.read_csv(FLEX_TABLE).set_index("participation_pct")
+ref = main.set_index("scenario").loc[TARGET]
 for participation, delta in (flex.EUI_el_total_GWh_a-flex.loc[0,"EUI_el_total_GWh_a"]).items():
     add("Heat-pump operation", f"Participation {participation:g}%", ref.electricity_TWh_a+delta/1000, ref.pv_TWh_a)
 status = pd.concat([pd.read_csv(runtime / case / "outcome.csv") for case in rows.ID if (runtime / case / "outcome.csv").exists()])

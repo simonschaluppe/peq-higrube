@@ -622,12 +622,87 @@ def lade_hwb_gesamt(pfad):
     return v.set_index(['preset_recorded_geometry', 'klasse'])
 
 
-def abbildung_hwb_gesamt(vergleich, skala='log', y_max=None):
+# ---------------------------------------------------------------- Kubatur-Icons (OBJ)
+KUBATUR_FARBEN = {'roof': '#8d6e63', 'wall': '#eceff1', 'window': '#90caf9'}
+def lade_kubaturen(pfad):
+    """Liest eine OBJ-Datei mit einem Objekt je Geometrie (`o EFH_2G`, Fenster als `o EFH_2G_Fenster`).
+    Ergebnis: {Geometrie: [(Eckpunkte n×3, Material), ...]} in m. Nur Lesen, keine Berechnung."""
+    pfad = Path(pfad)
+    if not pfad.is_file():
+        raise FileNotFoundError(f'Kubaturdatei fehlt: {pfad}')
+    v, aus, obj, mat = [], {}, None, 'wall'
+    for zeile in pfad.read_text(encoding='utf-8').splitlines():
+        t = zeile.split()
+        if not t:
+            continue
+        if t[0] == 'v':
+            v.append([float(c) for c in t[1:4]])
+        elif t[0] == 'o':
+            obj = t[1].removesuffix('_Fenster')
+        elif t[0] == 'usemtl':
+            mat = t[1]
+        elif t[0] == 'f':
+            if obj is None:
+                raise ValueError(f'{pfad.name}: Fläche ohne Objektname')
+            idx = [int(c.split('/')[0]) for c in t[1:]]
+            aus.setdefault(obj, []).append((np.array([v[i - 1 if i > 0 else i] for i in idx]), mat))
+    return aus
+def zeichne_kubatur(ax, flaechen, azimut=-55, elevation=28, massstab=None, anker='NE'):
+    """Isometrische Ansicht einer Kubatur in `ax` (Achsen ausgeblendet). Malerverfahren nach Tiefe;
+    Fenster liegen auf der Wand und werden direkt danach gezeichnet. `massstab` in m je Achseneinheit."""
+    from matplotlib.collections import PolyCollection
+    a, e = np.radians(azimut), np.radians(elevation)
+    def proj(p):
+        x, y, z = p[:, 0], p[:, 1], p[:, 2]
+        xr = x * np.cos(a) - y * np.sin(a); yr = x * np.sin(a) + y * np.cos(a)
+        return np.c_[xr, z * np.cos(e) + yr * np.sin(e)], yr * np.cos(e) - z * np.sin(e)
+    alle = np.vstack([p for p, _ in flaechen]); mitte = alle.mean(axis=0)
+    blick = np.array([np.sin(a) * np.cos(e), np.cos(a) * np.cos(e), -np.sin(e)])   # Richtung in die Tiefe
+    teile = []
+    for p, m in flaechen:
+        n = np.cross(p[1] - p[0], p[2] - p[0]); n = n / (np.linalg.norm(n) or 1)
+        if np.dot(n, p.mean(axis=0) - mitte) < 0:   # Normale nach außen (Kubaturen sind Quader)
+            n = -n
+        if np.dot(n, blick) >= -1e-9:               # abgewandte Flächen weglassen
+            continue
+        uv, tiefe = proj(p - [mitte[0], mitte[1], 0])
+        teile.append((m == 'window', -tiefe.mean(), uv, m))
+    teile.sort(key=lambda t: (t[0], t[1]))         # erst Hülle, dann Fenster
+    ax.add_collection(PolyCollection([t[2] for t in teile], facecolors=[KUBATUR_FARBEN.get(t[3], '#cfd8dc') for t in teile],
+                                     edgecolors='#455a64', linewidths=0.25))
+    uv = np.vstack([t[2] for t in teile])
+    breite = massstab if massstab is not None else None
+    x0, y0 = uv.min(axis=0)
+    x1, y1 = (uv.max(axis=0) if breite is None else (x0 + breite, y0 + breite))
+    ax.set_xlim(x0, x1); ax.set_ylim(y0, y1)
+    ax.set_aspect('equal', adjustable='box', anchor=anker); ax.set_axis_off()
+
+
+# Icon-Bereich je Feld (x, y, Breite, Höhe als Anteil des Feldes); flache, breite Kubaturen erhalten mehr Breite
+ICON_FELD = (0.55, 0.60, 0.43, 0.38)
+ICON_FELD_GEOMETRIE = {'NiWo_1G': (0.24, 0.58, 0.74, 0.40), 'NiWo_2G': (0.40, 0.58, 0.58, 0.40)}
+
+
+def abbildung_hwb_gesamt(vergleich, skala='log', y_max=None, kubaturen=None, icon_feld=None):
     """Ein Feld je Geometrie: Modell-Median mit 5.–95. Perzentil für Baualtersklassen I–VI
     und WD1–WD3, NGRP- und TABULA-Werte für I–VI, OIB-RL-6-Bänder (Sanierung 14er–20er, Neubau 8er–13er) über WD1–WD3.
 
     skala='log' (Standard): logarithmische Achse 1–700 kWh/m²a. skala='linear': lineare Achse ab 0, Obergrenze
-    `y_max` oder das auf 50 aufgerundete Maximum aus 95. Perzentil, NGRP und TABULA-Obergrenze."""
+    `y_max` oder das auf 50 aufgerundete Maximum aus 95. Perzentil, NGRP und TABULA-Obergrenze.
+
+    kubaturen: optional das Ergebnis von `lade_kubaturen`; dann steht in jedem Feld ein kleines
+    isometrisches Icon der Geometrie, standardmäßig oben rechts (`icon_feld`: ein Tupel x, y, Breite, Höhe als Anteil
+    des Feldes für alle Geometrien oder ein Wörterbuch je Geometrie; Standard ICON_FELD mit ICON_FELD_GEOMETRIE; je Icon eigener
+    Maßstab, nicht maßstäblich zueinander). Fehlt eine Geometrie in der OBJ-Datei, bricht die Funktion ab.
+    Das Icon darf keine Datenpunkte verdecken; sonst bricht die Funktion ab."""
+    if icon_feld is None:
+        icon_feld = {**{g: ICON_FELD for g in GEOMETRIEN}, **ICON_FELD_GEOMETRIE}
+    elif not isinstance(icon_feld, dict):
+        icon_feld = {g: tuple(icon_feld) for g in GEOMETRIEN}
+    if kubaturen is not None:
+        fehlend = sorted(set(vergleich.reset_index()['preset_recorded_geometry']) - set(kubaturen))
+        if fehlend:
+            raise KeyError(f'Kubaturen fehlen für: {fehlend}')
     if skala not in ('log', 'linear'):
         raise ValueError("skala muss 'log' oder 'linear' sein.")
     import matplotlib.pyplot as plt
@@ -660,6 +735,9 @@ def abbildung_hwb_gesamt(vergleich, skala='log', y_max=None):
         if skala == 'log':
             a.set_yscale('log')
         a.set_title(g, fontsize=8, loc='left')
+        if kubaturen is not None:
+            ia = a.inset_axes(icon_feld[g], zorder=3)
+            zeichne_kubatur(ia, kubaturen[g])
         a.set_xticks(x)
         a.set_xticklabels(lab, rotation=90, fontsize=6)
         a.tick_params(axis='y', labelsize=6.5)
@@ -682,7 +760,26 @@ def abbildung_hwb_gesamt(vergleich, skala='log', y_max=None):
              Patch(color='#6b8e5a', alpha=0.4, label='OIB RL 6 new build (8–13 line)'),
              Line2D([], [], color='#6b8e5a', ls='--', lw=0.7, label='OIB RL 6 new build 9 line')]
     fig.legend(handles=griff, loc='outside lower center', ncol=3, fontsize=6.5, frameon=False)
+    if kubaturen is not None:
+        _pruefe_icon_frei(fig, axs[:len(geo)], v, geo, kl, icon_feld)
     return fig
+
+
+def _pruefe_icon_frei(fig, axs, v, geo, kl, icon_feld):
+    """Bricht ab, wenn ein Datenwert (Median, Perzentile, NGRP, TABULA) im Icon-Bereich eines Feldes liegt."""
+    fig.canvas.draw()
+    spalten = [c for c in ('modell_median', 'modell_p05', 'modell_p95', 'ngrp', 'tabula', 'tabula_min', 'tabula_max') if c in v]
+    for a, g in zip(axs, geo):
+        x0, y0, b, h = icon_feld[g]
+        vg = v[v['preset_recorded_geometry'] == g].set_index('klasse').reindex(kl)
+        for c in spalten:
+            dx = 0.2 if c.startswith('tabula') else 0.0
+            for i, w in enumerate(pd.to_numeric(vg[c], errors='coerce')):
+                if np.isnan(w):
+                    continue
+                fx, fy = a.transAxes.inverted().transform(a.transData.transform((i + dx, w)))
+                if x0 <= fx <= x0 + b and y0 <= fy <= y0 + h:
+                    raise ValueError(f'Icon verdeckt Daten in {g}: {c} bei Klasse {kl[i]} ({w:.1f})')
 
 
 # ---------------------------------------------------------------- Kapitel 3.2: Jahresbilanzen und Zielerreichung

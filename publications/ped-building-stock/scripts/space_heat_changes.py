@@ -3,10 +3,11 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from stock_inputs import TARGET
 
 paper = Path(__file__).resolve().parents[1]
 stocks = paper.parents[1] / "Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/results/szenarien"
-cases = {"Transition_2040_v4_2_HighDH":"Transition", "Paper_2040_Effizienz":"Efficiency",
+cases = {TARGET:"Transition", "Paper_2040_Effizienz":"Efficiency",
          "Paper_2040_Fernwaerme":"District heating", "Paper_2040_Elektrifizierung":"Electrification"}
 records = []
 for case, label in cases.items():
