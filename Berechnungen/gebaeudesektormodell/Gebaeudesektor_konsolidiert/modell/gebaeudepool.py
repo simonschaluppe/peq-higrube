@@ -17,6 +17,11 @@ Quellen:
 
 Ergebnisse für Kapitel 3.1 des Papers (Notebook `analysen/Gebaeudepool_Ergebnisse.ipynb`): Kennwerte je Hülle,
 Versorgung und PV-Belegung, Haupteffekte der Faktoren sowie HWB-Vergleich einschließlich der Hüllen WD1–WD3.
+
+Vergleich zweier Simulationstabellen (Abschnitt „Vergleich zweier Simulationstabellen“): paart die Gebäudetypen
+zweier Parquet-Dateien über `scenario_name`, prüft identische Variationsfaktoren und beschreibt Unterschiede in
+Presets, Solltemperaturen und Kennwerten. Exportnamen der Vergleichsdateien tragen das Suffix `_<A>_<B>`
+(z. B. `_v5_v7`), abgeleitet aus den Dateinamen `scenarios_<A>.parquet` und `scenarios_<B>.parquet`.
 """
 from __future__ import annotations
 
@@ -683,7 +688,8 @@ ICON_FELD = (0.55, 0.60, 0.43, 0.38)
 ICON_FELD_GEOMETRIE = {'NiWo_1G': (0.24, 0.58, 0.74, 0.40), 'NiWo_2G': (0.40, 0.58, 0.58, 0.40)}
 
 
-def abbildung_hwb_gesamt(vergleich, skala='log', y_max=None, kubaturen=None, icon_feld=None):
+def abbildung_hwb_gesamt(vergleich, skala='log', y_max=None, kubaturen=None, icon_feld=None,
+                         zusatz=None, label='Model median', zusatz_label='Comparison median'):
     """Ein Feld je Geometrie: Modell-Median mit 5.–95. Perzentil für Baualtersklassen I–VI
     und WD1–WD3, NGRP- und TABULA-Werte für I–VI, OIB-RL-6-Bänder (Sanierung 14er–20er, Neubau 8er–13er) über WD1–WD3.
 
@@ -694,7 +700,11 @@ def abbildung_hwb_gesamt(vergleich, skala='log', y_max=None, kubaturen=None, ico
     isometrisches Icon der Geometrie, standardmäßig oben rechts (`icon_feld`: ein Tupel x, y, Breite, Höhe als Anteil
     des Feldes für alle Geometrien oder ein Wörterbuch je Geometrie; Standard ICON_FELD mit ICON_FELD_GEOMETRIE; je Icon eigener
     Maßstab, nicht maßstäblich zueinander). Fehlt eine Geometrie in der OBJ-Datei, bricht die Funktion ab.
-    Das Icon darf keine Datenpunkte verdecken; sonst bricht die Funktion ab."""
+    Das Icon darf keine Datenpunkte verdecken; sonst bricht die Funktion ab.
+
+    zusatz: optional eine zweite Vergleichstabelle derselben Form (z. B. anderer Datensatz); ihr Median wird
+    gestrichelt mit offenen Markern eingezeichnet (ohne Perzentilband). label und zusatz_label benennen beide
+    Mediane in der Legende. Ohne zusatz bleibt die Abbildung unverändert."""
     if icon_feld is None:
         icon_feld = {**{g: ICON_FELD for g in GEOMETRIEN}, **ICON_FELD_GEOMETRIE}
     elif not isinstance(icon_feld, dict):
@@ -727,6 +737,10 @@ def abbildung_hwb_gesamt(vergleich, skala='log', y_max=None, kubaturen=None, ico
         a.axvline(len(HWB_PERIODEN) - 0.5, color='#bbbbbb', lw=0.6)
         a.fill_between(x, vg['modell_p05'], vg['modell_p95'], color='#405d77', alpha=0.15, lw=0)
         a.plot(x, vg['modell_median'], marker='o', ms=2.5, lw=1.1, color='#405d77')
+        if zusatz is not None:
+            zg = zusatz.reset_index()
+            zg = zg[zg['preset_recorded_geometry'] == g].set_index('klasse').reindex(kl)
+            a.plot(x, zg['modell_median'], marker='o', ms=2.5, lw=0.9, ls='--', mfc='white', color=VERGLEICH_FARBE)
         if 'ngrp' in vg and vg['ngrp'].notna().any():
             a.plot(x, vg['ngrp'], ls='none', marker='D', ms=3, mfc='white', mec='black')
         if 'tabula' in vg and vg['tabula'].notna().any():
@@ -750,10 +764,14 @@ def abbildung_hwb_gesamt(vergleich, skala='log', y_max=None, kubaturen=None, ico
         axs[0].set_ylim(1, 700)
     else:
         if y_max is None:
-            werte = pd.concat([pd.to_numeric(v[c], errors='coerce') for c in ('modell_p95', 'ngrp', 'tabula_max') if c in v])
+            werte = pd.concat([pd.to_numeric(v[c], errors='coerce') for c in ('modell_p95', 'ngrp', 'tabula_max') if c in v]
+                              + ([pd.to_numeric(zusatz.reset_index()['modell_median'], errors='coerce')] if zusatz is not None else []))
             y_max = 50 * np.ceil(1.02 * float(werte.max()) / 50)
         axs[0].set_ylim(0, y_max)
-    griff = [Line2D([], [], color='#405d77', marker='o', ms=3, lw=1.1, label='Model median (5th–95th pct.)'),
+    griff = [Line2D([], [], color='#405d77', marker='o', ms=3, lw=1.1, label=f'{label} (5th–95th pct.)')]
+    if zusatz is not None:
+        griff.append(Line2D([], [], color=VERGLEICH_FARBE, marker='o', ms=3, lw=0.9, ls='--', mfc='white', label=zusatz_label))
+    griff += [
              Line2D([], [], ls='none', marker='D', ms=3.5, mfc='white', mec='black', label='NGRP default'),
              Line2D([], [], color='#7a7a7a', marker='s', ms=3, lw=0.8, label='TABULA (range)'),
              Patch(color='#c36532', alpha=0.3, label='OIB RL 6 renovation (14–20 line)'),
@@ -762,6 +780,9 @@ def abbildung_hwb_gesamt(vergleich, skala='log', y_max=None, kubaturen=None, ico
     fig.legend(handles=griff, loc='outside lower center', ncol=3, fontsize=6.5, frameon=False)
     if kubaturen is not None:
         _pruefe_icon_frei(fig, axs[:len(geo)], v, geo, kl, icon_feld)
+        if zusatz is not None:
+            _pruefe_icon_frei(fig, axs[:len(geo)], zusatz.reset_index()[['preset_recorded_geometry', 'klasse', 'modell_median']],
+                              geo, kl, icon_feld)
     return fig
 
 
@@ -1010,6 +1031,201 @@ def abbildung_einflussgroessen(d):
     cb = fig.colorbar(im, ax=axs, shrink=0.5, location='right')
     cb.set_label('Configurations meeting the criterion (%)', fontsize=7)
     cb.ax.tick_params(labelsize=6.5)
+    return fig
+
+
+# ---------------------------------------------------------------- Vergleich zweier Simulationstabellen
+# Paarung über scenario_name. Die Variationsfaktoren müssen in beiden Tabellen je Gebäudetyp identisch sein;
+# Unterschiede sind nur in Presets und Parametern erlaubt, die nicht zu den Faktoren gehören (z. B. Solltemperaturen,
+# Nutzerstrom, Warmwasser). Farbe des Vergleichsdatensatzes in allen Abbildungen:
+VERGLEICH_FARBE = '#8a5a9e'
+VERGLEICH_SCHLUESSEL = ['preset_recorded_geometry', 'preset_recorded_hulls', 'preset_recorded_heating_system',
+                        'PV_roof_share', 'preset_recorded_flexibility_system', 'weather_name',
+                        'preset_recorded_building_mass']
+VERGLEICH_PARAMETER = ['Tsetheat_min', 'Tsetcool_max', 'NFA_to_GFA_ratio']   # zusätzlich alle preset_recorded_*
+VERGLEICH_KENNWERTE = {'UED_heating': 'Heizwärmebedarf', 'UED_cooling': 'Kühlbedarf', 'UED_dhw': 'Warmwasserwärmebedarf',
+                       'UED_plugloads': 'Nutzerstrom (Geräte)', 'UED_lighting': 'Beleuchtung',
+                       'UED_auxiliary': 'Hilfsenergie', 'el_demand': 'Strombedarf ohne E-Mobilität',
+                       'PV_total': 'PV-Ertrag', 'PEI_saldo_project': 'Primärenergiesaldo'}
+VERGLEICH_GRUPPEN = ('huelle', 'versorgung', 'preset_recorded_geometry', 'preset_recorded_flexibility_system',
+                     'weather_name')
+
+
+def _als_text(s):
+    """Vergleichbare Textform: fehlende Werte einheitlich '–', Zahlen auf 6 Nachkommastellen gerundet."""
+    if pd.api.types.is_numeric_dtype(s):
+        s = s.round(6)
+    return s.astype(object).where(s.notna(), '–').astype(str)
+
+
+def datensatz_kennung(pfad):
+    """Kurzname aus dem Dateinamen: `scenarios_v7.parquet` → 'v7'."""
+    stamm = Path(pfad).stem
+    return stamm.split('scenarios_', 1)[1] if stamm.startswith('scenarios_') else stamm
+
+
+def name_vergleich(basis, a, b):
+    """Exportname einer Vergleichsdatei: `<basis>_<A>_<B>`, z. B. `heating_demand_plausibility_v5_v7`."""
+    return f'{basis}_{a}_{b}'
+
+
+VERGLEICH_ERWARTET = ['Tsetheat_min', 'Tsetcool_max', 'preset_recorded_plugloads', 'preset_recorded_renovation']
+
+
+def unerwartete_unterschiede(vgl_param, erwartet=VERGLEICH_ERWARTET):
+    """Parameter, die abweichen, aber nicht in `erwartet` stehen (Hinweis, kein sperrender Fehler).
+
+    Standard: Unterschiede V5 → V7 nur in Solltemperaturen und Nutzerprofil (Nutzerstrom, Warmwasser);
+    `preset_recorded_renovation` trägt in V5 das Nutzerprofil-Preset `Neubau` und gehört daher dazu."""
+    t = vgl_param[(vgl_param['abweichend'] > 0) & ~vgl_param['parameter'].isin(list(erwartet))]
+    return t[['parameter', 'abweichend', 'wechsel']].reset_index(drop=True)
+
+
+def lade_vergleichsdaten(pfad):
+    """Liest Faktoren, Parameter und Kennwerte einer Simulationstabelle für den Vergleich (nur lesen)."""
+    vorhanden = parquet_spalten(pfad)
+    presets = [c for c in vorhanden if c.startswith('preset_recorded_')]
+    spalten = ERGEBNIS_SPALTEN + presets + VERGLEICH_PARAMETER + list(VERGLEICH_KENNWERTE)
+    return lade_parquet(pfad, [c for c in spalten if c != 'el_demand'])
+
+
+def vergleich_paaren(da, db, a='A', b='B'):
+    """Paart zwei Simulationstabellen über scenario_name.
+
+    Rückgabe: DataFrame mit Spalten-MultiIndex (datensatz, spalte), Index scenario_name, Reihenfolge wie `da`.
+    Sperrende Fehler: doppelte oder ungleiche Szenarionamen; abweichende Variationsfaktoren (VERGLEICH_SCHLUESSEL).
+    """
+    for n, d in ((a, da), (b, db)):
+        if d['scenario_name'].duplicated().any():
+            raise ValueError(f'{n}: doppelte scenario_name')
+    na, nb = set(da['scenario_name']), set(db['scenario_name'])
+    if na != nb:
+        raise ValueError(f'Szenarionamen ungleich: nur {a} {len(na - nb)}, nur {b} {len(nb - na)}')
+    xa = ergebnisdaten(da).set_index('scenario_name')
+    xb = ergebnisdaten(db).set_index('scenario_name').reindex(xa.index)
+    abw = {c: int((_als_text(xa[c]) != _als_text(xb[c])).sum()) for c in VERGLEICH_SCHLUESSEL}
+    abw = {c: n for c, n in abw.items() if n}
+    if abw:
+        raise ValueError(f'Variationsfaktoren weichen ab (Gebäudetypen je Faktor): {abw}')
+    p = pd.concat({a: xa, b: xb}, axis=1)
+    p.attrs['datensaetze'] = (a, b)
+    return p
+
+
+def _vergleich_namen(p):
+    """Namen (A, B) eines Ergebnisses von `vergleich_paaren`."""
+    if 'datensaetze' not in p.attrs:
+        raise ValueError('Kein Ergebnis von vergleich_paaren (attrs[\'datensaetze\'] fehlt)')
+    return p.attrs['datensaetze']
+
+
+def vergleich_parameter(p, max_wechsel=4):
+    """Gemeinsamkeiten und Unterschiede der Presets und Parameter: je Spalte Anzahl abweichender Gebäudetypen,
+    Ausprägungen in A und B und die häufigsten Wechsel A → B."""
+    a, b = _vergleich_namen(p)
+    spalten = [c for c in p[a].columns if c in p[b].columns
+               and (c.startswith('preset_recorded_') or c in VERGLEICH_PARAMETER)]
+    zeilen = []
+    for c in spalten:
+        sa, sb = _als_text(p[(a, c)]), _als_text(p[(b, c)])
+        diff = sa != sb
+        w = (sa[diff] + ' → ' + sb[diff]).value_counts()
+        zeilen.append({'parameter': c, 'faktor': c in VERGLEICH_SCHLUESSEL, 'abweichend': int(diff.sum()),
+                       'anteil_abweichend': float(diff.mean()),
+                       f'auspraegungen_{a}': '; '.join(f'{k} ({v})' for k, v in sa.value_counts().head(6).items()),
+                       f'auspraegungen_{b}': '; '.join(f'{k} ({v})' for k, v in sb.value_counts().head(6).items()),
+                       'wechsel': '; '.join(f'{k} ({v})' for k, v in w.head(max_wechsel).items())})
+    t = pd.DataFrame(zeilen).sort_values(['abweichend', 'parameter'], ascending=[False, True])
+    t.insert(0, 'datensatz', f'{a}_{b}')
+    return t.reset_index(drop=True)
+
+
+def vergleich_kennwerte(p, kennwerte=tuple(VERGLEICH_KENNWERTE), gruppen=VERGLEICH_GRUPPEN):
+    """Kennwerte je Datensatz und gepaarte Differenz B − A (kWh/m² NFA·a) gesamt und je Gruppe:
+    Mediane beider Datensätze, Median, 5. und 95. Perzentil der Differenz, Anteil der Gebäudetypen mit Zunahme."""
+    a, b = _vergleich_namen(p)
+    zeilen = []
+    for k in [k for k in kennwerte if (a, k) in p and (b, k) in p]:
+        ya, yb = pd.to_numeric(p[(a, k)], errors='coerce'), pd.to_numeric(p[(b, k)], errors='coerce')
+        dz = yb - ya
+        teile = [('gesamt', pd.Series('alle', index=p.index))] + [(g, p[(a, g)].astype(str)) for g in gruppen if (a, g) in p]
+        for gname, schl in teile:
+            for aus, idx in schl.groupby(schl, sort=False).groups.items():
+                x = dz.loc[idx].dropna()
+                zeilen.append({'kennwert': k, 'gruppierung': gname, 'auspraegung': aus, 'n': len(x),
+                               f'median_{a}': ya.loc[idx].median(), f'median_{b}': yb.loc[idx].median(),
+                               'delta_median': x.median(), 'delta_p05': x.quantile(.05), 'delta_p95': x.quantile(.95),
+                               'anteil_zunahme': float((x > 1e-6).mean()) if len(x) else np.nan,
+                               'anteil_gleich': float((x.abs() <= 1e-6).mean()) if len(x) else np.nan})
+    t = pd.DataFrame(zeilen)
+    t.insert(0, 'datensatz', f'{a}_{b}')
+    t.insert(2, 'einheit', 'kWh/m² NFA·a')
+    return t
+
+
+def hwb_vergleich_datensaetze(ga, gb, a='A', b='B'):
+    """HWB-Tabellen (`hwb_vergleich_gesamt`) zweier Datensätze nebeneinander: Mediane, Differenz und
+    Verhältnisse zu NGRP, TABULA und den OIB-Linien. Gleiche Zeilen (Geometrie × Klasse) sind Pflicht."""
+    if not ga.index.equals(gb.index):
+        raise ValueError('HWB-Tabellen haben unterschiedliche Zeilen (Geometrie × Klasse)')
+    t = ga[['periode', 'modell_median', 'modell_p05', 'modell_p95']].rename(
+        columns=lambda c: f'{c}_{a}' if c != 'periode' else c)
+    for c in ['modell_median', 'modell_p05', 'modell_p95']:
+        t[f'{c}_{b}'] = gb[c]
+    t['delta_median'] = t[f'modell_median_{b}'] - t[f'modell_median_{a}']
+    for ref in ['ngrp', 'tabula'] + list(OIB_SPALTEN.values()):
+        if ref in ga:
+            t[ref] = ga[ref]
+            t[f'verhaeltnis_{ref}_{a}'] = t[f'modell_median_{a}'] / ga[ref]
+            t[f'verhaeltnis_{ref}_{b}'] = t[f'modell_median_{b}'] / ga[ref]
+    t.insert(0, 'datensatz', f'{a}_{b}')
+    return t
+
+
+def abbildung_kennwerte_vergleich(p):
+    """Vergleich zu Figure 24.1 a (a) und (b) in kWh/m² NFA·a: (a) Heizwärmebedarf je Geometrie und Hülle,
+    (b) Strombedarf ohne E-Mobilität je Versorgung. Datensatz A offene Marker, B gefüllte Marker; Linien = 5.–95. Perzentil."""
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    a, b = _vergleich_namen(p)
+    da, db = p[a], p[b]
+    farben = {'unsaniert': '#7a7a7a', '10 cm': '#c36532', '20 cm': '#e9be4e', '30 cm': '#405d77'}
+    geo = [g for g in GEOMETRIEN if g in set(da['preset_recorded_geometry'])]
+    fig, ax = plt.subplots(1, 2, figsize=(7.2, 3.2), constrained_layout=True, gridspec_kw={'width_ratios': [1.6, 1.0]})
+
+    def strich(a_, x, s, farbe, offen):
+        a_.vlines(x, s.quantile(.05), s.quantile(.95), color=farbe, lw=0.8, alpha=0.8, ls=':' if offen else '-')
+        a_.plot(x, s.median(), 'o', ms=3, color=farbe, mfc='white' if offen else farbe)
+
+    x = np.arange(len(geo))
+    for j, h in enumerate(HUELLEN_GRUPPEN):
+        for k, (d, offen) in enumerate(((da, True), (db, False))):
+            dh = d[d['huelle'] == h]
+            for i, g in enumerate(geo):
+                strich(ax[0], x[i] + (j - 1.5) * 0.2 + (k - 0.5) * 0.08,
+                       dh.loc[dh['preset_recorded_geometry'] == g, 'UED_heating'], farben[h], offen)
+    ax[0].set_ylabel('Space heating demand (kWh/m² NFA·a)')
+    ax[0].set_title('(a) Heating demand by envelope', fontsize=8.5, loc='left')
+    ax[0].set_xticks(x)
+    ax[0].set_xticklabels(geo, rotation=90, fontsize=6.5)
+    vs = db.groupby('versorgung')['el_demand'].median().sort_values().index.tolist()
+    for i, v in enumerate(vs):
+        strich(ax[1], i - 0.12, da.loc[da['versorgung'] == v, 'el_demand'], '#405d77', True)
+        strich(ax[1], i + 0.12, db.loc[db['versorgung'] == v, 'el_demand'], '#405d77', False)
+    ax[1].set_xticks(range(len(vs)))
+    ax[1].set_xticklabels([VERSORGUNG_EN.get(v, v) for v in vs], rotation=90, fontsize=6.5)
+    ax[1].set_ylabel('Electricity demand (kWh/m² NFA·a)')
+    ax[1].set_title('(b) Electricity by heat supply', fontsize=8.5, loc='left')
+    for a_ in ax:
+        a_.tick_params(axis='y', labelsize=7)
+        a_.yaxis.label.set_size(7.5)
+        a_.set_ylim(bottom=0)
+        a_.spines[['top', 'right']].set_visible(False)
+    griff = [Line2D([], [], ls='none', marker='o', ms=3.5, color='#555555', mfc='white', label=a.upper()),
+             Line2D([], [], ls='none', marker='o', ms=3.5, color='#555555', label=b.upper())]
+    griff += [Line2D([], [], ls='none', marker='s', ms=4, color=farben[h], label={'unsaniert': 'Unrefurbished'}.get(h, h))
+              for h in HUELLEN_GRUPPEN]
+    fig.legend(handles=griff, loc='outside lower center', ncol=6, fontsize=6.5, frameon=False)
     return fig
 
 

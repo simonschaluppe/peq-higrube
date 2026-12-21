@@ -21,7 +21,7 @@
 
 Hourly climate data for the two locations, Innsbruck and Vienna, were generated with Meteonorm 8 for current climate conditions (Remund et al., 2020) and imported in the HELIOS-PC format. Each dataset contains global irradiance on the horizontal plane and on vertical surfaces facing east, south, west and north, outdoor air temperature and relative humidity. Annual global horizontal irradiation is 1,297 kWh/m² in Innsbruck and 1,200 kWh/m² in Vienna. The annual mean outdoor temperature is 10.2 °C and 11.1 °C, respectively, with hourly values between −12.7 and 35.5 °C in Innsbruck and between −8.8 and 32.9 °C in Vienna (@fig-weather-pv a–b).
 
-Space heating and cooling demand are calculated hourly for each combination of geometry and envelope class. The heating set point is 20 °C or 22 °C, depending on the configuration, and the cooling set point is 25 °C. In flexible operation, the heating set point may be raised by 2 K and the cooling set point lowered by 2 K during signal windows. Thermal mass is represented by an effective heat capacity of 60, 124 or 204 Wh/(m²K). Airtightness, the ventilation system and movable shading are bound to the envelope class, which thereby also implicitly determines the heating and cooling periods; these parameters do not constitute additional dimensions of the configuration grid. DHW storage operates between 60 and 70 °C. Annual DHW demand and electricity demand for plug loads, lighting and auxiliary energy depend on the use of each geometry; all configurations record the plug-load preset `Deklaration` (@tbl-user-demand).
+Space heating and cooling demand are calculated hourly for each combination of geometry and envelope class. The heating set point is 20 °C and the cooling set point is 26 °C. In flexible operation, the heating set point may be raised by 2 K to 22 °C and the cooling set point lowered by 2 K to 24 °C during signal windows. Thermal mass is represented by an effective heat capacity of 60, 124 or 204 Wh/(m²K). Airtightness, the ventilation system and movable shading are bound to the envelope class, which thereby also implicitly determines the heating and cooling periods; these parameters do not constitute additional dimensions of the configuration grid. DHW storage operates between 60 and 70 °C. Annual DHW demand and electricity demand for plug loads, lighting and auxiliary energy depend on the use of each geometry; DHW demand and user electricity follow the use profiles of ÖNORM B 8110-5 [@oenorm2025b81105], recorded as preset `EAW-2025` (@tbl-user-demand).
 
 | Geometry (use) | DHW | Plug loads | Lighting | Auxiliary energy | Plug loads, lighting and auxiliary energy |
 |---|---:|---:|---:|---:|---:|
@@ -32,11 +32,39 @@ Space heating and cooling demand are calculated hourly for each combination of g
 
 : Annual DHW demand and user electricity per geometry in the V5 dataset, in kWh/(m² NFA·a) (fields `UED_dhw`, `UED_plugloads`, `UED_lighting`, `UED_auxiliary` and `EUI_plugAuxLight`). Ranges span all configurations of a geometry. The 5,760 flexible configurations with new-build envelopes (WD1–WD3) and non-fossil heat supply record the renovation preset `Neubau` and differ: DHW demand is 12.75 (residential), 2.55 (NiWo_1G) and 3.75 (NiWo_3G); plug loads are 3.53 (NiWo_1G) and 8.80 (NiWo_3G), giving 16.55 and 19.94–21.78 for plug loads, lighting and auxiliary energy together. {#tbl-user-demand}
 
+::: {custom-style="Placeholder"}
+*TODO: \[The table and its caption still show the V5 values (declaration profile). Replace them with the V7 values per geometry (ÖNORM B 8110-5); `results/tables/dataset_differences_v5_v7_summary.csv` and `energy_demand_and_pv_v5_v7_summary.csv` give the changes. The note on the 5,760 configurations with the preset `Neubau` applies to V5 only; check whether it is still needed.\]*
+:::
+
 PV generation is calculated from a single normalised hourly yield profile of an east–west oriented roof array with 15° tilt (Vienna), with an annual specific yield of 1,128 kWh/kWp (@fig-weather-pv c). The same profile is used at both climate locations. Installed capacity follows from the PV-covered share of the roof area (0, 30, 70 or 90 %) and a module area of 5.0 m²/kWp; it reaches up to 633 kWp per configuration.
 
 Ten heat-supply presets are modelled: ground-source, groundwater and air-to-water heat pumps, a ground-source heat pump with free cooling, district heating (Vienna mix and renewable), biomass, natural gas, oil and direct electric heating. Each preset determines the generators for space heating and DHW jointly. The cooling option is bound to the heat-supply preset; free cooling occurs only with the ground-source heat pump variant WP_Sole_fc. Generation efficiencies, coefficients of performance, distribution losses (up to 5 % for heating and 2 % for cooling) and DHW storage losses are preset parameters. In the Flex variant, operation is controlled by PV surplus and an external electricity signal.
 
 The simulated space heating demand of the unrefurbished envelope classes was checked against two national references. Per geometry and construction period, the median over all configurations, converted to gross floor area (NFA/GFA = 0.8), was compared with the default reference heating demand of the draft National Building Renovation Plan of May 2025 (OIB, 2025) and with the model buildings and ranges of the Austrian TABULA/EPISCOPE residential typology (Amtmann and Altmann-Mavaddat, 2014). Single-family and terraced houses were compared with the single-family category of the renovation plan, and non-residential geometries with its service-building category; TABULA provides no values for non-residential buildings. Both references apply a reference climate, whereas the simulation uses the Innsbruck and Vienna weather data. The three insulation standards (10, 20 and 30 cm) were compared per geometry with the heating demand requirements of OIB Guideline 6, September 2025 edition [@oib2025rl6, Sections 4.4.1 and 4.4.2]. For new construction, the reference heating demand may not exceed 9 × (1 + 3.0/ℓc) kWh/(m²·a) in compliance path 1, tightened to 8 × (1 + 3.0/ℓc) from 1 January 2030, and 13 × (1 + 3.0/ℓc) in compliance path 2. For major renovation the corresponding limits are 14 × (1 + 2.8/ℓc) and 20 × (1 + 2.5/ℓc). The characteristic length ℓc, the ratio of conditioned gross volume to thermal envelope area, was determined for each geometry and ranges from 0.97 m (EFH_1G) to 3.8 m (NiWo_3G). The requirements refer to the conditioned gross floor area, so the model values are converted to GFA in the same way. The results of these comparisons are reported in Section 3.1.
+
+## Comparison of the V5 and V7 configuration libraries
+
+| Parameter | V5 | V7 |
+|---|---|---|
+| Heating set point | 20 or 22 °C | 20 °C |
+| Cooling set point | 25 °C | 26 °C |
+| Flexibility band (heating / cooling) | +2 K / −2 K | +2 K / −2 K |
+| DHW demand and user electricity | Declaration profile (`Deklaration`) | ÖNORM B 8110-5 (`EAW-2025`) |
+| Geometry, envelope, heat supply, PV, operating mode, climate, thermal mass | 43,200 configurations | Same 43,200 configurations |
+
+: Differences between the configuration libraries V5 and V7. Each configuration name refers to the same combination of the seven dimensions in both libraries. {#tbl-v5-v7-parameters}
+
+::: {custom-style="Placeholder"}
+*TODO: \[Check this table against `results/tables/dataset_differences_v5_v7_summary.csv` (Gebaeudepool_Ergebnisse §7b), which lists every preset and parameter with the number of differing configurations. Add any further differences reported there.\]*
+:::
+
+![Paired comparison of V5 and V7 for (a) space heating demand by geometry and envelope and (b) electricity demand excluding electric mobility by heat supply, in kWh/(m² NFA·a). Source data: `results/tables/energy_demand_and_pv_v5_v7_summary.csv`.](results/figures/energy_demand_and_pv_v5_v7.svg){#fig-v5-v7-demand}
+
+![Simulated space heating demand of V7 and V5 by geometry, construction period and insulation standard, with the references of @fig-heating-plausibility. Solid line and band: V7 median and 5th–95th percentile; dashed line: V5 median. Source data: `results/tables/heating_demand_plausibility_v5_v7_summary.csv`.](results/figures/heating_demand_plausibility_linear_v5_v7.svg){#fig-v5-v7-heating}
+
+::: {custom-style="Placeholder"}
+*TODO: \[Both figures are created by Gebaeudepool_Ergebnisse.ipynb §7b after the V7 run and do not exist yet. Complete the legend description of @fig-v5-v7-demand from the rendered figure, and decide between the linear and the logarithmic version (`heating_demand_plausibility_v5_v7.svg`).\]*
+:::
 
 ## Indicator units
 
@@ -47,7 +75,7 @@ The simulated space heating demand of the unrefurbished envelope classes was che
 | Final energy demand by carrier and PV generation | kWh/(m² NFA·a) | TWh/a |
 | Share meeting a balance criterion | % of configurations | % of net floor area |
 
-: Indicators reported for the V5 library and the two modelled stocks. {#tbl-performance-indicators}
+: Indicators reported for the V7 library and the two modelled stocks. {#tbl-performance-indicators}
 
 ## Stock mapping and refurbishment priors
 
@@ -105,12 +133,16 @@ The modelled stock pathway differs from the national Transition projection in fo
 
 | 2040 case | Final energy | Electricity demand | District heat | PV generation | Electricity balance | Primary energy balance |
 |---|---:|---:|---:|---:|---:|---:|
-| Main Transition | 86.6 | 37.98 | 26.5 | 41.28 | +3.30 | −47.7 |
-| Efficiency | 66.7 | 34.45 | 17.4 | 37.49 | +3.03 | −31.7 |
-| District heating | 85.3 | 38.04 | 33.4 | 41.28 | +3.23 | −43.9 |
-| Electrification | 77.5 | 41.35 | 20.0 | 41.28 | −0.07 | −42.6 |
+| Main Transition | 86.6 | 37.97 | 26.5 | 41.28 | +3.30 | −47.7 |
+| Efficiency | 66.7 | 34.45 | 17.4 | 37.49 | +3.04 | TODO |
+| District heating | 85.3 | 38.04 | 33.4 | 41.28 | +3.24 | TODO |
+| Electrification | 77.5 | 41.35 | 20.0 | 41.28 | −0.08 | TODO |
 
 : Annual stock quantities in TWh per year (primary energy equivalent in the last column). Final energy excludes ambient heat. Electricity demand excludes mobility. Balances use unrounded inputs. {#tbl-sensitivity-energy}
+
+::: {custom-style="Placeholder"}
+*TODO: \[Primary energy balances of the three sensitivity cases come from stock_sensitivities.py; rerun on V7 and fill in. The V4 values were −31.7, −43.9 and −42.6.\]*
+:::
 
 ## Matched archetype effects
 
@@ -139,21 +171,21 @@ The modelled stock pathway differs from the national Transition projection in fo
 
 | Annual criteria met | 2024 floor area (%) | 2040 floor area (%) |
 |---|---:|---:|
-| Both | 2.36 | 26.93 |
-| Electricity only | 8.36 | 15.27 |
+| Both | 2.36 | 26.95 |
+| Electricity only | 8.36 | 15.26 |
 | Primary energy only | 0.00 | 0.00 |
-| Neither | 89.28 | 57.80 |
+| Neither | 89.28 | 57.79 |
 
 ## Stock transformation flows
 
 | 2040 case | New construction | Thermal renovation | Heat supply change | Of which to district heat | Of which to heat pumps |
 |---|---:|---:|---:|---:|---:|
-| Main Transition | 136.9 | 203.6 | 336.4 | 120.2 | 152.5 |
-| Efficiency | 42.9 | 256.3 | 338.7 | 122.8 | 159.9 |
-| District heating | 136.9 | 201.9 | 362.1 | 191.6 | 158.7 |
-| Electrification | 136.9 | 199.9 | 374.7 | 35.0 | 326.6 |
+| Main Transition | 136.9 | 294.9 | 336.4 | 125.6 | 151.8 |
+| Efficiency | 42.9 | 355.9 | 338.7 | 119.6 | 159.4 |
+| District heating | 136.9 | 295.4 | 362.2 | 197.1 | 154.3 |
+| Electrification | 136.9 | 299.9 | 374.9 | 34.6 | 328.6 |
 
-: Net floor area affected over 2024–2040 (million m²). The last two columns identify destinations within the reconstructed heat supply changes in existing buildings. {#tbl-sensitivity-flows}
+: Net floor area affected over 2024–2040 (million m²). Thermal renovation counts every permitted change of envelope quality, including further renovation of previously renovated area. The last two columns identify destinations within the reconstructed heat supply changes in existing buildings. {#tbl-sensitivity-flows}
 
 ## Eligible heating and cooling energy
 
@@ -164,7 +196,7 @@ The modelled stock pathway differs from the national Transition projection in fo
 | 20% | 3.45 | 503.0 | 201.4 | 133.6 | 37.9 |
 | 50% | 8.63 | 550.7 | 218.0 | 146.4 | 41.0 |
 
-: Annual energy in GWh for the full 17.25 million m² of eligible new buildings, including those in reference operation. Electricity columns use the V5 end-use indicators EUIh_el and EUIc_el. {#tbl-flex-heat-cool}
+: Annual energy in GWh for the full 17.25 million m² of eligible new buildings, including those in reference operation. Electricity columns use the V7 end-use indicators EUIh_el and EUIc_el. {#tbl-flex-heat-cool}
 
 ## Annual grid imports by accounting channel
 
@@ -175,7 +207,11 @@ The modelled stock pathway differs from the national Transition projection in fo
 | 20% | 28,284.2 | 18.1 | 23.5 | 28,325.9 | 0.083% | 0.147% |
 | 50% | 28,225.3 | 45.4 | 58.9 | 28,329.6 | 0.208% | 0.368% |
 
-: Annual imports in GWh/year and shares of total sector imports. V5 assigns all imports by non-participants to the ordinary channel, including electricity they may consume during flexibility windows. The zero reference therefore denotes zero signal-attributed imports. Actual coincident sector imports and displaced off-peak demand would require hourly traces. {#tbl-wind-grid}
+: Annual imports in GWh/year and shares of total sector imports. V7 assigns all imports by non-participants to the ordinary channel, including electricity they may consume during flexibility windows. The zero reference therefore denotes zero signal-attributed imports. Actual coincident sector imports and displaced off-peak demand would require hourly traces. {#tbl-wind-grid}
+
+::: {custom-style="Placeholder"}
+*TODO: \[Both flexibility tables above are V4 values. Rerun heavy_newbuild_hp_flex.py and wind_grid_and_geometry.py on V7 and replace them.\]*
+:::
 
 ## Configuration grid
 
@@ -185,12 +221,12 @@ The modelled stock pathway differs from the national Transition projection in fo
 | Envelope / refurbishment standard | vor1919; 1919--44; 1945--59; 1960--79; 1980--89; 1990--99; Neu_10cm; Neu_20cm; Neu_30cm | Construction period or insulation variant | Envelope presets are geometry-specific (27 presets; 9 per geometry) and fix ventilation, airtightness and movable shading |
 | Heat supply | WP_Sole, WP_Wasser, WP_Luft, WP_Sole_fc, FW_Wien, FW_erneu, Bio, Erdgas, Oel, Elektro | System code | Space heating, DHW and cooling option bound to the same preset; WP_Sole and WP_Sole_fc differ only in cooling (without and with free cooling) |
 | Roof-PV coverage | PV0, PV30, PV70, PV90 | 0, 0.30, 0.70, 0.90 of roof area | Roof-only PV deployment; no façade PV is modelled |
-| Battery storage | Not used | -- | No battery in any V5 configuration |
+| Battery storage | Not used | -- | No battery in any V7 configuration |
 | Operational flexibility | noFlex, Flex | Configuration code | Flex corresponds to `PV + Signal`; no thermal or battery storage flexibility is modelled |
 | Climate location | Innsbruck, Wien | Location | Hourly Meteonorm 8 data for current climate (Section 2.3) |
 | Thermal mass | Leicht, mittel, schwer | 60, 124, 204 Wh/m²K | Effective thermal mass |
 
-: Simulation parameter matrix and V5 configuration grid. The matrix combines 10 geometries, 9 envelope/refurbishment standards, 10 heat-supply systems, 4 roof-PV coverage levels, 2 flexibility levels, 2 locations and 3 thermal-mass levels, yielding $10 \times 9 \times 10 \times 4 \times 2 \times 2 \times 3 = 43,200$ unique configurations. {#tbl-simulation-matrix}
+: Simulation parameter matrix and V7 configuration grid. The matrix combines 10 geometries, 9 envelope/refurbishment standards, 10 heat-supply systems, 4 roof-PV coverage levels, 2 flexibility levels, 2 locations and 3 thermal-mass levels, yielding $10 \times 9 \times 10 \times 4 \times 2 \times 2 \times 3 = 43,200$ unique configurations. {#tbl-simulation-matrix}
 
 ## Stock inputs and flow rates
 
@@ -199,14 +235,14 @@ The modelled stock pathway differs from the national Transition projection in fo
 | Year and modelled floor area | 2024, 889.87 million m² NFA | 2040, 998.34 million m² NFA |
 | Age-based envelope classes (% of NFA) | Pre-1919 4.97%, 1919–44 0.84%, 1945–59 1.62%, 1960–79 17.00%, 1980–89 10.54%, 1990–99 0% | Pre-1919 2.00%, 1919–44 0.70%, 1945–59 0.70%, 1960–79 1.00%, 1980–89 2.00%, 1990–99 0% |
 | Other envelope presets (% of NFA) | `Neu_10cm` 16.47%, `Neu_20cm` 33.26%, `Neu_30cm` 15.30% | `Neu_10cm` 10.00%, `Neu_20cm` 39.22%, `Neu_30cm` 44.38% |
-| Stock-flow rates (% of 2024 NFA per year) | Starting stock for the 2024–2040 reconstruction | Thermal refurbishment 1.43%, new construction 0.96%, demolition 0.20% |
+| Stock-flow rates (% of 2024 NFA per year) | Starting stock for the 2024–2040 reconstruction | Thermal refurbishment 2.07% (including further renovation of previously renovated area), new construction 0.96%, demolition 0.20% |
 | Heating system mix (% of NFA) | District heating 30%, heat pumps 11%, biomass 18%, natural gas 22%, oil 13%, direct electric heating 6% | District heating 45%, heat pumps 30%, biomass 25%, natural gas, oil and direct electric heating 0% each |
 | PV configuration mix (% of NFA) | `PV0` 80%, `PV30` 15%, `PV70` 3%, `PV90` 2% | `PV0` 45%, `PV30` 15%, `PV70` 20%, `PV90` 20% |
 | Installed PV capacity and module area | TODO | TODO |
 | Modelled user electricity intensity (plug loads, auxiliaries and lighting) | 29.20 kWh/(m² NFA·a) | 29.20 kWh/(m² NFA·a) |
 | Flexibility and storage | 100% of NFA assigned to `noFlex`; battery storage disabled | 100% of NFA assigned to `noFlex`; battery storage disabled |
 
-: Saved assumptions and descriptors for the 2024 reference stock (`Bestand_2024_v5red`) and the 2040 stock (`Transition_2040_v5_HighDH`). The stock-flow rates describe a feasible reconstruction between the two states, averaged over 2024–2040. {#tbl-stock-scenarios}
+: Saved assumptions and descriptors for the 2024 reference stock (`Bestand_2024_v7red`) and the 2040 stock (`Transition_2040_v5_HighDH`; TODO: V7 name). The stock-flow rates describe a feasible reconstruction between the two states, averaged over 2024–2040. {#tbl-stock-scenarios}
 
 ## PV uptake assumptions
 
