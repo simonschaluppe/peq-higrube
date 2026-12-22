@@ -255,3 +255,9 @@ For a given reduction in user electricity, let $B_l < 0$ and $B_h \geq 0$ denote
 Each set retains the same area, demolition, envelope and heat-supply assumptions. The three allocations assign 45%, 60% or 75% of NFA to configurations without PV. Interpolation between the outer endpoints changed the estimated surplus share by less than 0.001 percentage points. For the 30 TWh/year test, the required reduction ranged from 23.2% to 33.3% in V4 and from 11.6% to 22.0% in V6. The test fixes building demand only.
 
 [Adjusted stock balances](results/tables/user_electricity_area.csv) · [Interpolated allocations](results/tables/user_electricity_threshold.csv)
+
+## Geometry allocation rules {#sec-geometry-allocation}
+
+Within each geometry we interpolated between the saved 25% and 55% PV allocations. Floor area by use, envelope, supply, controls, climate and thermal mass remained unchanged. Starting at 25%, we increased each priority group to 55% before moving to the next. Tied geometries advanced together. We stopped at annual balance or at the equipped floor area of the uniform reference. The latter constraint allows installed capacity to vary. We did not rerun the transition model for these hypothetical allocations.
+
+Three further comparisons rank geometries by incremental generation per equipped square metre, its reverse, or the incremental area attaining a surplus per TWh in either direction. The last two orderings bound the surplus share within the tested segments. At 30 TWh/year the V6 bounds across all sets were 31.3% and 37.3%. [Allocation results](results/tables/geometry_priority.csv) · [Marginal contributions](results/tables/geometry_margins.csv)

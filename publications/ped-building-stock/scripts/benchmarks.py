@@ -497,3 +497,117 @@ def user_threshold_figure(crossings):
     axes[0].set_ylabel("Floor area with annual electricity surplus (%)")
     axes[1].legend(frameon=False, loc="upper left", fontsize=9)
     return save(fig, "user_electricity_threshold")
+
+
+def _priority_mix(capacity, target, score):
+    """Fill higher-scoring geometries first. Equal scores share a common fraction."""
+    assert capacity.min() > 0 and 0 <= target <= capacity.sum() + 1e-8
+    ahead = (score[:, None] < score[None, :]) @ capacity
+    tied = (score[:, None] == score[None, :]) @ capacity
+    fraction = np.clip((target - ahead) / tied, 0, 1)
+    np.testing.assert_allclose(fraction @ capacity, target, atol=1e-8)
+    return fraction
+
+
+def geometry_tests(areas=None):
+    """Reallocate PV within each geometry's P30–P00 segment, with V4 stock weights."""
+    cases = pd.read_csv(TABLES / "stock_surplus.csv")
+    cases = cases[cases.family.eq(MATRIX)]
+    ref = pd.read_csv(TABLES / "user_electricity_threshold.csv")
+    if areas is None:
+        areas = pd.concat({k: weights(k) for k in cases.scenario}, axis=1).fillna(0)
+    # P30 = 25% equipped, P00 = 55%. Compare full distributions, not average types.
+    low = sorted(k for k in cases.scenario if k.endswith("P30"))
+    high = [k[:-3] + "P00" for k in low]
+    assert len(low) == 48 and set(high).issubset(cases.scenario)
+    w = areas[low + high]
+    groups = w.index.str.replace(r"\|PV[0-9]+\|", "|", regex=True)
+    by_type = w.groupby(groups).sum().to_numpy()
+    np.testing.assert_allclose(by_type[:, :48], by_type[:, 48:], atol=1e-6)
+    geom = w.index.str.split("|").str[0]
+    names = np.array(sorted(set(geom)))
+    parts = [np.flatnonzero(geom == n) for n in names]
+    by_case = w.to_numpy().T
+    sizes = np.column_stack([by_case[:, j].sum(axis=1) for j in parts])
+    equipped = ~w.index.str.contains(r"\|PV0\|")
+    eq_area = np.column_stack([by_case[:, j] @ equipped[j] for j in parts])
+    np.testing.assert_allclose(eq_area[:48], .25 * sizes[:48], atol=1e-5)
+    np.testing.assert_allclose(eq_area[48:], .55 * sizes[48:], atol=1e-5)
+    residential = (~np.char.startswith(names, "NiWo")).astype(float)
+    storeys = np.array([int(n.split("_")[1][:-1]) for n in names])
+    rows, drivers = [], []
+    for version in (4, 6):
+        label = f"V{version}"
+        rates = configuration_rates(version).loc[w.index]
+        base = rates.demand.to_numpy()
+        user = rates.EUI_plugAuxLight.to_numpy()
+        pv = rates.PV_total.to_numpy()
+        generation = np.column_stack([by_case[:, j] @ pv[j] for j in parts]) / 1e9
+        r = ref[ref.library.eq(label)].copy()
+        r["key"] = r.low.str[:-3]
+        r["setting"] = np.where(r.test.eq("Uniform reduction"), r.reduction_pct.astype(str), "Transition")
+        for setting, block in r.groupby("setting"):
+            block = block.set_index("key").loc[[k[:-3] for k in low]]
+            cuts = np.tile(block.reduction_pct.to_numpy(), 2) / 100
+            load = base[None, :] - cuts[:, None] * user[None, :]
+            demand = np.einsum("ij,ij->i", by_case, load) / 1e9
+            np.testing.assert_allclose(demand[:48], demand[48:], atol=1e-7)
+            np.testing.assert_allclose(demand[:48], block.demand, atol=1e-7)
+            positive = pv[None, :] > load
+            plus = np.column_stack([np.einsum("ij,ij->i", by_case[:, j], positive[:, j])
+                                    for j in parts])
+            for i, key in enumerate(block.index):
+                total = sizes[i].sum()
+                initial = generation[i].sum()
+                increment = generation[i+48] - generation[i]
+                area_step = eq_area[i+48] - eq_area[i]
+                pos_step = plus[i+48] - plus[i]
+                intensity = increment * 1e9 / area_step
+                need = demand[i] - initial
+                share = need / increment.sum()
+                start_pos = plus[i].sum()
+                for n, a, y, p in zip(names, sizes[i], intensity, pos_step / area_step):
+                    drivers.append((label, key.rstrip("_"), setting, n, a/1e6, y, 100*p))
+                scores = {"Uniform": np.zeros_like(intensity), "High yield": intensity,
+                          "Low yield": -intensity, "Residential": residential,
+                          "Low-rise": -storeys, "Tall": storeys,
+                          "Non-residential": -residential, "Min positive": -pos_step/increment,
+                          "Max positive": pos_step/increment}
+                for strategy, score in scores.items():
+                    mix = _priority_mix(increment, need, score)
+                    same_area = _priority_mix(area_step, share * area_step.sum(), score)
+                    rows.append(dict(library=label, stock=key.rstrip("_"), setting=setting,
+                        reduction_pct=cuts[i]*100, strategy=strategy, demand_TWh=demand[i],
+                        positive_pct=100*(start_pos+mix@pos_step)/total,
+                        equipped_pct=100*(eq_area[i].sum()+mix@area_step)/total,
+                        fixed_area_gap_TWh=initial+same_area@increment-demand[i],
+                        **{n:25+30*f for n, f in zip(names,mix)}))
+            uniform = pd.DataFrame(rows[-48*len(scores):]).query("strategy == 'Uniform'")
+            np.testing.assert_allclose(uniform.positive_pct, block.positive_pct, atol=3e-5, rtol=0)
+            np.testing.assert_allclose(uniform.equipped_pct, block.pv_equipped_pct, atol=3e-5, rtol=0)
+    result = pd.DataFrame(rows)
+    assert len(result) == 2*48*6*9 and not result.duplicated(["library","stock","setting","strategy"]).any()
+    return result, pd.DataFrame(drivers, columns=["library","stock","setting","geometry",
+        "million_m2","kWh_per_equipped_m2","positive_per_equipped_pct"])
+
+
+def geometry_figure(results):
+    """Show paired comparisons at annual balance and unchanged equipped NFA."""
+    data = results.query("library=='V6' and setting=='Transition'")
+    order = ["Low-rise", "Non-residential", "Uniform", "Residential", "Tall"]
+    names = ["Fewest storeys first", "Non-residential first", "Uniform", "Residential first",
+             "Most storeys first"]
+    fig, axes = plt.subplots(1, 3, figsize=(11, 3.2), sharey=True, layout="constrained")
+    y = np.arange(len(order))[::-1]
+    for ax, field, title in zip(axes, ["positive_pct","equipped_pct","fixed_area_gap_TWh"],
+            ["A   Positive floor area (%)", "B   PV-equipped floor area (%)", "C   Annual balance (TWh)"]):
+        band = data.groupby("strategy")[field].agg(["min","median","max"]).loc[order]
+        ax.axvline(band.loc["Uniform","median"], color="#9d9d9d", lw=.9, ls="--")
+        ax.hlines(y, band["min"], band["max"], color="#287880", lw=2)
+        ax.scatter(band["median"], y, c=["#06565f","#06565f","#bd550f","#06565f","#06565f"], zorder=4)
+        ax.set_yticks(y, names)
+        ax.set_title(title, fontsize=11, loc="left")
+        ax.set_ylim(-.6,4.6)
+        ax.grid(axis="x", alpha=.15)
+        ax.set_xlabel("Fixed equipped NFA" if field=="fixed_area_gap_TWh" else "Balanced stock")
+    return save(fig, "geometry_priority")
