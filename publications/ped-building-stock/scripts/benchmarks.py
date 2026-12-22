@@ -293,15 +293,23 @@ def break_even(stock, low="P15"):
     """Convex mixture of two complete area allocations. Signed stock balance is linear."""
     keys = ["area_code", "demolition", "untreated", "envelope", "supply"]
     matrix = stock[stock.family.eq(MATRIX)].set_index(keys + ["pv"])
-    a, b = [matrix.xs(x, level="pv").sort_index() for x in (low, "P00")]
-    assert len(a) == 48 and a.index.equals(b.index) and (a.gap < 0).all() and (b.gap > 0).all()
+    if low == "adjacent":
+        left, mid, right = [matrix.xs(x, level="pv").sort_index() for x in ("P30", "P15", "P00")]
+        assert left.index.equals(mid.index) and mid.index.equals(right.index)
+        below = mid.gap < 0
+        a, b = mid.where(below, left), right.where(below, mid)
+        start = np.where(below, 60., 75.)
+        end = start - 15
+    else:
+        a, b = [matrix.xs(x, level="pv").sort_index() for x in (low, "P00")]
+        start, end = {"P15": 60, "P30": 75}[low], 45
+    assert len(a) == 48 and a.index.equals(b.index) and (a.gap < 0).all() and (b.gap >= 0).all()
     np.testing.assert_allclose(a.area, b.area)
     fraction = -a.gap / (b.gap - a.gap)
     out = pd.DataFrame(dict(low=a.scenario, high=b.scenario, high_weight=fraction))
     for col in ["positive_pct", "surplus", "deficit", "demand", "PV_total"]:
         out[col] = a[col] + fraction * (b[col] - a[col])
-    start = {"P15": 60, "P30": 75}[low]
-    out["no_pv_pct"] = start + (45 - start) * fraction
+    out["no_pv_pct"] = start + (end - start) * fraction
     np.testing.assert_allclose(out.surplus, out.deficit)
     np.testing.assert_allclose(out.demand, out.PV_total)
     return out.reset_index()
@@ -408,3 +416,84 @@ def user_electricity(stock, alt):
         required_min_pct=("required_pct", "min"), required_max_pct=("required_pct", "max"))
     assert summary.n.eq(144).all() and len(summary) == 10
     return data, summary
+
+
+def user_balance_thresholds(stock, sensitivity, areas=None):
+    """Reclassify each configuration after changing user loads, then mix matched stocks."""
+    fields = KEY + ["area_code", "demolition", "untreated", "envelope", "supply", "pv"]
+    meta = stock[fields].set_index("scenario")
+    if areas is None:
+        areas = pd.concat({k: weights(k) for k in meta.index}, axis=1).fillna(0)
+    area = areas[meta.index].to_numpy().T
+    totals = area.sum(axis=1)
+    np.testing.assert_allclose(totals / 1e6, stock.area)
+    records, thresholds = [], []
+    for version in (4, 6):
+        label = f"V{version}"
+        rates = configuration_rates(version).loc[areas.index]
+        base = (rates.PV_total - rates.demand).to_numpy()
+        user = rates.EUI_plugAuxLight.to_numpy()
+        cases = sensitivity[sensitivity.library.eq(label)]
+        tests = list(cases.groupby("reduction_pct"))
+        for reduction, group in tests + [(None, cases[cases.reduction_pct.eq(0)])]:
+            expected = group.set_index("scenario").loc[meta.index].copy()
+            if reduction is None:
+                # Match projected demand separately for each set of three PV allocations.
+                pct = expected.required_pct.to_numpy()
+                expected["demand_TWh"] = expected.target_TWh
+                expected["balance_TWh"] = expected.roof_TWh - expected.target_TWh
+                test = "Transition demand"
+            else:
+                pct = np.full(len(expected), reduction, dtype=float)
+                test = "Uniform reduction"
+            net = base[None, :] + user[None, :] * pct[:, None] / 100
+            # One positive-area indicator per type. A zero balance earns no credit.
+            positive = np.einsum("ij,ij->i", area, net > 0)
+            surplus = np.einsum("ij,ij->i", area, np.maximum(net, 0))
+            deficit = np.einsum("ij,ij->i", area, np.maximum(-net, 0))
+            frame = meta.assign(positive_pct=100 * positive / totals, area=totals / 1e6,
+                                surplus=surplus / 1e9, deficit=deficit / 1e9,
+                                gap=(surplus - deficit) / 1e9, demand=expected.demand_TWh,
+                                PV_total=expected.roof_TWh).reset_index()
+            np.testing.assert_allclose(frame.gap, expected.balance_TWh, atol=1e-8)
+            cross = break_even(frame, "adjacent")
+            check = break_even(frame, "P30")
+            cross["chord_delta_pp"] = cross.positive_pct - check.positive_pct
+            cross["pv_equipped_pct"] = 100 - cross.no_pv_pct
+            if reduction == 0:
+                reference = stock if version == 4 else pd.read_csv(TABLES / "fixed_stock_v6.csv")
+                np.testing.assert_allclose(frame.positive_pct, reference.set_index("scenario").loc[meta.index, "positive_pct"])
+                np.testing.assert_allclose(cross.positive_pct, break_even(reference).positive_pct)
+                initial = cross
+            # Separate reclassification at the original mix from subsequent PV reallocation.
+            shares = frame.set_index("scenario").positive_pct
+            fixed = (shares.loc[initial.low].to_numpy() * (1 - initial.high_weight)
+                     + shares.loc[initial.high].to_numpy() * initial.high_weight)
+            cross["fixed_mix_positive_pct"] = fixed
+            cross["reclassified_pp"] = fixed - initial.positive_pct
+            cross["reallocation_pp"] = cross.positive_pct - fixed
+            rates_by_case = pd.Series(pct, index=meta.index)
+            np.testing.assert_allclose(rates_by_case.loc[cross.low], rates_by_case.loc[cross.high])
+            records.append(frame.assign(library=label, test=test, reduction_pct=pct))
+            thresholds.append(cross.assign(library=label, test=test,
+                                           reduction_pct=rates_by_case.loc[cross.low].to_numpy()))
+    return pd.concat(records, ignore_index=True), pd.concat(thresholds, ignore_index=True)
+
+
+def user_threshold_figure(crossings):
+    """Show positive area at an unchanged PV mix and at the revised zero balance."""
+    fig, axes = plt.subplots(1, 2, figsize=(9, 4), sharey=True, layout="constrained")
+    fixed = crossings[crossings.test.eq("Uniform reduction")]
+    for ax, version in zip(axes, ["V4", "V6"]):
+        groups = fixed[fixed.library.eq(version)].groupby("reduction_pct")
+        for field, colour, marker, label in [
+            ("fixed_mix_positive_pct", "#956014", "s", "Original PV allocation"),
+            ("positive_pct", "#006e75", "o", "Rebalanced PV allocation")]:
+            band = groups[field].agg(["min", "median", "max"])
+            ax.fill_between(band.index, band["min"], band["max"], color=colour, alpha=.14)
+            ax.plot(band.index, band["median"], marker=marker, color=colour, label=label)
+        ax.set(title=version, xticks=band.index, xlabel="Reduction in user electricity (%)")
+        ax.grid(axis="y", alpha=.2)
+    axes[0].set_ylabel("Floor area with annual electricity surplus (%)")
+    axes[1].legend(frameon=False, loc="upper left", fontsize=9)
+    return save(fig, "user_electricity_threshold")

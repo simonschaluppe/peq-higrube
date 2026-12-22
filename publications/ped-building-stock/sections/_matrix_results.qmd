@@ -39,6 +39,14 @@ Under WEM 2023 and 2025, respectively, 36 and 18 matrix cases stay within projec
 
 : Annual electricity in TWh/year. Ranges cover the verified national matrix cases. {#tbl-matrix-benchmarks}
 
+### Floor area with an annual electricity surplus at sector balance
+
+Across the 48 sets, the median share of net floor area with a positive annual electricity balance at sector balance was 38.9% in V4 and 37.6% in V6. Reducing V6 user electricity by 20% raised this share to 40.3% at the original PV allocation. Restoring sector balance reduced it to 34.2%. The corresponding median share of floor area in buildings with PV fell from 46.9% to 39.8%.
+
+![Floor area with a positive annual electricity balance. The original allocation balances the stock at unchanged user loads. The adjusted allocation balances it at each reduction. Points show medians and bands span 48 matched sets.](results/figures/user_electricity_threshold.svg){#fig-user-threshold}
+
+At 30 TWh/year of demand, the share with a surplus ranged from 33.8% to 34.9% in V6 (median 34.3%) and from 34.6% to 35.7% in V4 (median 35.0%). In both libraries, a median 40.8% of floor area was in buildings with PV. In V6, annual surpluses offset a median 18.4 TWh of deficits across the stock.
+
 ### Allocation of PV generation
 
 The main pathway supplies 41.28 of the 41.39 TWh/year in Transition from roofs alone. With 75% of floor area without PV, the matrix leaves 22.63–23.35 TWh/year to other sites. Conversely, the three Austrian non-building potentials leave 21.69, 13.09 and 10.89 TWh/year for buildings.
