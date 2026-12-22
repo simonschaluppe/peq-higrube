@@ -9,20 +9,14 @@ PEXL simulates building energy flows hourly. We weight the saved annual indicato
 **Versions in this working manuscript.** Sections 3.1–3.3 report V5 configurations. The main stock comparison uses the V5 reference and Transition states (`Bestand_2024_v5red` and `Transition_2040_v5_HighDH`). The earlier V4 pathway, cohort and operating results remain identified below. Section 3.7 uses the V4 matrix and applies V6 intensities to the same floor areas. The planned V7 comparison is described in @tbl-v5-v7-parameters. No V7 results are reported.
 
 ::: {custom-style="Placeholder"}
-*TODO: \[V7 is being simulated. Retain the V4 and V5 results as versioned baselines until replacement outputs are verified. After the V7 run: run Gebaeudepool_Ergebnisse.ipynb (V7 main table, §7b comparison with V5), rebuild the V7 stock states and the consolidation outputs, run the paper scripts and the 144 matrix runs, and replace all values. Name the V7 Transition state. The balance identity checks, the primary energy check of the sensitivity cases and the flexibility signal ID were verified for V4 only and must be repeated for V7.\]*
+*TODO: Verify the V7 library, stock IDs, consolidation and balance checks before replacing the versioned results (README §9).*
 :::
 
-## 2.2 Building and district archetypes
+## 2.2 Building archetypes and configurations
 
-The same ten geometries represent individual configurations and the national stock.
+The full factorial design combines ten geometries, nine envelope classes, ten heat-supply presets, four levels of roof PV coverage, two operating modes, two climates and three thermal masses (@tbl-geometric-archetypes, @tbl-simulation-matrix). Each of the 43,200 configurations has equal weight in the library. The model excludes façade PV and battery storage.
 
-The supplementary geometry table reports floor and envelope areas for all ten archetypes (@tbl-geometric-archetypes).
-
-Each geometric archetype is combined with alternative building envelope and energy supply assumptions. Photovoltaic deployment is varied across roof-area coverage levels. No façade PV or battery storage is modelled. The available flexibility variant represents operation with a PV and electricity-signal control configuration. The analysis treats the resulting combinations as a structured parameter space; their frequency in the scenario dataset does not represent their frequency in the building stock.
-
-The seven dimensions of @tbl-simulation-matrix are varied independently and form a full factorial grid: each of the 43,200 configurations has a distinct `scenario_name`, and every level of a dimension occurs equally often (e.g. 10,800 configurations per PV coverage level and 21,600 per climate location). Within this grid, no combinations are excluded. Further simulation parameters are not varied independently but are bound to a grid dimension. The envelope preset is defined separately for each geometry and also determines airtightness, the ventilation system and movable shading and, implicitly, the heating and cooling periods. The heat-supply preset determines the generators for space heating and DHW and the cooling option (four types, including free cooling with WP_Sole_fc).
-
-Two configurations are therefore directly comparable if they differ in a single grid dimension. Such pairs isolate the effect of that dimension, including the parameters bound to it: a change of envelope class also changes airtightness, ventilation and shading, and a change of heat supply also changes the cooling option and generation efficiencies.
+Matched pairs differ in one dimension. The envelope preset also determines airtightness, ventilation, shading and the heating and cooling periods. The heat-supply preset specifies space and water heating, generation efficiencies and the cooling option. Each contrast therefore measures the combined effect of the settings within that preset.
 
 ## 2.3 Hourly energy simulation and data processing
 
@@ -32,13 +26,9 @@ Building energy performance is calculated with PEXL, the spreadsheet-based hourl
 *TODO: \[Check version-specific documentation for demand, profiles, heat-pump performance, dispatch and control against the archived implementation. State the archived tool file or repository commit of the V7 simulation run.\]*
 :::
 
-We used Vienna and Innsbruck weather. V5 applies heating set points of 20 or 22 °C, a cooling set point of 25 °C and the declaration use profile. Flexible control permits adjustments of +2 K for heating and −2 K for cooling. V6 uses 20 °C and 26 °C and the EAW-2025 use profiles. We checked median space-heating demand by geometry and envelope against the Austrian renovation plan, TABULA and OIB Guideline 6 (@sec-supplement).
+We used Vienna and Innsbruck weather and a common PV yield profile (@fig-weather-pv). V5 applies heating set points of 20 or 22 °C, a cooling set point of 25 °C and the declaration use profile. Flexible control permits adjustments of +2 K for heating and −2 K for cooling. V6 uses 20 °C and 26 °C and the EAW-2025 use profiles. We checked median space-heating demand by geometry and envelope against the Austrian renovation plan, TABULA and OIB Guideline 6 (@sec-supplement).
 
-![Climate and PV input data of the hourly simulation. (a) Monthly mean outdoor temperature and (b) monthly global horizontal irradiation for Innsbruck and Vienna (Meteonorm 8, current climate). (c) Monthly yield of the roof PV profile (east–west, 15° tilt, Vienna) used for all configurations. Annual values in parentheses. Source data: `results/tables/simulation_weather_pv_summary.csv`.](results/figures/simulation_weather_pv.png){#fig-weather-pv fig-alt="Three panels. Panel a shows monthly mean temperatures for Innsbruck and Vienna, from about −1 and 1 °C in January to about 21 °C in July. Panel b shows monthly global horizontal irradiation as paired bars, peaking at about 175 to 180 kWh/m² in summer. Panel c shows monthly PV yield bars from about 20 kWh/kWp in December to about 170 kWh/kWp in July."}
-
-The simulation results are stored in a single Parquet table (`scenarios_v5.parquet`) with one row for each of the 43,200 configurations. The field `scenario_name` is the unique identifier and encodes geometry, envelope class, heat supply, PV coverage, flexibility, climate location and thermal mass. Fields with the prefix `preset_recorded_` document the simulation inputs. Annual indicators are specific to NFA in kWh/(m² NFA·a), with NFA = 0.8 × GFA. Excel error codes (−2146826281), which occur in the PV self-consumption indicator of configurations without PV, are treated as missing values. The V4 export passed internal checks for final energy, primary energy imports and exports and greenhouse gas aggregation (TODO: repeat for V7). The weather and PV time series and the dataset summaries are documented in the notebook `analysen/Gebaeudepool_Analyse.ipynb` of the building sector model; the archetype results and the heating demand comparisons are derived in `analysen/Gebaeudepool_Ergebnisse.ipynb`.
-
-**Planned comparison with V5.** The V7 design retains the V5 configuration grid. Both contain the same 43,200 configuration names, and each name has the same geometry, envelope, heat supply, PV coverage, operating mode, climate location and thermal mass in both libraries. V5 used heating set points of 20 or 22 °C, a cooling set point of 25 °C and the declaration use profile (`Deklaration`) for DHW and user electricity. V7 uses 20 °C and 26 °C and the use profiles of ÖNORM B 8110-5 [@oenorm2025b81105] (preset `EAW-2025`). The flexibility band of ±2 K is the same in both. The planned test pairs each V7 configuration with its V5 counterpart and summarises the paired difference V7 − V5 in kWh/(m² NFA·a) by its median and 5th–95th percentiles, for the whole library and by envelope, heat supply, geometry, operating mode and climate location. The set-point and use-profile changes are applied together, so their individual contributions are not separated.
+Each row in `scenarios_v5.parquet` represents one configuration. We used its unique identifier to link annual indicators to the stock weights. Energy intensities refer to net floor area (NFA), taken as 80% of gross floor area (GFA). The supplement documents export checks and missing values.
 
 ## 2.4 Energy balance and performance indicators
 
@@ -46,7 +36,7 @@ Positive energy feasibility is evaluated using annual electricity and primary en
 
 ### 2.4.1 Annual electricity balance
 
-For a configuration i, the electricity balance may be expressed as the annual net electricity exchange with the external grid, normalised by net floor area $A_i$:
+For configuration $i$, annual net electricity exports per unit of net floor area $A_i$ are
 
 $$
 B_{\mathrm{el},i}=\frac{\sum_t \left(E_{\mathrm{export},i,t}-E_{\mathrm{import},i,t}\right)}{A_i}
@@ -76,9 +66,7 @@ We checked the import components, export credit and signed balance against the V
 
 ## 2.5 Bottom-up building stock modelling
 
-The building stock model establishes the connection between the parametric simulations and the future building sector. Statistical building categories are mapped to corresponding simulation archetypes and energy system configurations. The mapping reflects building use, geometry, refurbishment condition and energy supply, subject to the resolution of the available stock data. The represented stock is quantified through floor area or another compatible scaling quantity.
-
-Let $A_{i,s}$ denote the net floor area represented by configuration i in stock scenario s, and $q_{i,c,t}$ the simulated specific hourly energy flow for carrier c. A generic aggregation of hourly energy flows is given by:
+Let $A_{i,s}$ be the NFA assigned to configuration $i$ in scenario $s$. For an hourly energy flow $q_{i,c,t}$ per m² of NFA, the stock total for carrier $c$ in hour $t$ is
 
 $$
 Q_{s,c,t}=\sum_i A_{i,s}\,q_{i,c,t}
@@ -94,7 +82,7 @@ $$ {#eq-stock-attainment}
 
 The indicator equals one for a strictly positive balance and zero otherwise. The first sum yields kWh/a on the energy basis of the criterion and is divided by $10^9$ for reporting in TWh/a. Each stock export contains one row per configuration. Configurations assigned zero area contribute to the library counts only.
 
-For the assessment of temporal electricity exchange, local grid import and export should be distinguished from the net residual load obtained after aggregating generation and demand across the stock. The latter describes the aggregate demand or surplus at each time step and may assume a level of balancing that is not available within individual buildings or districts.
+We applied @eq-stock-aggregation to annual flows. Summed local imports can exceed imports calculated after pooling generation and demand across buildings. Annual balances alone cannot recover coincident exchange.
 
 We derived the reference stock `Bestand_2024_v5red` from the Austrian building and dwelling census of 31 October 2024 [@statcube2024buildings]. We selected net floor area in square metres for the three NUTS 1 regions in the 2024 classification. The extract distinguishes ten predominant uses, seven height classes by number of above-ground storeys and nine construction periods. We assigned mixed-use buildings to their predominant use. Of 1,890 cells, 1,679 contained positive areas totalling 889.9 million m² NFA. We retained these areas and calculated gross floor area as 1.25 × NFA (1,112.3 million m² GFA).
 
@@ -102,21 +90,28 @@ Statistical use and height determine geometry, region determines climate, and co
 
 Combining cohort areas and conditional distributions yields the configuration weights $A_{i,s}$, i.e. the NFA represented by each of the 43,200 simulated configurations. In the reference stock, 9,984 configurations have a positive weight, and their sum reproduces the statistical NFA. The NFA totals of the statistics, the origin cohorts and the configuration weights agree in total and by use class, construction period and region (relative tolerance $10^{-9}$).
 
-![Building stock mapping for the reference stock `Bestand_2024_v5red`: net floor area flows from statistical use classes to geometric archetypes and envelope classes, in million m² NFA. All columns share one vertical scale. The mapping workflow and its control totals are shown in @fig-modelling-framework. Source data: `results/tables/stock_mapping_flows.csv`.](results/figures/stock_mapping.png){#fig-stock-mapping fig-alt="Alluvial diagram of net floor area from ten statistical use classes to eight geometric archetypes and on to eight envelope classes."}
-
-Eight geometries and eight envelope classes receive positive weights. All 2024 floor area uses conventional control (@sec-supplement).
-
-We apply @eq-stock-aggregation to the annual indicators of the respective library. Annual net balances alone cannot recover hourly exchange.
+Eight geometries and eight envelope classes receive positive weights (@fig-stock-mapping). All 2024 floor area uses conventional control (@sec-supplement).
 
 ::: {custom-style="Placeholder"}
-*TODO: \[Confirm the STATcube extraction date. Provide the full mapping coefficients (use × storey → geometry, construction period priors, supply priors) in the supplementary material.\]*
+*TODO: \[Confirm the STATcube extraction date. Regenerate the mapping coefficients from the confirmed V7 run and recheck all exclusions.\]*
 :::
 
 ## 2.6 Building stock transformation scenarios
 
-Earlier Austrian studies assessed the feasibility of national energy self-sufficiency by 2050 and used national energy pathways to estimate the share of renewable generation needed locally and to derive district energy targets [@streicher2010energieautarkie; @schneider2020lokal; @schneider2023context]. This study uses the Austrian Environment Agency's Transition 2040 scenario as its national reference [@uba2023transition]. We vary stock composition, refurbishment, heat supply and rooftop PV uptake in the building model and compare the resulting totals with the national projections.
+We compare four bottom-up pathways with national projections for 2040. Earlier Austrian studies used national pathways to derive local renewable energy targets [@streicher2010energieautarkie; @schneider2020lokal; @schneider2023context]. Here, *Transition 2040* serves as the central benchmark [@uba2023transition]. @tbl-design-guide distinguishes the comparisons and their denominators.
 
-We compare all 2040 pathways with the modelled 2024 stock (@tbl-stock-scenarios). The 2023 and 2025 editions of With Existing Measures (WEM) and With Additional Measures (WAM) provide four further benchmarks (@fig-national-electricity-scenarios).
+| Comparison | Assumptions varied | Basis of comparison |
+|---|---|---|
+| Four pathways | Main, efficiency, district heating and electrification | Annual totals and shares of total NFA |
+| Two additional controls | Change the area pathway or envelope targets alone | Four combinations including main and efficiency |
+| 144 stock variants | Six factors including rooftop uptake | Matched pairs within the matrix, including 21 core cases |
+| 40 cohort cases | Two stocks × four heating mixes × five PV allocations | NFA within each intervention cohort |
+| Four operating cases | Participation of 0%, 10%, 20% or 50% | Eligible new heat-pump NFA for participation, annual sector imports for import shares |
+| 48 matched sets | User electricity and PV allocation by geometry | Three PV levels per set, V4 weights with V4 or V6 intensities |
+
+: Design of the stock comparisons. The same reference stocks recur across comparisons. {#tbl-design-guide}
+
+The 2023 and 2025 editions of With Existing Measures (WEM) and With Additional Measures (WAM) supply four further benchmarks (@fig-national-electricity-scenarios).
 
 The main 2040 pathway assigns 45% of NFA to district heating, 30% to heat pumps and 25% to biomass (@tbl-stock-scenarios). The district heating assumption draws on an Austrian estimate of the economic potential for district heating in 2050. Depending on connection rates, district heating could supply just under 20% to about 45% of space heating and domestic hot water demand [@krista2025waermewende, p. 10]. We used the upper percentage to define a high district heating case. All three area shares are scenario assumptions. Converting a heat demand share into a floor area share would require the heat demand per square metre of connected and unconnected buildings.
 
@@ -134,15 +129,15 @@ $$
 r_M = \frac{100 \, A_M}{T_A \, (J_B - J_A)}
 $$ {#eq-measure-rate}
 
-in % of the starting NFA per year, where $A_M$ is the floor area affected by measure $M$ and $J_A$ and $J_B$ are the starting and target years. Thermal refurbishment comprises transitions from the classes pre-1919 to 1980–89 to `Neu_20cm` or `Neu_30cm`.
+in % of the starting NFA per year, where $A_M$ is the floor area affected by measure $M$ and $J_A$ and $J_B$ are the starting and target years. The V5 reconstruction counts all permitted envelope improvements, including partial and further renovation. The archived V4 cohort analysis counts only changes from pre-1990 classes to the 20 or 30 cm classes. The two renovation areas therefore have different definitions.
 
-Four assumptions affect the national comparison: standardised demand at full occupancy, one heat source per configuration including hot water, uniform treatment of occupied and vacant floor area, and a fixed geometry mix through 2040. Transition assumes more compact construction. The supplementary methods document the empirical basis and limits of these comparisons.
+We applied standard occupancy profiles to all floor area, used one heat source per configuration for space and water heating and held the geometry mix fixed. The supplement compares these assumptions with Transition.
 
 ### Floor-area and heating sensitivities
 
-The archived V4 sensitivity cases share a 2024 starting stock and the rooftop PV shares of the V4 Transition case. The efficiency case combines lower construction with a shift towards renovated envelope classes. Its 2024–2040 construction and demolition assumptions follow the existing reduced-area, high-renovation configuration (42.95 and 26.15 million m² of net floor area, respectively). In 2040 the shares assigned to the 10, 20 and 30 cm envelope classes are 12.82%, 35.00% and 52.18%. Heat supply shares remain at 30% heat pumps, 45% district heating and 25% biomass. The two heating cases retain the main case's floor area, envelope targets, construction and demolition. Both allocate 15% to biomass. The district-heating case allocates 55% to district heating and 30% to heat pumps. The electrification case reverses those two shares. These are assumed end states for sensitivity analysis.
+The V4 pathways share the 2024 stock and target shares of NFA by PV class. Efficiency combines reduced growth with improved envelopes. Two controls change one of these assumptions at a time. We measured their interaction as the combined saving relative to the main case minus the sum of the two separate savings. The heating pathways retain the main area and envelope targets. Each assigns 15% of area to biomass. The district-heating pathway assigns 55% to district heating and 30% to heat pumps. Electrification reverses these shares.
 
-We reconstruct feasible movements of net floor area between the 2024 and 2040 configurations under the model's transition rules. Thermal renovation counts qualifying envelope improvements in surviving buildings. A heating-system change counts existing floor area moving between supply categories. Replacement within a category is unobservable. Renovation and heating-system change can occur on the same floor area. The reconstruction gives one feasible allocation over the sixteen-year period.
+The reconstruction gives one feasible allocation. It counts changes between heating categories and cannot detect replacements within a category. Renovation and heating changes can affect the same floor area.
 
 ### Joint sensitivity to rooftop PV uptake and housing heat supply
 
@@ -156,19 +151,19 @@ In the main 2040 Transition case, 17.25 million m² of net floor area built duri
 
 For the archived V4 operating comparison, the set-point adjustments are 4 K for heating and 2 K for cooling. The V5 and planned V7 settings use 2 K for both. We checked annual thermal cooling, cooling electricity and the flexible cooling output for each pair. The comparison measures the combined effect of the archived operating modes. A heating-only effect would require a separately simulated operating mode.
 
-We define flexibility windows using the Austrian 2020 wind signal for consistency with the klimaaktiv declaration method [@schneider2025declaration]. The signal is active above 50% of nominal wind capacity, covering 21.1% of reference hours (signal ID 10; TODO: verify for V7). We report two shares of total annual grid imports: electricity supplied to flexible loads during these windows (`VRGrid_to_flex`), and that quantity plus minimum-load imports attributed to the same windows (`VRGrid_to_min`). The denominator also includes ordinary imports (`Grid_to_min`) and excludes on-site PV consumption. These indicators can be calculated for other signals; the values reported here apply to the selected windows.
+We define flexibility windows using the Austrian 2020 wind signal for consistency with the klimaaktiv declaration method [@schneider2025declaration]. The signal is active above 50% of nominal wind capacity, covering 21.1% of reference hours (signal ID 10; TODO: verify for V7). We report two shares of total annual grid imports: electricity supplied to flexible loads during these windows (`VRGrid_to_flex`), and that quantity plus minimum-load imports attributed to the same windows (`VRGrid_to_min`). The denominator also includes ordinary imports (`Grid_to_min`) and excludes on-site PV consumption. The window totals cannot identify how much electricity use shifted from other hours.
 
 ### National stock variants
 
 A separate factorial design crosses two floor areas, three demolition rates, two untreated shares, two insulation mixes, two supply mixes and three shares of NFA without PV (45%, 60%, 75%). The 144 combinations include the 21 core cases. Matched comparisons change one factor at a time. No probability weights apply. @sec-supplement gives all settings.
 
 ::: {custom-style="Placeholder"}
-*TODO: \[The 144 matrix runs still use the V4 starting stock (`Bestand_2024_v4_2red` in `matrix_inputs.csv`). Switch the base to `Bestand_2024_v7red`, rerun all 144 cases and matrix_report.py, adapt the version-specific inputs to notebook 02 and repeat the threshold and capacity checks, then update this section and any results quoted from the matrix.\]*
+*TODO: Rebuild all 144 V4 matrix cases on the verified V7 stock. Repeat the threshold and capacity checks in notebook 02.*
 :::
 
 ## 2.7 Assessment of energy system contribution
 
-We pair each stock case with five projections for 2040 (@tbl-national-energy-references).
+We compare annual model outputs with five projections for 2040 (@tbl-national-energy-references). The projections cover households and services. The model classifies floor area by predominant use. Differences therefore include sector coverage as well as technology and demand assumptions.
 
 **Demand.** We subtract projected household and service electricity from modelled residential and non-residential demand before PV self-consumption and excluding mobility. Replacing the building component alone changes national demand by this difference. Other uses, losses, conversion inputs and generation remain fixed. This accounting exercise leaves any imbalance unresolved.
 

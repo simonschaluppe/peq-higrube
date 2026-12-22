@@ -13,6 +13,48 @@ KEY = ["family", "scenario"]
 SITES = ["ground", "developed", "linear", "floating"]
 
 
+def stock_mapping(snapshot):
+    """Compare workbook priors with the effective weights saved in one stock run."""
+    import hashlib
+    import json
+
+    run = json.loads((snapshot / "laufprotokoll.json").read_text(encoding="utf-8-sig"))
+    config = run["wirksame_konfiguration"]
+    source = run["excel_verteilungen"]
+    workbook = snapshot / "eingaben" / ("excel_" + source["datei"])
+    if hashlib.sha256(workbook.read_bytes()).hexdigest() != source["sha256"]:
+        raise ValueError(f"Workbook differs from the recorded input for {snapshot.name}")
+    weights = config["verteilungen"]
+    periods = {(row["Baujahr_von"], row["Baujahr_bis"]): row["anteile"]
+               for row in weights["qualitaet_nach_baujahr"]}
+    geometry = weights["geometrie_nach_nutzung_geschoss"]
+    supply = weights["versorgung_nach_geometrie_qualitaet"]
+    sheets = pd.read_excel(workbook, sheet_name=["Geometrie", "Qualitaet", "Versorgung"])
+    rows = []
+    for sheet, frame in sheets.items():
+        # The first two columns identify a cohort. Global targets are separate.
+        for keys, values in frame.set_index(list(frame.columns[:2])).iterrows():
+            a, b = keys
+            if a == "ZIEL":
+                continue
+            if sheet == "Qualitaet":
+                effective = periods[int(a), int(b)]
+            else:
+                lookup = geometry if sheet == "Geometrie" else supply
+                effective = lookup[a][b]
+            prior = values[list(effective)].astype(float)
+            fitted = pd.Series(effective, dtype=float)
+            for vector in (prior, fitted):
+                if vector.isna().any() or (vector < 0).any() or abs(vector.sum() - 1) > 1e-9:
+                    raise ValueError(f"Invalid allocation in {sheet} {keys}")
+            if (fitted[prior == 0] > 0).any():
+                raise ValueError(f"Structural zero changed in {sheet} {keys}")
+            for target in effective:
+                rows.append((snapshot.name, sheet, a, b, target, prior[target], fitted[target]))
+    return pd.DataFrame(rows, columns=["stock", "mapping", "key_1", "key_2", "target",
+                                       "input_share", "effective_share"])
+
+
 def national():
     """Published PJ rows in the order demand, national total, PV, final energy."""
     pj = pd.DataFrame.from_dict({
