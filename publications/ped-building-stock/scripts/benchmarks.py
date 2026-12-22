@@ -611,3 +611,75 @@ def geometry_figure(results):
         ax.grid(axis="x", alpha=.15)
         ax.set_xlabel("Fixed equipped NFA" if field=="fixed_area_gap_TWh" else "Balanced stock")
     return save(fig, "geometry_priority")
+
+
+def capacity_check(areas=None):
+    """Independently recover installed stock capacity and panel area from type-level fields."""
+    allocations = pd.read_csv(TABLES / "geometry_priority.csv", dtype={"setting": str})
+    keys = sorted(allocations.stock.unique())
+    endpoints = [k + suffix for k in keys for suffix in ("_P30", "_P00")]
+    if areas is None:
+        areas = pd.concat({k: weights(k) for k in endpoints}, axis=1).fillna(0)
+    w = areas[endpoints].loc[lambda a: a.max(axis=1) > 0]
+    assert w.index.str.contains(r"\|noFlex\|").all()
+    geom = w.index.str.split("|").str[0]
+    names = sorted(set(geom))
+    columns = ["scenario_name", "NFA_total", "PV_efficiency", "PV_kWp", "PV_module_area", "PV_total",
+               "PV_total_direct", "PV_total_flex", "PV_to_Egrid", "EUI_el_total",
+               "EUIev_el", "EUI_plugAuxLight"]
+    outputs = []
+    for version in (4, 6):
+        rates = pd.read_parquet(_simulation_source(version), columns=columns).set_index("scenario_name")
+        rates.index = rates.index.str.replace(" ", "", regex=False)
+        rates = rates.loc[w.index]
+        assert rates.NFA_total.gt(0).all()
+        np.testing.assert_allclose(rates.PV_module_area, 5 * rates.PV_kWp)
+        np.testing.assert_allclose(rates.PV_total, rates.PV_total_direct + rates.PV_total_flex +
+                                   rates.PV_to_Egrid, atol=1e-8)
+        np.testing.assert_allclose(rates.loc[rates.PV_kWp.gt(0), "PV_efficiency"], .9)
+        specific = rates.PV_kWp / rates.NFA_total
+        annual_yield = rates.PV_total[specific.gt(0)] / specific[specific.gt(0)]
+        np.testing.assert_allclose(annual_yield, annual_yield.median(), atol=1e-6)
+        pv = rates.PV_total.to_numpy()
+        demand = (rates.EUI_el_total - rates.EUIev_el).to_numpy()
+        user = rates.EUI_plugAuxLight.to_numpy()
+        physical = np.column_stack([specific, rates.PV_module_area / rates.NFA_total, pv,
+                                    rates.PV_total_direct, rates.PV_to_Egrid])
+        for i, key in enumerate(keys):
+            cases = allocations[(allocations.library == f"V{version}") &
+                                (allocations.stock == key)].copy()
+            assert len(cases) == 54
+            lo, hi = w.iloc[:, 2*i:2*i+2].to_numpy().T
+            fractions = (cases[names].to_numpy() - 25) / 30
+            assert fractions.min() >= -1e-8 and fractions.max() <= 1+1e-8
+            # Reconstruct the complete type distributions. Convert m² to building equivalents
+            # via specific kWp and module m² per m² of NFA, never via annual generation.
+            idx = pd.Index(names).get_indexer(geom)
+            area = lo + fractions[:, idx] * (hi-lo)
+            np.testing.assert_allclose(area.sum(axis=1), lo.sum(), atol=1e-4)
+            values = area @ physical
+            cases["GWp"] = values[:, 0] / 1e6
+            cases["module_km2"] = values[:, 1] / 1e6
+            cases["generation_TWh"] = values[:, 2] / 1e9
+            cases["yield_kWh_kWp"] = annual_yield.median()
+            adjusted = demand - cases.reduction_pct.to_numpy()[:, None] * user / 100
+            net = pv - adjusted
+            def aggregate(x):
+                return np.einsum("ij,ij->i", area, x)
+            cases["surplus_TWh"] = aggregate(net.clip(min=0)) / 1e9
+            cases["deficit_TWh"] = aggregate((-net).clip(min=0)) / 1e9
+            np.testing.assert_allclose(aggregate(net > 0) * 100 / lo.sum(), cases.positive_pct, atol=1e-6)
+            np.testing.assert_allclose(cases.surplus_TWh, cases.deficit_TWh, atol=1e-7)
+            np.testing.assert_allclose(cases.generation_TWh, cases.demand_TWh, atol=1e-7)
+            # Original hourly self-use indicators apply only to unmodified loads.
+            original = cases.reduction_pct.eq(0)
+            cases["direct_TWh"] = np.where(original, values[:, 3]/1e9, np.nan)
+            cases["export_TWh"] = np.where(original, values[:, 4]/1e9, np.nan)
+            cases["direct_pct"] = 100 * cases.direct_TWh / cases.generation_TWh
+            np.testing.assert_allclose((cases.direct_TWh+cases.export_TWh)[original],
+                                       cases.generation_TWh[original], atol=1e-7)
+            outputs.append(cases.drop(columns=names+["fixed_area_gap_TWh"]))
+    out = pd.concat(outputs, ignore_index=True)
+    by_set = out.groupby(["library","stock","setting"])[["GWp","module_km2","generation_TWh"]]
+    assert (by_set.max() - by_set.min()).to_numpy().max() < 1e-6
+    return out
