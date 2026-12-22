@@ -3,6 +3,10 @@ project:
   render:
     - manuscript.qmd
   output-dir: _preview
+  resources:
+    - "results/tables/*.csv"
+    - "results/tables/*.csv.gz"
+    - "inputs/pv_sites.csv"
 
 bibliography: ../../references.bib
 
