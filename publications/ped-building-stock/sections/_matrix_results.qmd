@@ -2,8 +2,6 @@
 
 All 144 reported combinations satisfy the model’s floor-area transition rules. Gross building electricity demand spans 36.5 to 39.7 TWh/year and rooftop generation spans 18.0 to 41.3 TWh/year.
 
-With the larger stock, 0.20% annual demolition, 6.4% untreated area, a 50:50 insulation mix, V1 heat supply and 45% without PV, the matrix gives 37.98 TWh/year of demand and 41.28 TWh/year of generation. Its balance is +3.30 TWh/year, compared with +3.30 in the original Transition pathway. These cases have the same aggregate area, heat and PV targets but different envelope allocations.
-
 | Floor area without PV | Verified cases | Gross demand (TWh/year) | Rooftop PV (TWh/year) | Annual balance (TWh/year) |
 |---|---:|---:|---:|---:|
 | 45% | 48 | 36.5 to 39.7 | 39.7 to 41.3 | 1.5 to 3.3 |
@@ -23,13 +21,13 @@ Raising the share of area without PV from 45% to 75% reduces the annual balance 
 
 ### Comparison with national projections
 
-![Gross electricity demand and building PV generation across the named pathways, area and envelope contrasts, cohort sensitivities, flexible operation cases and matrix combinations. Dotted lines show gross building electricity demand in the five national projections. Closely matched cases overlap.](results/figures/electricity_pathways.svg){#fig-electricity-pathways}
+Final energy demand in the matrix spans 68.4–93.8 TWh/year, encompassing the Transition benchmark of 83.3 TWh/year. Electricity demand exceeds Transition by 6.5–9.7 TWh/year. User loads alone account for 28.0–29.1 TWh/year. Heating, cooling, hot water and ventilation together require a further 8.5–10.6 TWh/year.
 
-The national projections place annual building electricity demand between 30.0 and 37.2 TWh. Against the Transition projection alone (30.0 TWh building demand and 41.4 TWh national PV), the verified matrix cases imply a gross demand difference of 6.5 to 9.7 TWh/year and a residual national PV requirement of 0.1 to 23.3 TWh/year. The supplementary tables give both comparisons for each case against all five benchmarks. Cases shared by two analyses retain both labels.
+The archived V4 main pathway requires a 27.4% reduction in user electricity to reach 30 TWh/year. Applying V6 intensities to the same floor areas lowers baseline demand from 37.98 to 34.99 TWh/year and the required reduction to 18.6%. At a 20% reduction, 108 of 144 [V6 sensitivity cases](results/tables/user_electricity_sensitivity.csv) reach or fall below 30 TWh/year, compared with none under V4.
 
-[All scenario balances](results/tables/electricity_ledger.csv) · [Paired national comparisons](results/tables/electricity_benchmarks.csv) · [Matrix run outcomes](results/tables/matrix_status.csv) · [Annual matrix energy indicators (CSV, gzip)](results/tables/matrix_annual_energy.csv.gz)
+![Gross demand and rooftop output in the matrix and four named pathways (diamonds). Vertical lines mark projected building demand. Shading shows the building contribution required to reach Transition PV output across the three non-building potentials in @tbl-site-audit.](results/figures/electricity_pathways.svg){#fig-electricity-pathways}
 
-The cohort-specific PV and heat-supply cases extend the annual balance range to -28.3 TWh/year, below the matrix minimum of -20.9. In contrast, the operating cases share the same rooftop output and span only 26.4 GWh/year in annual balance. Their grid-import channels are reported separately in @fig-wind-grid.
+Under WEM 2023 and 2025, respectively, 36 and 18 matrix cases stay within projected building demand. All 144 exceed national WEM PV output on roofs alone. Under either WAM projection, 72 stay within national PV output but all exceed projected building demand (@tbl-matrix-benchmarks). In the separate cohort tests, 12 of 40 cases fall below both quantities under each WEM projection.
 
 | National projection | Gross building demand | National PV | Model minus projected demand | National PV less modelled rooftop PV |
 |---|---:|---:|---:|---:|
@@ -40,3 +38,27 @@ The cohort-specific PV and heat-supply cases extend the annual balance range to 
 | WAM 2025 | 34.2 | 29.7 | 2.3 to 5.5 | -11.6 to 11.7 |
 
 : Annual electricity in TWh/year. Ranges cover the verified national matrix cases. {#tbl-matrix-benchmarks}
+
+### Floor area with an annual electricity surplus at sector balance
+
+Across the 48 sets, the median share of net floor area with a positive annual electricity balance at sector balance was 38.9% in V4 and 37.6% in V6. Reducing V6 user electricity by 20% raised this share to 40.3% at the original PV allocation. Restoring sector balance reduced it to 34.2%. The corresponding median share of floor area in buildings with PV fell from 46.9% to 39.8%.
+
+![Floor area with a positive annual electricity balance. The original allocation balances the stock at unchanged user loads. The adjusted allocation balances it at each reduction. Points show medians and bands span 48 matched sets.](results/figures/user_electricity_threshold.svg){#fig-user-threshold}
+
+At 30 TWh/year of demand, the share with a surplus ranged from 33.8% to 34.9% in V6 (median 34.3%) and from 34.6% to 35.7% in V4 (median 35.0%). In both libraries, a median 40.8% of floor area was in buildings with PV. In V6, annual surpluses offset a median 18.4 TWh of deficits across the stock.
+
+### PV distribution across building geometries
+
+At 30 TWh/year of demand in V6, the median share of floor area with an annual surplus at sector balance fell from 34.3% under uniform deployment to 32.0% when buildings with fewer storeys took priority. Reversing the order raised it to 36.6%. The corresponding shares of floor area in buildings with PV were 40.8%, 36.6% and 44.7%, respectively. Prioritising non-residential or residential buildings yielded intermediate results (@fig-geometry-priority).
+
+![PV allocation across eight geometries at 30 TWh/year of demand in V6. Panels A and B show the shares of net floor area with an annual surplus and with PV at sector balance. Panel C holds equipped floor area at each set’s uniform break-even value. Dots show medians and lines span 48 sets.](results/figures/geometry_priority.svg){#fig-geometry-priority}
+
+At equal equipped floor area, prioritising the fewest storeys yielded a median surplus of 3.41 TWh/year. Prioritising the most storeys yielded a median deficit of 3.27 TWh/year. At 30 TWh/year, all balanced allocations required 29.54 GWp (147.71 km² of modules). With unadjusted V6 loads and equal capacity within each pair, prioritising taller buildings increased direct PV use by a median 1.08 TWh/year (range 1.03–1.12).
+
+### Allocation of PV generation
+
+The main pathway supplies 41.28 of the 41.39 TWh/year in Transition from roofs alone. With 75% of floor area without PV, the matrix leaves 22.63–23.35 TWh/year to other sites. Conversely, the three Austrian non-building potentials leave 21.69, 13.09 and 10.89 TWh/year for buildings.
+
+![Modelled roofs plus labelled non-building additions from the FHTW statement (@tbl-site-audit). Only the no-PV share varies within the reference stock allocation (NGRP, 0.20% demolition, 6.4% untreated, 50:50, V1). Δ gives combined generation minus Transition. Floating additions and surviving non-building PV are omitted.](results/figures/pv_site_balance.svg){#fig-pv-sites}
+
+At 75% without PV, the reduced deployment case (S2) exceeds Transition by at least 0.40–1.12 TWh/year across the matrix. After crediting developed sites and linear infrastructure, at most 13.38–14.10 TWh/year would be required on open land. At half deployment (S3), the remaining gap before unallocated generation is 9.03–9.75 TWh/year.

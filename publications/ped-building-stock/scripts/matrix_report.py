@@ -2,7 +2,7 @@
 from matrix_runs import paper, tables, model, runtime
 import sys
 import pandas as pd
-from stock_inputs import TARGET, FLEX_TABLE
+from benchmarks import MAIN, compare
 
 import matplotlib.pyplot as plt
 
@@ -37,8 +37,18 @@ for case in ["Paper_2040_AreaOnly", "Paper_2040_EnvelopeOnly"]:
 for row in pd.read_csv(tables / "pv_heat_sensitivity.csv").itertuples():
     name = f"{row.pathway} / {row.pv_path} / DH {row.dense_target_pct:g} / HP {row.house_target_pct:g}"
     add("Cohort PV and heat supply", name, row.demand_TWh, row.pv_TWh)
-flex = pd.read_csv(FLEX_TABLE).set_index("participation_pct")
-ref = main.set_index("scenario").loc[TARGET]
+# Match the stored matrix to its own pathway and operating exports.
+if rows.Basis.eq("Bestand_2024_v4_2red").all():
+    target, flex_table = MAIN, tables / "heavy_newbuild_hp_flex_v4.csv"
+else:
+    from stock_inputs import BASE, TARGET, FLEX_TABLE
+    if not rows.Basis.eq(BASE).all():
+        raise ValueError("Matrix and configured stock use different starting states.")
+    target, flex_table = TARGET, FLEX_TABLE
+if target not in set(main.scenario):
+    raise ValueError(f"Missing stock pathway {target}. Rebuild matching inputs before reporting.")
+flex = pd.read_csv(flex_table).set_index("participation_pct")
+ref = main.set_index("scenario").loc[target]
 for participation, delta in (flex.EUI_el_total_GWh_a-flex.loc[0,"EUI_el_total_GWh_a"]).items():
     add("Heat-pump operation", f"Participation {participation:g}%", ref.electricity_TWh_a+delta/1000, ref.pv_TWh_a)
 status = pd.concat([pd.read_csv(runtime / case / "outcome.csv") for case in rows.ID if (runtime / case / "outcome.csv").exists()])
@@ -61,13 +71,7 @@ pd.concat(energy_details).to_csv(tables / "matrix_annual_energy.csv.gz", index=F
 ledger = pd.DataFrame(records)
 assert not ledger.duplicated(["family","scenario"]).any()
 ledger.to_csv(tables / "electricity_ledger.csv", index=False)
-benchmark_names = ["wem_2023", "wam_2023", "transition_2040", "wem_2025", "wam_2025"]
-bench = pd.read_csv(model.parent / "outputs/konsolidierung/szenarienvergleich.csv").set_index("Szenario").loc[benchmark_names].reset_index()
-comparison = ledger.merge(bench[["Szenario","Gebäudestrom","PV national"]], how="cross")
-comparison["gross_demand_difference_TWh"] = comparison.demand_TWh-comparison["Gebäudestrom"]
-comparison["remaining_national_PV_TWh"] = comparison["PV national"]-comparison.rooftop_TWh
-assert len(comparison) == len(ledger) * 5 and comparison.remaining_national_PV_TWh.notna().all()
-comparison.to_csv(tables / "electricity_benchmarks.csv", index=False)
+compare(ledger).to_csv(tables / "electricity_benchmarks.csv", index=False)
 matrix = ledger.loc[ledger.family.eq("National matrix")]
 fig, axes = plt.subplots(2,3,figsize=(10,6),sharex=True,sharey=True,layout="constrained")
 colors = {"V1":"#006c73","V2":"#c15e2c"}
@@ -85,33 +89,9 @@ for (area,demolition),ax in zip([(a,d) for a in ["NGRP","UBA"] for d in ["A020",
 fig.supxlabel("Floor area assigned to the no-PV configuration")
 fig.supylabel("Rooftop PV minus building demand (TWh/year)")
 fig.savefig(paper / "results/figures/matrix_balances.svg")
-fig, ax = plt.subplots(figsize=(8,5),layout="constrained")
-for family,group in ledger.groupby("family",sort=False):
-    ax.scatter(group.demand_TWh,group.rooftop_TWh,s=24,alpha=.72,label=family)
-# Label each benchmark explicitly on a second panel sharing the demand axis.
-ax.set(xlabel="Gross building electricity demand (TWh/year)",ylabel="Building PV generation (TWh/year)")
-ax.legend(fontsize=8, loc="best")
-for demand in bench["Gebäudestrom"]:
-    ax.axvline(demand,lw=.7,color="0.45",ls=":",zorder=0)
-fig.savefig(paper / "results/figures/electricity_pathways.svg")
 print(matrix.groupby("pv")[["balance_TWh","demand_TWh","rooftop_TWh"]].agg(["min","max"]))
 print(matrix[matrix.scenario.eq("T2040_NGRP_A020_U06_S55_V1_P00")].to_string(index=False))
  
-anchor_id = "T2040_NGRP_A020_U06_S55_V1_P00"
-anchor = matrix.loc[matrix.scenario.eq(anchor_id)]
-def span(values):
-    digits = 3 if values.abs().max() < 0.1 else 1
-    low, high = (f"{round(float(v), digits) + 0.0:.{digits}f}" for v in (values.min(), values.max()))
-    return low if low == high else f"{low} to {high}"
-summary = [
-    "## 3.7 Electricity balances across national scenarios {#sec-electricity-matrix}",
-    f"All {len(matrix)} reported combinations satisfy the model’s floor-area transition rules. Gross building electricity demand spans {span(matrix.demand_TWh)} TWh/year and rooftop generation spans {span(matrix.rooftop_TWh)} TWh/year.",
-    "![Annual building electricity balance by stock area and demolition rate. Within each panel, colour identifies heat supply (teal V1, orange V2), shape identifies insulation mix (circle 50:50, triangle 80:20), and fill identifies untreated area (open 0%, filled 6.4%). Values above zero indicate an annual surplus.](results/figures/matrix_balances.svg){#fig-matrix-balances}",
-]
-if len(anchor):
-    a = anchor.iloc[0]
-    summary.append(f"With the larger stock, 0.20% annual demolition, 6.4% untreated area, a 50:50 insulation mix, V1 heat supply and 45% without PV, the matrix gives {a.demand_TWh:.2f} TWh/year of demand and {a.rooftop_TWh:.2f} TWh/year of generation. Its balance is {a.balance_TWh:+.2f} TWh/year, compared with {ref.electricity_balance_TWh_a:+.2f} in the original Transition pathway. These cases have the same aggregate area, heat and PV targets but different envelope allocations.")
-summary.append("| Floor area without PV | Verified cases | Gross demand (TWh/year) | Rooftop PV (TWh/year) | Annual balance (TWh/year) |\n|---|---:|---:|---:|---:|\n" + "\n".join(f"| {label} | {len(g)} | {span(g.demand_TWh)} | {span(g.rooftop_TWh)} | {span(g.balance_TWh)} |" for pv,g in matrix.groupby("pv") for label in [{"P00":"45%","P15":"60%","P30":"75%"}[pv]]))
 # Matched contrasts fix every factor except the one in the first column.
 factors = ["area", "demolition", "untreated", "envelope", "supply", "pv"]
 contrasts = []
@@ -143,30 +123,3 @@ if len(pairs):
     ax.grid(axis="x",alpha=.2)
     ax.set_xlabel("Change in annual building electricity balance (TWh/year)")
     fig.savefig(paper / "results/figures/matrix_contrasts.svg")
-    summary.append("![Effect of changing one assumption at a time. Lines span the minimum and maximum across matched pairs and dots mark the median. Changes are relative to the first setting named; the smaller stock is compared with the larger.](results/figures/matrix_contrasts.svg){#fig-matrix-contrasts}")
-    supply = pairs.loc[pairs.factor.eq("supply"), "balance_TWh"]
-    pv_change = pairs.loc[pairs.factor.eq("pv") & pairs.alternative.str.endswith("P30"), "balance_TWh"]
-    summary.append(f"Raising the share of area without PV from 45% to 75% reduces the annual balance by {span(-pv_change)} TWh/year at fixed stock area, demolition, envelope and heat supply. Switching the supply mix from V1 to V2 reduces it by {span(-supply)} TWh/year across {len(supply)} matched pairs. The [paired results](results/tables/matrix_paired_contrasts.csv) give the changes in demand and generation separately.")
-summary.extend([
-    "### Comparison with national projections",
-    "![Gross electricity demand and building PV generation across the named pathways, area and envelope contrasts, cohort sensitivities, flexible operation cases and matrix combinations. Dotted lines show gross building electricity demand in the five national projections. Closely matched cases overlap.](results/figures/electricity_pathways.svg){#fig-electricity-pathways}",
-    f"The national projections place annual building electricity demand between {bench.iloc[:,1].min():.1f} and {bench.iloc[:,1].max():.1f} TWh. Against the Transition projection alone (30.0 TWh building demand and 41.4 TWh national PV), the verified matrix cases imply a gross demand difference of {span(matrix.demand_TWh-30)} TWh/year and a residual national PV requirement of {span(bench.loc[bench.Szenario.eq('transition_2040'),'PV national'].item()-matrix.rooftop_TWh)} TWh/year. The supplementary tables give both comparisons for each case against all five benchmarks. Cases shared by two analyses retain both labels.",
-    "[All scenario balances](results/tables/electricity_ledger.csv) · [Paired national comparisons](results/tables/electricity_benchmarks.csv) · [Matrix run outcomes](results/tables/matrix_status.csv) · [Annual matrix energy indicators (CSV, gzip)](results/tables/matrix_annual_energy.csv.gz)"
-])
-legacy = ledger.loc[ledger.family.eq("Cohort PV and heat supply")]
-operating = ledger.loc[ledger.family.eq("Heat-pump operation")]
-summary.append(f"The cohort-specific PV and heat-supply cases extend the annual balance range to {legacy.balance_TWh.min():.1f} TWh/year, below the matrix minimum of {matrix.balance_TWh.min():.1f}. In contrast, the operating cases share the same rooftop output and span only {(operating.balance_TWh.max()-operating.balance_TWh.min())*1000:.1f} GWh/year in annual balance. Their grid-import channels are reported separately in @fig-wind-grid.")
-bench_names = {"wem_2023":"WEM 2023","wam_2023":"WAM 2023","transition_2040":"Transition 2040",
-               "wem_2025":"WEM 2025","wam_2025":"WAM 2025"}
-summary.append("| National projection | Gross building demand | National PV | Model minus projected demand | National PV less modelled rooftop PV |\n|---|---:|---:|---:|---:|\n" +
-               "\n".join(f"| {bench_names[name]} | {d:.1f} | {pv:.1f} | {span(matrix.demand_TWh-d)} | {span(pv-matrix.rooftop_TWh)} |"
-                         for name,d,_,pv,*_ in bench.itertuples(index=False,name=None)) +
-               "\n\n: Annual electricity in TWh/year. Ranges cover the verified national matrix cases. {#tbl-matrix-benchmarks}")
-matrix_panel = next(part for part in summary if "{#fig-matrix-balances}" in part)
-contrast_panel = next(part for part in summary if "{#fig-matrix-contrasts}" in part)
-summary.remove(matrix_panel)
-summary[summary.index(contrast_panel)] = "\n\n".join([
-    "::: {#fig-matrix-paired layout-ncol=1}", matrix_panel, contrast_panel,
-    "Annual building balances for the national matrix and paired effects when one assumption changes.\n:::"
-])
-(paper / "sections/_matrix_results.qmd").write_text("\n\n".join(summary)+"\n", encoding="utf-8")
