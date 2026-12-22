@@ -13,7 +13,7 @@ Working title: **Annual Energy Surpluses in Austria’s Building Stock and Their
 - Use the existing Transition 2040 scenario as the main application. Do not introduce a dedicated PED transformation scenario unless explicitly requested. The 2050 horizon is contextual unless supported by actual scenario data.
 - Distinguish the share of simulated configurations meeting a criterion from the weighted share of the building stock meeting that criterion. Distinguish archetype-level results, aggregated stock balances and actual district-level target achievement.
 - Assess the building sector's energy system interaction through available hourly and annual results. Do not claim to model the whole national energy system, physical district energy exchange, grid constraints or flexibility effects without corresponding evidence.
-- LCA and mobility remain outside the core boundary. The planned stock comparison varies floor-area allocations to new flexible building types. Keep results for the existing stock pair identifiable. Add variant weights and flexibility findings when supplied and verified.
+- LCA and mobility remain outside the core boundary. Keep each library and stock pair identifiable. Distinguish annual operating comparisons from hourly load displacement.
 
 ## Division of work
 
@@ -33,7 +33,7 @@ Working title: **Annual Energy Surpluses in Austria’s Building Stock and Their
 ## Manuscript editing
 
 - Academic British English, concise and precise. Use standard PED terminology and consistent notation.
-- Preserve the agreed research questions and scope. Use the supplied Word manuscript as the starting text; preserve substantive material, placeholders and figure/table plans rather than rewriting the entire paper unnecessarily.
+- Preserve the agreed research questions and scope. Use the current Quarto sources. The original Word draft is archival. Preserve analytical provenance and unresolved scientific questions.
 - Separate methods, results and interpretation. Cite verified literature using `references.bib` and Pandoc citation keys. Use Quarto cross-references and native Markdown tables.
 - Keep chapter files small enough for parallel editing. Maintain the paper in Quarto Markdown and render HTML for review.
 - Separate manuscript rendering from expensive analytical computation. Rendering should consume existing results and must not trigger full simulation runs. Lightweight table loading/formatting is acceptable.

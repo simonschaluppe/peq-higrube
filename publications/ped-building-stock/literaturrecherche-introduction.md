@@ -7,7 +7,7 @@ Gezielte Suche nach Axel Brucks PED-Modellen, zitierenden Arbeiten, österreichi
 | [Bruck, Díaz Ruano und Auer 2021](https://doi.org/10.3390/en14164864) | Der Primärenergiefaktor des Netzstroms variiert stündlich mit dem Erzeugungsmix. Dadurch hängt der Beitrag einer importierten oder exportierten Kilowattstunde zur Jahresbilanz vom Zeitpunkt ab. |
 | [Bruck, Díaz Ruano und Auer 2022](https://doi.org/10.1016/j.energy.2022.124152) | Die Folgearbeit derselben Gruppe untersucht günstige europäische Standorte für PV-basierte PEDs. Der Standortvergleich liefert einen Bezugspunkt für die Frage, wie häufig geeignete Konfigurationen im österreichischen Bestand vorkommen. |
 | [Wang, Gilmont und Blondeau 2025](https://doi.org/10.3390/en18051134) | Tabelle 1 ordnet Brucks Ansatz ausdrücklich unter den Vorarbeiten ein. Die Autoren untersuchen wirtschaftliche und ökologische Ziele in der frühen Quartiersplanung mit einer eigenen Optimierung. |
-| [Ochs et al. 2025](https://doi.org/10.1016/j.seja.2024.100081) | Die dynamische Simulation von Quartierstypen und einem österreichischen Fall zeigt die winterliche Deckungslücke trotz ausgeglichener Jahresbilanz. Das begründet die Auswertung der stündlichen Netzlast. |
+| [Ochs et al. 2025](https://doi.org/10.1016/j.seja.2024.100081) | Die dynamische Simulation von Quartierstypen und einem österreichischen Fall zeigt die winterliche Deckungslücke trotz ausgeglichener Jahresbilanz. Das begrenzt die Aussagekraft eines Jahresüberschusses. |
 | [Brunetti et al. 2026](https://doi.org/10.1016/j.egyr.2026.109759) | Die Autoren skalieren Archetypen auf drei Quartiere. Nach Sanierung weist nur Parma einen jährlichen Stromüberschuss auf. Für die nationale Hochrechnung braucht es zusätzlich die Gewichte der Konfigurationen im Zieljahr. |
 
 Für die österreichische Flexibilitätsanalyse ist außerdem die Studie zu preisgesteuerten Wärmepumpen relevant. Sie koppelt die Betriebsoptimierung an 36 Kategorien österreichischer Einfamilienhäuser und hält die Bestandsstruktur für den Preisvergleich konstant. Das Paper untersucht dagegen die Zusammensetzung des Bestands unter Transition 2040. [Mascherbauer et al., Fassung 2024](https://doi.org/10.12688/openreseurope.15268.2)
@@ -34,4 +34,13 @@ Bei flächenspezifischen Profilen wird für jede Stunde die simulierte Leistung 
 
 Für die Flexibilitätsbewertung wird derselbe Bestand unter Referenzbetrieb und einer zulässigen Betriebsänderung verglichen. Zeitpunkt, Dauer und elektrische Leistung der Entlastung gehören ebenso zum Ergebnis wie das spätere Nachholen. Ein Preis- oder Residuallastsignal definiert einen konkreten Einsatzfall. Für eine Rückwirkung auf Preise oder Kraftwerkseinsatz müsste die geänderte Last wieder in ein Stromsystemmodell eingehen. Für lokale Engpässe wäre zusätzlich die räumliche Zuordnung im Netz erforderlich.
 
-Der Beitrag des Papers liegt in der gemeinsamen Auswertung der Strom- und Primärenergiebilanzen von Konfigurationen und ihres stündlichen Beitrags zum österreichischen Szenariobestand 2040. Der Methodenentwurf sieht vergleichbare Betriebsvarianten dort vor, wo sie vorliegen. Daraus lässt sich ein bedingtes Flexibilitätspotenzial ableiten. Die Bestandsgewichtung allein liefert das zeitliche Lastprofil. Ein österreichweiter Jahresabgleich und ein Abgleich gemessener Stundenverläufe wären getrennt auszuweisen.
+Das Paper gewichtet Jahresergebnisse aus stündlichen Simulationen mit der Nettofläche. Die Betriebsvarianten liefern Jahresänderungen und den Anteil der Netzimporte, der flexiblen Lasten in Signalfenstern zugeordnet wird. Ohne zeitgleiche Referenz- und Lastprofile lässt sich daraus keine verschobene Energiemenge bestimmen.
+
+### Vergleich für die Diskussion
+
+| Arbeit | Vergleichsgröße | Grenze der Übertragung |
+|---|---|---|
+| [Bruck et al. 2022](https://doi.org/10.1016/j.energy.2022.124152) | Wirtschaftlichkeit elektrifizierter PEDs nach Standort und Tarif | Eine positive Jahresbilanz sagt nichts über lokale Kosten aus. |
+| [Mata et al. 2014](https://doi.org/10.1016/j.buildenv.2014.06.013) | Aggregation von Archetypen für Frankreich, Deutschland, Spanien und das Vereinigte Königreich | Methodischer Vergleich der Gewichtung. Der nationale Bedarf allein liefert keinen Anteil positiver Flächen. |
+| [Fina et al. 2020](https://doi.org/10.1016/j.renene.2020.01.031) | Kostenoptimale Gemeinschafts-PV in Österreich, Hochrechnung nach Siedlungsmuster | Installierte Leistung in GWp und NGF-Anteil am jährlichen Ausgleichspunkt haben verschiedene Bezugsgrößen. |
+| [Schleich et al. 2014](https://doi.org/10.1016/j.enpol.2014.04.028) | Rebound bei Wohnraumbeleuchtung | Keine pauschale Korrektur des gesamten Nutzerstroms. |
