@@ -23,6 +23,8 @@ Raising the share of area without PV from 45% to 75% reduces the annual balance 
 
 Final energy demand in the matrix spans 68.4–93.8 TWh/year, encompassing the Transition benchmark of 83.3 TWh/year. Electricity demand exceeds Transition by 6.5–9.7 TWh/year. User loads alone account for 28.0–29.1 TWh/year. Heating, cooling, hot water and ventilation together require a further 8.5–10.6 TWh/year.
 
+The main pathway requires a 27.4% reduction in user electricity to reach 30 TWh/year with V4. Applying V6 intensities to the same floor areas lowers baseline demand from 37.98 to 34.99 TWh/year and the required reduction to 18.6%. At a 20% reduction, 108 of 144 [V6 sensitivity cases](results/tables/user_electricity_sensitivity.csv) reach or fall below 30 TWh/year, compared with none under V4.
+
 ![Gross demand and rooftop output in the matrix and four named pathways (diamonds). Vertical lines mark projected building demand. Shading shows the building contribution required to reach Transition PV output across the three non-building potentials in @tbl-site-audit.](results/figures/electricity_pathways.svg){#fig-electricity-pathways}
 
 Under WEM 2023 and 2025, respectively, 36 and 18 matrix cases stay within projected building demand. All 144 exceed national WEM PV output on roofs alone. Under either WAM projection, 72 stay within national PV output but all exceed projected building demand (@tbl-matrix-benchmarks). In the separate cohort tests, 12 of 40 cases fall below both quantities under each WEM projection.

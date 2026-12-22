@@ -375,3 +375,36 @@ def profile_audit():
             changed[key] = ~np.isclose(old[key], new[key], atol=1e-6, rtol=0)
     return pd.DataFrame(changed, index=new.index).groupby(
         new.index.str.split("|").str[0].rename("geometry")).sum()
+
+
+def user_electricity(stock, alt):
+    """Static 2040 user-load sensitivity for V4 and V6 at identical NFA weights."""
+    target = national().set_index("Szenario").at[TRANSITION, "Gebäudestrom"]
+    cols = KEY + ["demand", "EUI_plugAuxLight", "PV_total"]
+    cases = pd.concat([frame[cols].assign(library=version)
+                       for frame, version in [(stock, "V4"), (alt, "V6")]], ignore_index=True)
+    cases = cases.rename(columns={"demand": "base_TWh", "EUI_plugAuxLight": "user_TWh",
+                                  "PV_total": "roof_TWh"})
+    assert not cases.duplicated(KEY + ["library"]).any()
+    assert set(stock.scenario) == set(alt.scenario)
+    assert (cases.user_TWh > 0).all() and (cases.base_TWh >= cases.user_TWh).all()
+    cases["other_TWh"] = cases.base_TWh - cases.user_TWh
+    cases["target_TWh"] = target
+    cases["required_pct"] = 100 * (cases.base_TWh - target) / cases.user_TWh
+    changes = pd.DataFrame({"reduction_pct": [0, 10, 15, 20, 25]})
+    data = cases.merge(changes, how="cross")
+    data["adjusted_user_TWh"] = data.user_TWh * (1 - data.reduction_pct / 100)
+    data["demand_TWh"] = data.other_TWh + data.adjusted_user_TWh
+    data["gap_TWh"] = data.demand_TWh - target
+    data["balance_TWh"] = data.roof_TWh - data.demand_TWh
+    data["within_target"] = data.gap_TWh <= 0
+    np.testing.assert_allclose(data.base_TWh - data.demand_TWh,
+                               data.user_TWh * data.reduction_pct / 100, atol=1e-10)
+    np.testing.assert_allclose(cases.other_TWh + cases.user_TWh * (1 - cases.required_pct / 100), target)
+    matrix = data[data.family.eq(MATRIX)]
+    summary = matrix.groupby(["library", "reduction_pct"]).agg(
+        n=("scenario", "size"), within=("within_target", "sum"),
+        low_TWh=("demand_TWh", "min"), high_TWh=("demand_TWh", "max"),
+        required_min_pct=("required_pct", "min"), required_max_pct=("required_pct", "max"))
+    assert summary.n.eq(144).all() and len(summary) == 10
+    return data, summary
