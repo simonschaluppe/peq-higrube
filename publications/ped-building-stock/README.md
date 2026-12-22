@@ -299,3 +299,24 @@ Run [02_national_comparison](notebooks/02_national_comparison.ipynb) from top to
 **Evidence still needed.** Recover the unrounded FHTW worksheet and surviving non-building share of 2023 PV. Obtain a public reference or clearance for the statement. Check household/service end-use coverage and ambient heat before interpreting final energy differences as savings. Check assumed PV capacity and roof area against the building potential. The site cases are independent of the national projections.
 
 **Word budget.** Target 10,500 including abstract, main captions and data note. Allow 250 abstract, 700 introduction, 3,500 methods, 3,800 results, 1,800 discussion, 350 conclusions and 100 data note. Retain the detailed scenario design, mapping, source differences and site accounting in the separate submission supplement. The local review HTML combines both parts. The 12,000-word check applies to the article when separated. AI assistance covered the comparison module, notebook, figure and text revisions. Author verification remains pending.
+
+### Review calculations after the V4 checkpoint
+
+Use notebook 02 §§6–9 on the V4 comparison branch. These are exploratory checks. They do not update the simulation, the national projections or the manuscript. A local checkout needs the 144 saved matrix distributions, the four pathway distributions and the two precision retries where applicable. These large working files are outside the paper export. Fetch the commit cca55ea from the project repository for the V5/V6 comparison. The first five sections work independently of these additional inputs.
+
+| Notebook section | Output under results/tables/ | Interpretation |
+|---|---|---|
+| 6 | stock_geometry_audit.csv, stock_surplus.csv | V4 configuration intensities weighted by each saved distribution. Area and positive are million m² NFA. Surplus and deficit are non-negative annual magnitudes in TWh. Compare residential and non-residential proxies to REP-0880 Tables 11–12 with caution. |
+| 7 | cohort_screen.csv | Existing 40 allocations. Four heat settings share each roof outcome. The UBA comparator includes façades. A range check does not pair scenarios or establish feasibility. |
+| 8 | annual_balance_threshold.csv | P15 to P00 and P30 to P00, 48 matched pairs each. The interpolated shares depend on the allocations and relative PV coverage mix. They are neither minimum building counts nor hourly exchange estimates. |
+| 9 | fixed_stock_versions.csv, ../figures/annual_balance_threshold.svg | Main V4 weights applied separately to three libraries. The figure uses V4 only. |
+
+Use the same 43,200 configuration keys after stripping whitespace. Check V4 electricity, PV and balance against the published ledger and verify the user-load components before comparing versions. V6 uses the identical floor-area weights as a sensitivity. It does not represent a new stock reconstruction. Use the final agreed library and regenerated stock exports for submission.
+
+### Version and interpretation notes for the review
+
+Notebook §8 also exports `fixed_stock_v6.csv` and `fixed_stock_v6_threshold.csv`. Section 10 exports `profile_changes_v5_v6.csv` with counts of changed configuration fields by geometry. The audit uses the repository snapshot [cca55ea](https://github.com/simonschaluppe/peq-higrube/commit/cca55ea). V6 first appeared in 1814bf9. At the inspected revision the stock configuration selects V5, the pool analysis uses V6 and the pool results notebook prepares V7. V7 outputs were unavailable. Do not equate configuration versions with new floor-area cohorts.
+
+All 43,200 V6 records select EAW-2025 instead of Deklaration. The upstream methods and Gebaeudepool_Ergebnisse §7b associate EAW-2025 with ÖNORM B 8110-5:2025-10-15. V6 records 20 °C heating and 26 °C cooling set points. Review changed hull labels, cooling settings and DHW alongside user loads before attributing differences. Residential user electricity includes lighting within the household allowance (author clarification). No separate lighting increment applies. The V6 residential total is 28.5 kWh/(m² NFA·year), equivalent to 22.8 kWh/(m² GFA·year) at NFA/GFA = 0.8.
+
+The profiles contain no autonomous improvement in appliance efficiency through 2045 (author clarification). The paper compares stocks in 2024 and 2040. Holding use-specific intensities fixed isolates stock changes under standard use. More intensive use or increased equipment ownership could offset part of future savings. The model does not quantify rebound or assume that it cancels all efficiency gains. See [IEA 4E, 2016, p. 22](https://www.iea-4e.org/wp-content/uploads/2020/12/4E_2016_S_L_Report_Final.pdf#page=22) for context.

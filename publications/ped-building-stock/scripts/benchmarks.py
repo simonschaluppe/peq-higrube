@@ -192,3 +192,186 @@ def export(data, uses, out):
     out.to_csv(TABLES / "pv_site_balance.csv.gz", index=False, float_format="%.8f",
                compression={"method": "gzip", "mtime": 0})
     return pathways(data), allocation_plot(out)
+
+
+MODEL = ROOT / "../../Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert"
+LOADS = ["EUI_plugloads", "EUI_lighting", "EUI_auxiliary"]
+MAIN = "Transition_2040_v4_2_HighDH"
+
+
+def _simulation_source(version):
+    from io import BytesIO
+    import subprocess
+    path = f"data/simulation/scenarios_v{version}.parquet"
+    source = MODEL / path
+    if version != 4:
+        assert version in (5, 6)
+        blob = "cca55ea:Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/" + path
+        source = BytesIO(subprocess.check_output(["git", "show", blob], cwd=ROOT))
+    return source
+
+
+def configuration_rates(version=4):
+    """Fixed simulation snapshots. Later versions are diagnostic reweightings only."""
+    cols = ["scenario_name", "PV_total", "EUI_el_total", "EUIev_el", "EUI_plugAuxLight"] + LOADS
+    sim = pd.read_parquet(_simulation_source(version), columns=cols).set_index("scenario_name")
+    sim.index = sim.index.str.replace(" ", "", regex=False)
+    assert sim.index.is_unique and sim.notna().all().all()
+    np.testing.assert_allclose(sim[LOADS].sum(axis=1), sim.EUI_plugAuxLight, atol=1e-6)
+    sim["demand"] = sim.EUI_el_total - sim.EUIev_el
+    net = sim.PV_total - sim.demand
+    sim["surplus"] = net.clip(lower=0)
+    sim["deficit"] = (-net).clip(lower=0)
+    sim["positive"] = (net > 0).astype(float)
+    sim["area"] = 1.
+    return sim.drop(columns=["EUI_el_total", "EUIev_el"])
+
+
+def weights(case):
+    base = MODEL / "results"
+    retry = base / "szenarienlaeufe/matrix/precision_retry/szenarien" / case / "Verteilung.csv"
+    file = retry if retry.exists() else base / "szenarien" / case / "Verteilung.csv"
+    w = pd.read_csv(file, sep=";", usecols=["Archetype", "NGF_m2"], index_col="Archetype").NGF_m2
+    w.index = w.index.str.replace(" ", "", regex=False)
+    assert w.index.is_unique and w.notna().all() and w.min() >= -1e-6
+    return w[w > 0]
+
+
+def by_geometry(sim, w):
+    rates = sim.loc[w.index]
+    area = rates.mul(w, axis=0).groupby(w.index.str.split("|").str[0]).sum() / 1e9
+    area["area"] *= 1000  # million square metres
+    area["positive"] *= 1000
+    area["sector"] = np.where(area.index.str.startswith("NiWo"), "Non-residential", "Residential")
+    return area.rename_axis("geometry").reset_index()
+
+
+def stock_diagnostics(ledger, uses, *, check_v6=False):
+    """Audit the original stocks against the saved annual results before interpolation."""
+    sim = configuration_rates()
+    cases = ledger[ledger.family.isin([MATRIX, "National pathway"])]
+    areas = pd.read_csv(TABLES / "matrix_inputs.csv", sep=";", index_col="ID").Ziel_NGF_m2
+    parts = []
+    alternate = []
+    if check_v6:
+        v6 = configuration_rates(6)
+    for case in cases.scenario:
+        w = weights(case)
+        if case in areas:
+            np.testing.assert_allclose(w.sum(), areas[case], rtol=0, atol=1)
+        parts.append(by_geometry(sim, w).assign(scenario=case))
+        if check_v6:
+            alternate.append(by_geometry(v6, w).assign(scenario=case))
+    geometry = pd.concat(parts, ignore_index=True)
+    total = geometry.groupby("scenario").sum(numeric_only=True)
+    total["positive_pct"] = 100 * total.positive / total.area
+    total["gap"] = total.surplus - total.deficit
+    stock = cases.rename(columns={"area":"area_code"}).join(total, on="scenario", validate="1:1")
+    for x, y in [("demand", "demand_TWh"), ("PV_total", "rooftop_TWh"), ("gap", "balance_TWh")]:
+        np.testing.assert_allclose(stock[x], stock[y], rtol=0, atol=1e-5)
+    np.testing.assert_allclose(total.loc[uses.index, "EUI_plugAuxLight"], uses.user, atol=1e-5)
+    if check_v6:
+        alt = pd.concat(alternate, ignore_index=True).groupby("scenario").sum(numeric_only=True)
+        alt["positive_pct"] = 100 * alt.positive / alt.area
+        alt["gap"] = alt.surplus - alt.deficit
+        fields = ["family","scenario","area_code","demolition","untreated","envelope","supply","pv"]
+        alt = stock[fields].join(alt, on="scenario", validate="1:1")
+        np.testing.assert_allclose(alt.area, stock.area)
+        np.testing.assert_allclose(alt.PV_total, stock.PV_total, atol=1e-5)
+        return geometry, stock, alt
+    return geometry, stock
+
+
+def version_check():
+    """Compare configuration outputs for the same main V4 stock and same floor areas."""
+    w = weights(MAIN)
+    return pd.concat([by_geometry(configuration_rates(v), w).assign(version=v)
+                      for v in (4, 5, 6)], ignore_index=True)
+
+
+def break_even(stock, low="P15"):
+    """Convex mixture of two complete area allocations. Signed stock balance is linear."""
+    keys = ["area_code", "demolition", "untreated", "envelope", "supply"]
+    matrix = stock[stock.family.eq(MATRIX)].set_index(keys + ["pv"])
+    a, b = [matrix.xs(x, level="pv").sort_index() for x in (low, "P00")]
+    assert len(a) == 48 and a.index.equals(b.index) and (a.gap < 0).all() and (b.gap > 0).all()
+    np.testing.assert_allclose(a.area, b.area)
+    fraction = -a.gap / (b.gap - a.gap)
+    out = pd.DataFrame(dict(low=a.scenario, high=b.scenario, high_weight=fraction))
+    for col in ["positive_pct", "surplus", "deficit", "demand", "PV_total"]:
+        out[col] = a[col] + fraction * (b[col] - a[col])
+    start = {"P15": 60, "P30": 75}[low]
+    out["no_pv_pct"] = start + (45 - start) * fraction
+    np.testing.assert_allclose(out.surplus, out.deficit)
+    np.testing.assert_allclose(out.demand, out.PV_total)
+    return out.reset_index()
+
+
+def lower_pv():
+    """Disjoint labels, four supply settings per path. Use actual cohort outputs."""
+    c = pd.read_csv(TABLES / "pv_heat_sensitivity.csv")
+    assert len(c) == 40 and not c.duplicated(list(c.columns[:4])).any()
+    c["other_needed"] = 149 / 3.6 - c.pv_TWh
+    c["building_range"] = c.pv_TWh.between(10.6, 16.5)
+    c["other_range"] = c.other_needed.between(19.7, 30.5)
+    c["trend_gap"] = c.other_needed - 28.3
+    c["demand_gap"] = c.demand_TWh - 30
+    return c
+
+
+def balance_plot(stock, crossing, cohorts):
+    """The shaded band shows the span of interpolated shares, not uncertainty."""
+    fig, (a, b) = plt.subplots(1, 2, figsize=(10, 4.7), layout="constrained")
+    m = stock[stock.family.eq(MATRIX)]
+    for code, label, colour in zip(["P30", "P15", "P00"], ["75%", "60%", "45%"],
+                                   ["#455bab", "#995200", "#006e75"]):
+        g = m[m.pv.eq(code)]
+        a.scatter(g.positive_pct, g.gap, color=colour, label=label, s=18, alpha=.7)
+    a.axhline(0, color="#3a454b", lw=.9, ls="--")
+    a.axvspan(crossing.positive_pct.min(), crossing.positive_pct.max(), color="#e59348", alpha=.35)
+    a.scatter(crossing.positive_pct, np.zeros(len(crossing)), s=15, color="#a12d13")
+    a.set(xlabel="Floor area with annual electricity surplus (%)",
+          ylabel="Rooftop PV less building demand (TWh/year)", ylim=(-23, 6))
+    a.set_title("A   Annual building balance", loc="left")
+    a.legend(title="Floor area without PV", fontsize=9, frameon=False, loc="upper left")
+    a.annotate("38.75–39.19%", (39, 0), (32,-7), arrowprops={"arrowstyle":"->"}, fontsize=9)
+    order = ["Stress", "Stress + retrofit", "Low", "Moderate", "Reference"]
+    for path, marker, colour, offset in [("Main","o","#006e75",.12),("Efficiency","D","#995200",-.12)]:
+        g = cohorts[cohorts.pathway.eq(path)].groupby("pv_path").pv_TWh.mean().reindex(order)
+        b.scatter(g, np.arange(len(order))+offset, marker=marker, color=colour, label=path)
+    b.axvspan(10.6, 16.5, color="#e1efe9", zorder=-1)
+    b.axvline(149/3.6-28.3, color="#3a454b", ls=":", lw=1.1)
+    b.set(yticks=np.arange(len(order)), yticklabels=order, xlabel="Rooftop PV (TWh/year)",
+          ylim=(-.45, 4.65), xlim=(8,44))
+    b.legend(frameon=False, loc="lower right", fontsize=9)
+    b.set_title("B   Cohort allocations", loc="left")
+    return save(fig, "annual_balance_threshold")
+
+
+def diagnostic_exports(geometry, stock, versions, cohorts):
+    crossings = pd.concat([break_even(stock, k).assign(interval=k) for k in ("P15", "P30")])
+    for name, frame in {"stock_geometry_audit": geometry, "stock_surplus": stock,
+                        "fixed_stock_versions": versions, "cohort_screen": cohorts,
+                        "annual_balance_threshold": crossings}.items():
+        frame.to_csv(TABLES / (name + ".csv"), index=False, float_format="%.9f")
+    return balance_plot(stock, crossings[crossings.interval.eq("P15")], cohorts)
+
+def profile_audit():
+    """Paired V5/V6 configuration check, independent of stock weights."""
+    fields = ["preset_recorded_plugloads", "preset_recorded_hulls",
+              "preset_recorded_renovation", "preset_recorded_cooling_system",
+              "Tsetheat_min", "Tsetcool_max", "UED_dhw", "EUI_plugAuxLight",
+              "EUI_lighting", "PV_total"]
+    old, new = [pd.read_parquet(_simulation_source(v), columns=["scenario_name"] + fields)
+                .set_index("scenario_name", verify_integrity=True).sort_index() for v in (5, 6)]
+    assert old.index.equals(new.index) and len(old) == 43200
+    assert old.preset_recorded_plugloads.eq("Deklaration").all()
+    assert new.preset_recorded_plugloads.eq("EAW-2025").all()
+    changed = {}
+    for key in fields:
+        if key.startswith("preset_"):
+            changed[key] = old[key].fillna("<none>").ne(new[key].fillna("<none>"))
+        else:
+            changed[key] = ~np.isclose(old[key], new[key], atol=1e-6, rtol=0)
+    return pd.DataFrame(changed, index=new.index).groupby(
+        new.index.str.split("|").str[0].rename("geometry")).sum()
