@@ -4,7 +4,7 @@ import json
 import sys
 import numpy as np
 import pandas as pd
-import matplotlib.pyplot as plt
+import paper_figures as plots
 from stock_inputs import BASE, TARGET, SIMULATION
 
 paper = Path(__file__).resolve().parents[1]
@@ -135,32 +135,4 @@ print(pvshares.query("pathway=='Main' and pv_path in ['Reference','Stress']").ro
 print(results.query("pathway=='Main'").groupby("pv_path").balance_TWh.agg(["min","max"]).round(2))
 print(results.groupby(["pathway","dense_target_pct","house_target_pct"])[["dense_DH_pct","house_pool_HP_pct"]].first().round(1))
 print(results.query("pathway=='Efficiency'").groupby("pv_path").balance_TWh.agg(["min","max"]).round(2))
-plt.rcParams["svg.fonttype"]="none"
-fig,axes=plt.subplots(2,2,sharex=True,sharey=True,figsize=(10,6),layout="constrained")
-paths=["Reference","Moderate","Low","Stress"]
-for ax,((hp,dh),group) in zip(axes.flat,results.query("pathway=='Main'").groupby(["house_target_pct","dense_target_pct"])):
-    g=group.set_index("pv_path").loc[paths]
-    for i,r in enumerate(g.itertuples()):
-        ax.plot([r.pv_TWh,r.demand_TWh],[i,i],color="#849398",lw=2,zorder=1)
-    ax.scatter(g.pv_TWh,range(4),marker="D",s=40,color="#a65728",label="Roof PV",zorder=2)
-    ax.scatter(g.demand_TWh,range(4),s=42,color="#007669",label="Building demand",zorder=3)
-    ax.set(title=f"Dense housing: {dh:.0f}% DH target  |  Houses: {hp:.0f}% HP target",yticks=range(4),yticklabels=paths,ylim=(3.6,-.6))
-    ax.grid(axis="x",alpha=.22)
-    ax.spines[["right","top"]].set_visible(False)
-for ax in axes[-1]: ax.set_xlabel("Annual electricity (TWh)")
-fig.legend(*axes.flat[0].get_legend_handles_labels(),loc="outside lower center",ncol=2,frameon=False)
-fig.savefig(paper/"results/figures/pv_heat_sensitivity.svg")
-plt.close(fig)
-fig,axes=plt.subplots(1,3,figsize=(11,3.8),sharey=True,layout="constrained")
-for ax,cohort in zip(axes,["New","Renovated","Other existing"]):
-    data=pvshares.query("pathway=='Main' and cohort==@cohort").set_index("pv_path").loc[paths]
-    left=np.zeros(len(data))
-    for label,colour in zip(pvclasses,["#dce2e5","#9dc8be","#438b80","#224e60"]):
-        ax.barh(range(4),data[label],left=left,color=colour,label=label)
-        left+=data[label].to_numpy()
-    np.testing.assert_allclose(left,100)
-    ax.set(title=cohort,xlabel="Share of cohort NFA (%)",xlim=(0,100),yticks=range(4),yticklabels=paths,ylim=(3.6,-.6))
-    ax.spines[["right","top"]].set_visible(False)
-fig.legend(*axes[0].get_legend_handles_labels(),loc="outside lower center",ncol=4,frameon=False)
-fig.savefig(paper/"results/figures/pv_cohort_mix.svg")
-plt.close(fig)
+plots.cohorts(results, pvshares)

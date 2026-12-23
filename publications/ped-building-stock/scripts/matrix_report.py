@@ -4,7 +4,7 @@ import sys
 import pandas as pd
 from benchmarks import MAIN, compare
 
-import matplotlib.pyplot as plt
+import paper_figures as plots
 
 
 rows = pd.read_csv(tables / "matrix_inputs.csv", sep=";")
@@ -73,22 +73,6 @@ assert not ledger.duplicated(["family","scenario"]).any()
 ledger.to_csv(tables / "electricity_ledger.csv", index=False)
 compare(ledger).to_csv(tables / "electricity_benchmarks.csv", index=False)
 matrix = ledger.loc[ledger.family.eq("National matrix")]
-fig, axes = plt.subplots(2,3,figsize=(10,6),sharex=True,sharey=True,layout="constrained")
-colors = {"V1":"#006c73","V2":"#c15e2c"}
-for (area,demolition),ax in zip([(a,d) for a in ["NGRP","UBA"] for d in ["A020","A010","A005"]],axes.flat):
-    panel = matrix[(matrix.area==area)&(matrix.demolition==demolition)]
-    for row in panel.itertuples():
-        x = ["P00","P15","P30"].index(row.pv)
-        offset = (0.09 if row.supply=="V2" else -0.09)+(0.035 if row.untreated=="U06" else -0.035)
-        ax.scatter(x+offset,row.balance_TWh,marker="o" if row.envelope=="S55" else "^",
-                   edgecolors=colors[row.supply],facecolors=colors[row.supply] if row.untreated=="U06" else "none",s=27)
-    ax.axhline(0,color="0.5",lw=.8)
-    ax.set_title(f"{area} · demolition {int(demolition[1:])/100:g}%/yr")
-    ax.set_xticks(range(3),["45%","60%","75%"])
-    ax.grid(axis="y",alpha=.2)
-fig.supxlabel("Floor area assigned to the no-PV configuration")
-fig.supylabel("Rooftop PV minus building demand (TWh/year)")
-fig.savefig(paper / "results/figures/matrix_balances.svg")
 print(matrix.groupby("pv")[["balance_TWh","demand_TWh","rooftop_TWh"]].agg(["min","max"]))
 print(matrix[matrix.scenario.eq("T2040_NGRP_A020_U06_S55_V1_P00")].to_string(index=False))
  
@@ -109,17 +93,5 @@ for factor, base, alternative in [
 pairs = pd.DataFrame(contrasts)
 pairs.to_csv(tables / "matrix_paired_contrasts.csv",index=False)
 if len(pairs):
-    labels = {"area":"Smaller stock area", "demolition":"Demolition 0.20% to 0.05%",
-              "untreated":"Untreated share 6.4% to 0%", "envelope":"Insulation 50:50 to 80:20",
-              "supply":"Heat supply V1 to V2", "P15":"No-PV area 45% to 60%", "P30":"No-PV area 45% to 75%"}
-    groups = pairs.factor.where(pairs.factor.ne("pv"), pairs.alternative.str.rsplit("_",n=1).str[-1])
-    changes = pairs.groupby(groups).balance_TWh.agg(["min","median","max"]).reindex(labels).dropna()
-    fig, ax = plt.subplots(figsize=(8,3.8),layout="constrained")
-    y = range(len(changes))
-    ax.hlines(y, changes["min"], changes["max"], color="#347681", linewidth=3)
-    ax.scatter(changes["median"], y, color="#15424b", s=32, zorder=3)
-    ax.set_yticks(y,[labels[k] for k in changes.index])
-    ax.axvline(0,color="0.5",lw=0.8)
-    ax.grid(axis="x",alpha=.2)
-    ax.set_xlabel("Change in annual building electricity balance (TWh/year)")
-    fig.savefig(paper / "results/figures/matrix_contrasts.svg")
+    plots.matrix_grid(matrix)
+    plots.contrasts(pairs)

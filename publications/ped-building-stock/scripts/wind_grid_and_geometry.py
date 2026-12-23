@@ -1,6 +1,6 @@
 """Wind-signal bookkeeping for matched types and stock-weighted balances."""
 from pathlib import Path
-import matplotlib.pyplot as plt
+import paper_figures as plots
 import numpy as np
 import pandas as pd
 from stock_inputs import BASE, TARGET, SIMULATION
@@ -61,24 +61,7 @@ pool=weighted(flex)
 print('flex cohort',pool.to_dict(),'signal fraction',sim.flex_signal_ratio.unique())
 print(per_type[['flex_signal_pct','signal_pct']].agg(['min','max']))
 print(sector.round(4).to_string(index=False))
-plt.rcParams.update({"svg.fonttype":"none","axes.spines.top":False,"axes.spines.right":False})
-fig,(ax,bx)=plt.subplots(1,2,figsize=(11,4.2),layout="constrained")
-ordered=per_type.sort_values("signal_pct")
-x=np.arange(1,len(ordered)+1)
-ax.stackplot(x,ordered.flex_signal_pct,ordered.minimum_signal_pct,100-ordered.signal_pct,
-             colors=["#007669","#dab674","#d9e2e8"],labels=["Signal: flexible load","Signal: minimum load","Ordinary imports"])
-ax.set(xlabel="Flexible configurations, ranked by signal share",ylabel="Share of annual grid imports (%)",xlim=(1,len(x)),ylim=(0,100))
-ax.set_title("A   Individual heat-pump configurations",loc="left")
-ax.legend(loc="upper left",fontsize=8)
-xx=np.arange(len(sector))
-bx.bar(xx,sector.flex_signal_pct,color="#007669")
-bx.bar(xx,sector.minimum_signal_pct,bottom=sector.flex_signal_pct,color="#dab674")
-for j,v in enumerate(sector.signal_pct):
-    bx.annotate(f"{v:.2f}%",(j,v),xytext=(0,4),textcoords="offset points",ha="center")
-bx.set(xticks=xx,xticklabels=["0%","10%","20%","50%"],xlabel="Eligible floor area participating",ylabel="Signal-attributed share of sector imports (%)",ylim=(0,sector.signal_pct.max()*1.25))
-bx.set_title("B   Austrian building stock, 2040",loc="left")
-fig.savefig(figures/"wind_grid_imports.svg")
-plt.close(fig)
+plots.wind(per_type, sector)
 
 rows=[]
 for case,year in [(base,2024),(target,2040)]:
@@ -96,12 +79,4 @@ for case,year in [(base,2024),(target,2040)]:
     rows.append(grouped.assign(year=year).reset_index())
 balance=pd.concat(rows)
 balance.to_csv(tables/"electricity_by_geometry.csv",index=False)
-fig,axes=plt.subplots(1,2,figsize=(9,4),sharex=True,sharey=True,layout="constrained")
-for ax,(year,g) in zip(axes,balance.groupby("year")):
-    ax.barh(g.geometry,g.deficit,color="#a65728",label="Deficit")
-    ax.barh(g.geometry,g.surplus,color="#007669",label="Surplus")
-    ax.axvline(0,color="#394349",lw=.8)
-    ax.set(title=str(year),xlabel="Annual electricity balance (TWh)")
-axes[0].legend()
-fig.savefig(figures/"electricity_by_geometry.svg")
-plt.close(fig)
+plots.geometry(balance)

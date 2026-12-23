@@ -1,12 +1,9 @@
 """Annual comparisons. All energy flows in TWh/year, except explicit PJ inputs."""
-from pathlib import Path
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from figure_style import ROOT, TABLES, styled, save, PRIORITY, ORANGE, TEAL, PURPLE, SITE, INK
 
-ROOT = Path(__file__).resolve().parents[1]
-TABLES = ROOT / "results/tables"
-FIGURES = ROOT / "results/figures"
 MATRIX = "National matrix"
 TRANSITION = "transition_2040"
 KEY = ["family", "scenario"]
@@ -157,24 +154,17 @@ def summary(data):
         min_final_gap=("final_gap_TWh", "min"), max_final_gap=("final_gap_TWh", "max"))
 
 
-def save(fig, name):
-    with plt.rc_context({"svg.hashsalt": name, "svg.fonttype": "none"}):
-        fig.savefig(FIGURES / (name + ".svg"), metadata={"Date": None}, bbox_inches="tight")
-    path = FIGURES / (name + ".svg")
-    lines = path.read_text(encoding="utf8").splitlines()
-    path.write_text("\n".join(line.rstrip() for line in lines) + "\n", encoding="utf8")
-    return fig
-
-
+@styled
 def pathways(data):
     """Projections enter as separate constraints on the two axes."""
     fig, ax = plt.subplots(figsize=(9, 5.5), layout="constrained")
     ref = national()
     cases = data[data.Szenario.eq(TRANSITION)]
-    symbols = {"P00": ("o", "#006e75", "45%"), "P15": ("s", "#995200", "60%"),
-               "P30": ("^", "#455bab", "75%")}
+    symbols = {"P00": ("o", TEAL, "45%"), "P15": ("s", ORANGE, "60%"),
+               "P30": ("^", PURPLE, "75%")}
     for code, (mark, colour, label) in symbols.items():
-        g = cases[cases.pv.eq(code)]
+        g = cases[cases.family.eq(MATRIX) & cases.pv.eq(code)]
+        assert len(g) == 48
         ax.scatter(g.demand_TWh, g.rooftop_TWh, c=colour, marker=mark, s=22, alpha=.68,
                    label=label + " without PV")
     named = cases[cases.family.eq("National pathway")].set_index("scenario")
@@ -182,25 +172,28 @@ def pathways(data):
         ("Transition_2040_v4_2_HighDH", "Main", (-40, 13)),
         ("Paper_2040_Effizienz", "Efficiency", (10, -5)),
         ("Paper_2040_Fernwaerme", "District heat", (10, -25)),
-        ("Paper_2040_Elektrifizierung", "Heat pumps", (-32, 13))]:
+        ("Paper_2040_Elektrifizierung", "Electrification", (-53, 13))]:
         point = named.loc[case, ["demand_TWh", "rooftop_TWh"]].astype(float)
         ax.scatter(*point, marker="D", s=38, c="white", edgecolor="black", zorder=5)
         ax.annotate(label, point, xytext=offset, textcoords="offset points", fontsize=9,
                     arrowprops=dict(arrowstyle="-", lw=.65), zorder=6)
     for name, demand, _, pv, _ in ref.itertuples(index=False, name=None):
         ax.axvline(demand, color="#939ca3", lw=.85, ls=":", zorder=0)
-        ax.text(demand, 6, name.replace("_", " ").replace("transition", "Transition").upper(),
-                fontsize=8, rotation=90, ha="right", color="#3d4851")
+        ax.text(demand, 5.7, name.replace("_", " ").replace("transition", "Transition").upper(),
+                fontsize=9, rotation=90, ha="right", color=INK)
     limits = pd.read_csv(ROOT / "inputs/pv_sites.csv").other_total.dropna()
     target = ref.loc[ref.Szenario.eq(TRANSITION), "PV national"].item()
     ax.axhspan(target-limits.max(), target-limits.min(), color="#e1efe9", zorder=-2)
     ax.text(30.35, 19, "Transition residual\nfor buildings", fontsize=9, color="#215f55")
     ax.set(xlim=(29, 42.6), ylim=(5, 46), xlabel="Gross building electricity demand (TWh/year)",
            ylabel="Modelled rooftop generation (TWh/year)")
-    ax.legend(loc="upper center", bbox_to_anchor=(.5, 1.12), ncol=3, frameon=False, fontsize=9)
+    ax.scatter([], [], marker="D", s=38, c="white", edgecolor=INK, label="Four pathways")
+    ax.plot([], [], ls=":", color=INK, label="National projections")
+    ax.legend(loc="upper center", bbox_to_anchor=(.5, 1.12), ncol=5, frameon=False, fontsize=8.5, columnspacing=1.1)
     return save(fig, "electricity_pathways")
 
 
+@styled
 def allocation_plot(out):
     """Matched allocations at the anchor, no averaging of unlike stock cases."""
     g = out[out.Szenario.eq(TRANSITION) & out.scenario.str.startswith(
@@ -211,7 +204,7 @@ def allocation_plot(out):
     left = np.zeros(9)
     for field, label, colour in zip(["rooftop_TWh", "ground", "developed", "linear"],
             ["Roof", "Open land", "Developed sites", "Linear infrastructure"],
-            ["#16697a", "#78aa88", "#f3bb64", "#795984"]):
+            SITE):
         ax.barh(y, g[field], left=left, color=colour, height=.73, label=label)
         left += g[field].to_numpy()
     target = g["PV national"].unique().item()
@@ -220,7 +213,8 @@ def allocation_plot(out):
         ax.text(76, pos, f"{-gap:+.1f}", va="center", ha="right", fontsize=9)
     ax.text(76, -.93, "Δ", ha="right")
     ax.text(target + 1, -.93, f"Transition   {target:.1f}", ha="left", fontsize=9)
-    ax.set_yticks(y, [f"{pct}%    {s}" for pct, s in zip(np.repeat([45, 60, 75], 3), g.case)])
+    labels = {"S1":"Full", "S2":"Reduced", "S3":"Half"}
+    ax.set_yticks(y, [f"{pct}%    {s}  {labels[s]}" for pct, s in zip(np.repeat([45, 60, 75], 3), g.case)])
     ax.set(xlim=(0, 77), ylim=(10.5, -1.4), xlabel="Annual PV generation (TWh/year)",
            ylabel="Floor area without PV   /   site case")
     ax.legend(loc="upper center", bbox_to_anchor=(.5, 1.12), ncol=4, frameon=False, fontsize=9)
@@ -369,12 +363,13 @@ def lower_pv():
     return c
 
 
+@styled
 def balance_plot(stock, crossing, cohorts):
     """The shaded band shows the span of interpolated shares, not uncertainty."""
     fig, (a, b) = plt.subplots(1, 2, figsize=(10, 4.7), layout="constrained")
     m = stock[stock.family.eq(MATRIX)]
     for code, label, colour in zip(["P30", "P15", "P00"], ["75%", "60%", "45%"],
-                                   ["#455bab", "#995200", "#006e75"]):
+                                   [PURPLE, ORANGE, TEAL]):
         g = m[m.pv.eq(code)]
         a.scatter(g.positive_pct, g.gap, color=colour, label=label, s=18, alpha=.7)
     a.axhline(0, color="#3a454b", lw=.9, ls="--")
@@ -386,7 +381,7 @@ def balance_plot(stock, crossing, cohorts):
     a.legend(title="Floor area without PV", fontsize=9, frameon=False, loc="upper left")
     a.annotate("38.75–39.19%", (39, 0), (32,-7), arrowprops={"arrowstyle":"->"}, fontsize=9)
     order = ["Stress", "Stress + retrofit", "Low", "Moderate", "Reference"]
-    for path, marker, colour, offset in [("Main","o","#006e75",.12),("Efficiency","D","#995200",-.12)]:
+    for path, marker, colour, offset in [("Main","o",TEAL,.12),("Efficiency","D",ORANGE,-.12)]:
         g = cohorts[cohorts.pathway.eq(path)].groupby("pv_path").pv_TWh.mean().reindex(order)
         b.scatter(g, np.arange(len(order))+offset, marker=marker, color=colour, label=path)
     b.axvspan(10.6, 16.5, color="#e1efe9", zorder=-1)
@@ -522,6 +517,7 @@ def user_balance_thresholds(stock, sensitivity, areas=None):
     return pd.concat(records, ignore_index=True), pd.concat(thresholds, ignore_index=True)
 
 
+@styled
 def user_threshold_figure(crossings):
     """Show positive area at an unchanged PV mix and at the revised zero balance."""
     fig, axes = plt.subplots(1, 2, figsize=(9, 4), sharey=True, layout="constrained")
@@ -529,8 +525,8 @@ def user_threshold_figure(crossings):
     for ax, version in zip(axes, ["V4", "V6"]):
         groups = fixed[fixed.library.eq(version)].groupby("reduction_pct")
         for field, colour, marker, label in [
-            ("fixed_mix_positive_pct", "#956014", "s", "Original PV allocation"),
-            ("positive_pct", "#006e75", "o", "Rebalanced PV allocation")]:
+            ("fixed_mix_positive_pct", PURPLE, "s", "Original PV allocation"),
+            ("positive_pct", TEAL, "o", "Rebalanced PV allocation")]:
             band = groups[field].agg(["min", "median", "max"])
             ax.fill_between(band.index, band["min"], band["max"], color=colour, alpha=.14)
             ax.plot(band.index, band["median"], marker=marker, color=colour, label=label)
@@ -633,6 +629,7 @@ def geometry_tests(areas=None):
         "million_m2","kWh_per_equipped_m2","positive_per_equipped_pct"])
 
 
+@styled
 def geometry_figure(results):
     """Show paired comparisons at annual balance and unchanged equipped NFA."""
     data = results.query("library=='V6' and setting=='Transition'")
@@ -645,8 +642,8 @@ def geometry_figure(results):
             ["A   Positive floor area (%)", "B   PV-equipped floor area (%)", "C   Annual balance (TWh)"]):
         band = data.groupby("strategy")[field].agg(["min","median","max"]).loc[order]
         ax.axvline(band.loc["Uniform","median"], color="#9d9d9d", lw=.9, ls="--")
-        ax.hlines(y, band["min"], band["max"], color="#287880", lw=2)
-        ax.scatter(band["median"], y, c=["#06565f","#06565f","#bd550f","#06565f","#06565f"], zorder=4)
+        ax.hlines(y, band["min"], band["max"], color=[PRIORITY.get(k, INK) for k in order], lw=2)
+        ax.scatter(band["median"], y, c=[PRIORITY.get(k, INK) for k in order], zorder=4)
         ax.set_yticks(y, names)
         ax.set_title(title, fontsize=11, loc="left")
         ax.set_ylim(-.6,4.6)
@@ -725,3 +722,87 @@ def capacity_check(areas=None):
     by_set = out.groupby(["library","stock","setting"])[["GWp","module_km2","generation_TWh"]]
     assert (by_set.max() - by_set.min()).to_numpy().max() < 1e-6
     return out
+
+def balance_curves():
+    """Invert the saved V6 allocations at common sector balances, then take quantiles.
+
+    Each stock starts at P30 (25% equipped). Reconstruct the path towards P00
+    (55%) from its eight marginal yields and positive-area increments. The
+    ordering and ties follow geometry_tests. Never extrapolate a stock.
+    """
+    drivers = pd.read_csv(TABLES / "geometry_margins.csv").query("library == 'V6'")
+    saved = pd.read_csv(TABLES / "geometry_priority.csv").query("library == 'V6'")
+    areas = pd.read_csv(TABLES / "user_electricity_area.csv")
+    areas = areas.query("library == 'V6' and family == @MATRIX").copy()
+    areas["stock"] = areas.scenario.str.rsplit("_", n=1).str[0]
+    areas["setting"] = areas.reduction_pct.astype(str).where(areas.test.eq("Uniform reduction"), "Transition")
+    areas = areas.set_index(["setting", "stock", "pv"])
+    targets = np.linspace(-5, 5, 101)
+    samples = []
+    for setting, strategies in [("0.0", ["Uniform"]), ("Transition", list(PRIORITY))]:
+        for stock, g in drivers[drivers.setting.eq(setting)].groupby("stock"):
+            start, end = [areas.loc[setting, stock, pv] for pv in ("P30", "P00")]
+            np.testing.assert_allclose(g.million_m2.sum(), start.area)
+            extra = .30 * g.million_m2.to_numpy()
+            energy = extra * g.kWh_per_equipped_m2.to_numpy() / 1000
+            positive = extra * g.positive_per_equipped_pct.to_numpy() / start.area
+            np.testing.assert_allclose([start.gap + energy.sum(), start.positive_pct + positive.sum()],
+                                       [end.gap, end.positive_pct], atol=1e-6)
+            storeys = g.geometry.str.extract(r"_(\d+)G$", expand=False).astype(int).to_numpy()
+            scores = {"Uniform": np.zeros_like(storeys), "Low-rise": -storeys, "Tall": storeys}
+            if start.gap > targets.min() or end.gap < targets.max():
+                raise ValueError(f"{stock}: balance outside modelled interval")
+            for strategy in strategies:
+                # The same-storey group receives one common fraction of its increment.
+                levels = np.unique(scores[strategy])[::-1]
+                groups = levels[:, None] == scores[strategy]
+                y = start.gap + np.r_[0, np.cumsum(groups @ energy)]
+                x = start.positive_pct + np.r_[0, np.cumsum(groups @ positive)]
+                if not (np.diff(y) > 0).all():
+                    raise ValueError(f"{stock}: non-increasing PV output")
+                expected = saved.loc[(saved.stock == stock) & (saved.setting == setting)
+                                     & (saved.strategy == strategy), "positive_pct"].item()
+                np.testing.assert_allclose(np.interp(0, y, x), expected, atol=1e-6, rtol=0)
+                samples.extend((setting, strategy, value, share)
+                               for value, share in zip(targets, np.interp(targets, y, x)))
+    frame = pd.DataFrame(samples, columns=["setting", "strategy", "balance_TWh", "positive_pct"])
+    groups = frame.groupby(["setting", "strategy", "balance_TWh"]).positive_pct
+    if len(groups) != 4*len(targets) or not groups.size().eq(48).all():
+        raise ValueError("Expected 48 stocks at every plotted balance")
+    result = groups.agg(["min", "median", "max"]).reset_index()
+    result.to_csv(TABLES / "balance_curves_v6.csv", index=False, float_format="%.8f")
+    return result
+
+
+@styled
+def balance_figure(curves):
+    """Median surplus-producing NFA at a given balance, not a fit to pooled points."""
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.65), sharex=True, sharey=True,
+                            layout="constrained")
+    panels = [
+        ("A   Uniform rooftop PV allocation", [
+            ("Transition", "Uniform", "Adjusted to 30 TWh/year", TEAL, "o", "-"),
+            ("0.0", "Uniform", "Original V6 loads", PURPLE, "s", "--")]),
+        ("B   Building demand of 30 TWh/year", [
+            ("Transition", k, label, PRIORITY[k], mark, line)
+            for k, label, mark, line in zip(PRIORITY, ["Low-rise first", "Uniform", "Tall first"],
+                                            ["^", "o", "s"], ["--", "-", "-."])])]
+    for ax, (title, series) in zip(axes, panels):
+        ax.set_title(title, loc="left")
+        ax.axhline(0, color=INK, lw=1.15)
+        ax.grid(axis="y")
+        ax.set(ylim=(-5.2, 5.2), yticks=range(-4, 5, 2), xlim=(25, 45),
+               xticks=range(25, 46, 5))
+        for setting, strategy, label, color, marker, ls in series:
+            s = curves[(curves.setting == setting) & (curves.strategy == strategy)]
+            x = s.loc[s.balance_TWh.eq(0), "median"].item()
+            ax.fill_betweenx(s.balance_TWh, s["min"], s["max"], color=color, alpha=.12, lw=0)
+            ax.plot(s["median"], s.balance_TWh, color=color, lw=2.1, ls=ls, label=label)
+            ax.scatter(x, 0, c=color, marker=marker, s=60, edgecolors="white", zorder=5)
+            ax.annotate(f"{x:.1f}%", (x, 0), xytext=(0, 10 if strategy != "Uniform" else -18),
+                        textcoords="offset points", ha="center", color=color, weight="bold",
+                        bbox=dict(boxstyle="round,pad=.15", facecolor="white", edgecolor="none"))
+        ax.legend(loc="upper left", handlelength=2.1, fontsize=9)
+    axes[0].set_ylabel("Annual electricity balance (TWh/year)")
+    fig.supxlabel("Net floor area with an annual electricity surplus (%)", fontsize=10)
+    return save(fig, "balance_curves_v6")
