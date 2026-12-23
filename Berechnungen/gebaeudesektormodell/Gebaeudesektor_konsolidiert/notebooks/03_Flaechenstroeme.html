@@ -1,0 +1,3022 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Flächenströme und Maßnahmenraten – Klimaneutrale Plus-Energie-Quartiere</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../../">
+<link href="../../../../Berechnungen/gfz_at/GFZ_AT_Analyse_Anhang.html" rel="next">
+<link href="../../../../Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/notebooks/02_Szenarienvergleich.html" rel="prev">
+<script src="../../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../../site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Keine Treffer",
+    "search-matching-documents-text": "Treffer",
+    "search-copy-link-title": "Link in die Suche kopieren",
+    "search-hide-matches-text": "Zusätzliche Treffer verbergen",
+    "search-more-match-text": "weitere Treffer in diesem Dokument",
+    "search-more-matches-text": "weitere Treffer in diesem Dokument",
+    "search-clear-button-title": "Zurücksetzen",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Abbrechen",
+    "search-submit-button-title": "Abschicken",
+    "search-label": "Suchen"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+
+<link rel="stylesheet" href="../../../../styles/presets.css">
+</head>
+
+<body class="nav-sidebar floating nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../../index.html">
+    <span class="navbar-title">Klimaneutrale Plus-Energie-Quartiere</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Suchen"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Navigation umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link active" href="../../../../index.html" aria-current="page"> 
+<span class="menu-text">Überblick</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../Kapitel/07-praxisbeispiele.html"> 
+<span class="menu-text">Praxisbeispiele</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../Kapitel/07-einstieg.html"> 
+<span class="menu-text">Einstieg und Kontakt</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../index.html#publikationen"> 
+<span class="menu-text">Publikationen</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://simonschaluppe.github.io/peexcel/" target="_blank"> 
+<span class="menu-text">PEExcel-Nachweistool</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../Kapitel/forschungsstand.html"> 
+<span class="menu-text">Intern</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../files/Klimaneutrale-Plus-Energie-Quartiere.docx"> <i class="bi bi-download" role="img">
+</i> 
+<span class="menu-text">Download</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../../Kapitel/forschungsstand.html">Intern</a></li><li class="breadcrumb-item"><a href="../../../../Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/notebooks/03_Flaechenstroeme.html"><span class="chapter-title">Flächenströme und Maßnahmenraten</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Überblick</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false">
+ <span class="menu-text">Nutzen und Anwendung</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Kapitel/01-einführung.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Nutzen und Anwendung</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Kapitel/07-renovierungsfahrplan.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Sanierungsfahrpläne und Entwicklungspfade</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
+ <span class="menu-text">Praxisbeispiele</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Kapitel/07-praxisbeispiele.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Praxisbeispiele</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Kapitel/07-am-bichl.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Am Bichl III</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Kapitel/07-ruginnovation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">RUGInnovation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Kapitel/07-campo-breitenlee.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Campo Breitenlee</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Kapitel/02-standard.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Qualitätsstufen und Anforderungen</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Kapitel/07-anwendung.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Deklaration und Projektphasen</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
+ <span class="menu-text">Wissenschaftliche Grundlagen</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Kapitel/03-methodik.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Von nationalen Zielpfaden zur Quartiersbilanz</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Kapitel/03-zielszenario.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Nationales Zielszenario 2040</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Kapitel/03-allokation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Sektorale Energieallokation</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Kapitel/03-gebaeudebestand.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Gebäudebestand und Entwicklungsszenario 2040</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Kapitel/05-kontextfaktoren.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Kalibrierung der PEQ-Energieanforderungen</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Kapitel/05-kontext-mobilitaet.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Kontextfaktor Mobilität</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Kapitel/05-kontext-sanierung.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Kontextfaktor Sanierung</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Kapitel/03-zielwert-thg.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Zielwert THG</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Kapitel/04-bilanzregeln.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Systemgrenze des Quartiers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Kapitel/07-ergebnisse.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Aussagekraft der Ergebnisse</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Kapitel/08-fortschreibung.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Methodenstand und Fortschreibung</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Kapitel/07-einstieg.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Einstieg und Kontakt</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../references.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Literatur</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../about.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Über diesen Bericht</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
+ <span class="menu-text">Publikationen</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../publications/ped-building-stock/manuscript.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Annual Energy Surpluses in Austria’s Building Stock and Their Implications for Positive Energy Districts</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
+ <span class="menu-text">Intern</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Kapitel/forschungsstand.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Forschungsstand und zentrale Ergebnisse</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Berechnungen/gebaeudesektormodell/Internes_Kalibrierungsdashboard.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Gebäudesektor Österreich · Vergleich V4.2</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Berechnungen/sektorenmodell/allokation.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Sektorale Energieallokation – Transition 2040</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Berechnungen/gebaeudesektormodell/Gebaeudesektormodell_Analyse.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Gebäudesektormodell – Analyse der V4.2-Szenarien</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/notebooks/02_Szenarienvergleich.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Szenarienvergleich 2024 und 2040</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/notebooks/03_Flaechenstroeme.html" class="sidebar-item-text sidebar-link active"><span class="chapter-title">Flächenströme und Maßnahmenraten</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Berechnungen/gfz_at/GFZ_AT_Analyse_Anhang.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Ableitung der GFZ-Dichteverteilung des österreichischen Gebäudebestands 2021</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Berechnungen/thg_budget/03_zielwert_thg_ableitung_2025.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">THG-Zielwert – Ableitung mit Bezugsjahr 2025</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Kapitel/datenstand-intern.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Datenstand und offene Entscheidungen</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false">
+ <span class="menu-text">Anhang</span></a>
+          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="false" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Kapitel/anhang-szenariotabellen.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Nationale Energie- und Stromtabellen</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Kapitel/anhang-methodenstand.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Annahmen der Zielwertberechnung</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../Kapitel/anhang-quartiersbilanzierung.html" class="sidebar-item-text sidebar-link"><span class="chapter-title">Annahmen der Quartiersbilanzierung</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Inhaltsverzeichnis</h2>
+   
+  <ul>
+  <li><a href="#zustände-zeitspanne-und-bilanzgrundlage" id="toc-zustände-zeitspanne-und-bilanzgrundlage" class="nav-link active" data-scroll-target="#zustände-zeitspanne-und-bilanzgrundlage">1–2 Zustände, Zeitspanne und Bilanzgrundlage</a></li>
+  <li><a href="#regeln" id="toc-regeln" class="nav-link" data-scroll-target="#regeln">3 Regeln</a></li>
+  <li><a href="#blockdiagnose" id="toc-blockdiagnose" class="nav-link" data-scroll-target="#blockdiagnose">Blockdiagnose</a></li>
+  <li><a href="#flüsse-laden-oder-rekonstruieren-status-und-kontrollen" id="toc-flüsse-laden-oder-rekonstruieren-status-und-kontrollen" class="nav-link" data-scroll-target="#flüsse-laden-oder-rekonstruieren-status-und-kontrollen">4–5 Flüsse laden oder rekonstruieren; Status und Kontrollen</a></li>
+  <li><a href="#flüsse-als-sankey" id="toc-flüsse-als-sankey" class="nav-link" data-scroll-target="#flüsse-als-sankey">6 Flüsse als Sankey</a></li>
+  <li><a href="#änderungsanteile-neubau-und-abriss" id="toc-änderungsanteile-neubau-und-abriss" class="nav-link" data-scroll-target="#änderungsanteile-neubau-und-abriss">7 Änderungsanteile, Neubau und Abriss</a></li>
+  <li><a href="#maßnahmenraten-und-maßnahmenkombinationen" id="toc-maßnahmenraten-und-maßnahmenkombinationen" class="nav-link" data-scroll-target="#maßnahmenraten-und-maßnahmenkombinationen">8 Maßnahmenraten und Maßnahmenkombinationen</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../../Kapitel/forschungsstand.html">Intern</a></li><li class="breadcrumb-item"><a href="../../../../Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/notebooks/03_Flaechenstroeme.html"><span class="chapter-title">Flächenströme und Maßnahmenraten</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-title">Flächenströme und Maßnahmenraten</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Modellstand V4.2 · Bestand 2024 und Bottom-up 2040. Die gespeicherten Ausgaben stammen aus dem Modell von Raphael. <a href="../../../../Kapitel/forschungsstand.html">Zur Ergebnisübersicht</a></p>
+<section id="zustände-zeitspanne-und-bilanzgrundlage" class="level2">
+<h2 class="anchored" data-anchor-id="zustände-zeitspanne-und-bilanzgrundlage">1–2 Zustände, Zeitspanne und Bilanzgrundlage</h2>
+<ul>
+<li><strong>Was:</strong> Lädt A und B mit Integritätsprüfung, die Bestandsbilanz des Paares und zeigt die Pflichtprüfungen vor jeder Rekonstruktion.</li>
+<li><strong>Eingaben:</strong> <code>results/szenarien/&lt;A&gt;</code>, <code>&lt;B&gt;</code>, Bestandsentwicklung.xlsx</li>
+<li><strong>Rechnet oder liest:</strong> liest nur</li>
+<li><strong>Annahmen:</strong> Gesamtbilanz T_A − D + N = T_B. Zeitreihenfolge: Jahr B &gt; Jahr A.</li>
+<li><strong>Interpretation:</strong> Bei ungleicher NGF ohne Bruttoangaben: FEHLER (nur Nettoänderung bekannt).</li>
+<li><strong>Sperrende Fehler:</strong> Zustand fehlt, Integrität verletzt, ungültige Typen, Bilanzwiderspruch</li>
+</ul>
+<div id="91010e20" class="cell" data-execution_count="37">
+<div class="cell-output cell-output-stdout">
+<pre><code>A: Bestand_2024_v6red 2024 results/szenarien/Bestand_2024_v6red/Verteilung.csv | B: Transition_2040_v6_HighDH 2040 results/szenarien/Transition_2040_v6_HighDH/Verteilung.csv | Zeitspanne: 16 Jahre
+Bilanzstatus: BILANZ_OK – Neubau und Abriss vorgegeben; T_A − D + N = T_B innerhalb der Bilanztoleranz.</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Groesse</th>
+<th data-quarto-table-cell-role="th">NGF_m2</th>
+<th data-quarto-table-cell-role="th">Anteil_Ausgangs_NGF_pct</th>
+<th data-quarto-table-cell-role="th">pct_Ausgangs_NGF_pro_Jahr</th>
+<th data-quarto-table-cell-role="th">Eingabeart</th>
+<th data-quarto-table-cell-role="th">Vorgabe</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Ausgangsbestand T_A</td>
+<td>8.898726e+08</td>
+<td>100.000000</td>
+<td>NaN</td>
+<td></td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Abriss D</td>
+<td>2.847592e+07</td>
+<td>3.200000</td>
+<td>0.200000</td>
+<td>Periodenflaeche_m2</td>
+<td>2.847592e+07</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Verbleibender Bestand T_A − D</td>
+<td>8.613966e+08</td>
+<td>96.800000</td>
+<td>NaN</td>
+<td></td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Neubau N</td>
+<td>1.369470e+08</td>
+<td>15.389512</td>
+<td>0.961845</td>
+<td>Periodenflaeche_m2</td>
+<td>1.369470e+08</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Zielbestand Soll T_A − D + N</td>
+<td>9.983437e+08</td>
+<td>112.189512</td>
+<td>NaN</td>
+<td></td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>Zielbestand Ist T_B</td>
+<td>9.983437e+08</td>
+<td>112.189512</td>
+<td>NaN</td>
+<td></td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>Nettoänderung N − D = T_B − T_A</td>
+<td>1.084711e+08</td>
+<td>12.189512</td>
+<td>0.761845</td>
+<td></td>
+<td>NaN</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Pruefung</th>
+<th data-quarto-table-cell-role="th">Status</th>
+<th data-quarto-table-cell-role="th">Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Regeln gültig und dokumentiert</td>
+<td>OK</td>
+<td>config/flaechenstroeme/uebergaenge.json</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Zustand A gültig (Typen, Nichtnegativität, FW/...</td>
+<td>OK</td>
+<td>Bestand_2024_v6red</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Zustand A gespeichert und unverändert (Ausgabe...</td>
+<td>OK</td>
+<td>OK (SHA-256 der Ausgaben geprüft)</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Zustand B gültig (Typen, Nichtnegativität, FW/...</td>
+<td>OK</td>
+<td>Transition_2040_v6_HighDH</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Zustand B gespeichert und unverändert (Ausgabe...</td>
+<td>OK</td>
+<td>OK (SHA-256 der Ausgaben geprüft)</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>Zeitreihenfolge (Jahr B &gt; Jahr A)</td>
+<td>OK</td>
+<td>2024 → 2040</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>Gesamtbilanz T_A − D + N = T_B</td>
+<td>OK</td>
+<td>A 889,872,558.00 m² − Abriss 28,475,921.86 m² ...</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="regeln" class="level2">
+<h2 class="anchored" data-anchor-id="regeln">3 Regeln</h2>
+<ul>
+<li><strong>Was:</strong> Zulässige Einzelübergänge je Eigenschaft (ohne unveränderte Paare).</li>
+<li><strong>Eingaben:</strong> <code>config/flaechenstroeme/uebergaenge.json</code></li>
+<li><strong>Rechnet oder liest:</strong> liest und validiert</li>
+<li><strong>Annahmen:</strong> Unverändert ist erlaubt; nicht genannte Änderungen sind verboten; keine Verkettung von Gruppenregeln; WP nur in zulässigen Zielqualitäten.</li>
+<li><strong>Interpretation:</strong> –</li>
+<li><strong>Sperrende Fehler:</strong> ungültige Regeln</li>
+</ul>
+<div id="dfe53a81" class="cell" data-execution_count="38">
+<div class="cell-output cell-output-stdout">
+<pre><code>Unveränderlich: geometry, weather, mass | Zielfunktion: 2: max. unveränderte Fläche, dann min. Versorgungswechsel</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Eigenschaft</th>
+<th data-quarto-table-cell-role="th">Pre</th>
+<th data-quarto-table-cell-role="th">Post</th>
+<th data-quarto-table-cell-role="th">Unveraendert</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">11</th>
+<td>quality</td>
+<td>1919-44</td>
+<td>Neu_10cm</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">12</th>
+<td>quality</td>
+<td>1919-44</td>
+<td>Neu_20cm</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">13</th>
+<td>quality</td>
+<td>1919-44</td>
+<td>Neu_30cm</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">15</th>
+<td>quality</td>
+<td>1945-59</td>
+<td>Neu_10cm</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">16</th>
+<td>quality</td>
+<td>1945-59</td>
+<td>Neu_20cm</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">17</th>
+<td>quality</td>
+<td>1945-59</td>
+<td>Neu_30cm</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">19</th>
+<td>quality</td>
+<td>1960-79</td>
+<td>Neu_10cm</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">20</th>
+<td>quality</td>
+<td>1960-79</td>
+<td>Neu_20cm</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">21</th>
+<td>quality</td>
+<td>1960-79</td>
+<td>Neu_30cm</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">23</th>
+<td>quality</td>
+<td>1980-89</td>
+<td>Neu_20cm</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">24</th>
+<td>quality</td>
+<td>1980-89</td>
+<td>Neu_30cm</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">26</th>
+<td>quality</td>
+<td>1990-99</td>
+<td>Neu_20cm</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">27</th>
+<td>quality</td>
+<td>1990-99</td>
+<td>Neu_30cm</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">29</th>
+<td>quality</td>
+<td>Neu_10cm</td>
+<td>Neu_20cm</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">30</th>
+<td>quality</td>
+<td>Neu_10cm</td>
+<td>Neu_30cm</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">33</th>
+<td>quality</td>
+<td>vor1919</td>
+<td>Neu_10cm</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">34</th>
+<td>quality</td>
+<td>vor1919</td>
+<td>Neu_20cm</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">35</th>
+<td>quality</td>
+<td>vor1919</td>
+<td>Neu_30cm</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">38</th>
+<td>energy</td>
+<td>Bio</td>
+<td>DH</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">39</th>
+<td>energy</td>
+<td>Bio</td>
+<td>WP_Luft</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">40</th>
+<td>energy</td>
+<td>Bio</td>
+<td>WP_Sole</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">41</th>
+<td>energy</td>
+<td>Bio</td>
+<td>WP_Sole_fc</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">42</th>
+<td>energy</td>
+<td>Bio</td>
+<td>WP_Wasser</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">44</th>
+<td>energy</td>
+<td>DH</td>
+<td>WP_Luft</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">45</th>
+<td>energy</td>
+<td>DH</td>
+<td>WP_Sole</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">46</th>
+<td>energy</td>
+<td>DH</td>
+<td>WP_Sole_fc</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">47</th>
+<td>energy</td>
+<td>DH</td>
+<td>WP_Wasser</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">48</th>
+<td>energy</td>
+<td>Elektro</td>
+<td>DH</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">50</th>
+<td>energy</td>
+<td>Elektro</td>
+<td>WP_Luft</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">51</th>
+<td>energy</td>
+<td>Elektro</td>
+<td>WP_Sole</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">52</th>
+<td>energy</td>
+<td>Elektro</td>
+<td>WP_Sole_fc</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">53</th>
+<td>energy</td>
+<td>Elektro</td>
+<td>WP_Wasser</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">54</th>
+<td>energy</td>
+<td>Erdgas</td>
+<td>Bio</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">55</th>
+<td>energy</td>
+<td>Erdgas</td>
+<td>DH</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">56</th>
+<td>energy</td>
+<td>Erdgas</td>
+<td>Elektro</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">58</th>
+<td>energy</td>
+<td>Erdgas</td>
+<td>WP_Luft</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">59</th>
+<td>energy</td>
+<td>Erdgas</td>
+<td>WP_Sole</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">60</th>
+<td>energy</td>
+<td>Erdgas</td>
+<td>WP_Sole_fc</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">61</th>
+<td>energy</td>
+<td>Erdgas</td>
+<td>WP_Wasser</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">62</th>
+<td>energy</td>
+<td>Oel</td>
+<td>Bio</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">63</th>
+<td>energy</td>
+<td>Oel</td>
+<td>DH</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">64</th>
+<td>energy</td>
+<td>Oel</td>
+<td>Elektro</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">66</th>
+<td>energy</td>
+<td>Oel</td>
+<td>WP_Luft</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">67</th>
+<td>energy</td>
+<td>Oel</td>
+<td>WP_Sole</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">68</th>
+<td>energy</td>
+<td>Oel</td>
+<td>WP_Sole_fc</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">69</th>
+<td>energy</td>
+<td>Oel</td>
+<td>WP_Wasser</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">75</th>
+<td>pv</td>
+<td>PV0</td>
+<td>PV30</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">76</th>
+<td>pv</td>
+<td>PV0</td>
+<td>PV70</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">77</th>
+<td>pv</td>
+<td>PV0</td>
+<td>PV90</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">79</th>
+<td>pv</td>
+<td>PV30</td>
+<td>PV70</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">80</th>
+<td>pv</td>
+<td>PV30</td>
+<td>PV90</td>
+<td>False</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">82</th>
+<td>pv</td>
+<td>PV70</td>
+<td>PV90</td>
+<td>False</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">85</th>
+<td>flex</td>
+<td>noFlex</td>
+<td>Flex</td>
+<td>False</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="blockdiagnose" class="level2">
+<h2 class="anchored" data-anchor-id="blockdiagnose">Blockdiagnose</h2>
+<ul>
+<li><strong>Was:</strong> Notwendige Bedingungen je unveränderlichem Block (Geometrie × Wetter × Masse), dieselben wie vor der Rekonstruktion.</li>
+<li><strong>Eingaben:</strong> Zustände A und B, Regeln, Bestandsbilanz des Paares</li>
+<li><strong>Rechnet oder liest:</strong> rechnet einfache Bilanzen, keine Optimierung</li>
+<li><strong>Annahmen:</strong> Mit Bruttovorgaben (<code>BILANZ_OK</code>) werden Neubau und Abriss innerhalb der Freigaben berücksichtigt; sonst gelten die Bedingungen für konstanten Bestand. Geprüft werden Einzelmerkmale und (ab 1.6.2) Kombinationen veränderlicher Merkmale, z. B. Qualität × Versorgung: Fläche einer Kombination kann nur aus derselben Kombination oder freigegebenem Neubau entstehen bzw. nur in sie übergehen oder freigegeben abgerissen werden. Gemeldet werden nur minimale Kombinationen. Notwendige, nicht hinreichende Bedingung; scheitert die Rekonstruktion trotzdem (Solverstatus 2), ortet eine Fehlmengenanalyse in der Diagnose die betroffenen Typen (Ebene „Fehlmengen A/B“).</li>
+<li><strong>Interpretation:</strong> 0 Konflikte: notwendige Bedingungen erfüllt. Defizite zeigen Flächen, die mit Regeln und Freigaben nicht erreichbar sind; Eigenschaft „Kombination“ kennzeichnet Konflikte, die erst im Zusammenspiel mehrerer Merkmale entstehen. Defizite zeigen Flächen, die mit Regeln und Freigaben nicht erreichbar sind. Bei ungleicher NGF ohne Bruttovorgaben gibt es nur eine Meldung „nur Nettoänderung bekannt“ (keine Blockprüfung). Die Zeile „Grundlage“ nennt, ob Neubau/Abriss berücksichtigt wurden.</li>
+<li><strong>Sperrende Fehler:</strong> Bestandsbilanz nicht <code>BILANZ_OK</code> bei ungleicher NGF</li>
+</ul>
+<div id="99da26ca" class="cell" data-execution_count="39">
+<div class="cell-output cell-output-stdout">
+<pre><code>0 Konflikte in 0 Blöcken | Grundlage: mit Neubau/Abriss (Bestandsentwicklung, Status BILANZ_OK)</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Block</th>
+<th data-quarto-table-cell-role="th">Ebene</th>
+<th data-quarto-table-cell-role="th">Eigenschaft</th>
+<th data-quarto-table-cell-role="th">Kategorie</th>
+<th data-quarto-table-cell-role="th">Meldung</th>
+<th data-quarto-table-cell-role="th">Defizit_m2</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="flüsse-laden-oder-rekonstruieren-status-und-kontrollen" class="level2">
+<h2 class="anchored" data-anchor-id="flüsse-laden-oder-rekonstruieren-status-und-kontrollen">4–5 Flüsse laden oder rekonstruieren; Status und Kontrollen</h2>
+<ul>
+<li><strong>Was:</strong> Liest vorhandene Flüsse bzw. startet die Rekonstruktion ausdrücklich; zeigt Status, Pflichtprüfungen und Diagnose.</li>
+<li><strong>Eingaben:</strong> wie oben; registrierte Flussdatei oder gespeichertes Ergebnis</li>
+<li><strong>Rechnet oder liest:</strong> Solver nur bei <code>MODUS='Rekonstruktion'</code> und <code>REKONSTRUIEREN=True</code></li>
+<li><strong>Annahmen:</strong> Zielfunktion in zwei Stufen: (1) maximale vollständig unveränderte Typenfläche; (2) bei gleicher unveränderter Fläche minimale Fläche mit Versorgungswechsel (Entscheidung 17.11.2026). Für Sanierung, PV und Flex sowie die Auswahl innerhalb der Freigaben können weiterhin gleichwertige Lösungen existieren.</li>
+<li><strong>Interpretation:</strong> Nur <code>MACHBAR</code> liefert Flüsse. <code>NICHT_ABSCHLIESSEND_GELOEST</code> ist kein Unmachbarkeitsnachweis.</li>
+<li><strong>Sperrende Fehler:</strong> –</li>
+</ul>
+<div id="68456fee" class="cell" data-execution_count="40">
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Rekonstruktion</th>
+<th data-quarto-table-cell-role="th">Status</th>
+<th data-quarto-table-cell-role="th">Bedeutung</th>
+<th data-quarto-table-cell-role="th">Quelle</th>
+<th data-quarto-table-cell-role="th">A</th>
+<th data-quarto-table-cell-role="th">B</th>
+<th data-quarto-table-cell-role="th">Jahre</th>
+<th data-quarto-table-cell-role="th">Fluesse</th>
+<th data-quarto-table-cell-role="th">NGF_m2</th>
+<th data-quarto-table-cell-role="th">Unveraendert_m2</th>
+<th data-quarto-table-cell-role="th">Abriss_m2</th>
+<th data-quarto-table-cell-role="th">Neubau_m2</th>
+<th data-quarto-table-cell-role="th">Bilanzstatus</th>
+<th data-quarto-table-cell-role="th">Zustaende_unveraendert</th>
+<th data-quarto-table-cell-role="th">Meldung</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Bestand_2024_v6red__Transition_2040_v6_HighDH</td>
+<td>MACHBAR</td>
+<td>Gültige Flüsse; alle Pflichtprüfungen bestanden.</td>
+<td>rekonstruiert</td>
+<td>Bestand_2024_v6red</td>
+<td>Transition_2040_v6_HighDH</td>
+<td>16</td>
+<td>14287</td>
+<td>8.613966e+08</td>
+<td>3.916019e+08</td>
+<td>2.847592e+07</td>
+<td>1.369470e+08</td>
+<td>BILANZ_OK</td>
+<td>True</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Pruefung</th>
+<th data-quarto-table-cell-role="th">Status</th>
+<th data-quarto-table-cell-role="th">Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Regeln gültig und dokumentiert</td>
+<td>OK</td>
+<td>config/flaechenstroeme/uebergaenge.json</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Zustand A gültig (Typen, Nichtnegativität, FW/...</td>
+<td>OK</td>
+<td>Bestand_2024_v6red</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Zustand A gespeichert und unverändert (Ausgabe...</td>
+<td>OK</td>
+<td>OK (SHA-256 der Ausgaben geprüft)</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Zustand B gültig (Typen, Nichtnegativität, FW/...</td>
+<td>OK</td>
+<td>Transition_2040_v6_HighDH</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Zustand B gespeichert und unverändert (Ausgabe...</td>
+<td>OK</td>
+<td>OK (SHA-256 der Ausgaben geprüft)</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>Zeitreihenfolge (Jahr B &gt; Jahr A)</td>
+<td>OK</td>
+<td>2024 → 2040</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>Gesamtbilanz T_A − D + N = T_B</td>
+<td>OK</td>
+<td>A 889,872,558.00 m² − Abriss 28,475,921.86 m² ...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>Nichtnegativität der Flüsse</td>
+<td>OK</td>
+<td>min 0.0100002 m²</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>Unveränderliche Eigenschaft Geometrie</td>
+<td>OK</td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>Unveränderliche Eigenschaft Wetter</td>
+<td>OK</td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">10</th>
+<td>Unveränderliche Eigenschaft Speichermasse</td>
+<td>OK</td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">11</th>
+<td>Zulässige Einzelübergänge Geometrie</td>
+<td>OK</td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">12</th>
+<td>Zulässige Einzelübergänge Qualität</td>
+<td>OK</td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">13</th>
+<td>Zulässige Einzelübergänge Versorgung</td>
+<td>OK</td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">14</th>
+<td>Zulässige Einzelübergänge PV</td>
+<td>OK</td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">15</th>
+<td>Zulässige Einzelübergänge Flexibilität</td>
+<td>OK</td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">16</th>
+<td>Zulässige Einzelübergänge Wetter</td>
+<td>OK</td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">17</th>
+<td>Zulässige Einzelübergänge Speichermasse</td>
+<td>OK</td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">18</th>
+<td>Gemeinsame Zielkombination nur als belegter Zi...</td>
+<td>OK</td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">19</th>
+<td>WP-Zielqualität</td>
+<td>OK</td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">20</th>
+<td>Fernwärme/Wetter (Wetter unverändert, Zustände...</td>
+<td>OK</td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">21</th>
+<td>Herkunftsrandsummen (Flüsse + Abriss)</td>
+<td>OK</td>
+<td>max. Abweichung 9.31e-10 m² (Toleranz 0.01 m²)</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">22</th>
+<td>Zielrandsummen (Flüsse + Neubau)</td>
+<td>OK</td>
+<td>max. Abweichung 4.66e-10 m² (Toleranz 0.01 m²)</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">23</th>
+<td>Gesamtbilanz (Σ Flüsse + Abriss = NGF A; Σ Flü...</td>
+<td>OK</td>
+<td>Σ Flüsse 861,396,636.14 m², Abriss 28,475,921....</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">24</th>
+<td>Zielwerte = Flüsse (geänderte Fläche, Versorgu...</td>
+<td>OK</td>
+<td>geändert 469,794,759.66 m², Versorgungswechsel...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">25</th>
+<td>Zweite Zielstufe: minimaler Versorgungswechsel...</td>
+<td>OK</td>
+<td>Versorgungswechsel 409,211,129 → 336,371,827 m...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">26</th>
+<td>Nichtnegativität Neubau/Abriss</td>
+<td>OK</td>
+<td></td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">27</th>
+<td>Abriss = Vorgabe</td>
+<td>OK</td>
+<td>Σ Abriss 28,475,921.86 m², Vorgabe 28,475,921....</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">28</th>
+<td>Neubau = Vorgabe</td>
+<td>OK</td>
+<td>Σ Neubau 136,947,047.86 m², Vorgabe 136,947,04...</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">29</th>
+<td>Abriss nur aus freigegebenen Typen</td>
+<td>OK</td>
+<td></td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">30</th>
+<td>Neubau nur in freigegebene Typen</td>
+<td>OK</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Block</th>
+<th data-quarto-table-cell-role="th">NGF_A_m2</th>
+<th data-quarto-table-cell-role="th">NGF_B_m2</th>
+<th data-quarto-table-cell-role="th">Kanten_zulaessig</th>
+<th data-quarto-table-cell-role="th">Bestandsfluss_m2</th>
+<th data-quarto-table-cell-role="th">Abriss_m2</th>
+<th data-quarto-table-cell-role="th">Neubau_m2</th>
+<th data-quarto-table-cell-role="th">Kanten_belegt</th>
+<th data-quarto-table-cell-role="th">Status</th>
+<th data-quarto-table-cell-role="th">Max_Herkunftsfehler_m2</th>
+<th data-quarto-table-cell-role="th">Max_Zielfehler_m2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>EFH_2G | Innsbruck | Leicht</td>
+<td>1.676327e+07</td>
+<td>1.880663e+07</td>
+<td>5920</td>
+<td>1.625854e+07</td>
+<td>5.047318e+05</td>
+<td>2.548093e+06</td>
+<td>299</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>EFH_2G | Innsbruck | mittel</td>
+<td>3.113179e+07</td>
+<td>3.492660e+07</td>
+<td>5920</td>
+<td>3.038224e+07</td>
+<td>7.495461e+05</td>
+<td>4.544360e+06</td>
+<td>298</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>EFH_2G | Innsbruck | schwer</td>
+<td>3.113179e+07</td>
+<td>3.492660e+07</td>
+<td>5920</td>
+<td>2.933426e+07</td>
+<td>1.797533e+06</td>
+<td>5.592346e+06</td>
+<td>300</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>EFH_2G | Wien | Leicht</td>
+<td>3.171965e+07</td>
+<td>3.558612e+07</td>
+<td>5920</td>
+<td>3.168135e+07</td>
+<td>3.830104e+04</td>
+<td>3.904771e+06</td>
+<td>305</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>EFH_2G | Wien | mittel</td>
+<td>5.890792e+07</td>
+<td>6.608850e+07</td>
+<td>5920</td>
+<td>5.770207e+07</td>
+<td>1.205847e+06</td>
+<td>8.386434e+06</td>
+<td>295</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>EFH_2G | Wien | schwer</td>
+<td>5.890792e+07</td>
+<td>6.608850e+07</td>
+<td>5920</td>
+<td>5.800197e+07</td>
+<td>9.059410e+05</td>
+<td>8.086529e+06</td>
+<td>304</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>GWB_5G | Innsbruck | Leicht</td>
+<td>2.158960e+06</td>
+<td>2.422127e+06</td>
+<td>5920</td>
+<td>2.156515e+06</td>
+<td>2.445159e+03</td>
+<td>2.656119e+05</td>
+<td>303</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>GWB_5G | Innsbruck | mittel</td>
+<td>3.850682e+06</td>
+<td>4.320061e+06</td>
+<td>5920</td>
+<td>3.845533e+06</td>
+<td>5.149409e+03</td>
+<td>4.745288e+05</td>
+<td>292</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>GWB_5G | Innsbruck | schwer</td>
+<td>3.850682e+06</td>
+<td>4.320061e+06</td>
+<td>5920</td>
+<td>3.748641e+06</td>
+<td>1.020411e+05</td>
+<td>5.714205e+05</td>
+<td>296</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>GWB_5G | Wien | Leicht</td>
+<td>5.018321e+06</td>
+<td>5.630030e+06</td>
+<td>5920</td>
+<td>5.014272e+06</td>
+<td>4.049051e+03</td>
+<td>6.157579e+05</td>
+<td>298</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">10</th>
+<td>GWB_5G | Wien | mittel</td>
+<td>9.145414e+06</td>
+<td>1.026020e+07</td>
+<td>5920</td>
+<td>9.144982e+06</td>
+<td>4.321933e+02</td>
+<td>1.115214e+06</td>
+<td>299</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">11</th>
+<td>GWB_5G | Wien | schwer</td>
+<td>9.145414e+06</td>
+<td>1.026020e+07</td>
+<td>5920</td>
+<td>9.142769e+06</td>
+<td>2.644427e+03</td>
+<td>1.117426e+06</td>
+<td>302</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">12</th>
+<td>GWB_7G | Innsbruck | Leicht</td>
+<td>2.635639e+06</td>
+<td>2.956910e+06</td>
+<td>5920</td>
+<td>2.607947e+06</td>
+<td>2.769221e+04</td>
+<td>3.489638e+05</td>
+<td>295</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">13</th>
+<td>GWB_7G | Innsbruck | mittel</td>
+<td>4.726540e+06</td>
+<td>5.302682e+06</td>
+<td>5920</td>
+<td>4.346525e+06</td>
+<td>3.800155e+05</td>
+<td>9.561577e+05</td>
+<td>293</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">14</th>
+<td>GWB_7G | Innsbruck | schwer</td>
+<td>4.726540e+06</td>
+<td>5.302682e+06</td>
+<td>5920</td>
+<td>4.707495e+06</td>
+<td>1.904544e+04</td>
+<td>5.951876e+05</td>
+<td>306</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">15</th>
+<td>GWB_7G | Wien | Leicht</td>
+<td>1.227379e+07</td>
+<td>1.376991e+07</td>
+<td>5920</td>
+<td>1.148239e+07</td>
+<td>7.914069e+05</td>
+<td>2.287522e+06</td>
+<td>295</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">16</th>
+<td>GWB_7G | Wien | mittel</td>
+<td>2.216250e+07</td>
+<td>2.486400e+07</td>
+<td>5920</td>
+<td>2.131562e+07</td>
+<td>8.468813e+05</td>
+<td>3.548382e+06</td>
+<td>295</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">17</th>
+<td>GWB_7G | Wien | schwer</td>
+<td>2.216250e+07</td>
+<td>2.486400e+07</td>
+<td>5920</td>
+<td>2.151380e+07</td>
+<td>6.486932e+05</td>
+<td>3.350194e+06</td>
+<td>297</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">18</th>
+<td>MFH_2G | Innsbruck | Leicht</td>
+<td>1.405125e+07</td>
+<td>1.576403e+07</td>
+<td>5920</td>
+<td>1.380061e+07</td>
+<td>2.506367e+05</td>
+<td>1.963416e+06</td>
+<td>295</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">19</th>
+<td>MFH_2G | Innsbruck | mittel</td>
+<td>2.592423e+07</td>
+<td>2.908427e+07</td>
+<td>5920</td>
+<td>2.463530e+07</td>
+<td>1.288937e+06</td>
+<td>4.448974e+06</td>
+<td>300</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">20</th>
+<td>MFH_2G | Innsbruck | schwer</td>
+<td>2.592423e+07</td>
+<td>2.908427e+07</td>
+<td>5920</td>
+<td>2.448958e+07</td>
+<td>1.434656e+06</td>
+<td>4.594694e+06</td>
+<td>297</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">21</th>
+<td>MFH_2G | Wien | Leicht</td>
+<td>1.438337e+07</td>
+<td>1.613663e+07</td>
+<td>5920</td>
+<td>1.340851e+07</td>
+<td>9.748617e+05</td>
+<td>2.728124e+06</td>
+<td>298</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">22</th>
+<td>MFH_2G | Wien | mittel</td>
+<td>2.633375e+07</td>
+<td>2.954371e+07</td>
+<td>5920</td>
+<td>2.571178e+07</td>
+<td>6.219716e+05</td>
+<td>3.831927e+06</td>
+<td>292</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">23</th>
+<td>MFH_2G | Wien | schwer</td>
+<td>2.633375e+07</td>
+<td>2.954371e+07</td>
+<td>5920</td>
+<td>2.516051e+07</td>
+<td>1.173241e+06</td>
+<td>4.383197e+06</td>
+<td>302</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">24</th>
+<td>MFH_4G | Innsbruck | Leicht</td>
+<td>1.041324e+07</td>
+<td>1.168256e+07</td>
+<td>5920</td>
+<td>1.030528e+07</td>
+<td>1.079618e+05</td>
+<td>1.377285e+06</td>
+<td>305</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">25</th>
+<td>MFH_4G | Innsbruck | mittel</td>
+<td>1.873092e+07</td>
+<td>2.101413e+07</td>
+<td>5920</td>
+<td>1.785899e+07</td>
+<td>8.719271e+05</td>
+<td>3.155135e+06</td>
+<td>299</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">26</th>
+<td>MFH_4G | Innsbruck | schwer</td>
+<td>1.873092e+07</td>
+<td>2.101413e+07</td>
+<td>5920</td>
+<td>1.852659e+07</td>
+<td>2.043269e+05</td>
+<td>2.487535e+06</td>
+<td>297</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">27</th>
+<td>MFH_4G | Wien | Leicht</td>
+<td>1.185036e+07</td>
+<td>1.329486e+07</td>
+<td>5920</td>
+<td>1.178547e+07</td>
+<td>6.488705e+04</td>
+<td>1.509388e+06</td>
+<td>297</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">28</th>
+<td>MFH_4G | Wien | mittel</td>
+<td>2.129075e+07</td>
+<td>2.388599e+07</td>
+<td>5920</td>
+<td>2.037041e+07</td>
+<td>9.203447e+05</td>
+<td>3.515584e+06</td>
+<td>295</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">29</th>
+<td>MFH_4G | Wien | schwer</td>
+<td>2.129075e+07</td>
+<td>2.388599e+07</td>
+<td>5920</td>
+<td>2.091369e+07</td>
+<td>3.770674e+05</td>
+<td>2.972306e+06</td>
+<td>297</td>
+<td>OK</td>
+<td>NaN</td>
+<td>NaN</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="flüsse-als-sankey" class="level2">
+<h2 class="anchored" data-anchor-id="flüsse-als-sankey">6 Flüsse als Sankey</h2>
+<ul>
+<li><strong>Was:</strong> Flächenströme zwischen Ausgangs- und Zielbestand für Einzelmerkmale und kombinierte, gruppierte Merkmale (Qualitätsgruppe × Versorgungsgruppe, Geometriegruppe × Versorgungsgruppe, Geometriegruppe × PV, PV × Flexibilität); Neubau links, Abriss rechts.</li>
+<li><strong>Eingaben:</strong> Flusstabelle, Neubau-/Abrisstabelle, <code>config/flaechenstroeme/darstellung.json</code> (Gruppen, Ansichten, Schwellen), Versorgungsgruppen aus <code>massnahmen.json</code>, Farben aus <code>styles/plotly_formatting.py</code></li>
+<li><strong>Rechnet oder liest:</strong> rechnet Aggregationen der vorhandenen Flüsse, keine Optimierung</li>
+<li><strong>Annahmen:</strong> Bandbreite = NGF in Mio. m²; graue Bänder unverändert, farbige Bänder in der Farbe des Ziels; Flüsse unter <code>schwelle_anteil</code> der Gesamtfläche ausgeblendet und im Untertitel ausgewiesen; „nur Änderungen“ blendet unveränderte Flächen aus. 1990-99 ist der Qualitätsgruppe Neu_10cm zugeordnet. Fehlt der Styleguide, werden neutrale Grautöne verwendet.</li>
+<li><strong>Interpretation:</strong> Flüsse sind eine zulässige Zuordnung zwischen Zuständen (maximal unverändert), keine beobachteten Maßnahmen. Breite der Bänder ist vergleichbar innerhalb einer Abbildung, Knotenabstände kleiner Knoten sind für die Beschriftung vergrößert.</li>
+<li><strong>Sperrende Fehler:</strong> Status ≠ MACHBAR: keine Darstellung; ungültige <code>darstellung.json</code> (fehlende Gruppenzuordnung, unbekanntes Merkmal)</li>
+</ul>
+<div id="f6f66c6a" class="cell" data-execution_count="41">
+<div class="cell-output cell-output-stdout">
+<pre><code>Styleguide geladen</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Ansicht</th>
+<th data-quarto-table-cell-role="th">Knoten_links</th>
+<th data-quarto-table-cell-role="th">Knoten_rechts</th>
+<th data-quarto-table-cell-role="th">Fluesse</th>
+<th data-quarto-table-cell-role="th">Gesamt_Mio_m2</th>
+<th data-quarto-table-cell-role="th">Unveraendert_Mio_m2</th>
+<th data-quarto-table-cell-role="th">Ausgeblendet_Mio_m2</th>
+<th data-quarto-table-cell-role="th">Ausgeblendet_Fluesse</th>
+<th data-quarto-table-cell-role="th">Nur_Aenderungen</th>
+<th data-quarto-table-cell-role="th">Hoehe_px</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Qualität</td>
+<td>9</td>
+<td>9</td>
+<td>26</td>
+<td>1026.82</td>
+<td>565.90</td>
+<td>1.32</td>
+<td>6</td>
+<td>False</td>
+<td>520</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Versorgung</td>
+<td>10</td>
+<td>7</td>
+<td>32</td>
+<td>1026.82</td>
+<td>525.02</td>
+<td>0.00</td>
+<td>0</td>
+<td>False</td>
+<td>520</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>PV</td>
+<td>5</td>
+<td>5</td>
+<td>17</td>
+<td>1026.82</td>
+<td>568.63</td>
+<td>0.00</td>
+<td>0</td>
+<td>False</td>
+<td>520</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>Qualitätsgruppe × Versorgungsgruppe</td>
+<td>20</td>
+<td>12</td>
+<td>72</td>
+<td>1026.82</td>
+<td>435.45</td>
+<td>1.08</td>
+<td>4</td>
+<td>False</td>
+<td>800</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Geometriegruppe × Versorgungsgruppe</td>
+<td>16</td>
+<td>10</td>
+<td>37</td>
+<td>1026.82</td>
+<td>525.02</td>
+<td>0.32</td>
+<td>2</td>
+<td>False</td>
+<td>680</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>Geometriegruppe × PV</td>
+<td>13</td>
+<td>13</td>
+<td>46</td>
+<td>1026.82</td>
+<td>568.63</td>
+<td>1.17</td>
+<td>5</td>
+<td>False</td>
+<td>590</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>PV × Flexibilität</td>
+<td>5</td>
+<td>5</td>
+<td>17</td>
+<td>1026.82</td>
+<td>568.63</td>
+<td>0.00</td>
+<td>0</td>
+<td>False</td>
+<td>520</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
+</div>
+</div>
+</section>
+<section id="änderungsanteile-neubau-und-abriss" class="level2">
+<h2 class="anchored" data-anchor-id="änderungsanteile-neubau-und-abriss">7 Änderungsanteile, Neubau und Abriss</h2>
+<ul>
+<li><strong>Was:</strong> Geänderte Bestandsfläche je Typmerkmal (ohne Richtung) und insgesamt; Neubau und Abriss gesondert; Zusammensetzung je Qualität und Versorgung.</li>
+<li><strong>Eingaben:</strong> Flusstabelle, Neubau- und Abrisstabelle</li>
+<li><strong>Rechnet oder liest:</strong> rechnet Summen</li>
+<li><strong>Annahmen:</strong> Nenner Ausgangs-NGF T_A; jede Bestandsfläche zählt je Merkmal einmal; Neubau/Abriss nie als Merkmalsänderung. Zusammensetzung: A = Abriss + verbleibend, B = aus Bestand + Neubau.</li>
+<li><strong>Interpretation:</strong> Anteile einer zulässigen LP-Zuordnung, keine beobachteten Maßnahmen; die Auswahl der Abriss-/Neubautypen innerhalb der Freigaben ist nicht eindeutig (bei gleicher unveränderter Fläche mit minimalem Versorgungswechsel).</li>
+<li><strong>Sperrende Fehler:</strong> Status ≠ MACHBAR</li>
+</ul>
+<div id="ce205588" class="cell" data-execution_count="43">
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Merkmal</th>
+<th data-quarto-table-cell-role="th">Geaenderte_NGF_m2</th>
+<th data-quarto-table-cell-role="th">Anteil_Ausgangs_NGF_pct</th>
+<th data-quarto-table-cell-role="th">Mittel_pct_pro_Jahr</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>Geometrie</td>
+<td>0.000000e+00</td>
+<td>0.000000</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>Qualität</td>
+<td>2.954982e+08</td>
+<td>33.206801</td>
+<td>2.075425</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>Versorgung</td>
+<td>3.363718e+08</td>
+<td>37.800000</td>
+<td>2.362500</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>PV</td>
+<td>2.927662e+08</td>
+<td>32.899786</td>
+<td>2.056237</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>Flexibilität</td>
+<td>0.000000e+00</td>
+<td>0.000000</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>Wetter</td>
+<td>0.000000e+00</td>
+<td>0.000000</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>Speichermasse</td>
+<td>0.000000e+00</td>
+<td>0.000000</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>Beliebige Änderung (ohne Doppelzählung)</td>
+<td>4.697948e+08</td>
+<td>52.793488</td>
+<td>3.299593</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>Abriss (explizit)</td>
+<td>2.847592e+07</td>
+<td>3.200000</td>
+<td>0.200000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
+<td>Neubau (explizit)</td>
+<td>1.369470e+08</td>
+<td>15.389512</td>
+<td>0.961845</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Qualität</th>
+<th data-quarto-table-cell-role="th">A_gesamt_m2</th>
+<th data-quarto-table-cell-role="th">A_verbleibend_m2</th>
+<th data-quarto-table-cell-role="th">Abriss_m2</th>
+<th data-quarto-table-cell-role="th">B_aus_Bestand_m2</th>
+<th data-quarto-table-cell-role="th">Neubau_m2</th>
+<th data-quarto-table-cell-role="th">B_gesamt_m2</th>
+<th data-quarto-table-cell-role="th">Abriss_pct_von_A</th>
+<th data-quarto-table-cell-role="th">Neubau_pct_von_B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>vor1919</td>
+<td>4.426580e+07</td>
+<td>4.300487e+07</td>
+<td>1.260928e+06</td>
+<td>1.996687e+07</td>
+<td>0.000000e+00</td>
+<td>1.996687e+07</td>
+<td>2.848538</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>1919-44</td>
+<td>7.476810e+06</td>
+<td>7.460830e+06</td>
+<td>1.597938e+04</td>
+<td>6.988406e+06</td>
+<td>0.000000e+00</td>
+<td>6.988406e+06</td>
+<td>0.213719</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>1945-59</td>
+<td>1.438653e+07</td>
+<td>1.406626e+07</td>
+<td>3.202671e+05</td>
+<td>6.988406e+06</td>
+<td>0.000000e+00</td>
+<td>6.988406e+06</td>
+<td>2.226159</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>1960-79</td>
+<td>1.512902e+08</td>
+<td>1.353941e+08</td>
+<td>1.589614e+07</td>
+<td>9.983437e+06</td>
+<td>0.000000e+00</td>
+<td>9.983437e+06</td>
+<td>10.507048</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>1980-89</td>
+<td>9.378086e+07</td>
+<td>8.715924e+07</td>
+<td>6.621622e+06</td>
+<td>1.996687e+07</td>
+<td>0.000000e+00</td>
+<td>1.996687e+07</td>
+<td>7.060739</td>
+<td>0.000000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>Neu_10cm</td>
+<td>1.465702e+08</td>
+<td>1.422093e+08</td>
+<td>4.360988e+06</td>
+<td>9.983437e+07</td>
+<td>0.000000e+00</td>
+<td>9.983437e+07</td>
+<td>2.975357</td>
+<td>0.000000</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>Neu_20cm</td>
+<td>2.959363e+08</td>
+<td>2.959363e+08</td>
+<td>0.000000e+00</td>
+<td>3.489720e+08</td>
+<td>4.254076e+07</td>
+<td>3.915128e+08</td>
+<td>0.000000</td>
+<td>10.865741</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>Neu_30cm</td>
+<td>1.361658e+08</td>
+<td>1.361658e+08</td>
+<td>0.000000e+00</td>
+<td>3.486963e+08</td>
+<td>9.440628e+07</td>
+<td>4.431026e+08</td>
+<td>0.000000</td>
+<td>21.305741</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Versorgung</th>
+<th data-quarto-table-cell-role="th">A_gesamt_m2</th>
+<th data-quarto-table-cell-role="th">A_verbleibend_m2</th>
+<th data-quarto-table-cell-role="th">Abriss_m2</th>
+<th data-quarto-table-cell-role="th">B_aus_Bestand_m2</th>
+<th data-quarto-table-cell-role="th">Neubau_m2</th>
+<th data-quarto-table-cell-role="th">B_gesamt_m2</th>
+<th data-quarto-table-cell-role="th">Abriss_pct_von_A</th>
+<th data-quarto-table-cell-role="th">Neubau_pct_von_B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>WP_Sole</td>
+<td>1.468357e+07</td>
+<td>1.468357e+07</td>
+<td>0.000000e+00</td>
+<td>5.558701e+07</td>
+<td>9.538771e+06</td>
+<td>6.512578e+07</td>
+<td>0.000000</td>
+<td>14.646690</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>WP_Wasser</td>
+<td>4.893098e+06</td>
+<td>4.893098e+06</td>
+<td>0.000000e+00</td>
+<td>4.646707e+07</td>
+<td>8.906187e+06</td>
+<td>5.537325e+07</td>
+<td>0.000000</td>
+<td>16.083915</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>WP_Luft</td>
+<td>6.362575e+07</td>
+<td>6.362575e+07</td>
+<td>0.000000e+00</td>
+<td>9.838423e+07</td>
+<td>1.549407e+07</td>
+<td>1.138783e+08</td>
+<td>0.000000</td>
+<td>13.605811</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>WP_Sole_fc</td>
+<td>1.468357e+07</td>
+<td>1.468357e+07</td>
+<td>0.000000e+00</td>
+<td>5.545087e+07</td>
+<td>9.674906e+06</td>
+<td>6.512578e+07</td>
+<td>0.000000</td>
+<td>14.855724</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>DH</td>
+<td>2.669618e+08</td>
+<td>2.669618e+08</td>
+<td>0.000000e+00</td>
+<td>3.821042e+08</td>
+<td>6.715046e+07</td>
+<td>4.492547e+08</td>
+<td>0.000000</td>
+<td>14.947081</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">5</th>
+<td>Bio</td>
+<td>1.601771e+08</td>
+<td>1.601771e+08</td>
+<td>0.000000e+00</td>
+<td>2.234033e+08</td>
+<td>2.618266e+07</td>
+<td>2.495859e+08</td>
+<td>0.000000</td>
+<td>10.490440</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">6</th>
+<td>Erdgas</td>
+<td>1.957720e+08</td>
+<td>1.797629e+08</td>
+<td>1.600908e+07</td>
+<td>0.000000e+00</td>
+<td>0.000000e+00</td>
+<td>0.000000e+00</td>
+<td>8.177413</td>
+<td>NaN</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">7</th>
+<td>Oel</td>
+<td>1.156834e+08</td>
+<td>1.051775e+08</td>
+<td>1.050591e+07</td>
+<td>0.000000e+00</td>
+<td>0.000000e+00</td>
+<td>0.000000e+00</td>
+<td>9.081603</td>
+<td>NaN</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
+<td>Elektro</td>
+<td>5.339235e+07</td>
+<td>5.143142e+07</td>
+<td>1.960931e+06</td>
+<td>0.000000e+00</td>
+<td>0.000000e+00</td>
+<td>0.000000e+00</td>
+<td>3.672681</td>
+<td>NaN</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Abriss 28.476 Mio. m² | Neubau 136.947 Mio. m²</code></pre>
+</div>
+</div>
+</section>
+<section id="maßnahmenraten-und-maßnahmenkombinationen" class="level2">
+<h2 class="anchored" data-anchor-id="maßnahmenraten-und-maßnahmenkombinationen">8 Maßnahmenraten und Maßnahmenkombinationen</h2>
+<ul>
+<li><strong>Was:</strong> Thermische Sanierung, Versorgungswechsel, Dekarbonisierung, PV-Ausbau, Flexibilisierung im Bestand sowie Neubau- und Abrissrate; überschneidungsfreie Kombinationen; Versorgungswechsel nach Gruppen; Fossilbilanz; Merkmale von Neubau und Abriss.</li>
+<li><strong>Eingaben:</strong> Flusstabelle, Neubau-/Abrisstabelle, <code>config/flaechenstroeme/massnahmen.json</code></li>
+<li><strong>Rechnet oder liest:</strong> rechnet Summen aus vorhandenen Flüssen, keine Optimierung</li>
+<li><strong>Annahmen:</strong> Rate (r_M = 100 A_M / (T_A (J_B - J_A))) in % der Ausgangs-NGF pro Jahr (lineare mittlere Periodenrate) und (r_{M,} = 100 A_M / (T_M (J_B - J_A))) mit mittlerem Bestand (T_M = (T_A + T_B)/2), (T_B) = Bestandsflüsse + Neubau; primäre Größe ist (r_{M,}) (Abbildung englisch: Balken und Zahl auf (T_M), in Klammern auf (T_A); Tabelle beide Spalten), entsprechend Definitionen mit dem durchschnittlichen Bestand der Periode. Thermische Sanierung = alle zulässigen Qualitätswechsel, ausgewiesen gesamt und getrennt je Sanierungsart (tiefe Sanierung Altbestand → Neu_20/30cm, Teilsanierung vor1919 bis 1960-79 → Neu_10cm, Nachsanierung 1990-99/Neu_10cm → Neu_20/30cm; jedes Paar genau einer Art zugeordnet); Versorgungswechselrate = jeder Wechsel der Versorgungskategorie (umgangssprachlich „Kesseltauschrate“, Kesseltausch innerhalb einer Kategorie nicht erkennbar); Dekarbonisierungsrate = Wechsel fossil (Erdgas, Öl) → erneuerbar bzw. nicht fossil (Biomasse, Fernwärme, Wärmepumpe, Strom direkt), Teilmenge der Versorgungswechsel, ohne Erdgas ↔︎ Öl, ohne Abriss und Neubau; Fossilbilanz: (F_A = + + + ), zusätzlich bezogen auf die fossile Ausgangsfläche (F_A); PV-Ausbau = höhere PV-Kategorie (NGF, nicht kWp); Flexibilisierung = noFlex → Flex. Rückentwicklungen getrennt. Neubau getrennt vom Bestand.</li>
+<li><strong>Interpretation:</strong> Einzelraten überschneiden sich und dürfen nicht addiert werden; maßgeblich für die Gesamtänderung ist „mindestens eine Änderung“ bzw. die Kombinationstabelle. Rekonstruktionsbasierte Raten einer zulässigen Zuordnung (maximal unverändert, dann minimaler Versorgungswechsel), keine beobachteten Bruttomaßnahmenraten. Die Versorgungswechselrate ist damit die kleinste mit der maximal unveränderten Fläche verträgliche. Fernwärme und Strom gelten als erneuerbar; ihr Erzeugungsmix ist nicht abgebildet. Der Rückgang fossiler Fläche entsteht aus Dekarbonisierung und Abriss – beide stehen getrennt in der Fossilbilanz. Balken „Reverse changes“: Rückentwicklungen (erneuerbar → fossil, niedrigere PV-Kategorie, Flex → noFlex); nur bei einem zulässigen, nicht klassifizierten Qualitätswechsel heißt er „Reverse or unclassified changes“. Gleiche Jahre: keine Jahresrate.</li>
+<li><strong>Sperrende Fehler:</strong> Status ≠ MACHBAR; ungültige <code>massnahmen.json</code>; Kontrollen mit FEHLER</li>
+</ul>
+<div id="d8bb0c65" class="cell" data-execution_count="44">
+<div class="cell-output cell-output-display">
+<style type="text/css">
+#T_470b5_row0_col0, #T_470b5_row0_col1, #T_470b5_row0_col3, #T_470b5_row0_col4, #T_470b5_row0_col5, #T_470b5_row0_col6, #T_470b5_row7_col0, #T_470b5_row7_col1, #T_470b5_row7_col3, #T_470b5_row7_col4, #T_470b5_row7_col5, #T_470b5_row7_col6, #T_470b5_row13_col0, #T_470b5_row13_col1, #T_470b5_row13_col3, #T_470b5_row13_col4, #T_470b5_row13_col5, #T_470b5_row13_col6, #T_470b5_row19_col0, #T_470b5_row19_col1, #T_470b5_row19_col3, #T_470b5_row19_col4, #T_470b5_row19_col5, #T_470b5_row19_col6, #T_470b5_row21_col0, #T_470b5_row21_col1, #T_470b5_row21_col3, #T_470b5_row21_col4, #T_470b5_row21_col5, #T_470b5_row21_col6, #T_470b5_row22_col0, #T_470b5_row22_col1, #T_470b5_row22_col3, #T_470b5_row22_col4, #T_470b5_row22_col5, #T_470b5_row22_col6, #T_470b5_row23_col0, #T_470b5_row23_col1, #T_470b5_row23_col3, #T_470b5_row23_col4, #T_470b5_row23_col5, #T_470b5_row23_col6, #T_470b5_row24_col0, #T_470b5_row24_col1, #T_470b5_row24_col3, #T_470b5_row24_col4, #T_470b5_row24_col5, #T_470b5_row24_col6, #T_470b5_row25_col0, #T_470b5_row25_col1, #T_470b5_row25_col3, #T_470b5_row25_col4, #T_470b5_row25_col5, #T_470b5_row25_col6 {
+  font-weight: bold;
+}
+#T_470b5_row0_col2, #T_470b5_row7_col2, #T_470b5_row13_col2, #T_470b5_row19_col2, #T_470b5_row21_col2, #T_470b5_row22_col2, #T_470b5_row23_col2, #T_470b5_row24_col2, #T_470b5_row25_col2 {
+  white-space: pre;
+  text-align: left;
+  font-weight: bold;
+}
+#T_470b5_row1_col2, #T_470b5_row2_col2, #T_470b5_row3_col2, #T_470b5_row4_col2, #T_470b5_row5_col2, #T_470b5_row6_col2, #T_470b5_row8_col2, #T_470b5_row9_col2, #T_470b5_row10_col2, #T_470b5_row11_col2, #T_470b5_row12_col2, #T_470b5_row14_col2, #T_470b5_row15_col2, #T_470b5_row16_col2, #T_470b5_row17_col2, #T_470b5_row18_col2, #T_470b5_row20_col2 {
+  white-space: pre;
+  text-align: left;
+}
+</style>
+
+<table id="T_470b5" class="caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th id="T_470b5_level0_col0" class="col_heading level0 col0" data-quarto-table-cell-role="th">Bereich</th>
+<th id="T_470b5_level0_col1" class="col_heading level0 col1" data-quarto-table-cell-role="th">Ebene</th>
+<th id="T_470b5_level0_col2" class="col_heading level0 col2" data-quarto-table-cell-role="th">Maßnahme</th>
+<th id="T_470b5_level0_col3" class="col_heading level0 col3" data-quarto-table-cell-role="th">Fläche (Mio. m²)</th>
+<th id="T_470b5_level0_col4" class="col_heading level0 col4" data-quarto-table-cell-role="th">Anteil T_A (%)</th>
+<th id="T_470b5_level0_col5" class="col_heading level0 col5" data-quarto-table-cell-role="th">Rate T_A (%/a)</th>
+<th id="T_470b5_level0_col6" class="col_heading level0 col6" data-quarto-table-cell-role="th">Rate T_M (%/a)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td id="T_470b5_row0_col0" class="data row0 col0">Bestand</td>
+<td id="T_470b5_row0_col1" class="data row0 col1">Rate</td>
+<td id="T_470b5_row0_col2" class="data row0 col2">Thermische Sanierungsrate</td>
+<td id="T_470b5_row0_col3" class="data row0 col3">295,50</td>
+<td id="T_470b5_row0_col4" class="data row0 col4">33,21</td>
+<td id="T_470b5_row0_col5" class="data row0 col5">2,08</td>
+<td id="T_470b5_row0_col6" class="data row0 col6">1,96</td>
+</tr>
+<tr class="even">
+<td id="T_470b5_row1_col0" class="data row1 col0">Bestand</td>
+<td id="T_470b5_row1_col1" class="data row1 col1">davon</td>
+<td id="T_470b5_row1_col2" class="data row1 col2">davon Zielqualität Neu_10cm</td>
+<td id="T_470b5_row1_col3" class="data row1 col3">29,93</td>
+<td id="T_470b5_row1_col4" class="data row1 col4">3,36</td>
+<td id="T_470b5_row1_col5" class="data row1 col5">0,21</td>
+<td id="T_470b5_row1_col6" class="data row1 col6">0,20</td>
+</tr>
+<tr class="odd">
+<td id="T_470b5_row2_col0" class="data row2 col0">Bestand</td>
+<td id="T_470b5_row2_col1" class="data row2 col1">davon</td>
+<td id="T_470b5_row2_col2" class="data row2 col2">davon Zielqualität Neu_20cm</td>
+<td id="T_470b5_row2_col3" class="data row2 col3">53,04</td>
+<td id="T_470b5_row2_col4" class="data row2 col4">5,96</td>
+<td id="T_470b5_row2_col5" class="data row2 col5">0,37</td>
+<td id="T_470b5_row2_col6" class="data row2 col6">0,35</td>
+</tr>
+<tr class="even">
+<td id="T_470b5_row3_col0" class="data row3 col0">Bestand</td>
+<td id="T_470b5_row3_col1" class="data row3 col1">davon</td>
+<td id="T_470b5_row3_col2" class="data row3 col2">davon Zielqualität Neu_30cm</td>
+<td id="T_470b5_row3_col3" class="data row3 col3">212,53</td>
+<td id="T_470b5_row3_col4" class="data row3 col4">23,88</td>
+<td id="T_470b5_row3_col5" class="data row3 col5">1,49</td>
+<td id="T_470b5_row3_col6" class="data row3 col6">1,41</td>
+</tr>
+<tr class="odd">
+<td id="T_470b5_row4_col0" class="data row4 col0">Bestand</td>
+<td id="T_470b5_row4_col1" class="data row4 col1">davon</td>
+<td id="T_470b5_row4_col2" class="data row4 col2">davon Sanierungsart Tiefe Sanierung (Altbestand → Neu_20/30cm)</td>
+<td id="T_470b5_row4_col3" class="data row4 col3">193,26</td>
+<td id="T_470b5_row4_col4" class="data row4 col4">21,72</td>
+<td id="T_470b5_row4_col5" class="data row4 col5">1,36</td>
+<td id="T_470b5_row4_col6" class="data row4 col6">1,28</td>
+</tr>
+<tr class="even">
+<td id="T_470b5_row5_col0" class="data row5 col0">Bestand</td>
+<td id="T_470b5_row5_col1" class="data row5 col1">davon</td>
+<td id="T_470b5_row5_col2" class="data row5 col2">davon Sanierungsart Teilsanierung (Altbestand → Neu_10cm)</td>
+<td id="T_470b5_row5_col3" class="data row5 col3">29,93</td>
+<td id="T_470b5_row5_col4" class="data row5 col4">3,36</td>
+<td id="T_470b5_row5_col5" class="data row5 col5">0,21</td>
+<td id="T_470b5_row5_col6" class="data row5 col6">0,20</td>
+</tr>
+<tr class="odd">
+<td id="T_470b5_row6_col0" class="data row6 col0">Bestand</td>
+<td id="T_470b5_row6_col1" class="data row6 col1">davon</td>
+<td id="T_470b5_row6_col2" class="data row6 col2">davon Sanierungsart Nachsanierung (1990-99/Neu_10cm → Neu_20/30cm)</td>
+<td id="T_470b5_row6_col3" class="data row6 col3">72,31</td>
+<td id="T_470b5_row6_col4" class="data row6 col4">8,13</td>
+<td id="T_470b5_row6_col5" class="data row6 col5">0,51</td>
+<td id="T_470b5_row6_col6" class="data row6 col6">0,48</td>
+</tr>
+<tr class="even">
+<td id="T_470b5_row7_col0" class="data row7 col0">Bestand</td>
+<td id="T_470b5_row7_col1" class="data row7 col1">Rate</td>
+<td id="T_470b5_row7_col2" class="data row7 col2">Versorgungswechselrate</td>
+<td id="T_470b5_row7_col3" class="data row7 col3">336,37</td>
+<td id="T_470b5_row7_col4" class="data row7 col4">37,80</td>
+<td id="T_470b5_row7_col5" class="data row7 col5">2,36</td>
+<td id="T_470b5_row7_col6" class="data row7 col6">2,23</td>
+</tr>
+<tr class="odd">
+<td id="T_470b5_row8_col0" class="data row8 col0">Bestand</td>
+<td id="T_470b5_row8_col1" class="data row8 col1">davon</td>
+<td id="T_470b5_row8_col2" class="data row8 col2">davon nach Wärmepumpe</td>
+<td id="T_470b5_row8_col3" class="data row8 col3">158,00</td>
+<td id="T_470b5_row8_col4" class="data row8 col4">17,76</td>
+<td id="T_470b5_row8_col5" class="data row8 col5">1,11</td>
+<td id="T_470b5_row8_col6" class="data row8 col6">1,05</td>
+</tr>
+<tr class="even">
+<td id="T_470b5_row9_col0" class="data row9 col0">Bestand</td>
+<td id="T_470b5_row9_col1" class="data row9 col1">davon</td>
+<td id="T_470b5_row9_col2" class="data row9 col2">davon nach Fernwärme</td>
+<td id="T_470b5_row9_col3" class="data row9 col3">115,14</td>
+<td id="T_470b5_row9_col4" class="data row9 col4">12,94</td>
+<td id="T_470b5_row9_col5" class="data row9 col5">0,81</td>
+<td id="T_470b5_row9_col6" class="data row9 col6">0,76</td>
+</tr>
+<tr class="odd">
+<td id="T_470b5_row10_col0" class="data row10 col0">Bestand</td>
+<td id="T_470b5_row10_col1" class="data row10 col1">davon</td>
+<td id="T_470b5_row10_col2" class="data row10 col2">davon nach Biomasse</td>
+<td id="T_470b5_row10_col3" class="data row10 col3">63,23</td>
+<td id="T_470b5_row10_col4" class="data row10 col4">7,11</td>
+<td id="T_470b5_row10_col5" class="data row10 col5">0,44</td>
+<td id="T_470b5_row10_col6" class="data row10 col6">0,42</td>
+</tr>
+<tr class="even">
+<td id="T_470b5_row11_col0" class="data row11 col0">Bestand</td>
+<td id="T_470b5_row11_col1" class="data row11 col1">davon</td>
+<td id="T_470b5_row11_col2" class="data row11 col2">davon aus Fossil (Erdgas/Öl)</td>
+<td id="T_470b5_row11_col3" class="data row11 col3">284,94</td>
+<td id="T_470b5_row11_col4" class="data row11 col4">32,02</td>
+<td id="T_470b5_row11_col5" class="data row11 col5">2,00</td>
+<td id="T_470b5_row11_col6" class="data row11 col6">1,89</td>
+</tr>
+<tr class="odd">
+<td id="T_470b5_row12_col0" class="data row12 col0">Bestand</td>
+<td id="T_470b5_row12_col1" class="data row12 col1">davon</td>
+<td id="T_470b5_row12_col2" class="data row12 col2">davon aus Strom direkt</td>
+<td id="T_470b5_row12_col3" class="data row12 col3">51,43</td>
+<td id="T_470b5_row12_col4" class="data row12 col4">5,78</td>
+<td id="T_470b5_row12_col5" class="data row12 col5">0,36</td>
+<td id="T_470b5_row12_col6" class="data row12 col6">0,34</td>
+</tr>
+<tr class="even">
+<td id="T_470b5_row13_col0" class="data row13 col0">Bestand</td>
+<td id="T_470b5_row13_col1" class="data row13 col1">Rate</td>
+<td id="T_470b5_row13_col2" class="data row13 col2">Dekarbonisierungsrate</td>
+<td id="T_470b5_row13_col3" class="data row13 col3">284,94</td>
+<td id="T_470b5_row13_col4" class="data row13 col4">32,02</td>
+<td id="T_470b5_row13_col5" class="data row13 col5">2,00</td>
+<td id="T_470b5_row13_col6" class="data row13 col6">1,89</td>
+</tr>
+<tr class="odd">
+<td id="T_470b5_row14_col0" class="data row14 col0">Bestand</td>
+<td id="T_470b5_row14_col1" class="data row14 col1">davon</td>
+<td id="T_470b5_row14_col2" class="data row14 col2">davon fossil → Wärmepumpe</td>
+<td id="T_470b5_row14_col3" class="data row14 col3">124,52</td>
+<td id="T_470b5_row14_col4" class="data row14 col4">13,99</td>
+<td id="T_470b5_row14_col5" class="data row14 col5">0,87</td>
+<td id="T_470b5_row14_col6" class="data row14 col6">0,82</td>
+</tr>
+<tr class="even">
+<td id="T_470b5_row15_col0" class="data row15 col0">Bestand</td>
+<td id="T_470b5_row15_col1" class="data row15 col1">davon</td>
+<td id="T_470b5_row15_col2" class="data row15 col2">davon fossil → Fernwärme</td>
+<td id="T_470b5_row15_col3" class="data row15 col3">97,19</td>
+<td id="T_470b5_row15_col4" class="data row15 col4">10,92</td>
+<td id="T_470b5_row15_col5" class="data row15 col5">0,68</td>
+<td id="T_470b5_row15_col6" class="data row15 col6">0,64</td>
+</tr>
+<tr class="odd">
+<td id="T_470b5_row16_col0" class="data row16 col0">Bestand</td>
+<td id="T_470b5_row16_col1" class="data row16 col1">davon</td>
+<td id="T_470b5_row16_col2" class="data row16 col2">davon fossil → Biomasse</td>
+<td id="T_470b5_row16_col3" class="data row16 col3">63,23</td>
+<td id="T_470b5_row16_col4" class="data row16 col4">7,11</td>
+<td id="T_470b5_row16_col5" class="data row16 col5">0,44</td>
+<td id="T_470b5_row16_col6" class="data row16 col6">0,42</td>
+</tr>
+<tr class="even">
+<td id="T_470b5_row17_col0" class="data row17 col0">Bestand</td>
+<td id="T_470b5_row17_col1" class="data row17 col1">davon</td>
+<td id="T_470b5_row17_col2" class="data row17 col2">davon aus Erdgas</td>
+<td id="T_470b5_row17_col3" class="data row17 col3">179,76</td>
+<td id="T_470b5_row17_col4" class="data row17 col4">20,20</td>
+<td id="T_470b5_row17_col5" class="data row17 col5">1,26</td>
+<td id="T_470b5_row17_col6" class="data row17 col6">1,19</td>
+</tr>
+<tr class="odd">
+<td id="T_470b5_row18_col0" class="data row18 col0">Bestand</td>
+<td id="T_470b5_row18_col1" class="data row18 col1">davon</td>
+<td id="T_470b5_row18_col2" class="data row18 col2">davon aus Oel</td>
+<td id="T_470b5_row18_col3" class="data row18 col3">105,18</td>
+<td id="T_470b5_row18_col4" class="data row18 col4">11,82</td>
+<td id="T_470b5_row18_col5" class="data row18 col5">0,74</td>
+<td id="T_470b5_row18_col6" class="data row18 col6">0,70</td>
+</tr>
+<tr class="even">
+<td id="T_470b5_row19_col0" class="data row19 col0">Bestand</td>
+<td id="T_470b5_row19_col1" class="data row19 col1">Rate</td>
+<td id="T_470b5_row19_col2" class="data row19 col2">PV-Ausbaurate</td>
+<td id="T_470b5_row19_col3" class="data row19 col3">292,77</td>
+<td id="T_470b5_row19_col4" class="data row19 col4">32,90</td>
+<td id="T_470b5_row19_col5" class="data row19 col5">2,06</td>
+<td id="T_470b5_row19_col6" class="data row19 col6">1,94</td>
+</tr>
+<tr class="odd">
+<td id="T_470b5_row20_col0" class="data row20 col0">Bestand</td>
+<td id="T_470b5_row20_col1" class="data row20 col1">davon</td>
+<td id="T_470b5_row20_col2" class="data row20 col2">davon Erstausstattung (PV0 → PV &gt; 0)</td>
+<td id="T_470b5_row20_col3" class="data row20 col3">240,94</td>
+<td id="T_470b5_row20_col4" class="data row20 col4">27,08</td>
+<td id="T_470b5_row20_col5" class="data row20 col5">1,69</td>
+<td id="T_470b5_row20_col6" class="data row20 col6">1,60</td>
+</tr>
+<tr class="even">
+<td id="T_470b5_row21_col0" class="data row21 col0">Bestand</td>
+<td id="T_470b5_row21_col1" class="data row21 col1">Rate</td>
+<td id="T_470b5_row21_col2" class="data row21 col2">Flexibilisierungsrate</td>
+<td id="T_470b5_row21_col3" class="data row21 col3">0,00</td>
+<td id="T_470b5_row21_col4" class="data row21 col4">0,00</td>
+<td id="T_470b5_row21_col5" class="data row21 col5">0,00</td>
+<td id="T_470b5_row21_col6" class="data row21 col6">0,00</td>
+</tr>
+<tr class="odd">
+<td id="T_470b5_row22_col0" class="data row22 col0">Bestand</td>
+<td id="T_470b5_row22_col1" class="data row22 col1">Summe</td>
+<td id="T_470b5_row22_col2" class="data row22 col2">Bestandsfläche mit mindestens einer Änderung (ohne Doppelzählung)</td>
+<td id="T_470b5_row22_col3" class="data row22 col3">469,79</td>
+<td id="T_470b5_row22_col4" class="data row22 col4">52,79</td>
+<td id="T_470b5_row22_col5" class="data row22 col5">3,30</td>
+<td id="T_470b5_row22_col6" class="data row22 col6">3,11</td>
+</tr>
+<tr class="even">
+<td id="T_470b5_row23_col0" class="data row23 col0">Bestand</td>
+<td id="T_470b5_row23_col1" class="data row23 col1">Summe</td>
+<td id="T_470b5_row23_col2" class="data row23 col2">Bestandsfläche ohne Änderung</td>
+<td id="T_470b5_row23_col3" class="data row23 col3">391,60</td>
+<td id="T_470b5_row23_col4" class="data row23 col4">44,01</td>
+<td id="T_470b5_row23_col5" class="data row23 col5">–</td>
+<td id="T_470b5_row23_col6" class="data row23 col6">–</td>
+</tr>
+<tr class="odd">
+<td id="T_470b5_row24_col0" class="data row24 col0">Extern</td>
+<td id="T_470b5_row24_col1" class="data row24 col1">Rate</td>
+<td id="T_470b5_row24_col2" class="data row24 col2">Neubaurate</td>
+<td id="T_470b5_row24_col3" class="data row24 col3">136,95</td>
+<td id="T_470b5_row24_col4" class="data row24 col4">15,39</td>
+<td id="T_470b5_row24_col5" class="data row24 col5">0,96</td>
+<td id="T_470b5_row24_col6" class="data row24 col6">0,91</td>
+</tr>
+<tr class="even">
+<td id="T_470b5_row25_col0" class="data row25 col0">Extern</td>
+<td id="T_470b5_row25_col1" class="data row25 col1">Rate</td>
+<td id="T_470b5_row25_col2" class="data row25 col2">Abrissrate</td>
+<td id="T_470b5_row25_col3" class="data row25 col3">28,48</td>
+<td id="T_470b5_row25_col4" class="data row25 col4">3,20</td>
+<td id="T_470b5_row25_col5" class="data row25 col5">0,20</td>
+<td id="T_470b5_row25_col6" class="data row25 col6">0,19</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="cell-output cell-output-display">
+<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<pre><code>Unable to display output for mime type(s): application/vnd.plotly.v1+json</code></pre>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<!-- 1. Konfiguration -->
+
+<script type="application/json" class="js-hypothesis-config">
+
+{
+
+  "groupsAllowlist": ["dD625ED6", "Q4qRzANo"],
+
+  "openSidebar": false,
+
+  "showHighlights": false,
+
+  "commentsMode": false
+
+}
+
+</script>
+
+
+
+<!-- 2. Hypothes.is laden -->
+
+<script async="" src="https://hypothes.is/embed.js"></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Kopiert");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Kopiert");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../../../../Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/notebooks/02_Szenarienvergleich.html" class="pagination-link" aria-label="Szenarienvergleich 2024 und 2040">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-title">Szenarienvergleich 2024 und 2040</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../../../Berechnungen/gfz_at/GFZ_AT_Analyse_Anhang.html" class="pagination-link" aria-label="Ableitung der GFZ-Dichteverteilung des österreichischen Gebäudebestands 2021">
+        <span class="nav-page-text"><span class="chapter-title">Ableitung der GFZ-Dichteverteilung des österreichischen Gebäudebestands 2021</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
