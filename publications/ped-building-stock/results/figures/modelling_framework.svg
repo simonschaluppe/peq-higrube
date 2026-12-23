@@ -1,134 +1,307 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="860" viewBox="0 0 1600 860" role="img" aria-labelledby="title desc">
-<title id="title">Overall modelling framework</title>
-<desc id="desc">Three-scale workflow. Configuration scale: building pool of 43,200 configurations, PEXL hourly simulation, Parquet simulation dataset and configuration-level assessment. Building-stock scale: statistical stock, stock mapping, configuration weights and weighted stock indicators. Sector and system scale: transformation scenario, national energy scenario and sector contribution.</desc>
-<defs>
-</defs>
-<rect width="1600" height="860" fill="#ffffff"/>
-<rect x="20" y="20" width="1560" height="260" rx="14" fill="#eef4fa"/>
-<rect x="20" y="20" width="8" height="260" rx="4" fill="#2f5f8a"/>
-<text x="110" y="144.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#2f5f8a">Configuration</text>
-<text x="110" y="170.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#2f5f8a">scale</text>
-<rect x="20" y="300" width="1560" height="260" rx="14" fill="#eef6ee"/>
-<rect x="20" y="300" width="8" height="260" rx="4" fill="#2e6b3a"/>
-<text x="110" y="424.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#2e6b3a">Building-stock</text>
-<text x="110" y="450.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#2e6b3a">scale</text>
-<rect x="20" y="580" width="1560" height="260" rx="14" fill="#fbf3ea"/>
-<rect x="20" y="580" width="8" height="260" rx="4" fill="#a3561c"/>
-<text x="110" y="704.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#a3561c">Sector and</text>
-<text x="110" y="730.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#a3561c">system scale</text>
-<rect x="200" y="52.0" width="320" height="196" rx="10" fill="#ffffff" stroke="#2f5f8a" stroke-width="1.5"/>
-<path d="M200,98.0 V62.0 Q200,52.0 210,52.0 H510 Q520,52.0 520,62.0 V98.0 Z" fill="#ffffff"/>
-<line x1="200" y1="98.0" x2="520" y2="98.0" stroke="#2f5f8a" stroke-width="1"/>
-<text x="360.0" y="83.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#2f5f8a">Building pool</text>
-<text x="360.0" y="132.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">10 geometries × 9 envelopes</text>
-<text x="360.0" y="162.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">10 heat supply × 4 PV levels</text>
-<text x="360.0" y="192.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">2 flex × 2 climates × 3 masses</text>
-<text x="360.0" y="222.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="700" fill="#263238">43,200 configurations</text>
-<rect x="545" y="52.0" width="320" height="196" rx="10" fill="#ffffff" stroke="#2f5f8a" stroke-width="1.5"/>
-<path d="M545,98.0 V62.0 Q545,52.0 555,52.0 H855 Q865,52.0 865,62.0 V98.0 Z" fill="#ffffff"/>
-<line x1="545" y1="98.0" x2="865" y2="98.0" stroke="#2f5f8a" stroke-width="1"/>
-<text x="705.0" y="83.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#2f5f8a">PEXL hourly simulation</text>
-<text x="705.0" y="132.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">8,760 h reference year</text>
-<text x="705.0" y="162.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Heating, cooling, DHW,</text>
-<text x="705.0" y="192.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">electricity and roof PV</text>
-<text x="705.0" y="222.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Annual and seasonal results</text>
-<rect x="890" y="52.0" width="320" height="196" rx="10" fill="#ffffff" stroke="#2f5f8a" stroke-width="1.5"/>
-<path d="M890,98.0 V62.0 Q890,52.0 900,52.0 H1200 Q1210,52.0 1210,62.0 V98.0 Z" fill="#ffffff"/>
-<line x1="890" y1="98.0" x2="1210" y2="98.0" stroke="#2f5f8a" stroke-width="1"/>
-<text x="1050.0" y="83.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#2f5f8a">Simulation dataset</text>
-<text x="1050.0" y="132.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Parquet, one row</text>
-<text x="1050.0" y="162.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">per configuration</text>
-<text x="1050.0" y="192.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Annual indicators</text>
-<text x="1050.0" y="222.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">kWh/(m² NFA·a)</text>
-<rect x="1235" y="52.0" width="320" height="196" rx="10" fill="#ffffff" stroke="#2f5f8a" stroke-width="3"/>
-<path d="M1235,98.0 V62.0 Q1235,52.0 1245,52.0 H1545 Q1555,52.0 1555,62.0 V98.0 Z" fill="#2f5f8a"/>
-<line x1="1235" y1="98.0" x2="1555" y2="98.0" stroke="#2f5f8a" stroke-width="1"/>
-<text x="1395.0" y="83.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#ffffff">Configuration results</text>
-<text x="1395.0" y="132.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Demand and PV generation</text>
-<text x="1395.0" y="162.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Annual electricity and</text>
-<text x="1395.0" y="192.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">primary energy balances</text>
-<text x="1395.0" y="222.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">PED criterion shares</text>
-<rect x="200" y="332.0" width="320" height="196" rx="10" fill="#ffffff" stroke="#2e6b3a" stroke-width="1.5"/>
-<path d="M200,378.0 V342.0 Q200,332.0 210,332.0 H510 Q520,332.0 520,342.0 V378.0 Z" fill="#ffffff"/>
-<line x1="200" y1="378.0" x2="520" y2="378.0" stroke="#2e6b3a" stroke-width="1"/>
-<text x="360.0" y="363.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#2e6b3a">Statistical stock</text>
-<text x="360.0" y="412.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Floor area by use,</text>
-<text x="360.0" y="442.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">storeys, construction</text>
-<text x="360.0" y="472.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">period and region</text>
-<text x="360.0" y="502.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Reference year 2024</text>
-<rect x="545" y="332.0" width="320" height="196" rx="10" fill="#ffffff" stroke="#2e6b3a" stroke-width="1.5"/>
-<path d="M545,378.0 V342.0 Q545,332.0 555,332.0 H855 Q865,332.0 865,342.0 V378.0 Z" fill="#ffffff"/>
-<line x1="545" y1="378.0" x2="865" y2="378.0" stroke="#2e6b3a" stroke-width="1"/>
-<text x="705.0" y="363.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#2e6b3a">Stock mapping</text>
-<text x="705.0" y="412.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Rule-based archetype assignment</text>
-<text x="705.0" y="442.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Climate: regional shares</text>
-<text x="705.0" y="472.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Conditional priors + IPF</text>
-<text x="705.0" y="502.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Targets: envelope, supply, PV</text>
-<rect x="890" y="332.0" width="320" height="196" rx="10" fill="#ffffff" stroke="#2e6b3a" stroke-width="1.5"/>
-<path d="M890,378.0 V342.0 Q890,332.0 900,332.0 H1200 Q1210,332.0 1210,342.0 V378.0 Z" fill="#ffffff"/>
-<line x1="890" y1="378.0" x2="1210" y2="378.0" stroke="#2e6b3a" stroke-width="1"/>
-<text x="1050.0" y="363.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#2e6b3a">Configuration weights</text>
-<text x="1050.0" y="412.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Floor area (m² NFA)</text>
-<text x="1050.0" y="442.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">per configuration</text>
-<text x="1050.0" y="472.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Reference stock 2024</text>
-<text x="1050.0" y="502.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Transition 2040 stock</text>
-<rect x="1235" y="332.0" width="320" height="196" rx="10" fill="#ffffff" stroke="#2e6b3a" stroke-width="3"/>
-<path d="M1235,378.0 V342.0 Q1235,332.0 1245,332.0 H1545 Q1555,332.0 1555,342.0 V378.0 Z" fill="#2e6b3a"/>
-<line x1="1235" y1="378.0" x2="1555" y2="378.0" stroke="#2e6b3a" stroke-width="1"/>
-<text x="1395.0" y="363.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#ffffff">Stock results</text>
-<text x="1395.0" y="412.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Floor-area-weighted</text>
-<text x="1395.0" y="442.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">demand, generation</text>
-<text x="1395.0" y="472.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">and balances</text>
-<text x="1395.0" y="502.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Stock shares by criterion</text>
-<rect x="545" y="612.0" width="320" height="196" rx="10" fill="#ffffff" stroke="#a3561c" stroke-width="1.5"/>
-<path d="M545,658.0 V622.0 Q545,612.0 555,612.0 H855 Q865,612.0 865,622.0 V658.0 Z" fill="#ffffff"/>
-<line x1="545" y1="658.0" x2="865" y2="658.0" stroke="#a3561c" stroke-width="1"/>
-<text x="705.0" y="643.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#a3561c">Transformation scenario</text>
-<text x="705.0" y="692.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Global target distributions:</text>
-<text x="705.0" y="722.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">envelope, supply, PV</text>
-<text x="705.0" y="752.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Floor area target via</text>
-<text x="705.0" y="782.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">demolition and new build</text>
-<rect x="890" y="612.0" width="320" height="196" rx="10" fill="#ffffff" stroke="#a3561c" stroke-width="1.5"/>
-<path d="M890,658.0 V622.0 Q890,612.0 900,612.0 H1200 Q1210,612.0 1210,622.0 V658.0 Z" fill="#ffffff"/>
-<line x1="890" y1="658.0" x2="1210" y2="658.0" stroke="#a3561c" stroke-width="1"/>
-<text x="1050.0" y="643.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#a3561c">National energy scenario</text>
-<text x="1050.0" y="692.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Transition 2040</text>
-<text x="1050.0" y="722.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Final energy by carrier</text>
-<text x="1050.0" y="752.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Renewable generation</text>
-<text x="1050.0" y="782.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Sectoral reference totals</text>
-<rect x="1235" y="612.0" width="320" height="196" rx="10" fill="#ffffff" stroke="#a3561c" stroke-width="3"/>
-<path d="M1235,658.0 V622.0 Q1235,612.0 1245,612.0 H1545 Q1555,612.0 1555,622.0 V658.0 Z" fill="#a3561c"/>
-<line x1="1235" y1="658.0" x2="1555" y2="658.0" stroke="#a3561c" stroke-width="1"/>
-<text x="1395.0" y="643.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" fill="#ffffff">Sector contribution</text>
-<text x="1395.0" y="692.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Demand reduction</text>
-<text x="1395.0" y="722.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Energy carrier mix</text>
-<text x="1395.0" y="752.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Local PV generation</text>
-<text x="1395.0" y="782.0" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17.5" font-weight="400" fill="#263238">Net electricity exchange</text>
-<line x1="522" y1="150.0" x2="530.0" y2="150.0" stroke="#2f5f8a" stroke-width="2.4"/>
-<path d="M542,150.0 L530.0,156.0 L530.0,144.0 Z" fill="#2f5f8a"/>
-<line x1="867" y1="150.0" x2="875.0" y2="150.0" stroke="#2f5f8a" stroke-width="2.4"/>
-<path d="M887,150.0 L875.0,156.0 L875.0,144.0 Z" fill="#2f5f8a"/>
-<line x1="1212" y1="150.0" x2="1220.0" y2="150.0" stroke="#2f5f8a" stroke-width="2.4"/>
-<path d="M1232,150.0 L1220.0,156.0 L1220.0,144.0 Z" fill="#2f5f8a"/>
-<line x1="522" y1="430.0" x2="530.0" y2="430.0" stroke="#2e6b3a" stroke-width="2.4"/>
-<path d="M542,430.0 L530.0,436.0 L530.0,424.0 Z" fill="#2e6b3a"/>
-<line x1="867" y1="430.0" x2="875.0" y2="430.0" stroke="#2e6b3a" stroke-width="2.4"/>
-<path d="M887,430.0 L875.0,436.0 L875.0,424.0 Z" fill="#2e6b3a"/>
-<line x1="1212" y1="430.0" x2="1220.0" y2="430.0" stroke="#2e6b3a" stroke-width="2.4"/>
-<path d="M1232,430.0 L1220.0,436.0 L1220.0,424.0 Z" fill="#2e6b3a"/>
-<line x1="1212" y1="710.0" x2="1220.0" y2="710.0" stroke="#a3561c" stroke-width="2.4"/>
-<path d="M1232,710.0 L1220.0,716.0 L1220.0,704.0 Z" fill="#a3561c"/>
-<line x1="1395.0" y1="250.0" x2="1395.0" y2="317.0" stroke="#37474f" stroke-width="2.4"/>
-<path d="M1395.0,329.0 L1389.0,317.0 L1401.0,317.0 Z" fill="#37474f"/>
-<text x="1407.0" y="296.0" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="16" font-style="italic" fill="#37474f">specific indicators</text>
-<line x1="1395.0" y1="530.0" x2="1395.0" y2="597.0" stroke="#37474f" stroke-width="2.4"/>
-<path d="M1395.0,609.0 L1389.0,597.0 L1401.0,597.0 Z" fill="#37474f"/>
-<text x="1407.0" y="576.0" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="16" font-style="italic" fill="#37474f">stock totals</text>
-<line x1="705.0" y1="610.0" x2="705.0" y2="543.0" stroke="#a3561c" stroke-width="2.4"/>
-<path d="M705.0,531.0 L711.0,543.0 L699.0,543.0 Z" fill="#a3561c"/>
-<text x="717.0" y="576.0" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="16" font-style="italic" fill="#a3561c">scenario targets</text>
-<line x1="360.0" y1="250.0" x2="360.0" y2="317.0" stroke="#37474f" stroke-width="2.4"/>
-<path d="M360.0,329.0 L354.0,317.0 L366.0,317.0 Z" fill="#37474f"/>
-<text x="372.0" y="296.0" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-size="16" font-style="italic" fill="#37474f">archetype classes</text>
-<text x="800.0" y="848" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#546e7a">Stock scenarios reweight the simulated configurations; no additional building simulations are required.</text>
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="754.56pt" height="385.2pt" viewBox="0 0 754.56 385.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.6, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 385.2
+L 754.56 385.2
+L 754.56 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 9.6672 124.62
+L 236.6496 124.62
+L 236.6496 40.572
+L 9.6672 40.572
+z
+" clip-path="url(#p26e29aab38)" style="fill: #305c91; opacity: 0.075"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 263.7888 124.62
+L 490.7712 124.62
+L 490.7712 40.572
+L 263.7888 40.572
+z
+" clip-path="url(#p26e29aab38)" style="fill: #305c91; opacity: 0.075"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 517.9104 124.62
+L 744.8928 124.62
+L 744.8928 40.572
+L 517.9104 40.572
+z
+" clip-path="url(#p26e29aab38)" style="fill: #305c91; opacity: 0.075"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 9.6672 248.22
+L 236.6496 248.22
+L 236.6496 164.172
+L 9.6672 164.172
+z
+" clip-path="url(#p26e29aab38)" style="fill: #00796e; opacity: 0.075"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 263.7888 248.22
+L 490.7712 248.22
+L 490.7712 164.172
+L 263.7888 164.172
+z
+" clip-path="url(#p26e29aab38)" style="fill: #00796e; opacity: 0.075"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 517.9104 248.22
+L 744.8928 248.22
+L 744.8928 164.172
+L 517.9104 164.172
+z
+" clip-path="url(#p26e29aab38)" style="fill: #00796e; opacity: 0.075"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 9.6672 371.82
+L 236.6496 371.82
+L 236.6496 287.772
+L 9.6672 287.772
+z
+" clip-path="url(#p26e29aab38)" style="fill: #b65222; opacity: 0.075"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 263.7888 371.82
+L 490.7712 371.82
+L 490.7712 287.772
+L 263.7888 287.772
+z
+" clip-path="url(#p26e29aab38)" style="fill: #b65222; opacity: 0.075"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 517.9104 371.82
+L 744.8928 371.82
+L 744.8928 287.772
+L 517.9104 287.772
+z
+" clip-path="url(#p26e29aab38)" style="fill: #b65222; opacity: 0.075"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 9.6672 40.572
+L 236.6496 40.572
+" clip-path="url(#p26e29aab38)" style="fill: none; stroke: #305c91; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 263.7888 40.572
+L 490.7712 40.572
+" clip-path="url(#p26e29aab38)" style="fill: none; stroke: #305c91; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 517.9104 40.572
+L 744.8928 40.572
+" clip-path="url(#p26e29aab38)" style="fill: none; stroke: #305c91; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 9.6672 164.172
+L 236.6496 164.172
+" clip-path="url(#p26e29aab38)" style="fill: none; stroke: #00796e; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 263.7888 164.172
+L 490.7712 164.172
+" clip-path="url(#p26e29aab38)" style="fill: none; stroke: #00796e; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 517.9104 164.172
+L 744.8928 164.172
+" clip-path="url(#p26e29aab38)" style="fill: none; stroke: #00796e; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_7">
+    <path d="M 9.6672 287.772
+L 236.6496 287.772
+" clip-path="url(#p26e29aab38)" style="fill: none; stroke: #b65222; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_8">
+    <path d="M 263.7888 287.772
+L 490.7712 287.772
+" clip-path="url(#p26e29aab38)" style="fill: none; stroke: #b65222; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="line2d_9">
+    <path d="M 517.9104 287.772
+L 744.8928 287.772
+" clip-path="url(#p26e29aab38)" style="fill: none; stroke: #b65222; stroke-width: 1.7; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #305c91" x="9.6672" y="28.212" transform="rotate(-0 9.6672 28.212)">1   Building configurations</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #305c91" x="123.1584" y="65.292" transform="rotate(-0 123.1584 65.292)">Archetype library</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #182f42" transform="translate(70.416994 95.872586)">43,200 combinations</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #182f42" transform="translate(57.319337 108.210164)">of seven input dimensions</text>
+   </g>
+   <g id="patch_11">
+    <path d="M 240.116992 82.596
+Q 250.21843 82.596 258.866424 82.596
+" style="fill: none; stroke: #182f42; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 254.866424 80.596
+L 258.866424 82.596
+L 254.866424 84.596
+z
+" style="fill: #182f42; stroke: #182f42; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #305c91" x="377.28" y="65.292" transform="rotate(-0 377.28 65.292)">Hourly simulation</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #182f42" transform="translate(309.505 95.872586)">PEXL heat and power flows</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #182f42" transform="translate(324.68 108.210164)">8,760 hours per year</text>
+   </g>
+   <g id="patch_12">
+    <path d="M 494.238592 82.596
+Q 504.34003 82.596 512.988024 82.596
+" style="fill: none; stroke: #182f42; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 508.988024 80.596
+L 512.988024 82.596
+L 508.988024 84.596
+z
+" style="fill: #182f42; stroke: #182f42; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #305c91" x="631.4016" y="65.292" transform="rotate(-0 631.4016 65.292)">Annual indicators</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #182f42" transform="translate(570.071131 95.872586)">Demand, rooftop PV and</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #182f42" transform="translate(573.173475 108.210164)">balances per m² of NFA</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #00796e" x="9.6672" y="151.812" transform="rotate(-0 9.6672 151.812)">2   Austrian building stock</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #00796e" x="123.1584" y="188.892" transform="rotate(-0 123.1584 188.892)">2024 floor area</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #182f42" transform="translate(64.5584 219.472586)">889.9 million m² of NFA</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #182f42" transform="translate(46.581056 231.810164)">by use, height, age and region</text>
+   </g>
+   <g id="patch_13">
+    <path d="M 240.116992 206.196
+Q 250.21843 206.196 258.866424 206.196
+" style="fill: none; stroke: #182f42; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 254.866424 204.196
+L 258.866424 206.196
+L 254.866424 208.196
+z
+" style="fill: #182f42; stroke: #182f42; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #00796e" x="377.28" y="188.892" transform="rotate(-0 377.28 188.892)">Stock weights</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #182f42" transform="translate(313.409687 219.472586)">9,984 configurations with</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #182f42" transform="translate(326.037031 231.810164)">positive NFA in 2024</text>
+   </g>
+   <g id="patch_14">
+    <path d="M 494.238592 206.196
+Q 504.34003 206.196 512.988024 206.196
+" style="fill: none; stroke: #182f42; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 508.988024 204.196
+L 512.988024 206.196
+L 508.988024 208.196
+z
+" style="fill: #182f42; stroke: #182f42; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #00796e" x="631.4016" y="188.892" transform="rotate(-0 631.4016 188.892)">Weighted totals</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #182f42" transform="translate(558.352381 219.472586)">Annual energy flows and NFA</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #182f42" transform="translate(554.791444 231.810164)">meeting each surplus criterion</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #b65222" x="9.6672" y="275.412" transform="rotate(-0 9.6672 275.412)">3   National comparison</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #b65222" x="123.1584" y="312.492" transform="rotate(-0 123.1584 312.492)">2040 pathways</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #182f42" transform="translate(59.707619 343.072586)">Construction, renovation,</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #182f42" transform="translate(56.062306 355.410164)">heat supply and PV uptake</text>
+   </g>
+   <g id="text_18">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #b65222" x="377.28" y="312.492" transform="rotate(-0 377.28 312.492)">National projections</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #182f42" transform="translate(312.520625 343.072586)">Transition, WEM and WAM</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #182f42" transform="translate(305.953437 355.410164)">Demand and total PV output</text>
+   </g>
+   <g id="patch_15">
+    <path d="M 494.238592 329.796
+Q 504.34003 329.796 512.988024 329.796
+" style="fill: none; stroke: #182f42; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 508.988024 327.796
+L 512.988024 329.796
+L 508.988024 331.796
+z
+" style="fill: #182f42; stroke: #182f42; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="text_20">
+    <text style="font-weight: 700; font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #b65222" x="631.4016" y="312.492" transform="rotate(-0 631.4016 312.492)">Sector contribution</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #182f42" transform="translate(562.450037 343.072586)">Electricity demand gap and</text>
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; fill: #182f42" transform="translate(567.685194 355.410164)">PV required at other sites</text>
+   </g>
+   <g id="patch_16">
+    <path d="M 631.4016 250.456327
+Q 631.4016 267.99628 631.4016 284.082789
+" style="fill: none; stroke: #182f42; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 633.4016 280.082789
+L 631.4016 284.082789
+L 629.4016 280.082789
+z
+" style="fill: #182f42; stroke: #182f42; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 631.4016 126.856327
+Q 631.4016 144.39628 631.4016 160.482789
+" style="fill: none; stroke: #182f42; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 633.4016 156.482789
+L 631.4016 160.482789
+L 629.4016 156.482789
+z
+" style="fill: #182f42; stroke: #182f42; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 225.212222 286.100337
+Q 262.553559 267.996796 298.587048 250.527315
+" style="fill: none; stroke: #182f42; stroke-width: 1.3; stroke-linecap: round"/>
+    <path d="M 294.115247 250.47265
+L 298.587048 250.527315
+L 295.860235 254.071957
+z
+" style="fill: #182f42; stroke: #182f42; stroke-width: 1.3; stroke-linecap: round"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p26e29aab38">
+   <rect x="7.2" y="7.2" width="740.16" height="370.8"/>
+  </clipPath>
+ </defs>
 </svg>
