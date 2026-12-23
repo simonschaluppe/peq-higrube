@@ -3,3 +3,17 @@
 node_modules/
 /Gebaeudesektor_konsolidiert/archiv/sicherungen/results_kopie/SynthetischesZiel/Fluesse.csv
 /outputs/analyse/typen_ergebnisse.csv
+
+# Lokale Batchläufe, Zwischendateien und V4-Detailausgaben des PED-Papers.
+# Eingaben und kompakte Ergebnistabellen bleiben im Paper versioniert.
+/Gebaeudesektor_konsolidiert/results/szenarienlaeufe/_cache/
+/Gebaeudesektor_konsolidiert/results/szenarienlaeufe/_runtime/
+/Gebaeudesektor_konsolidiert/results/szenarienlaeufe/_laeufe/
+/Gebaeudesektor_konsolidiert/results/szenarienlaeufe/matrix/
+/Gebaeudesektor_konsolidiert/results/flaechenstroeme/Bestand_2024_v4_2red__*/
+/Gebaeudesektor_konsolidiert/results/szenarien/T2040_*_P??/
+/Gebaeudesektor_konsolidiert/results/szenarien/Paper_2040_AreaOnly/
+/Gebaeudesektor_konsolidiert/results/szenarien/Paper_2040_EnvelopeOnly/
+/Gebaeudesektor_konsolidiert/results/szenarien/Paper_2040_Effizienz/
+/Gebaeudesektor_konsolidiert/results/szenarien/Paper_2040_Fernwaerme/
+/Gebaeudesektor_konsolidiert/results/szenarien/Paper_2040_Elektrifizierung/

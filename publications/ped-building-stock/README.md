@@ -62,18 +62,17 @@ Keep research outputs in place. Render from saved figures and tables. Track unre
 | Compare saved states, calculate paired differences, interpolate annual balance points, compare national projections, prepare publication tables and graphics | This paper directory. Use [notebook 02](notebooks/02_national_comparison.ipynb) for comparisons and [notebook 03](notebooks/03_paper_figures.ipynb) for figures. Keep reusable functions in [scripts](scripts/). |
 | Report methods, results and interpretation | Quarto sections, including the supplement, and the handoff register below |
 
-A new assignment of floor area to configurations constitutes a stock variant, even when only one paper uses it. A calculation on fixed stocks, such as a demand adjustment or interpolation between saved allocations, can stay in the paper. Document the fixed quantities. If an analysis changes the allocation itself, the model owns that step. Keep diagnostic plots with the model and the final visual design here.
+Keep the existing manual runs and scripts in place. The model author maintains the stock and flow calculations. The paper uses saved outputs. Run notebook 03 in this paper directory only when refreshing the figures. Quarto renders the saved figures without running the stock model.
 
-### Handoff and version checks
+### Which version produced each result?
 
-1. Agree on the question and inputs. Coordinate changes to the shared model with its author. The author can continue working entirely in Jupyter.
-2. Save each run under a version-specific ID. Record the base stock, library, allocation assumptions, state ID, units and model revision. Preserve older outputs when rerunning with a new library.
-3. Before combining results, check the run log, the state ID in the indicator export, the floor-area allocation and the matching flow reconstruction. Record any deliberate cross-version comparison, including the V6 calculation on fixed V4 weights.
-4. Read the verified outputs from the paper notebooks. Write paper tables to `results/tables/` and final plots to `results/figures/`. Use descriptive filenames, English labels and explicit units. Update the register and check the rendered manuscript against the source values.
+| Paper result | Floor areas | Simulation library |
+|---|---|---|
+| Four pathways, 144 stock variants and operating comparison | Archived V4.2 stocks | V4 |
+| Main 2024 and 2040 comparison | V5 snapshots retaining V4.2 weights | V5 |
+| Updated annual balance and PV allocation sensitivities | V4 stock weights, varied as specified in each sensitivity | V6 |
 
-**Existing overlap.** The V4 matrix runner and crossed cases currently call the shared model from this directory. The cohort, flexibility and geometry tests also contain allocation logic here. For the next model revision, move the scenario definitions and allocation steps to the model in consultation with its author. Keep the archived V4 reproduction path available until matched results have been checked. Existing model notebook exports to the paper remain supported. Run notebook 03 after those exports to restore the paper styling. No model run is part of the Quarto build.
-
-**Version conflict to check before a rerun.** The archived results for `Paper_2040_Effizienz`, `Paper_2040_Fernwaerme` and `Paper_2040_Elektrifizierung` use V4. The scenario register at revision `3e44f0f` assigns these same names to the V5 base stock. Use the archived state IDs in [the pathway table](results/tables/stock_sensitivities_2040.csv) and [the matrix status table](results/tables/matrix_status.csv) for reproduction. A matching scenario name alone is insufficient.
+For a new manual run, record the base stock and the simulation library next to the result. The same scenario name can refer to different runs. See §7 for the three reused names.
 
 ### Example of manuscript integration
 
@@ -175,13 +174,11 @@ Record: exact repository revision and PEXL version, Parquet dataset versions and
 
 ## 7. Reproducing the scenario comparisons
 
-The archived comparison CSVs use V4. Some pathway quantities in the supplement already use V5. Do not fill missing V5 primary energy cells from V4. Current scripts read version-specific settings from the model and `scripts/stock_inputs.py`. Check the scenario IDs, library and output paths before rebuilding. Keep archived outputs separate.
+### Archived 2040 stock sensitivities
 
-### Reproducing the 2040 stock sensitivities
+The [four-pathway table](results/tables/stock_sensitivities_2040.csv) and [matrix status](results/tables/matrix_status.csv) identify the archived V4 states. The three names `Paper_2040_Effizienz`, `Paper_2040_Fernwaerme` and `Paper_2040_Elektrifizierung` now refer to the V5 base in `config/szenarien.xlsx`. Rerunning these rows with the current settings will not reproduce the archived V4 comparison.
 
-The input rows in the consolidated model's `config/szenarien.xlsx` are `Paper_2040_Effizienz`, `Paper_2040_Fernwaerme` and `Paper_2040_Elektrifizierung`. Select these three IDs in notebook `04_Szenariolauf.ipynb` and use full energy evaluation (`MODUS = "Voll"`, `AUSFUEHREN = True`, `ERSETZEN = False` for fresh outputs). Notebook 03 supplies the reference reconstruction for `Bestand_2024_v4_2red__Transition_2040_v4_2_HighDH`. The efficiency inputs take floor areas and envelope shares from `Transition_2040_v4_1_redBGF_SanMax_HighDH` and use the archived V4.2 base and reference PV and heat supply shares. The heating cases vary only the heat supply targets. These assumptions are analyst-defined sensitivities.
-
-Run `python scripts/stock_sensitivities.py` from the paper directory after the reconstructions. The [comparison table](results/tables/stock_sensitivities_2040.csv) links each stock to its state ID. Sources are the scenario register, saved scenario indicators and weights, reconstructed measure areas, and the matching primary energy indicator. Construction, demolition and changes in existing buildings cover 2024–2040. Annual energy quantities describe the 2040 stock.
+For a new comparison, use the same library and base stock across all four paths. Notebook 04 runs the scenarios, model notebook 03 reconstructs the flows and `scripts/stock_sensitivities.py` exports the comparison. Preserve the archived table until all four paths are available together. Detailed local batch outputs are excluded from Git.
 
 ### Reproducing the heat-pump operating comparison
 
@@ -198,7 +195,7 @@ Run `python scripts/wind_grid_and_geometry.py` after the reference flow reconstr
 
 ### Reproducing the PV and housing heat-supply sensitivity
 
-Before each new analysis fetch and pull the current upstream branch, inspect new colleague commits and report new results immediately. Run `python scripts/pv_heat_sensitivity.py` from the paper folder. The script reads the main and efficiency reconstructions from notebook 03 or their compact grouped cohort exports in `results/tables/pv_heat_cohorts_*.csv.gz`. It reproduces both original energy balances and exports achieved cohort shares and 40 geometry-based conditional cases (16 main, four retrofit controls, plus their efficiency counterparts). The moderate other-stock retrofit assumption is 20%. For a spatial extension, obtain a settlement-class and heat-network-access crosswalk that can distinguish urban from rural detached houses.
+Run `python scripts/pv_heat_sensitivity.py` from the paper folder. The script reads the main and efficiency reconstructions from notebook 03 or their compact grouped cohort exports in `results/tables/pv_heat_cohorts_*.csv.gz`. It reproduces both original energy balances and exports achieved cohort shares and 40 geometry-based conditional cases (16 main, four retrofit controls, plus their efficiency counterparts). The moderate other-stock retrofit assumption is 20%. For a spatial extension, obtain a settlement-class and heat-network-access crosswalk that can distinguish urban from rural detached houses.
 
 ### National parameter study and electricity comparisons
 
