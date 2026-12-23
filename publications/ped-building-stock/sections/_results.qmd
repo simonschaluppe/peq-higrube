@@ -48,21 +48,21 @@ More PV alone is often insufficient (@fig-positive-energy-determinants). Of the 
 
 ## 3.3 From configurations to the national stock
 
-We now weight each configuration by its assigned NFA. The model assigns positive floor area to 9,984 configurations in 2024 and 5,376 in 2040. Total net floor area increases from 889.9 to 998.3 million m². The shares below use each year’s total area as the denominator. The 516 configurations meeting only the primary energy criterion receive zero area in both stocks.
+The number of configurations with positive floor area falls from 9,984 in 2024 to 5,376 in the main 2040 pathway. Total net floor area rises from 889.9 to 998.3 million m². In V5, the share with an annual electricity surplus rises from 10.7% to 42.2%. The share with a primary energy surplus rises from 2.4% to 26.9%. All floor area meeting the primary energy criterion also meets the electricity criterion in both years.
 
 In the V5 Transition case, 294.9 million m² undergo thermal renovation between 2024 and 2040, a mean rate of 2.07% of 2024 net floor area per year. This rate counts every permitted change of envelope quality, including the further renovation of previously renovated area. New construction adds 136.9 million m² (0.96% per year) and demolition removes 28.5 million m² (0.20% per year). All three sensitivity cases admitted a feasible reconstruction from the same 2024 stock. In the efficiency case, 94.0 million m² less new floor area was built and 61.1 million m² more existing floor area underwent thermal renovation than in the main case. The mean renovation rate increased from 2.07% to 2.50% of 2024 net floor area per year.
 
-In the main 2040 stock, configurations with a positive electricity balance contribute 22.2 TWh/year, while the combined deficit of the remaining configurations is 18.9 TWh/year. The sector surplus therefore coexists with deficits even within geometry classes whose net contribution is positive.
+In 2040, annual electricity surpluses of 22.2 TWh offset deficits of 18.9 TWh. Both occur within individual geometry classes (@fig-geometry-contribution).
 
 ::: {custom-style="Placeholder"}
 *TODO: \[Regenerate stock_transformation.svg and electricity_by_geometry.svg with the paper scripts on V7 (stock_scenario_figures.py, wind_grid_and_geometry.py). The V4 flow figure is in the supplement. Reconcile the renovation definition before comparing versions.\]*
 :::
 
-![Contributions to the annual building electricity balance by geometry, weighted by net floor area. Positive and negative configuration balances are summed separately within each geometry before netting. Only the eight geometries with assigned floor area are shown. Both panels use the same scale.](results/figures/electricity_by_geometry.svg){#fig-geometry-contribution fig-alt="The 2040 stock combines 22.2 TWh of annual surpluses and 18.9 TWh of deficits. Both occur within the same building geometries."}
+![Contributions to the annual building electricity balance by geometry in the archived V4 comparison, weighted by net floor area. Positive and negative configuration balances are summed separately within each geometry before netting. Only the eight geometries with assigned floor area are shown. Both panels use the same scale.](results/figures/electricity_by_geometry.svg){#fig-geometry-contribution fig-alt="The 2040 stock combines 22.2 TWh of annual surpluses and 18.9 TWh of deficits. Both occur within the same building geometries."}
 
 ## 3.4 Energy balances across the four pathways
 
-Between 2024 and the main V5 pathway in 2040, annual final energy demand excluding ambient heat falls by 53.6 TWh (38.2%). Electricity demand rises by 1.9 TWh as heat supply shifts away from gas and oil. Building PV generation grows by 32.8 TWh. The 2040 stock generates 3.3 TWh more electricity than it consumes annually, while the primary energy balance remains negative.
+Between 2024 and the main V5 pathway in 2040, annual final energy demand excluding ambient heat falls by 53.6 TWh (38.2%). Electricity demand rises by 1.9 TWh as heat supply shifts away from gas and oil. Building PV generation grows by 32.8 TWh. The 2040 stock generates 3.3 TWh more electricity than it consumes annually, while the primary energy deficit is 47.7 TWh.
 
 ::: {custom-style="Placeholder"}
 *TODO: Regenerate the four paths and cohort sensitivities together for V7. Check the space-heating table against the new totals.*
@@ -112,4 +112,4 @@ At 50% participation, annual heating electricity increases by 21.3 GWh and cooli
 
 ### Share of grid imports used for flexible operation
 
-Under flexible operation (@fig-wind-grid), the flexible-load component accounts for 4.4–44.1% of each type’s annual imports. Including minimum load, the signal-attributed share ranges from 23.3% to 53.7%. Weighting by eligible floor area gives 20.9% for flexible load and 37.0% for both signal channels together. Detailed intensities in kWh/(m² NFA·year) and shares are available for [each configuration](results/tables/wind_grid_types.csv).
+Under flexible operation, the share of annual imports attributed to flexible loads ranges from 4.4% to 44.1% across the [137 configurations](results/tables/wind_grid_types.csv). Across the eligible group, flexible loads account for 20.9% of imports. At 50% participation, these loads account for 58.9 GWh of the sector’s 28,329.6 GWh of imports (0.208%). Including minimum loads in the same windows raises this share to 0.368% (@fig-wind-grid, @tbl-wind-grid).

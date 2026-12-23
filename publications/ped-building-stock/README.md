@@ -68,7 +68,7 @@ Keep the existing manual runs and scripts in place. The model author maintains t
 
 | Paper result | Floor areas | Simulation library |
 |---|---|---|
-| Four pathways, 144 stock variants and operating comparison | Archived V4.2 stocks | V4 |
+| Four pathways, 144 stock variants, cohort and operating comparisons, geometry contributions (Fig. 4) | Archived V4.2 stocks | V4 |
 | Main 2024 and 2040 comparison | V5 snapshots retaining V4.2 weights | V5 |
 | Updated annual balance and PV allocation sensitivities | V4 stock weights, varied as specified in each sensitivity | V6 |
 
@@ -275,7 +275,7 @@ Notebook 02 §15 calls `benchmarks.stock_mapping` on the saved V5 reference dire
 
 ### Integration review at the V5/V7 handover
 
-The current text combines V5 configuration and main stock results with archived V4 comparisons and V6 fixed-weight checks. Some V5 pathway updates already appear in the supplement and figure descriptions. For example, the V4 CSV gives −0.0742 TWh for electrification, while the V5 table reports −0.08 TWh. Keep version labels until the common rebuild. The V7 comparison is pending. Its two figure blocks are retained in a comment in the supplement until exported. Refresh the analysis inputs, configuration IDs, operating cases, notebook and narrative together for a new baseline. For the V4 flow plot the renovation definition at 7681696 counts 203.6 million m² in the main case. V5 includes partial and further renovation (294.9 million m²). Check both `config/flaechenstroeme/massnahmen.json` and `uebergaenge.json` before rebuilding the cohorts. The merged report script selects the archived V4 operating table for the archived matrix.
+The main comparison and the pathway sensitivity table in the supplement use different sources from the archived V4 pathway figure. For example, the V4 electricity balance under electrification is −0.0742 TWh. The supplementary V5 table reports −0.08 TWh. The V4 flow plot counts 203.6 million m² of renovation in the main case. The broader V5 definition includes partial and further renovation (294.9 million m²). Keep version labels until a common set of outputs is available.
 
 V5 stock capacity totals use the two saved `Verteilung.csv` files for Bestand_2024_v5red and Transition_2040_v5_HighDH from cca55ea. Join Archetype to scenario_name in scenarios_v5.parquet and weight PV_kWp and PV_module_area by NGF_m2/NFA_total. The V5 library gives 8,509 positive configurations under both criteria, including 659 at 30% coverage and 4,536 at 90%. The joint criterion is strict. The 30% group includes 618 single-storey configurations.
 
