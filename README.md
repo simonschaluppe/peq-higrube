@@ -41,12 +41,15 @@ quarto render --to html
 
 Der Einstieg liegt anschließend unter `_book/index.html`. HTML enthält Navigation und Volltextsuche. Die Kapitelreihenfolge ist in `_quarto.yml` ausdrücklich festgelegt. Redaktion und Primärquellen sind vom Kopieren als Ressourcen ausgeschlossen.
 
-Für die Veröffentlichung auf GitHub Pages zuerst ausschließlich HTML rendern und nur bei erfolgreichem Rendern veröffentlichen:
+Für GitHub Pages den aktuellen Stand von `main` verwenden. Das Profil `publikation` schreibt die öffentliche Website nach `_publication/`. Ohne Profil lädt Quarto die internen Kapitel und Notebooks. Hypothes.is wird über `format.html.include-after-body` in `_quarto.yml` einmal pro Seite aus `assets/hypothesis.html` geladen. Die Gruppen und Anzeigeoptionen stehen in dieser HTML-Datei.
 
 ```powershell
-quarto render --to html
+git fetch origin main
+if ($LASTEXITCODE -ne 0) { throw "Abruf von main fehlgeschlagen" }
+if ((git rev-parse HEAD) -ne (git rev-parse origin/main)) { throw "Bitte den aktuellen Stand von main verwenden" }
+quarto render --profile publikation --to html
 if ($LASTEXITCODE -eq 0) {
-    quarto publish gh-pages --no-render
+    quarto publish gh-pages --profile publikation --no-render
 }
 ```
 

@@ -25,11 +25,7 @@ bibliography: references.bib
 website:
   comments: false
 
-comments:
-  hypothesis:
-    theme: clean
-    openSidebar: false
-    
+# Hypothes.is wird einmal über assets/hypothesis.html eingebunden.
 book:
   title: "Klimaneutrale Plus-Energie-Quartiere"
   subtitle: "Wissenschaftliche Grundlagen des klimaaktiv Standards – Arbeitsfassung"
