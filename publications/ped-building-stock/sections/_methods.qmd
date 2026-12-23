@@ -6,7 +6,7 @@ PEXL simulates building energy flows hourly. We weight the saved annual indicato
 
 ![From hourly building simulations to the national comparison. We combine annual indicators with net floor area (NFA) weights. The 2040 pathways change the weights. National projections supply the benchmarks.](results/figures/modelling_framework.svg){#fig-modelling-framework fig-alt="PEXL simulates 43,200 configurations. In 2024, 9,984 represent 889.9 million square metres. Their weighted energy totals and the 2040 projections determine the demand gap and residual PV requirement."}
 
-The 2024 and 2040 main stocks use V5 simulations. We compare all four pathways, the 144 stock variants and the operating cases using V4 throughout. For the demand and PV allocation sensitivities, we apply V4 and V6 intensities to the same V4 stock weights before varying PV uptake. @tbl-design-guide identifies the basis of each comparison.
+We distinguish the simulation library from the floor-area weights. For example, the demand sensitivity applies updated V6 energy intensities to unchanged V4 floor areas. @tbl-design-guide lists the data used in each comparison.
 
 ::: {custom-style="Placeholder"}
 *TODO: Verify the V7 library, stock IDs, consolidation and balance checks before replacing the versioned results (README §9).*
@@ -96,7 +96,7 @@ Eight geometries and eight envelope classes receive positive weights (@fig-stock
 
 ## 2.6 Stock pathways and sensitivity analyses
 
-We compare four bottom-up pathways with national projections for 2040. Earlier Austrian studies used national pathways to derive local renewable energy targets [@streicher2010energieautarkie; @schneider2020lokal; @schneider2023context]. Here, *Transition 2040* serves as the central benchmark [@uba2023transition]. @tbl-design-guide distinguishes the comparisons and their denominators.
+We compare four bottom-up pathways with Austria’s *Transition 2040* scenario [@uba2023transition]. Earlier Austrian studies used national pathways to derive local renewable energy targets [@streicher2010energieautarkie; @schneider2020lokal; @schneider2023context]. Here the national projections provide independent benchmarks.
 
 | Comparison | Reference and fixed inputs | Variation | Cases and data |
 |---|---|---|---|
@@ -111,9 +111,9 @@ We compare four bottom-up pathways with national projections for 2040. Earlier A
 
 : Comparisons by reference case and data source. Cases recur across rows. The main pathway is a modelled stock. Transition 2040 is the external benchmark. {#tbl-design-guide}
 
-The 2023 and 2025 editions of With Existing Measures (WEM) and With Additional Measures (WAM) supply four further benchmarks (@fig-national-electricity-scenarios).
+We also compare the 2023 and 2025 editions of With Existing Measures (WEM) and With Additional Measures (WAM) (@fig-national-electricity-scenarios).
 
-The main 2040 pathway assigns 45% of NFA to district heating, 30% to heat pumps and 25% to biomass (@tbl-stock-scenarios). The district heating assumption draws on an Austrian estimate of the economic potential for district heating in 2050. Depending on connection rates, district heating could supply just under 20% to about 45% of space heating and domestic hot water demand [@krista2025waermewende, p. 10]. We used the upper percentage to define a high district heating case. All three area shares are scenario assumptions. Converting a heat demand share into a floor area share would require the heat demand per square metre of connected and unconnected buildings.
+The main pathway assigns 45% of NFA to district heating, 30% to heat pumps and 25% to biomass. Austrian estimates put the economic potential of district heating in 2050 at just under 20% to about 45% of space and water heating demand, depending on connection rates [@krista2025waermewende, p. 10]. We use 45% as a high district heating assumption for floor area. The corresponding demand share depends on heat intensity in connected and unconnected buildings.
 
 Each 2040 scenario specifies target floor area, envelope, heat supply and PV distributions. Iterative proportional fitting gives the target weights. Construction and demolition must satisfy
 
@@ -135,27 +135,23 @@ We applied standard occupancy profiles to all floor area, used one heat source p
 
 ### Floor-area and heating sensitivities
 
-The V4 pathways share the 2024 stock and target shares of NFA by PV class. Efficiency combines reduced growth with improved envelopes. Two controls change one of these assumptions at a time. We measured their interaction as the combined saving relative to the main case minus the sum of the two separate savings. The heating pathways retain the main area and envelope targets. Each assigns 15% of area to biomass. The district-heating pathway assigns 55% to district heating and 30% to heat pumps. Electrification reverses these shares.
+Efficiency combines reduced growth with improved envelopes. We subtract the sum of their separate savings from the combined saving to measure their interaction. The heating pathways retain the main area and envelope targets. Both assign 15% of area to biomass. District heat and heat pumps serve 55% and 30%, respectively, in the district-heating pathway. Electrification reverses these shares. All four pathways share the same 2024 stock and target PV shares (@tbl-stock-scenarios).
 
 The reconstruction gives one feasible allocation. It counts changes between heating categories and cannot detect replacements within a category. Renovation and heating changes can affect the same floor area.
 
 ### Joint sensitivity to rooftop PV uptake and housing heat supply
 
-We varied PV uptake and heat supply in the archived V4 main and efficiency stocks. Four- to seven-storey residential buildings receive district heat targets of 80% or 95%, with heat pumps supplying the remainder. For detached and terraced houses, heat pumps serve 60% or 85% of the area outside district heating. Other geometries retain their original supply. These tests use geometry as a proxy for network access.
-
-We crossed four heating combinations with five PV allocations in each stock. The fifth allocation adds PV30 to 10% of previously unequipped surviving area outside thermal renovation in the stress case. We preserved cohort areas and checked the original allocations (@sec-supplement).
+We crossed four residential heating mixes with five PV allocations in each of the main and efficiency stocks. Geometry serves as a proxy for network access. We held cohort areas fixed and varied PV uptake by renovation status (@tbl-pv-uptake-design).
 
 ### Heat-pump flexibility in heavy new buildings
 
-In the archived V4 main pathway, 17.25 million m² of net floor area built during 2024–2040 combine heat pumps with the heavy thermal-mass class (204 Wh/(m² K)). This is 5.76% of the stock’s heat-pump floor area. Heavy thermal mass serves as a proxy for construction with substantial exposed heat capacity. The model does not identify structural materials. Eligible pairs have positive new-build NFA and both conventional and flexible operating modes. We assign 0%, 10%, 20% or 50% of each eligible configuration’s area to its V4 flexible operating mode. Each of the 137 pairs shares the same geometry, envelope, heat supply, PV coverage, climate and thermal mass. The rest of the stock retains its original weights.
+We compared 137 pairs of heavy new buildings with heat pumps in the V4 main pathway. Only the operating mode differs within each pair. We varied participation by reassigning the same fraction of each pair’s floor area to flexible control. The rest of the stock retained its original operating modes.
 
-For the archived V4 operating comparison, the set-point adjustments are 4 K for heating and 2 K for cooling. The V5 and planned V7 settings use 2 K for both. We checked annual thermal cooling, cooling electricity and the flexible cooling output for each pair. The comparison measures the combined effect of the archived operating modes. A heating-only effect would require a separately simulated operating mode.
-
-We define flexibility windows using the Austrian 2020 wind signal for consistency with the klimaaktiv declaration method [@schneider2025declaration]. The signal is active above 50% of nominal wind capacity, covering 21.1% of reference hours (signal ID 10; TODO: verify for V7). We report two shares of total annual grid imports: electricity supplied to flexible loads during these windows (`VRGrid_to_flex`), and that quantity plus minimum-load imports attributed to the same windows (`VRGrid_to_min`). The denominator also includes ordinary imports (`Grid_to_min`) and excludes on-site PV consumption. For each group, we sum annual imports by channel across its floor area before calculating the shares. These totals cannot identify how much electricity use shifted from other hours.
+The control adjusts heating and cooling set points by 4 K and 2 K, respectively. We report the combined change in annual electricity demand and the share of annual grid imports attributed to flexible loads during high-wind hours [@schneider2025declaration]. @sec-flex-operation gives the eligibility rules, signal and import channels.
 
 ### National stock variants
 
-A separate factorial design crosses the reference and Transition floor areas (998.3 and 960.1 million m² NFA), three demolition rates, two untreated shares, two insulation mixes, two supply mixes and three shares of NFA without PV (45%, 60%, 75%). The 144 combinations include the 21 core cases. Matched comparisons change one factor at a time. No probability weights apply. @sec-supplement gives all settings.
+For the 144 stock variants, we varied each factor in @tbl-design-guide independently. Matched comparisons change one factor at a time. The design includes the 21 core cases and assigns no probabilities to the variants (@sec-supplement).
 
 ::: {custom-style="Placeholder"}
 *TODO: Rebuild all 144 V4 matrix cases on the verified V7 stock. Repeat the threshold and capacity checks in notebook 02.*

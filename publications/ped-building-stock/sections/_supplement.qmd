@@ -245,7 +245,13 @@ The table below uses the broader V5 definition. Differences between reconstructi
 
 : V5 net floor area affected over 2024–2040 (million m²). Thermal renovation counts every permitted change of envelope quality, including further renovation of previously renovated area. The last two columns identify destinations within the reconstructed heat supply changes in existing buildings. {#tbl-sensitivity-flows}
 
-## Eligible heating and cooling energy
+## Eligible heating and cooling energy {#sec-flex-operation}
+
+**Eligibility and control.** Heavy construction (204 Wh/(m² K)) represents high thermal capacity. Structural materials are unspecified. Eligible pairs have positive new-build area in 2024–2040 and both operating modes. Geometry, envelope, heat supply, PV coverage, climate and thermal mass match within each pair. V4 uses set-point adjustments of 4 K for heating and 2 K for cooling. V5 and the planned V7 settings use 2 K for both. We checked thermal cooling, cooling electricity and flexible cooling output for each pair.
+
+We define flexibility windows using the Austrian 2020 wind signal for consistency with the klimaaktiv declaration method [@schneider2025declaration]. The signal is active above 50% of nominal wind capacity, covering 21.1% of reference hours (signal ID 10; TODO: verify for V7). We report two shares of total annual grid imports: electricity supplied to flexible loads during these windows (`VRGrid_to_flex`), and that quantity plus minimum-load imports attributed to the same windows (`VRGrid_to_min`). The denominator also includes ordinary imports (`Grid_to_min`) and excludes on-site PV consumption. For each group, we sum annual imports by channel across its floor area before calculating the shares. These totals cannot identify how much electricity use shifted from other hours.
+
+**Pair differences.** Annual heating electricity rose by 1.02–4.96 kWh/m² NFA and cooling electricity by 0.09–1.31 kWh/m² NFA. Flexible loads accounted for 4.4–44.1% of annual imports across the [137 configurations](results/tables/wind_grid_types.csv).
 
 ![Annual changes in heating and cooling electricity per m² NFA for 137 V4 pairs. Each point compares flexible with conventional operation. Symbol area scales with eligible NFA. Coincident points overlap.](results/figures/flex_pair_changes_v4.svg){#fig-flex-electricity-change fig-alt="All paired changes are positive. Heating increases by 1.02 to 4.96 and cooling by 0.09 to 1.31 kWh per square metre per year."}
 
@@ -310,6 +316,8 @@ The table below uses the broader V5 definition. Differences between reconstructi
 
 ## PV uptake assumptions
 
+**Residential heat supply.** Four- to seven-storey residential buildings receive district heat targets of 80% or 95%, with heat pumps supplying the remainder. For detached and terraced houses, heat pumps serve 60% or 85% of the area outside district heating. Other geometries retain their original supply. The fifth PV allocation extends the stress case by assigning PV30 to 10% of previously unequipped surviving area outside thermal renovation.
+
 ![Achieved roof-PV classes in the main 2040 stock. Each bar spans the full net floor area of its cohort. The reference allocation comes from the reconstructed flows.](results/figures/pv_cohort_mix.svg){#fig-pv-cohort-mix fig-alt="In the reference allocation, 70% or 90% roof coverage applies to 44.9% of new area, 62.5% of renovated area and 32.0% of other surviving area."}
 
 | PV pathway | New area: PV0 / PV30 / PV70 / PV90 (%) | Renovated area: same order (%) | PV0 to PV30 on other surviving area (%) |
@@ -320,6 +328,16 @@ The table below uses the broader V5 definition. Differences between reconstructi
 | Stress | 55 / 40 / 5 / 0 | 80 / 19 / 1 / 0 | 0 |
 
 : Assumed PV allocations by intervention cohort. PV30 denotes 30% roof coverage on a configuration. Table entries refer to fractions of net floor area. In surviving buildings the initial PV class sets a lower bound. On other surviving area the retrofit percentage applies only to previously unequipped area. {#tbl-pv-uptake-design}
+
+The archived V4 reconstruction uses the narrower renovation definition (@fig-stock-transformation, @fig-pv-cohort-mix). It assigns PV70 or PV90 to 44.9% of newly built area, 62.5% of renovated area and 32.0% of the remaining stock. These are shares of three different cohorts, with 136.9, 203.6 and 657.8 million m² of NFA, respectively. In the stress case, PV90 receives zero new area. Existing installations still leave 1.0% of renovated and 2.3% of other surviving area in PV90. [Achieved cohort shares](results/tables/pv_cohort_shares.csv)
+
+::: {custom-style="Placeholder"}
+*TODO: \[Cohort shares and cohort areas are V4 values. Rerun pv_heat_sensitivity.py on V7 and update this paragraph, pv_cohort_shares.csv, pv_cohort_mix.svg and pv_heat_sensitivity.svg. The V5 new-construction area of 136.9 million m² is confirmed by the flow reconstruction.\]*
+:::
+
+**Achieved targets.** The 80% district heating target was met. For the 95% target, the achieved shares were 94.5% in the main stock and 93.9% in the efficiency stock. Both heat-pump targets for detached and terraced houses were met.
+
+**Annual balances.** Across four heating mixes in the main stock, moderate and low PV uptake gave deficits of 15.21–16.94 and 22.00–23.73 TWh/year, respectively. Adding PV30 to 10% of previously unequipped surviving area outside thermal renovation reduced each stress deficit by about 1.75 TWh/year. [All 40 allocations and national heating shares](results/tables/pv_heat_sensitivity.csv)
 
 ## Full factorial results
 
