@@ -54,31 +54,26 @@ Keep research outputs in place. Render from saved figures and tables. Track unre
 
 ## 3. Everyday workflow and handoff
 
-The analysis author works in the existing Jupyter notebooks. The writing author works in Quarto, using the notebooks' Markdown explanations and exported results as scientific sources. Both can use AI agents in their respective environments. A colleague does not need to use Quarto to contribute scientific content.
+### Responsibility for model runs and paper outputs
 
-1. Agree on the result/question in the mapping below.
-2. The analysis author computes the result and documents method, assumptions and interpretation in the existing notebook. Give the relevant section a stable descriptive heading.
-3. Export publication-ready plots and numerical tables (including underlying figure data where practical) to the agreed stable paths. Reuse existing exports if suitable; do not copy by hand if a reproducible reference suffices.
-4. Update the mapping with source, filters/units and status, then commit or share the changes via the normal repository workflow. The analysis author flags scientific uncertainties and changed results.
-5. The writing author reads the notebook and data, integrates results with automatic cross-references, and verifies all numerical statements. If anything is missing, request it or mark TODO rather than guessing.
-6. The analysis author reviews the resulting interpretation and figures/tables; the writing author renders the manuscript. Repeat as needed.
+| Task | Authoritative location |
+|---|---|
+| Define the stock, change its weights, allocate technologies or operating modes, reconstruct flows, run and validate a scenario | [Gebaeudesektor_konsolidiert](../../Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/) with its configuration, model modules, notebooks and run outputs |
+| Compare saved states, calculate paired differences, interpolate annual balance points, compare national projections, prepare publication tables and graphics | This paper directory. Use [notebook 02](notebooks/02_national_comparison.ipynb) for comparisons and [notebook 03](notebooks/03_paper_figures.ipynb) for figures. Keep reusable functions in [scripts](scripts/). |
+| Report methods, results and interpretation | Quarto sections, including the supplement, and the handoff register below |
 
-### Example of a notebook export
+A new assignment of floor area to configurations constitutes a stock variant, even when only one paper uses it. A calculation on fixed stocks, such as a demand adjustment or interpolation between saved allocations, can stay in the paper. Document the fixed quantities. If an analysis changes the allocation itself, the model owns that step. Keep diagnostic plots with the model and the final visual design here.
 
-Reuse the notebook's resolved `REPO` path and export from the existing result objects. In the analysis notebook, `AUSGABE` already points to the shared consolidation exports. For a paper-specific figure and its source table, use the same Matplotlib and pandas methods as §6 of the analysis. Run the following only after reviewing the data and figure. Here `fig` and `df_summary` stand for the reviewed outputs.
+### Handoff and version checks
 
-```python
-paper_results = REPO / "publications" / "ped-building-stock" / "results"
-figures = paper_results / "figures"
-tables = paper_results / "tables"
-figures.mkdir(parents=True, exist_ok=True)
-tables.mkdir(parents=True, exist_ok=True)
+1. Agree on the question and inputs. Coordinate changes to the shared model with its author. The author can continue working entirely in Jupyter.
+2. Save each run under a version-specific ID. Record the base stock, library, allocation assumptions, state ID, units and model revision. Preserve older outputs when rerunning with a new library.
+3. Before combining results, check the run log, the state ID in the indicator export, the floor-area allocation and the matching flow reconstruction. Record any deliberate cross-version comparison, including the V6 calculation on fixed V4 weights.
+4. Read the verified outputs from the paper notebooks. Write paper tables to `results/tables/` and final plots to `results/figures/`. Use descriptive filenames, English labels and explicit units. Update the register and check the rendered manuscript against the source values.
 
-fig.savefig(figures / "energy_balances_by_archetype.png", dpi=300, bbox_inches="tight")
-df_summary.to_csv(tables / "energy_balances_by_archetype.csv", index=False, encoding="utf-8-sig")
-```
+**Existing overlap.** The V4 matrix runner and crossed cases currently call the shared model from this directory. The cohort, flexibility and geometry tests also contain allocation logic here. For the next model revision, move the scenario definitions and allocation steps to the model in consultation with its author. Keep the archived V4 reproduction path available until matched results have been checked. Existing model notebook exports to the paper remain supported. Run notebook 03 after those exports to restore the paper styling. No model run is part of the Quarto build.
 
-Use descriptive filenames, English axis labels, explicit units and documented CSV columns. The manuscript can use the existing machine-readable outputs directly when their scope matches the paper.
+**Version conflict to check before a rerun.** The archived results for `Paper_2040_Effizienz`, `Paper_2040_Fernwaerme` and `Paper_2040_Elektrifizierung` use V4. The scenario register at revision `3e44f0f` assigns these same names to the V5 base stock. Use the archived state IDs in [the pathway table](results/tables/stock_sensitivities_2040.csv) and [the matrix status table](results/tables/matrix_status.csv) for reproduction. A matching scenario name alone is insufficient.
 
 ### Example of manuscript integration
 
