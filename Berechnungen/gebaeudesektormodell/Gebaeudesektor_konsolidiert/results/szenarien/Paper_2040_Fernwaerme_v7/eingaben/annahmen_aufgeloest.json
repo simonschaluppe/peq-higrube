@@ -1,0 +1,2263 @@
+{
+  "ausgangsjahr": 2024,
+  "ngf_zu_bgf_faktor": 1.25,
+  "sanierter_anteil_2024": 0.33,
+  "sanierung_bauperioden_gewichte": [
+    9,
+    82,
+    7,
+    1,
+    0
+  ],
+  "sanierung_qualitaet_2024": {
+    "Neu_20cm": 0.7,
+    "Neu_30cm": 0.3
+  },
+  "unsaniert_2011_2020": {
+    "Neu_20cm": 0.5,
+    "Neu_30cm": 0.5
+  },
+  "energie_ngf_2024": {
+    "DH": 0.3,
+    "Erdgas": 0.22,
+    "WP": 0.11,
+    "Elektro": 0.06,
+    "Bio": 0.18,
+    "Oel": 0.13
+  },
+  "pv_flex_2024": {
+    "PV0|noFlex": 0.8,
+    "PV30|noFlex": 0.15,
+    "PV70|noFlex": 0.03,
+    "PV90|Flex": 0.02
+  },
+  "masse": {
+    "Wohnen": {
+      "Leicht": 0.21212121212121213,
+      "mittel": 0.3939393939393939,
+      "schwer": 0.3939393939393939
+    },
+    "Nichtwohnen": {
+      "Leicht": 0.3,
+      "mittel": 0.35,
+      "schwer": 0.35
+    }
+  },
+  "parquet_batch": null,
+  "export_szenario": "Referenz2040",
+  "zielszenarien": {
+    "Referenz2040": {
+      "zieljahr": 2040,
+      "sanierungsrate": 0.018,
+      "abrissrate": 0.0007,
+      "neubaurate": 0.0015,
+      "qualitaet_sanierung": {
+        "Neu_20cm": 0.5,
+        "Neu_30cm": 0.5
+      },
+      "qualitaet_neubau": {
+        "Neu_20cm": 0.4,
+        "Neu_30cm": 0.6
+      },
+      "energie_sanierung": {
+        "WP_Sole": 0.175,
+        "WP_Wasser": 0.175,
+        "WP_Luft": 0.175,
+        "WP_Sole_fc": 0.175,
+        "DH": 0.3
+      },
+      "energie_neubau": {
+        "WP_Sole": 0.175,
+        "WP_Wasser": 0.175,
+        "WP_Luft": 0.175,
+        "WP_Sole_fc": 0.175,
+        "DH": 0.3
+      },
+      "pv_flex_sanierung": {
+        "PV0|noFlex": 0.2,
+        "PV30|noFlex": 0.3,
+        "PV70|noFlex": 0.15,
+        "PV70|Flex": 0.15,
+        "PV90|noFlex": 0.1,
+        "PV90|Flex": 0.1
+      },
+      "pv_flex_neubau": {
+        "PV30|noFlex": 0.5,
+        "PV70|noFlex": 0.15,
+        "PV70|Flex": 0.15,
+        "PV90|noFlex": 0.1,
+        "PV90|Flex": 0.1
+      },
+      "neubau_region_geometrie": null,
+      "einzelmassnahmen_aktiv": false
+    }
+  },
+  "verteilungen": {
+    "geometrie_nach_nutzung_geschoss": {
+      "Gebäude für Gemeinschaften": {
+        "1 Geschoß": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 1.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "2 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 1.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "3 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 1.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "4 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 1.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "5 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 1.0
+        },
+        "6 bis 10 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 1.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "11 und mehr Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 1.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        }
+      },
+      "Hotels und ähnliche Gebäude": {
+        "1 Geschoß": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 1.0,
+          "GWB_5G": 0.0
+        },
+        "2 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 1.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "3 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "4 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "5 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "6 bis 10 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "11 und mehr Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        }
+      },
+      "Bürogebäude": {
+        "1 Geschoß": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 1.0,
+          "GWB_5G": 0.0
+        },
+        "2 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 1.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "3 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "4 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "5 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "6 bis 10 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "11 und mehr Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        }
+      },
+      "Groß- und Einzelhandelsgebäude": {
+        "1 Geschoß": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 1.0,
+          "GWB_5G": 0.0
+        },
+        "2 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 1.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "3 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "4 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "5 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "6 bis 10 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "11 und mehr Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        }
+      },
+      "Gebäude des Verkehrs- und Nachrichtenwesens": {
+        "1 Geschoß": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 1.0,
+          "GWB_5G": 0.0
+        },
+        "2 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 1.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "3 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "4 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "5 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "6 bis 10 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "11 und mehr Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        }
+      },
+      "Industrie- und Lagergebäude": {
+        "1 Geschoß": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 1.0,
+          "GWB_5G": 0.0
+        },
+        "2 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 1.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "3 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "4 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "5 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "6 bis 10 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "11 und mehr Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        }
+      },
+      "Gebäude für Kultur- und Freizeitzwecke sowie des Bildungs- und Gesundheitswesens": {
+        "1 Geschoß": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 1.0,
+          "GWB_5G": 0.0
+        },
+        "2 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 1.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "3 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "4 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "5 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "6 bis 10 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "11 und mehr Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 1.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        }
+      },
+      "Wohngebäude mit einer Wohnung": {
+        "1 Geschoß": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 1.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "2 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 1.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "3 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.5,
+          "MFH_4G": 0.5,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "4 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 1.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "5 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 1.0
+        },
+        "6 bis 10 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 1.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "11 und mehr Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 1.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        }
+      },
+      "Wohngebäude mit zwei Wohnungen": {
+        "1 Geschoß": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 1.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "2 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 1.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "3 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.5,
+          "MFH_4G": 0.5,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "4 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 1.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "5 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 1.0
+        },
+        "6 bis 10 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 1.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "11 und mehr Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 1.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        }
+      },
+      "Wohngebäude mit drei und mehr Wohnungen": {
+        "1 Geschoß": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 1.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "2 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 1.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "3 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.5,
+          "MFH_4G": 0.5,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "4 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 1.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "5 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 0.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 1.0
+        },
+        "6 bis 10 Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 1.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        },
+        "11 und mehr Geschoße": {
+          "EFH_1G": 0.0,
+          "GWB_7G": 1.0,
+          "EFH_2G": 0.0,
+          "NiWo_2G": 0.0,
+          "NiWo_3G": 0.0,
+          "RH_2G": 0.0,
+          "MFH_2G": 0.0,
+          "MFH_4G": 0.0,
+          "NiWo_1G": 0.0,
+          "GWB_5G": 0.0
+        }
+      }
+    },
+    "qualitaet_nach_baujahr": [
+      {
+        "Baujahr_von": 0,
+        "Baujahr_bis": 1918,
+        "anteile": {
+          "vor1919": 0.1416091828371859,
+          "1919-44": 0.0,
+          "1945-59": 0.0,
+          "1960-79": 0.0,
+          "1980-89": 0.0,
+          "1990-99": 0.0,
+          "Neu_10cm": 0.05297037073522477,
+          "Neu_20cm": 0.3990694685398418,
+          "Neu_30cm": 0.4063509778877475
+        }
+      },
+      {
+        "Baujahr_von": 1919,
+        "Baujahr_bis": 1944,
+        "anteile": {
+          "vor1919": 0.0,
+          "1919-44": 0.1411335707571843,
+          "1945-59": 0.0,
+          "1960-79": 0.0,
+          "1980-89": 0.0,
+          "1990-99": 0.0,
+          "Neu_10cm": 0.05274691147728948,
+          "Neu_20cm": 0.4544283092964845,
+          "Neu_30cm": 0.3516912084690417
+        }
+      },
+      {
+        "Baujahr_von": 1945,
+        "Baujahr_bis": 1959,
+        "anteile": {
+          "vor1919": 0.0,
+          "1919-44": 0.0,
+          "1945-59": 0.09650909610673518,
+          "1960-79": 0.0,
+          "1980-89": 0.0,
+          "1990-99": 0.0,
+          "Neu_10cm": 0.05612780581538782,
+          "Neu_20cm": 0.4495819962077895,
+          "Neu_30cm": 0.3977811018700875
+        }
+      },
+      {
+        "Baujahr_von": 1960,
+        "Baujahr_bis": 1979,
+        "anteile": {
+          "vor1919": 0.0,
+          "1919-44": 0.0,
+          "1945-59": 0.0,
+          "1960-79": 0.04459754553513251,
+          "1980-89": 0.0,
+          "1990-99": 0.0,
+          "Neu_10cm": 0.06071080976119874,
+          "Neu_20cm": 0.3014941602511442,
+          "Neu_30cm": 0.5931974844525246
+        }
+      },
+      {
+        "Baujahr_von": 1980,
+        "Baujahr_bis": 1989,
+        "anteile": {
+          "vor1919": 0.0,
+          "1919-44": 0.0,
+          "1945-59": 0.0,
+          "1960-79": 0.0,
+          "1980-89": 0.1634198738586229,
+          "1990-99": 0.0,
+          "Neu_10cm": 0.01107814447498589,
+          "Neu_20cm": 0.2519648856615433,
+          "Neu_30cm": 0.5735370960048479
+        }
+      },
+      {
+        "Baujahr_von": 1990,
+        "Baujahr_bis": 1999,
+        "anteile": {
+          "vor1919": 0.0,
+          "1919-44": 0.0,
+          "1945-59": 0.0,
+          "1960-79": 0.0,
+          "1980-89": 0.0,
+          "1990-99": 0.0,
+          "Neu_10cm": 0.4941776445296402,
+          "Neu_20cm": 0.1475339557907129,
+          "Neu_30cm": 0.3582883996796469
+        }
+      },
+      {
+        "Baujahr_von": 2000,
+        "Baujahr_bis": 2010,
+        "anteile": {
+          "vor1919": 0.0,
+          "1919-44": 0.0,
+          "1945-59": 0.0,
+          "1960-79": 0.0,
+          "1980-89": 0.0,
+          "1990-99": 0.0,
+          "Neu_10cm": 0.1672616807134134,
+          "Neu_20cm": 0.5477184090086307,
+          "Neu_30cm": 0.285019910277956
+        }
+      },
+      {
+        "Baujahr_von": 2011,
+        "Baujahr_bis": 2020,
+        "anteile": {
+          "vor1919": 0.0,
+          "1919-44": 0.0,
+          "1945-59": 0.0,
+          "1960-79": 0.0,
+          "1980-89": 0.0,
+          "1990-99": 0.0,
+          "Neu_10cm": 0.0,
+          "Neu_20cm": 0.5980512850951676,
+          "Neu_30cm": 0.4019487149048324
+        }
+      },
+      {
+        "Baujahr_von": 2021,
+        "Baujahr_bis": 2024,
+        "anteile": {
+          "vor1919": 0.0,
+          "1919-44": 0.0,
+          "1945-59": 0.0,
+          "1960-79": 0.0,
+          "1980-89": 0.0,
+          "1990-99": 0.0,
+          "Neu_10cm": 0.0,
+          "Neu_20cm": 0.5980512850951676,
+          "Neu_30cm": 0.4019487149048324
+        }
+      }
+    ],
+    "masse_nach_nutzung": {
+      "Wohnen": {
+        "Leicht": 0.2121212121212121,
+        "mittel": 0.3939393939393939,
+        "schwer": 0.3939393939393939
+      },
+      "Nichtwohnen": {
+        "Leicht": 0.3,
+        "mittel": 0.35,
+        "schwer": 0.35
+      }
+    },
+    "versorgung_nach_geometrie_qualitaet": {
+      "EFH_1G": {
+        "vor1919": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.8154611605870941,
+          "Bio": 0.1845388394129059,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1919-44": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.7899357376954153,
+          "Bio": 0.2100642623045847,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1945-59": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.7870994065966819,
+          "Bio": 0.2129005934033181,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1960-79": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.7866280437533744,
+          "Bio": 0.2133719562466256,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1980-89": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.7725316171757668,
+          "Bio": 0.2274683828242332,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1990-99": {
+          "WP_Sole": 0.022,
+          "WP_Wasser": 0.0073,
+          "WP_Luft": 0.0953,
+          "WP_Sole_fc": 0.022,
+          "DH": 0.0293,
+          "Bio": 0.4399,
+          "Erdgas": 0.1173999999999999,
+          "Oel": 0.2199,
+          "Elektro": 0.0469
+        },
+        "Neu_10cm": {
+          "WP_Sole": 0.0637250913544696,
+          "WP_Wasser": 0.05607844165225589,
+          "WP_Luft": 0.101955222569963,
+          "WP_Sole_fc": 0.0637250913544696,
+          "DH": 0.516879139168581,
+          "Bio": 0.1976370139002609,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "Neu_20cm": {
+          "WP_Sole": 0.06560777483733472,
+          "WP_Wasser": 0.05212685614016574,
+          "WP_Luft": 0.1329907229312235,
+          "WP_Sole_fc": 0.06560777483733472,
+          "DH": 0.5333112473317562,
+          "Bio": 0.1503556239221852,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "Neu_30cm": {
+          "WP_Sole": 0.07464789952593473,
+          "WP_Wasser": 0.0662704921902634,
+          "WP_Luft": 0.1165318791849022,
+          "WP_Sole_fc": 0.07464789952593473,
+          "DH": 0.537363407284215,
+          "Bio": 0.13053842228875,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        }
+      },
+      "GWB_7G": {
+        "vor1919": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.938696843348765,
+          "Bio": 0.06130315665123501,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1919-44": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.9272846688902844,
+          "Bio": 0.07271533110971558,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1945-59": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.9281861717882915,
+          "Bio": 0.07181382821170847,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1960-79": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.9287222778089731,
+          "Bio": 0.07127772219102692,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1980-89": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.9291071058199751,
+          "Bio": 0.0708928941800249,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1990-99": {
+          "WP_Sole": 0.0065,
+          "WP_Wasser": 0.0022,
+          "WP_Luft": 0.0282,
+          "WP_Sole_fc": 0.0065,
+          "DH": 0.6932,
+          "Bio": 0.0087,
+          "Erdgas": 0.2079,
+          "Oel": 0.0052,
+          "Elektro": 0.0416
+        },
+        "Neu_10cm": {
+          "WP_Sole": 0.04423379430243008,
+          "WP_Wasser": 0.0407051828099823,
+          "WP_Luft": 0.06190399492999555,
+          "WP_Sole_fc": 0.04423379430243008,
+          "DH": 0.7682582896367394,
+          "Bio": 0.04066494401842258,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "Neu_20cm": {
+          "WP_Sole": 0.04242373144852828,
+          "WP_Wasser": 0.03670887952923168,
+          "WP_Luft": 0.07096811674654528,
+          "WP_Sole_fc": 0.04242373144852828,
+          "DH": 0.7766625504057285,
+          "Bio": 0.03081299042143794,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "Neu_30cm": {
+          "WP_Sole": 0.05553254107325565,
+          "WP_Wasser": 0.05215147479664747,
+          "WP_Luft": 0.07245451861518043,
+          "WP_Sole_fc": 0.05553254107325565,
+          "DH": 0.7167892575069443,
+          "Bio": 0.04753966693471647,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        }
+      },
+      "EFH_2G": {
+        "vor1919": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.6108004331780021,
+          "Bio": 0.3891995668219979,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1919-44": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.6486029944236683,
+          "Bio": 0.3513970055763316,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1945-59": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.6388803394440089,
+          "Bio": 0.3611196605559911,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1960-79": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.6125964242732249,
+          "Bio": 0.3874035757267751,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1980-89": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.6031693350746506,
+          "Bio": 0.3968306649253493,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1990-99": {
+          "WP_Sole": 0.0217,
+          "WP_Wasser": 0.007200000000000001,
+          "WP_Luft": 0.09390000000000001,
+          "WP_Sole_fc": 0.0217,
+          "DH": 0.0289,
+          "Bio": 0.4334999999999999,
+          "Erdgas": 0.1301,
+          "Oel": 0.2168,
+          "Elektro": 0.0462
+        },
+        "Neu_10cm": {
+          "WP_Sole": 0.06783866273161802,
+          "WP_Wasser": 0.05901773461515503,
+          "WP_Luft": 0.111943303313933,
+          "WP_Sole_fc": 0.06783866273161802,
+          "DH": 0.3078926362029597,
+          "Bio": 0.3854690004047163,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "Neu_20cm": {
+          "WP_Sole": 0.07726672265802287,
+          "WP_Wasser": 0.0580552292543741,
+          "WP_Luft": 0.1732668277046399,
+          "WP_Sole_fc": 0.07726672265802287,
+          "DH": 0.2831166711465939,
+          "Bio": 0.3310278265783463,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "Neu_30cm": {
+          "WP_Sole": 0.08464625363154456,
+          "WP_Wasser": 0.07149957430110637,
+          "WP_Luft": 0.1503471441672306,
+          "WP_Sole_fc": 0.08464625363154456,
+          "DH": 0.3637951009063773,
+          "Bio": 0.2450656733621966,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        }
+      },
+      "NiWo_2G": {
+        "vor1919": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.8688960617319663,
+          "Bio": 0.1311039382680337,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1919-44": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.8635031659922238,
+          "Bio": 0.1364968340077762,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1945-59": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.8583245483570416,
+          "Bio": 0.1416754516429583,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1960-79": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.8519259849679882,
+          "Bio": 0.1480740150320118,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1980-89": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.8514162510654542,
+          "Bio": 0.1485837489345458,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1990-99": {
+          "WP_Sole": 0.0156,
+          "WP_Wasser": 0.0052,
+          "WP_Luft": 0.0674,
+          "WP_Sole_fc": 0.0156,
+          "DH": 0.4149,
+          "Bio": 0.0415,
+          "Erdgas": 0.2904,
+          "Oel": 0.0249,
+          "Elektro": 0.1245
+        },
+        "Neu_10cm": {
+          "WP_Sole": 0.0667188995222642,
+          "WP_Wasser": 0.05779244098117307,
+          "WP_Luft": 0.1113206221642229,
+          "WP_Sole_fc": 0.0667188995222642,
+          "DH": 0.6075431482584305,
+          "Bio": 0.08990598955164528,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "Neu_20cm": {
+          "WP_Sole": 0.06818942362208344,
+          "WP_Wasser": 0.05463650993251056,
+          "WP_Luft": 0.1359527682348112,
+          "WP_Sole_fc": 0.06818942362208344,
+          "DH": 0.6074982580691444,
+          "Bio": 0.06553361651936697,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "Neu_30cm": {
+          "WP_Sole": 0.07601036127246846,
+          "WP_Wasser": 0.06873555177360627,
+          "WP_Luft": 0.1124110998538166,
+          "WP_Sole_fc": 0.07601036127246846,
+          "DH": 0.587677351395509,
+          "Bio": 0.0791552744321312,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        }
+      },
+      "NiWo_3G": {
+        "vor1919": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.9142711156548355,
+          "Bio": 0.08572888434516449,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1919-44": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.9045823922869738,
+          "Bio": 0.09541760771302626,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1945-59": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.9031211568465022,
+          "Bio": 0.09687884315349776,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1960-79": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.9011399106720334,
+          "Bio": 0.09886008932796665,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1980-89": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.9008276782427878,
+          "Bio": 0.0991723217572122,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1990-99": {
+          "WP_Sole": 0.0135,
+          "WP_Wasser": 0.0045,
+          "WP_Luft": 0.0585,
+          "WP_Sole_fc": 0.0135,
+          "DH": 0.5396,
+          "Bio": 0.018,
+          "Erdgas": 0.2337,
+          "Oel": 0.0108,
+          "Elektro": 0.1079
+        },
+        "Neu_10cm": {
+          "WP_Sole": 0.05727852911276319,
+          "WP_Wasser": 0.04934625726798011,
+          "WP_Luft": 0.09690828566000602,
+          "WP_Sole_fc": 0.05727852911276319,
+          "DH": 0.6835529299657543,
+          "Bio": 0.05563546888073309,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "Neu_20cm": {
+          "WP_Sole": 0.05850055185235441,
+          "WP_Wasser": 0.04676801889686312,
+          "WP_Luft": 0.117128029735706,
+          "WP_Sole_fc": 0.05850055185235441,
+          "DH": 0.6780174737452593,
+          "Bio": 0.04108537391746282,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "Neu_30cm": {
+          "WP_Sole": 0.06832483467586851,
+          "WP_Wasser": 0.06190697242019198,
+          "WP_Luft": 0.1004111744588457,
+          "WP_Sole_fc": 0.06832483467586851,
+          "DH": 0.642848758159407,
+          "Bio": 0.0581834256098183,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        }
+      },
+      "RH_2G": {
+        "vor1919": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.8154611605870941,
+          "Bio": 0.1845388394129059,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1919-44": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.7899357376954153,
+          "Bio": 0.2100642623045847,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1945-59": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.7870994065966819,
+          "Bio": 0.2129005934033181,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1960-79": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.7866280437533744,
+          "Bio": 0.2133719562466256,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1980-89": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.7725316171757668,
+          "Bio": 0.2274683828242332,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1990-99": {
+          "WP_Sole": 0.0225,
+          "WP_Wasser": 0.0075,
+          "WP_Luft": 0.0977,
+          "WP_Sole_fc": 0.0225,
+          "DH": 0.1002,
+          "Bio": 0.3006,
+          "Erdgas": 0.2406,
+          "Oel": 0.1443,
+          "Elektro": 0.0641
+        },
+        "Neu_10cm": {
+          "WP_Sole": 0.0637250913544696,
+          "WP_Wasser": 0.05607844165225589,
+          "WP_Luft": 0.101955222569963,
+          "WP_Sole_fc": 0.0637250913544696,
+          "DH": 0.516879139168581,
+          "Bio": 0.1976370139002609,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "Neu_20cm": {
+          "WP_Sole": 0.06560777483733472,
+          "WP_Wasser": 0.05212685614016574,
+          "WP_Luft": 0.1329907229312235,
+          "WP_Sole_fc": 0.06560777483733472,
+          "DH": 0.5333112473317562,
+          "Bio": 0.1503556239221852,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "Neu_30cm": {
+          "WP_Sole": 0.07464789952593473,
+          "WP_Wasser": 0.0662704921902634,
+          "WP_Luft": 0.1165318791849022,
+          "WP_Sole_fc": 0.07464789952593473,
+          "DH": 0.537363407284215,
+          "Bio": 0.13053842228875,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        }
+      },
+      "MFH_2G": {
+        "vor1919": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.705310900506474,
+          "Bio": 0.2946890994935261,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1919-44": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.7230113158657286,
+          "Bio": 0.2769886841342715,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1945-59": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.7105200571350265,
+          "Bio": 0.2894799428649735,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1960-79": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.6895168533495958,
+          "Bio": 0.3104831466504043,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1980-89": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.687695501396924,
+          "Bio": 0.312304498603076,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1990-99": {
+          "WP_Sole": 0.017,
+          "WP_Wasser": 0.005700000000000001,
+          "WP_Luft": 0.07350000000000001,
+          "WP_Sole_fc": 0.017,
+          "DH": 0.2262,
+          "Bio": 0.2262,
+          "Erdgas": 0.2714999999999999,
+          "Oel": 0.1086,
+          "Elektro": 0.05430000000000001
+        },
+        "Neu_10cm": {
+          "WP_Sole": 0.06816778334319495,
+          "WP_Wasser": 0.06041690517567526,
+          "WP_Luft": 0.106967902075587,
+          "WP_Sole_fc": 0.06816778334319495,
+          "DH": 0.4407771424839776,
+          "Bio": 0.2555024835783702,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "Neu_20cm": {
+          "WP_Sole": 0.0719330277609638,
+          "WP_Wasser": 0.0568456456902087,
+          "WP_Luft": 0.1473716498546818,
+          "WP_Sole_fc": 0.0719330277609638,
+          "DH": 0.4512924970001179,
+          "Bio": 0.200624151933064,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "Neu_30cm": {
+          "WP_Sole": 0.07938029053296634,
+          "WP_Wasser": 0.06986714200222297,
+          "WP_Luft": 0.126950745871106,
+          "WP_Sole_fc": 0.07938029053296634,
+          "DH": 0.4738577841597371,
+          "Bio": 0.1705637469010013,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        }
+      },
+      "MFH_4G": {
+        "vor1919": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.8529887334906471,
+          "Bio": 0.1470112665093529,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1919-44": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.846510119182503,
+          "Bio": 0.1534898808174971,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1945-59": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.8401856045109117,
+          "Bio": 0.1598143954890884,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1960-79": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.8320927843896222,
+          "Bio": 0.1679072156103778,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1980-89": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.8344740464109919,
+          "Bio": 0.1655259535890081,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1990-99": {
+          "WP_Sole": 0.0093,
+          "WP_Wasser": 0.0031,
+          "WP_Luft": 0.0405,
+          "WP_Sole_fc": 0.0093,
+          "DH": 0.5187,
+          "Bio": 0.0622,
+          "Erdgas": 0.2697999999999999,
+          "Oel": 0.0373,
+          "Elektro": 0.0498
+        },
+        "Neu_10cm": {
+          "WP_Sole": 0.05604547808418699,
+          "WP_Wasser": 0.05079647541785594,
+          "WP_Luft": 0.08223552803713713,
+          "WP_Sole_fc": 0.05604547808418699,
+          "DH": 0.6455705109137136,
+          "Bio": 0.1093065294629193,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "Neu_20cm": {
+          "WP_Sole": 0.05371595138552799,
+          "WP_Wasser": 0.04492673519067755,
+          "WP_Luft": 0.09766009313932547,
+          "WP_Sole_fc": 0.05371595138552799,
+          "DH": 0.67229902278068,
+          "Bio": 0.07768224611826106,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "Neu_30cm": {
+          "WP_Sole": 0.06564834687914733,
+          "WP_Wasser": 0.05992401842117315,
+          "WP_Luft": 0.09426400972118269,
+          "WP_Sole_fc": 0.06564834687914733,
+          "DH": 0.6295983826800436,
+          "Bio": 0.08491689541930589,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        }
+      },
+      "NiWo_1G": {
+        "vor1919": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.8176764851843582,
+          "Bio": 0.1823235148156418,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1919-44": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.8214175397023076,
+          "Bio": 0.1785824602976924,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1945-59": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.8126461984512332,
+          "Bio": 0.1873538015487668,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1960-79": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.8016144358035708,
+          "Bio": 0.1983855641964292,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1980-89": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.7996047125874788,
+          "Bio": 0.2003952874125213,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1990-99": {
+          "WP_Sole": 0.0151,
+          "WP_Wasser": 0.005,
+          "WP_Luft": 0.0653,
+          "WP_Sole_fc": 0.0151,
+          "DH": 0.2513,
+          "Bio": 0.0754,
+          "Erdgas": 0.3768,
+          "Oel": 0.0452,
+          "Elektro": 0.1508
+        },
+        "Neu_10cm": {
+          "WP_Sole": 0.07655789630540176,
+          "WP_Wasser": 0.0682487790616932,
+          "WP_Luft": 0.1181034825239445,
+          "WP_Sole_fc": 0.07655789630540176,
+          "DH": 0.5263559936424428,
+          "Bio": 0.134175952161116,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "Neu_20cm": {
+          "WP_Sole": 0.07863392274879644,
+          "WP_Wasser": 0.06475436322629038,
+          "WP_Luft": 0.1480636052230114,
+          "WP_Sole_fc": 0.07863392274879644,
+          "DH": 0.5295768622244884,
+          "Bio": 0.1003373238286169,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "Neu_30cm": {
+          "WP_Sole": 0.08399000429258931,
+          "WP_Wasser": 0.07637090448270882,
+          "WP_Luft": 0.1220855033419918,
+          "WP_Sole_fc": 0.08399000429258931,
+          "DH": 0.5304021068621105,
+          "Bio": 0.1031614767280102,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        }
+      },
+      "GWB_5G": {
+        "vor1919": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.9176894678247625,
+          "Bio": 0.0823105321752375,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1919-44": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.9063381535668288,
+          "Bio": 0.09366184643317131,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1945-59": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.9054873443117523,
+          "Bio": 0.09451265568824785,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1960-79": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.9041760997618724,
+          "Bio": 0.09582390023812754,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1980-89": {
+          "WP_Sole": 0.0,
+          "WP_Wasser": 0.0,
+          "WP_Luft": 0.0,
+          "WP_Sole_fc": 0.0,
+          "DH": 0.9053059575164716,
+          "Bio": 0.09469404248352842,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "1990-99": {
+          "WP_Sole": 0.0069,
+          "WP_Wasser": 0.0023,
+          "WP_Luft": 0.0298,
+          "WP_Sole_fc": 0.0069,
+          "DH": 0.6422,
+          "Bio": 0.0183,
+          "Erdgas": 0.2386,
+          "Oel": 0.011,
+          "Elektro": 0.044
+        },
+        "Neu_10cm": {
+          "WP_Sole": 0.04794544325080856,
+          "WP_Wasser": 0.04404461689897419,
+          "WP_Luft": 0.06756182900571663,
+          "WP_Sole_fc": 0.04794544325080856,
+          "DH": 0.7370868814180938,
+          "Bio": 0.05541578617559834,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "Neu_20cm": {
+          "WP_Sole": 0.04534701136462839,
+          "WP_Wasser": 0.03901885902697073,
+          "WP_Luft": 0.0769599262550331,
+          "WP_Sole_fc": 0.04534701136462839,
+          "DH": 0.7532623818677049,
+          "Bio": 0.04006481012103451,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        },
+        "Neu_30cm": {
+          "WP_Sole": 0.05828823448453679,
+          "WP_Wasser": 0.05424902098949395,
+          "WP_Luft": 0.07850998931932206,
+          "WP_Sole_fc": 0.05828823448453679,
+          "DH": 0.6957058849625319,
+          "Bio": 0.05495863575957859,
+          "Erdgas": 0.0,
+          "Oel": 0.0,
+          "Elektro": 0.0
+        }
+      }
+    },
+    "pv_nach_geometrie": {
+      "EFH_1G": {
+        "PV0": 0.8,
+        "PV30": 0.15,
+        "PV70": 0.03,
+        "PV90": 0.02
+      },
+      "GWB_7G": {
+        "PV0": 0.4499999999999999,
+        "PV30": 0.15,
+        "PV70": 0.2000000000000001,
+        "PV90": 0.2
+      },
+      "EFH_2G": {
+        "PV0": 0.4500000000000001,
+        "PV30": 0.15,
+        "PV70": 0.2,
+        "PV90": 0.2
+      },
+      "NiWo_2G": {
+        "PV0": 0.4500000000000001,
+        "PV30": 0.15,
+        "PV70": 0.2,
+        "PV90": 0.1999999999999999
+      },
+      "NiWo_3G": {
+        "PV0": 0.45,
+        "PV30": 0.15,
+        "PV70": 0.2,
+        "PV90": 0.2
+      },
+      "RH_2G": {
+        "PV0": 0.8,
+        "PV30": 0.15,
+        "PV70": 0.03,
+        "PV90": 0.02
+      },
+      "MFH_2G": {
+        "PV0": 0.45,
+        "PV30": 0.15,
+        "PV70": 0.2000000000000001,
+        "PV90": 0.2
+      },
+      "MFH_4G": {
+        "PV0": 0.45,
+        "PV30": 0.15,
+        "PV70": 0.2,
+        "PV90": 0.2
+      },
+      "NiWo_1G": {
+        "PV0": 0.4500000000000001,
+        "PV30": 0.15,
+        "PV70": 0.2,
+        "PV90": 0.2
+      },
+      "GWB_5G": {
+        "PV0": 0.45,
+        "PV30": 0.15,
+        "PV70": 0.2000000000000001,
+        "PV90": 0.2
+      }
+    },
+    "flex_nach_versorgung": {
+      "WP_Sole": {
+        "noFlex": 1.0,
+        "Flex": 0.0
+      },
+      "WP_Wasser": {
+        "noFlex": 1.0,
+        "Flex": 0.0
+      },
+      "WP_Luft": {
+        "noFlex": 1.0,
+        "Flex": 0.0
+      },
+      "WP_Sole_fc": {
+        "noFlex": 1.0,
+        "Flex": 0.0
+      },
+      "DH": {
+        "noFlex": 1.0,
+        "Flex": 0.0
+      },
+      "Bio": {
+        "noFlex": 1.0,
+        "Flex": 0.0
+      },
+      "Erdgas": {
+        "noFlex": 1.0,
+        "Flex": 0.0
+      },
+      "Oel": {
+        "noFlex": 1.0,
+        "Flex": 0.0
+      },
+      "Elektro": {
+        "noFlex": 1.0,
+        "Flex": 0.0
+      }
+    }
+  },
+  "eingabe_verteilungen": {
+    "datei": "abgeleitet.xlsx",
+    "sha256": "ff7f3c28f7499a773fe2fba50beee15cd3a6454390902a29203fa329c32dfd87",
+    "anteilsbasis": "NGF",
+    "ausgangsjahr": 2024,
+    "fernwaerme": "DH; Auflösung nach Wetter im Modell"
+  },
+  "kalibrierung": {
+    "Qualitaet": {
+      "modus": "Ziel+Tendenz",
+      "ziele": {
+        "vor1919": 0.02,
+        "1919-44": 0.007,
+        "1945-59": 0.007,
+        "1960-79": 0.01,
+        "1980-89": 0.02,
+        "1990-99": 0.0,
+        "Neu_10cm": 0.1,
+        "Neu_20cm": 0.3921623104595211,
+        "Neu_30cm": 0.443837689540479
+      }
+    },
+    "Versorgung": {
+      "modus": "Ziel+Tendenz",
+      "ziele": {
+        "WP_gesamt": 0.3,
+        "DH": 0.55,
+        "Bio": 0.15,
+        "Erdgas": 0.0,
+        "Oel": 0.0,
+        "Elektro": 0.0
+      }
+    },
+    "PV": {
+      "modus": "Ziel+Tendenz",
+      "ziele": {
+        "PV0": 0.45,
+        "PV30": 0.15,
+        "PV70": 0.2,
+        "PV90": 0.2
+      }
+    }
+  }
+}

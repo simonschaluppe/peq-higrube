@@ -1,0 +1,28 @@
+parameter,datensatz,faktor,abweichend,anteil_abweichend,auspraegungen_v5,auspraegungen_v7,wechsel
+Tsetcool_max,v5_v7,False,43200,1.000,25 (43200),26 (43200),25 → 26 (43200)
+preset_recorded_plugloads,v5_v7,False,43200,1.000,Deklaration (43200),EAW-2025 (43200),Deklaration → EAW-2025 (43200)
+preset_recorded_vent_modes,v5_v7,False,43200,1.000,– (43200),Keine (26880); Alle (16320),– → Keine (26880); – → Alle (16320)
+Tsetheat_min,v5_v7,False,19200,0.444,20 (24000); 22 (19200),20 (43200),22 → 20 (19200)
+preset_recorded_PV_system,v5_v7,False,5760,0.133,– (37440); Keine PV (1440); 30% der Dachfläche (1440); 70% der Dachfläche (1440); 90% der Dachfläche (1440),– (43200),Keine PV → – (1440); 30% der Dachfläche → – (1440); 70% der Dachfläche → – (1440); 90% der Dachfläche → – (1440)
+preset_recorded_mobility,v5_v7,False,5760,0.133,– (37440); Region 93 (5760),– (43200),Region 93 → – (5760)
+preset_recorded_renovation,v5_v7,False,5760,0.133,– (37440); Neubau (5760),– (43200),Neubau → – (5760)
+preset_recorded_cooling_period,v5_v7,False,1920,0.044,Keine (35520); Mai bis September (7680),Keine (33600); Mai bis September (9600),Keine → Mai bis September (1920)
+preset_recorded_cooling_system,v5_v7,False,1920,0.044,Multi-Split (Luft-Luft) (24000); Wärmepumpe reversibel (Wasser-Wasser oder Sole-Wasser) (8640); Wärmepumpe reversibel (Luft-Wasser) (6240); Wärmepumpe reversibel mit Free Cooling-Anteil (Wasser-Wasser oder Sole-Wasser) (4320),Multi-Split (Luft-Luft) (25920); Wärmepumpe reversibel (Wasser-Wasser oder Sole-Wasser) (8640); Wärmepumpe reversibel (Luft-Wasser) (4320); Wärmepumpe reversibel mit Free Cooling-Anteil (Wasser-Wasser oder Sole-Wasser) (4320),Wärmepumpe reversibel (Luft-Wasser) → Multi-Split (Luft-Luft) (1920)
+NFA_to_GFA_ratio,v5_v7,False,0,0.000,0.8 (43200),0.8 (43200),
+preset_recorded_air_tightness,v5_v7,False,0,0.000,Altbau unsaniert (24000); Anforderung Neubau (9600); Anforderung Neubau m. mechanischer Lüftung (4800); Anforderung Passivhaus (4800),Altbau unsaniert (24000); Anforderung Neubau (9600); Anforderung Neubau m. mechanischer Lüftung (4800); Anforderung Passivhaus (4800),
+preset_recorded_battery_system,v5_v7,False,0,0.000,Keine Batterie (43200),Keine Batterie (43200),
+preset_recorded_building_mass,v5_v7,True,0,0.000,leicht (60 Wh/m²K) (14400); mittel (124 Wh/m²K) (14400); schwer (204 Wh/m²K) (14400),leicht (60 Wh/m²K) (14400); mittel (124 Wh/m²K) (14400); schwer (204 Wh/m²K) (14400),
+preset_recorded_construction_type,v5_v7,False,0,0.000,– (43200),– (43200),
+preset_recorded_cooling_modes,v5_v7,False,0,0.000,– (43200),– (43200),
+preset_recorded_dhw_system,v5_v7,False,0,0.000,Wärmepumpe (Erdwärme) (8640); Wärmepumpe (Grundwasser) (4320); Wärmepumpe (Luft-Wasser) (4320); Fernwärme Wien (4320); Fernwärme (Heizwerk erneuerbar) (4320); Biomasse (4320),Wärmepumpe (Erdwärme) (8640); Wärmepumpe (Grundwasser) (4320); Wärmepumpe (Luft-Wasser) (4320); Fernwärme Wien (4320); Fernwärme (Heizwerk erneuerbar) (4320); Biomasse (4320),
+preset_recorded_flexibility_system,v5_v7,True,0,0.000,Keine Flexibilität (21600); PV + Signal (21600),Keine Flexibilität (21600); PV + Signal (21600),
+preset_recorded_flexibility_thermal,v5_v7,False,0,0.000,– (43200),– (43200),
+preset_recorded_geometry,v5_v7,True,0,0.000,EFH_1G (4320); GWB_7G (4320); EFH_2G (4320); NiWo_2G (4320); NiWo_3G (4320); RH_2G (4320),EFH_1G (4320); GWB_7G (4320); EFH_2G (4320); NiWo_2G (4320); NiWo_3G (4320); RH_2G (4320),
+preset_recorded_heating_emission_system,v5_v7,False,0,0.000,– (43200),– (43200),
+preset_recorded_heating_period,v5_v7,False,0,0.000,September bis April (33600); Oktober bis März (9600),September bis April (33600); Oktober bis März (9600),
+preset_recorded_heating_system,v5_v7,True,0,0.000,Wärmepumpe (Erdwärme) (8640); Wärmepumpe (Grundwasser) (4320); Wärmepumpe (Luft-Wasser) (4320); Fernwärme Wien (4320); Fernwärme (Heizwerk erneuerbar) (4320); Biomasse (4320),Wärmepumpe (Erdwärme) (8640); Wärmepumpe (Grundwasser) (4320); Wärmepumpe (Luft-Wasser) (4320); Fernwärme Wien (4320); Fernwärme (Heizwerk erneuerbar) (4320); Biomasse (4320),
+preset_recorded_hulls,v5_v7,True,0,0.000,"WD1 (1/3, 10cm) (4800); WD2 (2/3, 20cm) (4800); WD3 (3/3, 30cm) (4800); MFH_bis1919 (2400); MFH_1919 - 44 (2400); MFH_1945 - 59 (2400)","WD1 (1/3, 10cm) (4800); WD2 (2/3, 20cm) (4800); WD3 (3/3, 30cm) (4800); MFH_bis1919 (2400); MFH_1919 - 44 (2400); MFH_1945 - 59 (2400)",
+preset_recorded_mobile_shading,v5_v7,False,0,0.000,Heller Rollo/Vorhang innen (19200); Jalousie/Lamellen innen (9600); Kein mobiler Sonnenschutz (4800); Außenmarkise/-screen (4800); Außenrollladen (4800),Heller Rollo/Vorhang innen (19200); Jalousie/Lamellen innen (9600); Kein mobiler Sonnenschutz (4800); Außenmarkise/-screen (4800); Außenrollladen (4800),
+preset_recorded_shading_geometry,v5_v7,False,0,0.000,ÖNORM 8110:6 (57% exkl. Rahmenanteil) (43200),ÖNORM 8110:6 (57% exkl. Rahmenanteil) (43200),
+preset_recorded_vent_night_modes,v5_v7,False,0,0.000,– (43200),– (43200),
+preset_recorded_ventilation_system,v5_v7,False,0,0.000,ABL-Anlage (38400); Mech. Lüftung mit WRG (4800),ABL-Anlage (38400); Mech. Lüftung mit WRG (4800),

@@ -1,88 +1,88 @@
 kennwert,gruppierung,auspraegung,einheit,n,median,p05,p95,min,max
-UED_heating,gesamt,alle,kWh/m² NFA·a,43200,138.594,10.769,363.492,1.495,567.708
-UED_heating,huelle,unsaniert,kWh/m² NFA·a,28800,170.933,96.364,381.508,66.874,567.708
-UED_heating,huelle,10 cm,kWh/m² NFA·a,4800,78.472,42.845,128.872,39.545,143.161
-UED_heating,huelle,20 cm,kWh/m² NFA·a,4800,48.511,17.381,78.823,15.551,87.553
-UED_heating,huelle,30 cm,kWh/m² NFA·a,4800,12.007,2.448,33.321,1.495,56.003
-UED_heating,versorgung,WP_Sole,kWh/m² NFA·a,4320,141.027,10.963,374.073,1.495,566.046
-UED_heating,versorgung,WP_Wasser,kWh/m² NFA·a,4320,141.028,10.989,375.189,1.495,567.708
-UED_heating,versorgung,WP_Luft,kWh/m² NFA·a,4320,140.895,10.901,368.268,1.495,553.699
-UED_heating,versorgung,WP_Sole_fc,kWh/m² NFA·a,4320,141.027,16.507,374.073,1.495,566.046
-UED_heating,versorgung,FW_Wien,kWh/m² NFA·a,4320,137.006,8.912,355.850,1.495,512.266
-UED_heating,versorgung,FW_erneuerbar,kWh/m² NFA·a,4320,137.006,8.912,355.850,1.495,512.266
-UED_heating,versorgung,Biomasse,kWh/m² NFA·a,4320,137.006,8.912,355.850,1.495,512.266
-UED_heating,versorgung,Erdgas,kWh/m² NFA·a,4320,137.006,8.910,355.850,1.495,512.266
-UED_heating,versorgung,Oel,kWh/m² NFA·a,4320,137.006,8.910,355.850,1.495,512.266
-UED_heating,versorgung,Elektro,kWh/m² NFA·a,4320,139.636,10.709,360.891,1.495,531.463
-UED_heating,PV_roof_share,0.0,kWh/m² NFA·a,10800,138.018,10.613,361.251,1.495,540.149
-UED_heating,PV_roof_share,0.3,kWh/m² NFA·a,10800,138.594,10.637,363.492,1.495,555.099
-UED_heating,PV_roof_share,0.7,kWh/m² NFA·a,10800,138.688,10.853,365.141,1.495,565.167
-UED_heating,PV_roof_share,0.9,kWh/m² NFA·a,10800,139.135,10.989,365.958,1.495,567.708
-UED_heating,preset_recorded_geometry,EFH_1G,kWh/m² NFA·a,4320,300.174,32.812,511.542,32.049,567.708
-UED_heating,preset_recorded_geometry,GWB_7G,kWh/m² NFA·a,4320,107.613,8.155,156.776,7.523,173.927
-UED_heating,preset_recorded_geometry,EFH_2G,kWh/m² NFA·a,4320,257.909,24.776,382.614,22.736,430.739
-UED_heating,preset_recorded_geometry,NiWo_2G,kWh/m² NFA·a,4320,82.550,2.189,195.886,1.495,229.889
-UED_heating,preset_recorded_geometry,NiWo_3G,kWh/m² NFA·a,4320,116.679,8.284,206.655,7.555,235.533
-UED_heating,preset_recorded_geometry,RH_2G,kWh/m² NFA·a,4320,234.766,20.532,365.141,19.383,409.775
-UED_heating,preset_recorded_geometry,MFH_2G,kWh/m² NFA·a,4320,149.659,18.245,301.247,17.510,344.421
-UED_heating,preset_recorded_geometry,MFH_4G,kWh/m² NFA·a,4320,101.399,8.747,180.971,8.235,209.505
-UED_heating,preset_recorded_geometry,NiWo_1G,kWh/m² NFA·a,4320,138.205,13.383,337.805,11.684,387.416
-UED_heating,preset_recorded_geometry,GWB_5G,kWh/m² NFA·a,4320,108.551,8.760,162.936,8.311,181.235
-el_demand,gesamt,alle,kWh/m² NFA·a,43200,43.792,24.699,178.908,18.142,567.023
-el_demand,huelle,unsaniert,kWh/m² NFA·a,28800,58.152,24.961,214.382,24.464,567.023
-el_demand,huelle,10 cm,kWh/m² NFA·a,4800,42.865,23.924,109.474,18.142,174.460
-el_demand,huelle,20 cm,kWh/m² NFA·a,4800,39.551,25.015,84.148,21.541,122.099
-el_demand,huelle,30 cm,kWh/m² NFA·a,4800,35.824,26.741,62.749,25.632,79.900
-el_demand,versorgung,WP_Sole,kWh/m² NFA·a,4320,65.840,37.382,122.521,29.338,171.346
-el_demand,versorgung,WP_Wasser,kWh/m² NFA·a,4320,62.109,36.400,113.363,28.835,157.835
-el_demand,versorgung,WP_Luft,kWh/m² NFA·a,4320,83.808,40.668,164.972,32.888,233.767
-el_demand,versorgung,WP_Sole_fc,kWh/m² NFA·a,4320,65.754,35.914,122.521,26.564,171.346
-el_demand,versorgung,FW_Wien,kWh/m² NFA·a,4320,27.799,24.419,58.173,18.142,60.789
-el_demand,versorgung,FW_erneuerbar,kWh/m² NFA·a,4320,27.799,24.419,58.173,18.142,60.789
-el_demand,versorgung,Biomasse,kWh/m² NFA·a,4320,27.799,24.419,58.173,18.142,60.789
-el_demand,versorgung,Erdgas,kWh/m² NFA·a,4320,27.644,24.542,58.310,23.912,61.870
-el_demand,versorgung,Oel,kWh/m² NFA·a,4320,27.644,24.542,58.310,23.912,61.870
-el_demand,versorgung,Elektro,kWh/m² NFA·a,4320,175.558,53.755,396.451,42.948,567.023
-el_demand,PV_roof_share,0.0,kWh/m² NFA·a,10800,43.592,24.699,176.604,18.142,550.203
-el_demand,PV_roof_share,0.3,kWh/m² NFA·a,10800,43.816,24.699,178.318,18.142,555.414
-el_demand,PV_roof_share,0.7,kWh/m² NFA·a,10800,43.816,24.699,179.976,18.142,563.740
-el_demand,PV_roof_share,0.9,kWh/m² NFA·a,10800,43.816,24.699,180.910,18.142,567.023
-el_demand,preset_recorded_geometry,EFH_1G,kWh/m² NFA·a,4320,36.200,25.276,335.748,25.006,567.023
-el_demand,preset_recorded_geometry,GWB_7G,kWh/m² NFA·a,4320,32.686,23.989,145.222,23.911,194.302
-el_demand,preset_recorded_geometry,EFH_2G,kWh/m² NFA·a,4320,33.912,24.865,294.365,24.771,432.430
-el_demand,preset_recorded_geometry,NiWo_2G,kWh/m² NFA·a,4320,45.941,40.147,126.569,35.787,251.275
-el_demand,preset_recorded_geometry,NiWo_3G,kWh/m² NFA·a,4320,59.757,32.003,176.256,21.746,274.528
-el_demand,preset_recorded_geometry,RH_2G,kWh/m² NFA·a,4320,33.407,24.661,270.326,24.559,412.804
-el_demand,preset_recorded_geometry,MFH_2G,kWh/m² NFA·a,4320,33.199,24.547,186.812,24.440,350.698
-el_demand,preset_recorded_geometry,MFH_4G,kWh/m² NFA·a,4320,32.815,24.033,138.763,23.938,225.500
-el_demand,preset_recorded_geometry,NiWo_1G,kWh/m² NFA·a,4320,33.505,26.558,168.877,18.142,387.903
-el_demand,preset_recorded_geometry,GWB_5G,kWh/m² NFA·a,4320,32.747,24.031,146.657,23.946,199.984
-PV_total,gesamt,alle,kWh/m² NFA·a,43200,38.087,0.000,180.272,0.000,228.527
-PV_total,huelle,unsaniert,kWh/m² NFA·a,28800,38.087,0.000,180.280,0.000,228.527
-PV_total,huelle,10 cm,kWh/m² NFA·a,4800,38.087,0.000,180.272,0.000,228.527
-PV_total,huelle,20 cm,kWh/m² NFA·a,4800,38.087,0.000,180.272,0.000,228.527
-PV_total,huelle,30 cm,kWh/m² NFA·a,4800,38.087,0.000,180.272,0.000,228.527
-PV_total,versorgung,WP_Sole,kWh/m² NFA·a,4320,38.087,0.000,180.272,0.000,228.527
-PV_total,versorgung,WP_Wasser,kWh/m² NFA·a,4320,38.087,0.000,180.272,0.000,228.527
-PV_total,versorgung,WP_Luft,kWh/m² NFA·a,4320,38.087,0.000,180.272,0.000,228.527
-PV_total,versorgung,WP_Sole_fc,kWh/m² NFA·a,4320,38.087,0.000,180.272,0.000,228.527
-PV_total,versorgung,FW_Wien,kWh/m² NFA·a,4320,38.087,0.000,180.272,0.000,228.527
-PV_total,versorgung,FW_erneuerbar,kWh/m² NFA·a,4320,38.087,0.000,180.272,0.000,228.527
-PV_total,versorgung,Biomasse,kWh/m² NFA·a,4320,38.087,0.000,180.272,0.000,228.527
-PV_total,versorgung,Erdgas,kWh/m² NFA·a,4320,38.087,0.000,180.280,0.000,228.527
-PV_total,versorgung,Oel,kWh/m² NFA·a,4320,38.087,0.000,180.280,0.000,228.527
-PV_total,versorgung,Elektro,kWh/m² NFA·a,4320,38.087,0.000,180.272,0.000,228.527
+UED_heating,gesamt,alle,kWh/m² NFA·a,43200,127.575,7.846,360.786,0.716,541.780
+UED_heating,huelle,unsaniert,kWh/m² NFA·a,28800,167.346,85.004,370.950,54.860,541.780
+UED_heating,huelle,10 cm,kWh/m² NFA·a,4800,66.071,34.890,108.850,31.310,122.399
+UED_heating,huelle,20 cm,kWh/m² NFA·a,4800,40.133,13.455,66.725,11.810,75.499
+UED_heating,huelle,30 cm,kWh/m² NFA·a,4800,8.684,1.265,26.513,0.716,32.235
+UED_heating,versorgung,WP_Sole,kWh/m² NFA·a,4320,129.909,8.134,364.051,0.716,540.594
+UED_heating,versorgung,WP_Wasser,kWh/m² NFA·a,4320,130.108,8.158,364.583,0.716,541.780
+UED_heating,versorgung,WP_Luft,kWh/m² NFA·a,4320,129.657,8.096,363.721,0.716,534.201
+UED_heating,versorgung,WP_Sole_fc,kWh/m² NFA·a,4320,129.909,8.134,364.051,0.716,540.594
+UED_heating,versorgung,FW_Wien,kWh/m² NFA·a,4320,124.559,6.516,356.048,0.716,512.277
+UED_heating,versorgung,FW_erneuerbar,kWh/m² NFA·a,4320,124.559,6.516,356.048,0.716,512.277
+UED_heating,versorgung,Biomasse,kWh/m² NFA·a,4320,124.559,6.516,356.048,0.716,512.277
+UED_heating,versorgung,Erdgas,kWh/m² NFA·a,4320,124.559,6.516,356.048,0.716,512.277
+UED_heating,versorgung,Oel,kWh/m² NFA·a,4320,124.559,6.516,356.048,0.716,512.277
+UED_heating,versorgung,Elektro,kWh/m² NFA·a,4320,127.547,7.958,359.513,0.716,522.987
+UED_heating,PV_roof_share,0.3,kWh/m² NFA·a,10800,127.575,7.717,359.513,0.716,535.315
+UED_heating,PV_roof_share,0.7,kWh/m² NFA·a,10800,128.726,7.950,360.786,0.716,540.327
+UED_heating,PV_roof_share,0.9,kWh/m² NFA·a,10800,129.274,8.045,360.786,0.716,541.780
+UED_heating,PV_roof_share,0.0,kWh/m² NFA·a,10800,126.642,7.694,359.513,0.716,527.537
+UED_heating,preset_recorded_geometry,EFH_1G,kWh/m² NFA·a,4320,300.194,26.508,511.553,25.844,541.780
+UED_heating,preset_recorded_geometry,GWB_7G,kWh/m² NFA·a,4320,102.547,5.863,150.733,5.206,160.614
+UED_heating,preset_recorded_geometry,EFH_2G,kWh/m² NFA·a,4320,257.597,19.278,381.032,17.779,407.374
+UED_heating,preset_recorded_geometry,NiWo_2G,kWh/m² NFA·a,4320,81.018,1.129,195.093,0.716,211.936
+UED_heating,preset_recorded_geometry,NiWo_3G,kWh/m² NFA·a,4320,114.854,5.661,204.548,5.086,221.481
+UED_heating,preset_recorded_geometry,RH_2G,kWh/m² NFA·a,4320,234.904,15.917,363.721,15.168,387.797
+UED_heating,preset_recorded_geometry,MFH_2G,kWh/m² NFA·a,4320,147.746,14.100,300.421,13.664,322.508
+UED_heating,preset_recorded_geometry,MFH_4G,kWh/m² NFA·a,4320,100.248,6.344,179.535,5.943,193.219
+UED_heating,preset_recorded_geometry,NiWo_1G,kWh/m² NFA·a,4320,136.418,10.137,336.864,8.749,362.994
+UED_heating,preset_recorded_geometry,GWB_5G,kWh/m² NFA·a,4320,103.944,6.396,155.711,5.911,166.587
+el_demand,gesamt,alle,kWh/m² NFA·a,43200,38.856,26.172,179.552,22.395,564.740
+el_demand,huelle,unsaniert,kWh/m² NFA·a,28800,41.886,26.358,205.178,23.144,564.740
+el_demand,huelle,10 cm,kWh/m² NFA·a,4800,36.247,23.182,100.336,22.395,160.819
+el_demand,huelle,20 cm,kWh/m² NFA·a,4800,36.686,26.171,81.522,24.815,115.982
+el_demand,huelle,30 cm,kWh/m² NFA·a,4800,36.088,28.515,56.269,27.820,78.703
+el_demand,versorgung,WP_Sole,kWh/m² NFA·a,4320,65.734,39.820,126.182,30.363,171.083
+el_demand,versorgung,WP_Wasser,kWh/m² NFA·a,4320,62.137,38.132,117.124,29.986,158.057
+el_demand,versorgung,WP_Luft,kWh/m² NFA·a,4320,81.176,43.521,169.493,32.727,232.741
+el_demand,versorgung,WP_Sole_fc,kWh/m² NFA·a,4320,65.734,39.146,126.182,27.933,171.083
+el_demand,versorgung,FW_Wien,kWh/m² NFA·a,4320,31.751,24.786,37.747,22.395,44.430
+el_demand,versorgung,FW_erneuerbar,kWh/m² NFA·a,4320,31.751,24.786,37.747,22.395,44.430
+el_demand,versorgung,Biomasse,kWh/m² NFA·a,4320,31.751,24.786,37.747,22.395,44.430
+el_demand,versorgung,Erdgas,kWh/m² NFA·a,4320,31.751,24.786,37.747,22.395,44.430
+el_demand,versorgung,Oel,kWh/m² NFA·a,4320,31.751,24.786,37.747,22.395,44.430
+el_demand,versorgung,Elektro,kWh/m² NFA·a,4320,165.398,54.520,401.267,38.179,564.740
+el_demand,PV_roof_share,0.3,kWh/m² NFA·a,10800,38.856,26.284,179.372,22.395,558.684
+el_demand,PV_roof_share,0.7,kWh/m² NFA·a,10800,38.856,26.337,179.372,22.395,562.973
+el_demand,PV_roof_share,0.9,kWh/m² NFA·a,10800,38.856,26.344,179.763,22.395,564.740
+el_demand,PV_roof_share,0.0,kWh/m² NFA·a,10800,38.842,26.077,179.219,22.395,555.383
+el_demand,preset_recorded_geometry,EFH_1G,kWh/m² NFA·a,4320,41.511,30.997,336.071,30.602,564.740
+el_demand,preset_recorded_geometry,GWB_7G,kWh/m² NFA·a,4320,37.991,29.980,143.893,29.900,197.095
+el_demand,preset_recorded_geometry,EFH_2G,kWh/m² NFA·a,4320,39.329,30.695,300.151,30.514,432.967
+el_demand,preset_recorded_geometry,NiWo_2G,kWh/m² NFA·a,4320,42.186,34.779,118.605,34.228,240.798
+el_demand,preset_recorded_geometry,NiWo_3G,kWh/m² NFA·a,4320,30.512,23.725,141.791,23.216,239.412
+el_demand,preset_recorded_geometry,RH_2G,kWh/m² NFA·a,4320,38.914,30.533,271.919,30.453,414.137
+el_demand,preset_recorded_geometry,MFH_2G,kWh/m² NFA·a,4320,38.423,30.452,189.500,30.353,351.470
+el_demand,preset_recorded_geometry,MFH_4G,kWh/m² NFA·a,4320,38.122,30.018,141.878,29.927,227.729
+el_demand,preset_recorded_geometry,NiWo_1G,kWh/m² NFA·a,4320,28.865,22.533,160.899,22.395,373.757
+el_demand,preset_recorded_geometry,GWB_5G,kWh/m² NFA·a,4320,38.060,30.016,145.481,29.932,202.460
+PV_total,gesamt,alle,kWh/m² NFA·a,43200,38.093,0.000,180.277,0.000,228.527
+PV_total,huelle,unsaniert,kWh/m² NFA·a,28800,38.093,0.000,180.277,0.000,228.527
+PV_total,huelle,10 cm,kWh/m² NFA·a,4800,38.093,0.000,180.277,0.000,228.527
+PV_total,huelle,20 cm,kWh/m² NFA·a,4800,38.093,0.000,180.277,0.000,228.527
+PV_total,huelle,30 cm,kWh/m² NFA·a,4800,38.093,0.000,180.277,0.000,228.527
+PV_total,versorgung,WP_Sole,kWh/m² NFA·a,4320,38.093,0.000,180.277,0.000,228.527
+PV_total,versorgung,WP_Wasser,kWh/m² NFA·a,4320,38.093,0.000,180.277,0.000,228.527
+PV_total,versorgung,WP_Luft,kWh/m² NFA·a,4320,38.093,0.000,180.277,0.000,228.527
+PV_total,versorgung,WP_Sole_fc,kWh/m² NFA·a,4320,38.093,0.000,180.277,0.000,228.527
+PV_total,versorgung,FW_Wien,kWh/m² NFA·a,4320,38.093,0.000,180.277,0.000,228.527
+PV_total,versorgung,FW_erneuerbar,kWh/m² NFA·a,4320,38.093,0.000,180.277,0.000,228.527
+PV_total,versorgung,Biomasse,kWh/m² NFA·a,4320,38.093,0.000,180.277,0.000,228.527
+PV_total,versorgung,Erdgas,kWh/m² NFA·a,4320,38.093,0.000,180.277,0.000,228.527
+PV_total,versorgung,Oel,kWh/m² NFA·a,4320,38.093,0.000,180.277,0.000,228.527
+PV_total,versorgung,Elektro,kWh/m² NFA·a,4320,38.093,0.000,180.277,0.000,228.527
+PV_total,PV_roof_share,0.3,kWh/m² NFA·a,10800,38.057,10.879,76.176,10.879,76.176
+PV_total,PV_roof_share,0.7,kWh/m² NFA·a,10800,88.799,25.384,177.743,25.384,177.743
+PV_total,PV_roof_share,0.9,kWh/m² NFA·a,10800,114.171,32.636,228.527,32.636,228.527
 PV_total,PV_roof_share,0.0,kWh/m² NFA·a,10800,0.000,0.000,0.000,0.000,0.000
-PV_total,PV_roof_share,0.3,kWh/m² NFA·a,10800,38.076,10.880,76.176,10.879,76.176
-PV_total,PV_roof_share,0.7,kWh/m² NFA·a,10800,88.845,25.387,177.743,25.384,177.743
-PV_total,PV_roof_share,0.9,kWh/m² NFA·a,10800,114.229,32.641,228.527,32.636,228.527
-PV_total,preset_recorded_geometry,EFH_1G,kWh/m² NFA·a,4320,126.877,0.000,228.527,0.000,228.527
-PV_total,preset_recorded_geometry,GWB_7G,kWh/m² NFA·a,4320,18.132,0.000,32.641,0.000,32.641
-PV_total,preset_recorded_geometry,EFH_2G,kWh/m² NFA·a,4320,63.421,0.000,114.276,0.000,114.276
-PV_total,preset_recorded_geometry,NiWo_2G,kWh/m² NFA·a,4320,63.466,0.000,114.244,0.000,114.244
-PV_total,preset_recorded_geometry,NiWo_3G,kWh/m² NFA·a,4320,42.307,0.000,76.161,0.000,76.161
-PV_total,preset_recorded_geometry,RH_2G,kWh/m² NFA·a,4320,63.473,0.000,114.223,0.000,114.318
+PV_total,preset_recorded_geometry,EFH_1G,kWh/m² NFA·a,4320,126.960,0.000,228.527,0.000,228.527
+PV_total,preset_recorded_geometry,GWB_7G,kWh/m² NFA·a,4320,18.131,0.000,32.636,0.000,32.636
+PV_total,preset_recorded_geometry,EFH_2G,kWh/m² NFA·a,4320,63.392,0.000,114.106,0.000,114.106
+PV_total,preset_recorded_geometry,NiWo_2G,kWh/m² NFA·a,4320,63.464,0.000,114.235,0.000,114.235
+PV_total,preset_recorded_geometry,NiWo_3G,kWh/m² NFA·a,4320,42.305,0.000,76.149,0.000,76.149
+PV_total,preset_recorded_geometry,RH_2G,kWh/m² NFA·a,4320,63.510,0.000,114.318,0.000,114.318
 PV_total,preset_recorded_geometry,MFH_2G,kWh/m² NFA·a,4320,63.468,0.000,114.242,0.000,114.242
-PV_total,preset_recorded_geometry,MFH_4G,kWh/m² NFA·a,4320,31.731,0.000,57.123,0.000,57.123
-PV_total,preset_recorded_geometry,NiWo_1G,kWh/m² NFA·a,4320,126.908,0.000,228.486,0.000,228.486
-PV_total,preset_recorded_geometry,GWB_5G,kWh/m² NFA·a,4320,25.389,0.000,45.699,0.000,45.704
+PV_total,preset_recorded_geometry,MFH_4G,kWh/m² NFA·a,4320,31.730,0.000,57.114,0.000,57.114
+PV_total,preset_recorded_geometry,NiWo_1G,kWh/m² NFA·a,4320,126.896,0.000,228.413,0.000,228.413
+PV_total,preset_recorded_geometry,GWB_5G,kWh/m² NFA·a,4320,25.391,0.000,45.704,0.000,45.704

@@ -57,6 +57,13 @@
       "szenario_b": "Transition_2040_v5_HighDH",
       "regeln": "config/flaechenstroeme/uebergaenge.json",
       "flussdatei": null
+    },
+    "Bestand_2024_v7red__Transition_2040_v7_HighDH": {
+      "beschreibung": "Bestand 2024_v7red → Transition 2040_v7_HighDH: ca. 7% unsanierbar, 12% \"schlecht\" saniert, 45% DH, 30% WP",
+      "szenario_a": "Bestand_2024_v7red",
+      "szenario_b": "Transition_2040_v7_HighDH",
+      "regeln": "config/flaechenstroeme/uebergaenge.json",
+      "flussdatei": null
     }
   }
 }
