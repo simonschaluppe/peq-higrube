@@ -1,17 +1,17 @@
 gruppe,wechsel,faktor,n_paare,delta_strom_saldo_median,delta_strom_saldo_p05,delta_strom_saldo_p95,anteil_strom_positiv_gewonnen,anteil_strom_positiv_verloren,delta_pe_saldo_median,delta_pe_saldo_p05,delta_pe_saldo_p95,anteil_pe_positiv_gewonnen,anteil_pe_positiv_verloren
 Envelope,Unrefurbished → 10 cm,preset_recorded_hulls,28800,6.104,0.708,115.548,0.096,0.000,88.176,14.500,406.268,0.175,0.000
-Envelope,10 cm → 20 cm,preset_recorded_hulls,4800,1.113,-3.267,23.839,0.026,0.018,22.381,4.527,59.603,0.068,0.000
-Envelope,20 cm → 30 cm,preset_recorded_hulls,4800,-2.390,-4.597,26.760,0.020,0.026,14.038,-0.302,60.150,0.069,0.001
+Envelope,10 cm → 20 cm,preset_recorded_hulls,4800,1.113,-3.267,23.839,0.026,0.018,22.381,4.527,59.603,0.066,0.000
+Envelope,20 cm → 30 cm,preset_recorded_hulls,4800,-2.390,-4.597,26.760,0.020,0.026,14.038,-0.302,60.150,0.065,0.001
 Heat supply,Natural gas → air-to-water HP,versorgung,4320,-50.904,-133.067,-8.120,0.000,0.360,91.137,10.421,250.331,0.113,0.000
 Heat supply,Natural gas → GSHP,versorgung,4320,-34.949,-90.058,-5.818,0.000,0.286,120.698,14.642,320.062,0.175,0.000
 Heat supply,Natural gas → groundwater HP,versorgung,4320,-31.279,-80.854,-4.994,0.000,0.272,127.238,16.056,336.284,0.197,0.000
-Heat supply,Natural gas → DH renewable,versorgung,4320,0.000,0.000,0.000,0.000,0.000,-60.017,-186.552,3.856,0.003,0.027
+Heat supply,Natural gas → DH renewable,versorgung,4320,0.000,0.000,0.000,0.000,0.000,-75.931,-206.896,-10.952,0.000,0.034
 Heat supply,Natural gas → DH Vienna mix,versorgung,4320,0.000,0.000,0.000,0.000,0.000,126.175,18.200,343.800,0.208,0.000
 Heat supply,Natural gas → biomass,versorgung,4320,0.000,0.000,0.000,0.000,0.000,-15.274,-41.618,-2.203,0.000,0.009
 Heat supply,Air-to-water HP → GSHP,versorgung,4320,15.966,2.698,42.858,0.074,0.000,24.595,3.857,78.864,0.062,0.000
-PV,PV 0 → 30 %,PV_roof_share,10800,37.578,10.879,76.176,0.333,0.000,55.152,17.587,123.878,0.063,0.000
-PV,PV 30 → 70 %,PV_roof_share,10800,50.645,14.505,101.568,0.328,0.000,80.260,23.542,165.170,0.277,0.000
+PV,PV 0 → 30 %,PV_roof_share,10800,37.578,10.879,76.176,0.333,0.000,55.152,17.587,123.878,0.062,0.000
+PV,PV 30 → 70 %,PV_roof_share,10800,50.645,14.505,101.568,0.328,0.000,80.260,23.542,165.170,0.278,0.000
 PV,PV 70 → 90 %,PV_roof_share,10800,25.352,7.252,50.784,0.127,0.000,40.804,11.789,82.585,0.117,0.000
-Operation,Reference → flexible operation,preset_recorded_flexibility_system,21600,-0.955,-5.752,-0.000,0.000,0.006,13.395,5.699,82.107,0.037,0.000
-Thermal mass,Light → heavy,preset_recorded_building_mass,14400,0.047,-0.125,1.307,0.000,0.000,1.874,0.413,9.291,0.005,0.000
+Operation,Reference → flexible operation,preset_recorded_flexibility_system,21600,-0.955,-5.752,-0.000,0.000,0.006,13.395,5.699,82.107,0.036,0.000
+Thermal mass,Light → heavy,preset_recorded_building_mass,14400,0.047,-0.125,1.307,0.000,0.000,1.874,0.413,9.291,0.004,0.000
 Climate,Innsbruck → Vienna,weather_name,21600,0.345,-1.810,8.976,0.002,0.010,5.744,-1.718,34.343,0.007,0.000

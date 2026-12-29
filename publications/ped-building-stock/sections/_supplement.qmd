@@ -60,25 +60,23 @@ We matched all 43,200 V7 configurations to V5 by scenario name. The seven design
 
 : Recorded settings in the [input comparison](results/tables/dataset_differences_v5_v7_summary.csv). Heating set points change in 19,200 cases. Cooling set points and plug-load presets change in all cases. Among the 21,600 V5 flexible configurations, `Tsetheat_flex − Tsetheat_min` equals 4 K in 15,840 and 2 K in 5,760. V7 records 2 K throughout. {#tbl-v5-v7-parameters}
 
-::: {custom-style="Placeholder"}
-*TODO: Confirm which ventilation labels and missing renovation, mobility and PV preset labels reflect changes in active settings. Cooling system and period labels each change in 1,920 rows.*
-:::
+**Active settings.** The ventilation mode label changes in every row. The fraction of mechanically ventilated NFA changes in 1,320 configurations, from zero to one. In 1,920 configurations with 30 cm insulation, the cooling period changes from inactive to May–September and the system changes to a multi-split unit. Cooling electricity rises from zero to 0.72–6.09 kWh/(m² NFA·a) in these cases. In 5,760 rows V7 omits the renovation, mobility and PV preset labels. Renovation shares, electric mobility demand, module area and installed capacity match V5. Total PV output per building also matches. Small changes in modelled NFA affect specific yields.
 
 The median paired change in annual heating demand is −3.74 kWh/m² NFA (5th–95th percentiles −22.03 to +0.02). The corresponding medians for unrefurbished, 10, 20 and 30 cm envelopes are −0.03, −13.00, −7.95 and −2.95 kWh/m² NFA. The median paired change in electricity demand is +3.84 kWh/m² NFA. The median of the full distribution falls from 43.79 in V5 to 38.86 in V7. These statistics differ because configurations change rank. For heat pumps, median paired increases range from 1.58 to 2.79 kWh/m² NFA. Direct electric heating shows a decrease of 1.70 kWh/m² NFA. [Paired distributions](results/tables/energy_demand_and_pv_v5_v7_summary.csv)
 
 Median user electricity rises by 6.22 kWh/m² NFA in residential configurations. It falls by 5.78, 5.14 and 32.51 kWh/m² NFA for NiWo_1G, NiWo_2G and NiWo_3G, respectively. In the same order, median DHW changes are −0.025 for housing and +0.016, −0.026 and +0.018 kWh/m² NFA for the three non-residential classes. [Changes at fixed 2040 floor areas](results/tables/profile_effects_v5_v7.csv)
 
-![V5 and V7 distributions for (a) space heating demand by geometry and envelope and (b) electricity demand excluding electric mobility by heat supply, in kWh/(m² NFA·a). Source data: `results/tables/energy_demand_and_pv_v5_v7_summary.csv`.](results/figures/energy_demand_and_pv_v5_v7.svg){#fig-v5-v7-demand}
+![V5 and V7 distributions for (a) space heating demand by geometry and envelope and (b) electricity demand excluding electric mobility by heat supply, in kWh/(m² NFA·a). Source data: `results/tables/energy_demand_and_pv_v5_v7_summary.csv`.](results/figures/energy_demand_and_pv_v5_v7.svg){#fig-v5-v7-demand fig-alt="V5 and V7 distributions by envelope, geometry and heating system. The median electricity intensity falls from 43.79 to 38.86 kWh per square metre."}
 
 For the 1990–99 office geometry the median falls from 57.5 to 47.8 kWh/(m² GFA·a), crossing the renovation-plan benchmark of 53.7. Two additional residential cases (EFH_1G and MFH_2G, 1990–99) fall within the TABULA range. Three more cases meet the 14 line for major renovation (EFH_1G and EFH_2G at 20 cm and NiWo_2G at 10 cm). NiWo_2G at 10 cm also meets the 13 line for new buildings. No case changes sides at the 20, 9 or 8 lines.
 
-![Simulated space heating demand of V7 and V5 by geometry, construction period and insulation standard, with the same heating references as in Section 3.1. Solid line and band: V7 median and 5th–95th percentile; dashed line: V5 median. Source data: `results/tables/heating_demand_plausibility_v5_v7_summary.csv`.](results/figures/heating_demand_plausibility_linear_v5_v7.svg){#fig-v5-v7-heating}
+![Simulated space heating demand of V7 and V5 by geometry, construction period and insulation standard, with the same heating references as in Section 3.1. Solid line and band: V7 median and 5th–95th percentile; dashed line: V5 median. Source data: `results/tables/heating_demand_plausibility_v5_v7_summary.csv`.](results/figures/heating_demand_plausibility_linear_v5_v7.svg){#fig-v5-v7-heating fig-alt="The 1990–99 office median falls from 57.5 to 47.8 kWh per square metre of gross floor area, below the reference of 53.7."}
 
 ## Simulation export and stock allocation
 
 **Simulation exports.** The V7 Parquet file contains one row per configuration. Key `scenario_name` encodes geometry, envelope, supply, PV, control, climate and thermal mass. Inputs use the `preset_recorded_` prefix. PV self-consumption without PV is undefined. Excel code −2146826281 is treated as missing. Source notebooks in `analysen/` are `Gebaeudepool_Analyse.ipynb` (weather, PV and dataset) and `Gebaeudepool_Ergebnisse.ipynb` (archetypes and heating checks).
 
-**V7 balances.** Annual electricity balance equals `PV_total − (EUI_el_total − EUIev_el)`. For all 43,200 configurations the absolute difference between `PEI_saldo_project` and `PEI_export − PEI_import` is below $5 \times 10^{-13}$ kWh/(m² NFA·a). Weighted electricity demand and generation reproduce the five stock exports.
+**V7 balances.** Annual electricity balance equals `PV_total − (EUI_el_total − EUIev_el)`. Before the district heat correction, for all 43,200 configurations the absolute difference between `PEI_saldo_project` and `PEI_export − PEI_import` is below $5 \times 10^{-13}$ kWh/(m² NFA·a). Weighted electricity demand and generation reproduce the five stock exports.
 
 | Flow | Factor or rule | Time basis |
 |---|---|---|
@@ -89,11 +87,13 @@ For the 1990–99 office geometry the median falls from 57.5 to 47.8 kWh/(m² GF
 
 : V7 electricity accounting for the primary energy balance. {#tbl-pe-accounting}
 
-**Diagnostic ratios.** Annual primary energy divided by delivered energy was 1.10 for gas, 1.13 for biomass, 1.20 for the oil preset, 0.33 for `FW_Wien` and 0.575–1.706 for `FW_erneu`. These ratios describe model outputs. They cannot identify the original factor schedules.
+### Primary energy factors for heat {#sec-heat-factors}
 
-::: {custom-style="Placeholder"}
-*TODO: Verify the fuel and district heat input factors against the archived workbook.*
-:::
+The renewable district heating preset (`FW_erneu`) specifies a renewable heating plant for space heating and DHW. In all 4,320 configurations with this preset, the DHW carrier field instead records Vienna district heating. We applied the plant factor of 1.72 to both uses. For these configurations, we subtracted $(1.72-0.33)\,E_{\mathrm{DHW,DH}}$ from the exported annual primary energy balance per m², where $E_{\mathrm{DHW,DH}}$ is delivered district heat for DHW per m² (`EUIdhw_district_heating`). The same correction applies to V5 in the paired comparison. All physical energy flows remain unchanged.
+
+We independently calculated primary energy imports from grid primary energy and delivered energy using 1.10 for gas, 1.13 for biomass, 1.20 for oil, 0.33 for Vienna district heating and 1.72 for renewable district heating. The resulting balances agree with the corrected balances to within $10^{-9}$ kWh of primary energy per m² NFA per year.
+
+**Effect on the main pathway.** The renewable preset supplies 1.734 TWh/year of district heat for DHW. Correcting its factor increases the primary energy deficit by 2.41 TWh/year and reduces the surplus share from 29.96% to 29.71% of NFA. Applying the Vienna factor to both uses as a separate sensitivity gives a deficit of 27.74 TWh/year and a surplus share of 32.34%. [Paper, original export and alternative factors](results/tables/district_heat_factors_v7.csv)
 
 **Reference mapping.** Single dwellings of one or two storeys map to EFH_2G. EFH_1G and RH_2G have zero weight. The 1990–99 cohort is split across three improved classes. Eight geometries and eight envelope classes carry area. All reference area uses noFlex. In 2024, NiWo_3G represents 143.6 million m². Offices account for 37.6 million m² and hotels for 25.9 million m². The combined culture, leisure, education and health category accounts for 32.1 million m². The model applies equal shares of primary and secondary school floor area to the entire class.
 
@@ -144,7 +144,7 @@ Heat supply, PV coverage and operational flexibility are assigned through condit
 
 **Demand and consumption.** The national scenarios start from reported final energy consumption (429 PJ for buildings in 2021) [@uba2023szenarien]. PEXL calculates demand under standard conditions. In Upper Austrian district-heated housing, mean ratios of measured to calculated heating energy were 0.55 for 470 certificates and 0.74 for the subset of 66 retained after detailed checks [@berger2019energieverbrauch, sections 3.1–3.2]. For about 200,000 Dutch dwellings, consumption fell below predictions for inefficient dwellings and exceeded them for efficient dwellings [@majcen2013labelled]. A German comparison used 2,856 demand and consumption pairs for combined space and water heating [@loga2020prognose]. These samples provide no common correction factor for Austria.
 
-**Occupancy and supply.** The model applies standard profiles to all floor area. In 2024, 81.3% of Austrian dwellings had a registered main residence, 5.0% only secondary residences and 13.7% no registered residence [@statat2026aest, Tables 8.4–8.5]. Registrations do not measure occupied hours. The renovation plan also estimates that places of worship account for about 10,000 of 273,000 non-residential buildings [@oib2025ngrpmay]. Their statistical category includes other uses. Each model configuration uses one heat source for space and water heating, so separate electric water heaters in otherwise non-electric buildings are omitted.
+**Occupancy and supply.** The model applies standard profiles to all floor area. In 2024, 81.3% of Austrian dwellings had a registered main residence, 5.0% only secondary residences and 13.7% no registered residence [@statat2026aest, Tables 8.4–8.5]. Registrations do not measure occupied hours. The renovation plan also estimates that places of worship account for about 10,000 of 273,000 non-residential buildings [@oib2025ngrpmay]. Their statistical category includes other uses. The stock weights assign one supply preset per configuration. They do not represent the prevalence of separate electric water heaters in otherwise non-electric buildings.
 
 **Stock composition.** The model holds geometry shares constant. Transition assumes more compact construction, smaller new dwellings and residential floor area approaching 50 m² per person [@uba2023transition]. These differences affect both demand and roof availability.
 
@@ -174,18 +174,18 @@ Heat supply, PV coverage and operational flexibility are assigned through condit
 | Final energy excluding ambient heat (TWh) | 133.1 | 79.4 |
 | Building PV generation (TWh) | 8.5 | 41.3 |
 | Net electricity balance (TWh) | −25.0 | +5.8 |
-| Primary energy balance (TWh primary) | −155.6 | −38.2 |
+| Primary energy balance (TWh primary) | −157.0 | −40.7 |
 
 ## Energy totals for the four pathways
 
 | 2040 case | Final energy | Electricity demand | District heat | PV generation | Electricity balance | Primary energy balance |
 |---|---:|---:|---:|---:|---:|---:|
-| Main | 79.4 | 35.48 | 23.9 | 41.25 | +5.78 | −38.24 |
-| Efficiency | 60.1 | 32.36 | 14.9 | 37.47 | +5.10 | −23.05 |
-| District heating | 78.3 | 35.54 | 30.2 | 41.25 | +5.71 | −34.71 |
-| Electrification | 71.2 | 38.03 | 18.3 | 41.25 | +3.22 | −33.34 |
+| Main | 79.4 | 35.48 | 23.9 | 41.25 | +5.78 | −40.65 |
+| Efficiency | 60.1 | 32.36 | 14.9 | 37.47 | +5.10 | −25.22 |
+| District heating | 78.3 | 35.54 | 30.2 | 41.25 | +5.71 | −37.73 |
+| Electrification | 71.2 | 38.03 | 18.3 | 41.25 | +3.22 | −34.92 |
 
-: [V7 stock totals](results/tables/stock_v7.csv) in TWh/year. The last column gives primary energy equivalents. Final energy excludes ambient heat. Electricity demand excludes mobility. Balances use unrounded inputs. {#tbl-sensitivity-energy}
+: [V7 stock totals](results/tables/stock_v7.csv) in TWh/year. The last column gives primary energy equivalents after the district heat correction (@sec-heat-factors). Final energy excludes ambient heat. Electricity demand excludes mobility. Balances use unrounded inputs. {#tbl-sensitivity-energy}
 
 ## Matched archetype effects
 
@@ -194,20 +194,20 @@ Heat supply, PV coverage and operational flexibility are assigned through condit
 | Parameter change | Pairs | Δ electricity balance | Δ primary energy balance | Pairs gaining / losing electricity criterion (%) | Pairs gaining / losing PE criterion (%) |
 |---|---:|---:|---:|---:|---:|
 | Unrefurbished → 10 cm | 28,800 | 6.1 | 88.2 | 9.6 / 0.0 | 17.5 / 0.0 |
-| 10 cm → 20 cm | 4,800 | 1.1 | 22.4 | 2.6 / 1.8 | 6.8 / 0.0 |
-| 20 cm → 30 cm | 4,800 | −2.4 | 14.0 | 2.0 / 2.6 | 6.9 / 0.1 |
+| 10 cm → 20 cm | 4,800 | 1.1 | 22.4 | 2.6 / 1.8 | 6.6 / 0.0 |
+| 20 cm → 30 cm | 4,800 | −2.4 | 14.0 | 2.0 / 2.6 | 6.5 / 0.1 |
 | Gas → air-to-water heat pump | 4,320 | −50.9 | 91.1 | 0.0 / 36.0 | 11.3 / 0.0 |
 | Gas → ground-source heat pump | 4,320 | −34.9 | 120.7 | 0.0 / 28.6 | 17.5 / 0.0 |
 | Gas → groundwater heat pump | 4,320 | −31.3 | 127.2 | 0.0 / 27.2 | 19.7 / 0.0 |
 | Gas → district heating, Vienna mix | 4,320 | 0.0 | 126.2 | 0.0 / 0.0 | 20.8 / 0.0 |
-| Gas → district heating, renewable | 4,320 | 0.0 | −60.0 | 0.0 / 0.0 | 0.3 / 2.7 |
+| Gas → district heating, `FW_erneu` | 4,320 | 0.0 | −75.9 | 0.0 / 0.0 | 0.0 / 3.4 |
 | Gas → biomass | 4,320 | 0.0 | −15.3 | 0.0 / 0.0 | 0.0 / 0.9 |
 | Air-to-water → ground-source heat pump | 4,320 | 16.0 | 24.6 | 7.4 / 0.0 | 6.2 / 0.0 |
-| PV 0 → 30% | 10,800 | 37.6 | 55.2 | 33.3 / 0.0 | 6.3 / 0.0 |
-| PV 30 → 70% | 10,800 | 50.6 | 80.3 | 32.8 / 0.0 | 27.7 / 0.0 |
+| PV 0 → 30% | 10,800 | 37.6 | 55.2 | 33.3 / 0.0 | 6.2 / 0.0 |
+| PV 30 → 70% | 10,800 | 50.6 | 80.3 | 32.8 / 0.0 | 27.8 / 0.0 |
 | PV 70 → 90% | 10,800 | 25.4 | 40.8 | 12.7 / 0.0 | 11.7 / 0.0 |
-| Reference → flexible operation | 21,600 | −1.0 | 13.4 | 0.0 / 0.6 | 3.7 / 0.0 |
-| Light → heavy thermal mass | 14,400 | 0.0 | 1.9 | 0.0 / 0.0 | 0.5 / 0.0 |
+| Reference → flexible operation | 21,600 | −1.0 | 13.4 | 0.0 / 0.6 | 3.6 / 0.0 |
+| Light → heavy thermal mass | 14,400 | 0.0 | 1.9 | 0.0 / 0.0 | 0.4 / 0.0 |
 | Innsbruck → Vienna | 21,600 | 0.3 | 5.7 | 0.2 / 1.0 | 0.7 / 0.0 |
 
 : Matched parameter changes in the configuration library. Balance changes are medians over all pairs in kWh/(m² NFA·a) and kWh of primary energy/(m² NFA·a); each pair differs only in the stated parameter. “Unrefurbished” covers all six unrefurbished envelope classes. Source data: `results/tables/positive_energy_determinants_summary.csv`. {#tbl-paired-effects}
@@ -216,8 +216,8 @@ Heat supply, PV coverage and operational flexibility are assigned through condit
 
 | Annual criteria met | 2024 floor area (%) | 2040 floor area (%) |
 |---|---:|---:|
-| Both | 2.70 | 29.96 |
-| Electricity only | 9.34 | 13.27 |
+| Both | 2.69 | 29.71 |
+| Electricity only | 9.35 | 13.52 |
 | Primary energy only | 0.00 | 0.00 |
 | Neither | 87.96 | 56.78 |
 

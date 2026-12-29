@@ -4,14 +4,59 @@ import pandas as pd
 from stock_inputs import BASE, TARGET, PATHWAYS, MODEL, PAPER, SIMULATION
 
 
+def primary_balance(sim, heating=1.72, dhw=1.72):
+    """Adjust the exported balance per m². V5 and V7 both charge FW_erneu DHW at 0.33."""
+    selected = sim.index.str.split("|").str[2] == "FW_erneu"
+    adjustment = ((heating - 1.72) * sim.EUIh_district_heating
+                  + (dhw - .33) * sim.EUIdhw_district_heating)
+    return sim.PEI_saldo_project - adjustment.where(selected, 0)
+
+
+def configuration_balances():
+    """Use the model's reporting functions on in-memory copies with paper factors."""
+    import sys
+    import matplotlib.pyplot as plt
+    sys.path.insert(0, str(MODEL / "modell"))
+    import gebaeudepool as gp
+
+    def load(file):
+        fields = gp.BILANZ_SPALTEN + list(gp.VERGLEICH_KENNWERTE)
+        data = gp.lade_parquet(file, fields + ["EUIh_district_heating", "EUIdhw_district_heating"])
+        data = data.set_index("scenario_name", verify_integrity=True)
+        data["PEI_saldo_project"] = primary_balance(data)
+        return data.reset_index()
+
+    current = load(SIMULATION)
+    bil = gp.bilanzdaten(current)
+    categories = gp.bilanz_kategorien(bil)
+    effects = gp.gepaarte_effekte(bil)
+    minimum = gp.pv_mindestbelegung(bil)
+    thresholds = pd.concat({
+        group: gp.pv_mindestbelegung_tabelle(minimum, group).rename_axis(["kriterium", "auspraegung"])
+        for group in ("huelle", "versorgung", "preset_recorded_geometry")}, names=["gruppierung"])
+    pairs = gp.vergleich_paaren(load(SIMULATION.with_name("scenarios_v5.parquet")), current, "v5", "v7")
+    comparison = gp.vergleich_kennwerte(pairs).set_index(["kennwert", "gruppierung", "auspraegung"])
+    for name, table, fig in [
+        ("energy_balances_by_archetype", categories, gp.abbildung_bilanzen(bil)),
+        ("positive_energy_determinants", effects, gp.abbildung_einflussgroessen(bil)),
+        ("positive_energy_shares", gp.anteil_matrizen(bil), None),
+        ("pv_minimum_coverage", thresholds, None),
+        ("energy_demand_and_pv_v5_v7", comparison, None),
+    ]:
+        gp.exportiere(PAPER / "results", fig=fig, tabelle=table, name=name, ersetzen=True)
+        if fig is not None:
+            plt.close(fig)
+    return categories, effects
+
+
 def export():
     columns = ["scenario_name", "PEI_saldo_project", "PV_total", "EUI_el_total",
-               "EUIev_el", "NFA_total", "PV_kWp", "PV_module_area", "EUI_plugAuxLight"]
+               "EUIh_district_heating", "EUIdhw_district_heating", "EUIev_el", "NFA_total", "PV_kWp", "PV_module_area", "EUI_plugAuxLight"]
     sim = pd.read_parquet(SIMULATION, columns=columns).set_index("scenario_name", verify_integrity=True)
     demand = sim.EUI_el_total - sim.EUIev_el
     balance = sim.PV_total - demand
-    primary = sim.PEI_saldo_project
-    records, geometry = [], []
+    primary = primary_balance(sim)
+    records, geometry, attainment = [], [], []
     for case, label in {BASE: "2024", **PATHWAYS}.items():
         folder = MODEL / "results/szenarien" / case
         stock = pd.read_csv(folder / "Verteilung.csv", sep=";").set_index("Archetype", verify_integrity=True)
@@ -33,6 +78,15 @@ def export():
         contribution = area * balance / 1e9
         split = pd.DataFrame({"surplus": contribution.clip(lower=0), "deficit": contribution.clip(upper=0)})
         if case in (BASE, TARGET):
+            for criterion, mask in {
+                "both": (balance > 0) & (primary > 0),
+                "electricity_only": (balance > 0) & (primary <= 0),
+                "primary_energy_only": (balance <= 0) & (primary > 0),
+                "neither": (balance <= 0) & (primary <= 0),
+            }.items():
+                attainment.append(dict(year=stock.Jahr.iloc[0], criteria_met=criterion,
+                    library_size=len(mask), configuration_count=mask.sum(), represented_nfa_m2=area[mask].sum(),
+                    stock_nfa_m2=area.sum(), stock_nfa_pct=100*area[mask].sum()/area.sum()))
             grouped = split.groupby(stock.geometry).sum()
             geometry.append(grouped.assign(year=stock.Jahr.iloc[0]).reset_index())
         records.append(dict(
@@ -51,10 +105,29 @@ def export():
             positive_primary_area_pct=100*area[primary > 0].sum()/area.sum(),
             both_pct=100*area[(balance > 0) & (primary > 0)].sum()/area.sum()))
     tables = PAPER / "results/tables"
+    pd.DataFrame(attainment).to_csv(tables / "annual_balance_attainment.csv", index=False)
     totals = pd.DataFrame(records)
     totals.to_csv(tables / "stock_v7.csv", index=False)
     pd.concat(geometry).to_csv(tables / "electricity_by_geometry.csv", index=False)
     return totals
+
+
+def district_heat_accounting():
+    """Reprice FW_erneu heat only. Keep all simulated energy flows and areas fixed."""
+    fields = ["scenario_name", "PEI_saldo_project", "EUIh_district_heating", "EUIdhw_district_heating"]
+    sim = pd.read_parquet(SIMULATION, columns=fields).set_index("scenario_name")
+    rows = []
+    for case, label in {BASE: "2024", **PATHWAYS}.items():
+        file = MODEL / "results/szenarien" / case / "Verteilung.csv"
+        area = pd.read_csv(file, sep=";").set_index("Archetype").NGF_m2.loc[sim.index]
+        for basis, heating, dhw in [("paper", 1.72, 1.72), ("export", 1.72, .33), ("Vienna", .33, .33)]:
+            net = primary_balance(sim, heating, dhw)
+            rows.append(dict(pathway=label, basis=basis, space_factor=heating, dhw_factor=dhw,
+                             primary_TWh_a=area.dot(net)/1e9,
+                             positive_NFA_pct=100*area[net > 0].sum()/area.sum()))
+    results = pd.DataFrame(rows)
+    results.to_csv(PAPER / "results/tables/district_heat_factors_v7.csv", index=False)
+    return results
 
 
 def compare_libraries():
