@@ -10,7 +10,7 @@ abstract: |
 
   In the main pathway, annual final energy demand excluding ambient heat falls from 133.1 to 79.4 TWh. Rooftop PV generation exceeds annual building electricity demand by 5.8 TWh. Buildings with an electricity surplus account for 43.2% of net floor area. The share with a primary energy surplus is 30.0%.
 
-  All 144 variants in the earlier stock model exceeded the building electricity demand projected in Austria’s Transition 2040 scenario by 6.5–9.7 TWh per year. We then adjusted user loads to match the projected 30 TWh per year. At annual balance, the median share of floor area with an electricity surplus across 48 matched sets was 34.3% under uniform PV uptake. At the same installed capacity, the share was 32.0% when low-rise buildings took priority and 36.6% when taller buildings took priority.
+  All 144 variants exceeded the building electricity demand projected in Austria’s Transition 2040 scenario by 3.7–6.4 TWh per year. We then adjusted user loads to match the projected 30 TWh per year. At annual balance, the median share of floor area with an electricity surplus across 48 matched sets was 34.7% under uniform PV uptake. At the same installed capacity, the share was 32.2% when low-rise buildings took priority and 37.1% when taller buildings took priority.
 
   Even the lowest modelled rooftop generation (18.0 TWh per year) exceeds Austria’s accelerated deployment estimate for roofs and façades combined (16.5 TWh per year). Applying the national surplus shares to Positive Energy Districts requires local evidence on roof availability and demand.
 ---
@@ -34,7 +34,7 @@ Keywords: positive energy districts; building stock modelling; building archetyp
 
 # Data and supplementary material
 
-The [project repository](https://github.com/simonschaluppe/peq-higrube) contains the stock-model notebooks and analysis scripts. The [V7 stock totals](results/tables/stock_v7.csv) cover 2024 and the four 2040 pathways. The archived [scenario definitions](results/tables/matrix_inputs.csv), [annual building electricity balances](results/tables/electricity_ledger.csv) and [comparisons with the national projections](results/tables/electricity_benchmarks.csv) accompany the results. The comparison table retains the original labels wherever a reference case belongs to more than one analysis.
+The [project repository](https://github.com/simonschaluppe/peq-higrube) contains the stock-model notebooks and analysis scripts. The [V7 stock totals](results/tables/stock_v7.csv) cover 2024 and the four 2040 pathways. The [scenario definitions](results/tables/matrix_inputs.csv), [annual building electricity balances](results/tables/electricity_ledger.csv) and [comparisons with the national projections](results/tables/electricity_benchmarks.csv) accompany the results. The repository includes the archived floor areas used to weight V7 intensities in the 144 variants.
 
 # References {.unnumbered}
 

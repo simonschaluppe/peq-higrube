@@ -238,7 +238,7 @@ def contrasts(pairs):
     changes = pairs.groupby(groups).balance_TWh.agg(["min","median","max"]).reindex(labels).dropna()
     fig, axes = plt.subplots(1, 2, figsize=(10, 4.1), sharey=True, layout="constrained")
     y = np.arange(len(changes))
-    for ax, title, limits in zip(axes, ["A   All changes", "B   Detail near zero"], [(-24, 2), (-1.6, .6)]):
+    for ax, title, limits in zip(axes, ["A   All changes", "B   Detail near zero"], [(-24, 2), (-1.6, .8)]):
         ax.set_title(title, loc="left")
         ax.set_xlim(limits)
         ax.grid(axis="x")

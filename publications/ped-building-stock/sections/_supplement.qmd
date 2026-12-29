@@ -334,13 +334,13 @@ The archived V4 reconstruction uses the narrower renovation definition (@fig-sto
 
 | Floor area without PV | Verified cases | Gross demand (TWh/year) | Rooftop PV (TWh/year) | Annual balance (TWh/year) |
 |---|---:|---:|---:|---:|
-| 45% | 48 | 36.5 to 39.7 | 39.7 to 41.3 | 1.5 to 3.3 |
-| 60% | 48 | 36.5 to 39.7 | 28.9 to 30.0 | -9.7 to -7.6 |
-| 75% | 48 | 36.5 to 39.7 | 18.0 to 18.8 | -20.9 to -18.5 |
+| 45% | 48 | 33.7 to 36.4 | 39.7 to 41.3 | 4.7 to 6.2 |
+| 60% | 48 | 33.7 to 36.4 | 28.9 to 30.0 | -6.4 to -4.8 |
+| 75% | 48 | 33.7 to 36.4 | 18.0 to 18.8 | -17.6 to -15.7 |
 
-: Annual results for the 144 V4 stock variants. {#tbl-pv-variants}
+: Annual results for the 144 reweighted stock variants. {#tbl-pv-variants}
 
-![Effect of changing one assumption at a time. Lines span matched pairs and dots mark the median. Panel B enlarges the range near zero. Arrows label medians outside this range. Changes are relative to the first setting named; the smaller stock is compared with the larger.](results/figures/matrix_contrasts.svg){#fig-matrix-contrasts fig-alt="Increasing unequipped floor area from 45% to 75% reduces the balance by about 22 TWh per year. The heating mix changes it by about 1.3 TWh."}
+![Effect of changing one assumption at a time. Lines span matched pairs and dots mark the median. Panel B enlarges the range near zero. Arrows label medians outside this range. Changes are relative to the first setting named; the smaller stock is compared with the larger.](results/figures/matrix_contrasts.svg){#fig-matrix-contrasts fig-alt="Increasing unequipped floor area from 45% to 75% reduces the balance by about 22 TWh per year. The heating mix changes it by about 1.0 TWh."}
 
 ![Annual building electricity balance by stock area and demolition rate. Within each panel, colour identifies heat supply (teal V1, orange V2), shape identifies insulation mix (circle 50:50, triangle 80:20), and fill identifies untreated area (open 0%, filled 6.4%). Values above zero indicate an annual surplus.](results/figures/matrix_balances.svg){#fig-matrix-balances fig-alt="Annual balances for all 144 combinations. Every case with 45% of floor area without PV has a surplus. All cases with 60% or 75% have deficits."}
 
@@ -348,15 +348,15 @@ The archived V4 reconstruction uses the narrower renovation definition (@fig-sto
 
 | National projection | Gross building demand | National PV | Model minus projected demand | National PV less modelled rooftop PV |
 |---|---:|---:|---:|---:|
-| WEM 2023 | 37.2 | 15.0 | -0.7 to 2.5 | -26.3 to -3.0 |
-| WAM 2023 | 33.9 | 29.7 | 2.6 to 5.8 | -11.6 to 11.7 |
-| Transition 2040 | 30.0 | 41.4 | 6.5 to 9.7 | 0.1 to 23.3 |
-| WEM 2025 | 36.7 | 14.7 | -0.2 to 3.0 | -26.6 to -3.3 |
-| WAM 2025 | 34.2 | 29.7 | 2.3 to 5.5 | -11.6 to 11.7 |
+| WEM 2023 | 37.2 | 15.0 | -3.5 to -0.9 | -26.3 to -3.0 |
+| WAM 2023 | 33.9 | 29.7 | -0.2 to 2.5 | -11.5 to 11.7 |
+| Transition 2040 | 30.0 | 41.4 | 3.7 to 6.4 | 0.1 to 23.4 |
+| WEM 2025 | 36.7 | 14.7 | -3.0 to -0.3 | -26.5 to -3.3 |
+| WAM 2025 | 34.2 | 29.7 | -0.5 to 2.2 | -11.5 to 11.7 |
 
-: Annual electricity in TWh/year. Ranges cover the 144 V4 stock variants. {#tbl-matrix-benchmarks}
+: Annual electricity in TWh/year. Ranges cover the 144 reweighted stock variants. {#tbl-matrix-benchmarks}
 
-![Gross demand and rooftop output in 144 V4 stock variants and four pathways (diamonds). Vertical lines mark projected building demand. Shading shows the building contribution required to reach Transition PV output across the three non-building potentials in @tbl-site-audit.](results/figures/electricity_pathways.svg){#fig-electricity-pathways fig-alt="All matrix cases exceed the Transition building electricity projection. Rooftop generation ranges from 18.0 to 41.3 TWh per year."}
+![Gross demand and rooftop output in 144 reweighted stock variants and four pathways (diamonds). Vertical lines mark projected building demand. Shading shows the building contribution required to reach Transition PV output across the three non-building potentials in @tbl-site-audit.](results/figures/electricity_pathways.svg){#fig-electricity-pathways fig-alt="All matrix cases exceed the Transition building electricity projection. Rooftop generation ranges from 18.0 to 41.3 TWh per year."}
 
 **Scope.** All quantities in TWh/year unless stated. Convert PJ by division by 3.6. Compare gross electricity before on-site use. Model boundary covers user loads, space heating, cooling, hot water and ventilation. Exclude mobility. Household and service projections follow sector accounts. Mixed uses follow predominant building use in the model. Occupancy, end-use coverage and auxiliary loads remain unresolved. Do not assign the demand gap to a particular end use.
 
@@ -385,20 +385,37 @@ The archived V4 reconstruction uses the narrower renovation definition (@fig-sto
 
 For a given reduction in user electricity, let $B_l < 0$ and $B_h \geq 0$ denote the annual stock balances at adjacent levels of rooftop deployment. Both stocks have the same total NFA. The weight of the higher PV allocation at zero balance is $w=-B_l/(B_h-B_l)$. The share of floor area with a surplus is $(1-w)S_l+wS_h$, using the strictly positive criterion in @eq-stock-attainment. The same weights yield the share of NFA in configurations with PV. This differs from the fraction of roof area covered by modules.
 
-Each set retains the same area, demolition, envelope and heat-supply assumptions. The three allocations assign 45%, 60% or 75% of NFA to configurations without PV. Interpolation between the outer endpoints changed the estimated surplus share by less than 0.001 percentage points. For the 30 TWh/year test, the required reduction ranged from 23.2% to 33.3% in V4 and from 11.6% to 22.0% in V6. The test fixes building demand only.
+Each set retains the same area, demolition, envelope and heat-supply assumptions. The three allocations assign 45%, 60% or 75% of NFA to configurations without PV. Interpolation between the outer endpoints changed the estimated surplus share by less than 0.001 percentage points. For the 30 TWh/year test, the required reduction ranged from 14.4% to 23.8% in V7. The test fixes building demand only.
 
-![Floor area with a positive annual electricity balance. The original allocation balances the stock at unchanged user loads. The adjusted allocation balances it at each reduction. Points show medians and bands span 48 matched sets.](results/figures/user_electricity_threshold.svg){#fig-user-threshold fig-alt="At a 20% V6 user load reduction the median surplus share is 40.3% at the original allocation and 34.2% after restoring annual balance."}
+![Floor area with a positive annual electricity balance. The original allocation balances the stock at unchanged user loads. The adjusted allocation balances it at each reduction. Points show medians and bands span 48 matched sets.](results/figures/user_electricity_threshold.svg){#fig-user-threshold fig-alt="At a 20% V7 user load reduction the median surplus share is 40.9% at the original allocation and 34.8% after restoring annual balance."}
 
 [Adjusted stock balances](results/tables/user_electricity_area.csv) · [Interpolated allocations](results/tables/user_electricity_threshold.csv)
 
+### Non-residential user electricity
+
+We varied only annual plug, auxiliary and lighting electricity. The ±20% cases scale all non-residential uses. For the office test we assigned 26.19% of each NiWo_3G configuration to office loads, using the 2024 office fraction in this class (37.6 of 143.6 million m²). We transferred the V7 intensity from NiWo_2G with all other configuration keys matched. Geometry and PV stayed fixed. We classified the two fractions separately before aggregation. Two stress tests applied office intensities or the corresponding V5 user loads to the entire NiWo_3G class. These substitutions leave thermal loads unchanged.
+
+| User loads | Main demand | Main balance | Main surplus NFA | Sets at balance | Median surplus NFA at balance |
+|---|---:|---:|---:|---:|---:|
+| V7 | 35.48 | +5.78 | 43.2% | 48 | 37.2% |
+| Non-residential −20% | 33.74 | +7.51 | 45.6% | 48 | 37.4% |
+| Non-residential +20% | 37.21 | +4.04 | 42.5% | 48 | 38.5% |
+| Office fraction | 35.90 | +5.35 | 43.1% | 48 | 37.6% |
+| Entire class as offices | 37.11 | +4.15 | 42.9% | 48 | 38.7% |
+| Entire class with V5 loads | 40.72 | +0.54 | 40.4% | 24 | 39.9% |
+
+: Main pathway at fixed PV (TWh/year and % of NFA) and separate factorial sets at interpolated annual balance. In the last row all 24 V2 sets remain in deficit at 55% equipped NFA. The V7 median for the 24 comparable V1 sets is 37.1%. {#tbl-nw-loads}
+
+[Pathway and matrix results](results/tables/nonresidential_loads.csv) · [Bracketed balance points](results/tables/nonresidential_thresholds.csv)
+
 ## Geometry allocation rules {#sec-geometry-allocation}
 
-![PV allocation across eight geometries at 30 TWh/year of demand in V6. Panels A and B show the shares of net floor area with an annual surplus and with PV at sector balance. Panel C holds equipped floor area at each set’s uniform break-even value. Dots show medians and lines span 48 sets.](results/figures/geometry_priority.svg){#fig-geometry-priority fig-alt="At 30 TWh annual demand the median share with a surplus is 32.0% for low-rise priority, 34.3% for uniform allocation and 36.6% for tall-building priority."}
+![PV allocation across eight geometries at 30 TWh/year of demand in V7. Panels A and B show the shares of net floor area with an annual surplus and with PV at sector balance. Panel C holds equipped floor area at each set’s uniform break-even value. Dots show medians and lines span 48 sets.](results/figures/geometry_priority.svg){#fig-geometry-priority fig-alt="At 30 TWh annual demand the median share with a surplus is 32.2% for low-rise priority, 34.7% for uniform allocation and 37.1% for tall-building priority."}
 
 Within each geometry we interpolated between the saved 25% and 55% PV allocations. Floor area by use, envelope, supply, controls, climate and thermal mass remained unchanged. Starting at 25%, we increased each priority group to 55% before moving to the next. Tied geometries advanced together. We stopped at annual balance or at the equipped floor area of the uniform reference. The latter constraint allows installed capacity to vary. We did not rerun the transition model for these hypothetical allocations.
 
-Four further comparisons rank geometries by incremental generation per equipped square metre, its reverse, or the incremental area attaining a surplus per TWh in either direction. The last two orderings bound the surplus share within the tested segments. At 30 TWh/year the V6 bounds across all sets were 31.3% and 37.3%. [Allocation results](results/tables/geometry_priority.csv) · [Marginal contributions](results/tables/geometry_margins.csv)
+Four further comparisons rank geometries by incremental generation per equipped square metre, its reverse, or the incremental area attaining a surplus per TWh in either direction. The last two orderings bound the surplus share within the tested segments. At 30 TWh/year the V7 bounds across all sets were 31.5% and 37.6%. [Allocation results](results/tables/geometry_priority.csv) · [Marginal contributions](results/tables/geometry_margins.csv)
 
-**Balance curves.** We applied these allocation rules to each V6 stock. At each balance from −5 to +5 TWh/year in steps of 0.1 TWh/year, we calculated the corresponding share of surplus-producing NFA. We report medians and ranges across the 48 stocks (@fig-balance-curves). The bands describe scenario variation. [Curve data](results/tables/balance_curves_v6.csv)
+**Balance curves.** We applied these allocation rules to each V7 stock. At each balance from −4 to +4 TWh/year in steps of 0.1 TWh/year, we calculated the corresponding share of surplus-producing NFA. We report medians and ranges across the 48 stocks (@fig-balance-curves). The bands describe scenario variation. [Curve data](results/tables/balance_curves_v7.csv)
 
-**Capacity check.** Divide `PV_kWp` and `PV_module_area` by `NFA_total` and multiply by assigned NFA. The stock input table uses V7 reference and main weights. The allocation tests use V4 weights with either V4 or V6 intensities. Compare nine allocations within each set. Sum direct PV use at building boundaries from unadjusted simulations only. Adjusted annual loads lack corresponding hourly profiles. [Physical totals](results/tables/geometry_capacity.csv)
+**Capacity check.** Divide `PV_kWp` and `PV_module_area` by `NFA_total` and multiply by assigned NFA. The stock input table uses V7 reference and main weights. The allocation tests use V4.2 floor areas with V7 intensities. Compare nine allocations within each set. Sum direct PV use at building boundaries from unadjusted simulations only. Adjusted annual loads lack corresponding hourly profiles. [Physical totals](results/tables/geometry_capacity.csv)

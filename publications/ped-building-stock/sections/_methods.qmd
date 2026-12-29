@@ -22,7 +22,7 @@ PEXL calculates hourly energy flows in the PEQ assessment workbook [@schneider20
 *TODO: Confirm the archived V7 workbook revision, batch runner and dispatch settings with the simulation authors.*
 :::
 
-We used Vienna and Innsbruck weather and a common PV yield profile (@fig-weather-pv). V7 uses the EAW-2025 profiles based on ÖNORM B 8110-5 [@oenorm2025b81105]. Residential electricity includes lighting. Standard heating and cooling set points are 20 and 26 °C. Flexible control permits 22 and 24 °C, respectively. We compared median space heating demand with the draft Austrian National Building Renovation Plan [@oib2025ngrpmay, Table 53], TABULA [@amtmann2014tabula, Tables 2–5] and OIB Guideline 6 [@oib2025rl6, Sections 4.4.1–4.4.2]. This comparison uses conditioned gross floor area (GFA). We converted the simulated intensities using NFA/GFA = 0.8.
+We used Vienna and Innsbruck weather and a common PV yield profile (@fig-weather-pv). V7 uses the EAW-2025 profiles based on ÖNORM B 8110-5 [@oenorm2025b81105]. Residential electricity includes lighting. The profiles assume no autonomous improvement in appliance efficiency through 2045. Standard heating and cooling set points are 20 and 26 °C. Flexible control permits 22 and 24 °C, respectively. We compared median space heating demand with the draft Austrian National Building Renovation Plan [@oib2025ngrpmay, Table 53], TABULA [@amtmann2014tabula, Tables 2–5] and OIB Guideline 6 [@oib2025rl6, Sections 4.4.1–4.4.2]. This comparison uses conditioned gross floor area (GFA). We converted the simulated intensities using NFA/GFA = 0.8.
 
 Python links each configuration in the batch export to its stock weights by a unique identifier. All other building intensities refer to NFA. The supplement documents the export fields, units and checks.
 
@@ -101,8 +101,8 @@ We compare four bottom-up pathways with Austria’s *Transition 2040* scenario [
 | Area and envelope | Main heat supply and PV shares | Two area trajectories × two envelope targets | 4 including main and efficiency, V4 |
 | Cohort allocation | Main or efficiency cohort areas | Four heating mixes × five PV allocations per stock | 40, V4 |
 | Flexible operation | Main pathway, eligible heat-pump pairs | 0%, 10%, 20% or 50% of eligible NFA | 4, V4 |
-| Stock variants | Common transition rules | Area, demolition, untreated share, insulation, heat supply and PV uptake | 144, V4 |
-| Annual balance | Three PV levels per set, five other factors fixed | User electricity and PV allocation by geometry | 48 sets, V4 weights with V4 or V6 intensities |
+| Stock variants | Common transition rules | Area, demolition, untreated share, insulation, heat supply and PV uptake | 144, V4.2 allocations with V7 intensities |
+| Annual balance | Three PV levels per set, five other factors fixed | User electricity and PV allocation by geometry | 48 sets, same allocations and V7 intensities |
 | National projections | Published 2040 totals | Transition 2040, WEM and WAM (2023 and 2025 editions) | 5 external benchmarks |
 
 : Comparisons by reference case and data source. Cases recur across rows. The main pathway is a modelled stock. Transition 2040 is the external benchmark. {#tbl-design-guide}
@@ -147,15 +147,11 @@ The control adjusts heating and cooling set points by 4 K and 2 K, respectively.
 
 ### National stock variants
 
-For the 144 stock variants, we varied each factor in @tbl-design-guide independently. Matched comparisons change one factor at a time. The design includes the 21 core cases and assigns no probabilities to the variants (@sec-supplement).
-
-::: {custom-style="Placeholder"}
-*TODO: Rebuild all 144 V4 matrix cases on the verified V7 stock. Repeat the threshold and capacity checks in notebook 02.*
-:::
+We varied six factors independently across 144 stock variants (@tbl-design-guide). Each matched comparison changes one factor. We applied V7 intensities to the verified 2040 floor areas from the V4.2 factorial design. The two versions assign the same 2024 area to each configuration within rounding precision. We retained the original transition solutions and evaluated the four V7 pathways separately. The variants carry no probability weights.
 
 ### Sensitivity to user demand and PV allocation
 
-**User electricity.** We repeated the annual calculation with V6 configuration intensities and unchanged V4 floor areas. V6 uses the EAW-2025 profiles based on ÖNORM B 8110-5 [@oenorm2025b81105]. Residential lighting is included in household electricity. The profiles assume no autonomous improvement in appliance efficiency through 2045. For 2040, we reduced aggregate user electricity (plug loads, lighting and auxiliary electricity) by 0%, 10%, 15%, 20% and 25% in each library. We held heating, cooling, hot water, ventilation and PV output fixed. Dividing the difference between baseline demand and the Transition projection by baseline user electricity gives the reduction required to match the projection.
+**User electricity.** We reduced plug, lighting and auxiliary electricity by 0%, 10%, 15%, 20% and 25% across all configurations. Heating, cooling, hot water, ventilation and PV output remained fixed. Dividing the difference between baseline demand and the Transition projection by baseline user electricity gives the reduction required to match the projection. Separate tests varied only non-residential user electricity to assess the influence of the school profile assigned to mixed uses (@tbl-nw-loads).
 
 **Annual electricity balance point.** We grouped the 144 cases into 48 sets of three with identical non-PV assumptions. After each change in user demand, we recalculated the sign of each configuration’s annual electricity balance. We then interpolated the two adjacent floor-area allocations bracketing zero stock balance (@sec-balance-interpolation). We first held the original break-even allocation fixed and then adjusted it to restore balance. A separate test reduced user electricity in each set to match the projected building demand of 30 TWh/year.
 
