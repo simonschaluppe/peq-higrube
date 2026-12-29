@@ -232,7 +232,7 @@ This register supersedes earlier revision lists. Sections 4, 7 and 8 document pr
 ### AP 7–9 review and handover
 
 - **Scientific review.** Reconstructed primary energy from exported carrier totals for both libraries. Reweighted V7 electricity and primary energy for all five saved stocks. No flexible area or signal-channel imports occur in these states. The 287 primary-only configurations have zero weight. The separate 50% participation case reconciles additional demand, on-site PV and imports. The two heat pathways differ in biomass use by 2.36 TWh/year despite identical biomass area shares. Treat this as a pathway comparison.
-- **Editorial and figure review.** Checked the 48 balance points, paired height contrasts, site accounting, captions and rendered links. Retain seven figures and one table in the main manuscript. The integrated supplement contains 16 figures and 21 tables. Notebook 03 regenerates the revised plots via the existing publication modules. Keep the 20% reduction and the 30 TWh demand test separate.
+- **Editorial and figure review.** Checked the 48 balance points, paired height contrasts, site accounting, captions and rendered links. Retain seven figures and one table in the main manuscript. The integrated supplement contains 16 figures and 23 tables. Notebook 03 regenerates the revised plots via the existing publication modules. Keep the 20% reduction and the 30 TWh demand test separate.
 - **Author decisions.** Confirm the high district heat assumption and 2022 heating-system proxy, the heavy-construction criterion and interpretation of the signal factor as model accounting. Confirm access to the FHTW statement and recover batch revisions where available. See the evidence register for details.
 - **Submission.** Prepare separate main and supplementary files with consistent cross-references, check the submission profile and confirm authorship, contributions, funding, conflicts, data rights and archival reference. Record AI assistance with numerical cross-checks, code, figure presentation and English editing for author review and disclosure.
 
@@ -280,6 +280,14 @@ The current priority is one internally consistent manuscript. Keep the title, th
 - **Batch provenance.** Repository revision `b8721bb`, `scenarios_v7.parquet`, SHA-256 `8dac35e0db07398003820c02d7b9af18c686c132b8914f2fdf83750a68d01a2e`. The embedded catalog records batch `building_sector_v7_EFH_1G_brauchbar`, schema 1_13_1_dev, 432 source files and 43,200 of 43,200 planned rows. Manifest SHA-256 `7277be05e467b27fedcba976f36c9e75f962616b71932d5131dcee314277fbea`. Source hashes were not verified by the catalog. Recover the exact workbook and runner revisions from the batch producer. The matching schema and V7 output channels support the dispatch description in §7.
 - **Paired inputs.** V5 and V7 were matched by scenario name after trimming spaces. The review covered NFA_mechvent / NFA_total, cooling_month5–9, cool_cop_1el and EUIc_el. The three omitted labels were checked against renovation_share, EUIev_el, PV_kWp, PV_module_area and PV_total × NFA_total. The supplement distinguishes physical changes from label changes.
 - **Before submission.** Confirm the STATcube extraction date if recoverable, the source notes above and the final scenario assumptions. The two isolated controls retain the original four-cell design. The configuration library, stock states and paper outputs need a fixed archival reference.
+
+### Co-author review, AP 10–14
+
+Section headings carry paper numbers to prevent the book from numbering the Introduction as chapter 22. Quarto numbers figures, tables and equations independently of book chapters. Use named links to supplementary sections.
+
+Notebook 02 §3 runs `benchmarks.ventilation_and_cooling()` and exports [service shares and the fan sensitivity](results/tables/ventilation_cooling_v7.csv). Inputs are the original V7 library, five saved distributions and the two reconstructed cohort tables. The last column covers only Main and Efficiency. It counts new MFH and GWB floor area assigned the 30 cm class. A blank means the cohort breakdown was not calculated. The fan test uses 75% of each configuration’s ventilation electricity, fixed thermal loads and unchanged PV. It does not change primary energy or the published baseline.
+
+Review the pairing of envelope, cooling and heat recovery with the modelling team. The Austrian comparisons use households, new dwellings or conditioned areas under different assumptions. They do not provide a direct correction factor. Author names and declarations remain for submission. For disclosure, AI assistance included checking the service presets, calculating the sensitivity, literature screening and editing.
 
 ### Austrian stock comparison
 

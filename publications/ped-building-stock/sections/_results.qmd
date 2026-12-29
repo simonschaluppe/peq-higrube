@@ -1,6 +1,6 @@
-# Results
+# 3 Results
 
-## Energy performance of building archetypes
+## 3.1 Energy performance of building archetypes
 
 Across the 43,200 equally weighted V7 configurations, median annual space heating demand falls from 167.3 kWh/m² NFA in unrefurbished buildings to 66.1, 40.1 and 8.7 kWh/m² NFA at the 10, 20 and 30 cm insulation standards, respectively (@fig-energy-demand-and-pv).
 
@@ -14,7 +14,7 @@ At 10, 20 and 30 cm of insulation, respectively, median demand met the less stri
 
 ![Annual space heating demand per m² of conditioned gross floor area by geometry (V7). Lines show simulated medians and bands the 5th–95th percentiles. For existing buildings, symbols indicate renovation-plan and residential TABULA benchmarks. For 10, 20 and 30 cm of insulation, the comparison uses OIB Guideline 6 limits for renovation and new construction. Icons are schematic.](results/figures/heating_demand_plausibility_linear.svg){#fig-heating-plausibility fig-alt="Ten panels, one per building geometry, with heating demand on a linear axis starting at zero and a small isometric icon of the building geometry in the upper right corner. Symbols show the renovation plan and TABULA benchmarks for existing buildings. The 10, 20 and 30 cm insulation standards are compared with shaded OIB renovation and new-construction bands."}
 
-## Annual surpluses by building configuration
+## 3.2 Annual surpluses by building configuration
 
 Of the 43,200 configurations, 44.6% have an annual electricity surplus and 21.5% a primary energy surplus. Both criteria are met by 8,985 configurations. A further 10,264 meet only the electricity criterion and 287 only the primary energy criterion. All 287 use signal-controlled electric heating. None receives floor area in the 2024 stock or the four 2040 pathways.
 
@@ -32,7 +32,7 @@ Replacing gas heating with a heat pump lowers the median electricity balance by 
 
 ![Share of configurations with a positive annual electricity balance (a, c) and a positive annual primary energy balance (b, d), by building geometry and PV roof coverage (a, b) and by heat supply and envelope (c, d). Cells show percentages of equally weighted configurations, rounded to the nearest integer. DH denotes district heating, HP heat pump and GSHP ground-source heat pump.](results/figures/positive_energy_determinants.svg){#fig-positive-energy-determinants fig-alt="Four heatmaps compare electricity and primary energy surpluses by geometry, PV coverage, heating and envelope. No seven-storey residential configuration has a primary energy surplus."}
 
-## From configurations to the national stock
+## 3.3 From configurations to the national stock
 
 From 2024 to the main 2040 pathway, net floor area rises from 889.9 to 998.3 million m². Eight geometries carry positive weights in 2024. The number of configurations with positive weight falls from 9,984 to 5,376. The share of floor area with an annual electricity surplus rises from 12.0% to 43.2%. The share with a primary energy surplus rises from 2.7% to 29.7%. All floor area meeting the primary energy criterion also meets the electricity criterion in both years.
 
@@ -42,7 +42,7 @@ The main pathway requires 295.5 million m² of thermal renovation and 336.4 mill
 
 ![Contributions to the annual building electricity balance by geometry in the V7 reference and main stocks, weighted by net floor area. Positive and negative configuration balances are summed separately within each geometry before netting. Only the eight geometries with assigned floor area are shown. Both panels use the same scale.](results/figures/electricity_by_geometry.svg){#fig-geometry-contribution fig-alt="The 2040 stock combines 23.0 TWh of annual surpluses and 17.2 TWh of deficits. Both occur within the same building geometries."}
 
-## Energy balances across the four pathways
+## 3.4 Energy balances across the four pathways
 
 From 2024 to 2040, annual final energy demand excluding ambient heat falls from 133.1 to 79.4 TWh in the main pathway. Electricity demand rises by 2.0 TWh to 35.5 TWh. Rooftop PV generation rises by 32.8 TWh to 41.3 TWh. An annual electricity surplus of 5.8 TWh coexists with a primary energy deficit of 40.7 TWh.
 
@@ -50,7 +50,9 @@ From 2024 to 2040, annual final energy demand excluding ambient heat falls from 
 
 Across the [four pathways](results/tables/stock_v7.csv), annual electricity surpluses range from 3.22 to 5.78 TWh (@fig-stock-energy-balances). All four primary energy balances remain negative (@tbl-sensitivity-energy). The efficiency pathway reduces annual final energy demand by 19.3 TWh relative to the main pathway. [Space heating](results/tables/space_heat_changes.csv) accounts for 16.0 TWh of this reduction. Annual electricity demand falls by 3.11 TWh. Lower total user loads on a smaller floor area account for 2.46 TWh (79%) of the decrease (@tbl-stock-scope).
 
-At equal stock size, envelope targets, biomass share and PV generation, electrification uses 7.0 TWh/year less final energy and 2.5 TWh/year more electricity than the district heating pathway. The share of floor area with an electricity surplus falls from 43.2% to 41.0%. The share with a primary energy surplus rises from 30.2% to 31.0%. Applying a common district heat factor of 0.33 to both end uses in `FW_erneu` reverses the order of these two pathways by primary energy balance. All four pathways retain a primary energy deficit in this sensitivity (@sec-heat-factors).
+The share of floor area with heat recovery rises from 44.4% in the main pathway to 52.2% in the efficiency pathway. Per m² NFA, annual heating electricity falls from 3.18 to 2.93 kWh while ventilation electricity rises from 2.43 to 2.69 kWh. A 25% reduction in ventilation electricity saves 0.61 TWh/year in each pathway and raises the share of floor area with an electricity surplus by 0.52 and 0.41 percentage points, respectively ([Ventilation and cooling assumptions](#sec-services)).
+
+At equal stock size, envelope targets, biomass share and PV generation, electrification uses 7.0 TWh/year less final energy and 2.5 TWh/year more electricity than the district heating pathway. The share of floor area with an electricity surplus falls from 43.2% to 41.0%. The share with a primary energy surplus rises from 30.2% to 31.0%. Applying a common district heat factor of 0.33 to both end uses in `FW_erneu` reverses the order of these two pathways by primary energy balance. All four pathways retain a primary energy deficit in this sensitivity ([District heat factors](#sec-heat-factors)).
 
 ### Separate effects of stock growth and renovation
 
@@ -62,7 +64,7 @@ Across the 40 V7 cohort allocations, changing PV uptake reversed the sign of the
 
 Under reference PV uptake, the four heating mixes produce annual surpluses of 3.84–5.27 TWh in the main stock and 3.27–4.56 TWh in the efficiency stock. Under moderate PV uptake, deficits reach 10.94–12.36 and 11.49–12.79 TWh/year, respectively (@tbl-pv-uptake-design).
 
-## Annual effect of flexible heat-pump operation
+## 3.5 Annual effect of flexible heat-pump operation
 
 The 155 eligible pairs represent 17.39 million m², or 5.81% of heat-pump floor area in the main pathway. At 50% participation, annual electricity demand rises by 15.7 GWh relative to conventional operation (@tbl-flex-heat-cool). Heating accounts for 8.8 GWh and cooling for 6.9 GWh (@fig-flex-electricity-change). On-site PV use increases by 24.3 GWh, reducing annual grid imports by 8.6 GWh.
 

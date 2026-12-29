@@ -256,6 +256,47 @@ def stock_diagnostics(ledger, areas):
     return geometry, stock
 
 
+def ventilation_and_cooling():
+    """Active V7 services by NFA. The fan test changes annual electricity only."""
+    from stock_inputs import BASE
+
+    months = [f"cooling_month{i}" for i in range(1, 13)]
+    fields = ["scenario_name", "NFA_total", "NFA_mechvent", "preset_recorded_ventilation_system",
+              "EUIv_el", "EUIc_el", "EUI_el_total", "EUIev_el", "PV_total"]
+    sim = pd.read_parquet(SIMULATION, columns=fields + months).set_index("scenario_name")
+    sim.index = sim.index.str.replace(" ", "", regex=False)
+    mechanical = sim.NFA_mechvent / sim.NFA_total
+    recovery = mechanical * sim.preset_recorded_ventilation_system.eq("Mech. Lüftung mit WRG")
+    cooling = sim[months].gt(0).any(axis=1)
+    housing = ~sim.index.to_series().str.startswith("NiWo")
+    balance = sim.PV_total - (sim.EUI_el_total - sim.EUIev_el)
+    rows = []
+    for case, name in {BASE: "2024", **PATHWAYS}.items():
+        area = weights(case)
+        def mean(values, subset=None):
+            w = area if subset is None else area[subset.loc[area.index]]
+            return w.dot(values.loc[w.index].astype(float)) / w.sum()
+
+        fan = mean(sim.EUIv_el)
+        rows.append(dict(
+            pathway=name, mechanical_pct=100 * mean(mechanical), recovery_pct=100 * mean(recovery),
+            cooling_pct=100 * mean(cooling), housing_cooling_pct=100 * mean(cooling, housing),
+            other_cooling_pct=100 * mean(cooling, ~housing),
+            housing_recovery_pct=100 * mean(recovery, housing),
+            ventilation_kWh_m2=fan, cooling_kWh_m2=mean(sim.EUIc_el),
+            ventilation_TWh=fan * area.sum() / 1e9,
+            fan25_saving_TWh=.25 * fan * area.sum() / 1e9,
+            positive_pct=100 * mean(balance > 0),
+            fan25_positive_pct=100 * mean(balance + .25 * sim.EUIv_el > 0)))
+    result = pd.DataFrame(rows)
+    for name in ("Main", "Efficiency"):
+        cohorts = pd.read_parquet(TABLES / f"cohorts_v7_{name.lower()}.parquet")
+        flats = cohorts.loc[cohorts.cohort.eq("New") & cohorts.geometry.str.startswith(("MFH", "GWB"))]
+        share = flats.loc[flats.quality.eq("Neu_30cm"), "NGF_m2"].sum() / flats.NGF_m2.sum()
+        result.loc[result.pathway.eq(name), "new_multifamily_recovery_pct"] = 100 * share
+    return result
+
+
 def electricity_scope(stock):
     """Compare gross electricity excluding cooling. Keep each study's own area."""
     paths = stock.set_index("scenario").loc[list(PATHWAYS)].rename(index=PATHWAYS)
