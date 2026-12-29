@@ -1,0 +1,145 @@
+Bereich,Ebene,Massnahme,Flaeche_m2,Anteil_Ausgangs_NGF_pct,Rate_pct_pro_Jahr,Rate_mittlerer_Bestand_pct_pro_Jahr,Flaechenbasis,pathway,stage2
+Bestand,Rate,Thermische Sanierungsrate,295498210.53633654,33.206801117732255,2.075425069858266,1.9561994805170237,Bestandsflüsse mit als Verbesserung klassifiziertem Qualitätswechsel,Main,True
+Bestand,davon,davon Zielqualität Neu_10cm,29932015.872163296,3.363629499873093,0.21022684374206832,0.19815007946639684,Sanierungsflüsse nach Zielqualität,Main,True
+Bestand,davon,davon Zielqualität Neu_20cm,53035747.635204084,5.959926189251483,0.3724953868282177,0.3510968874718805,Sanierungsflüsse nach Zielqualität,Main,True
+Bestand,davon,davon Zielqualität Neu_30cm,212530447.02896917,23.883245428607676,1.4927028392879798,1.4069525135787464,Sanierungsflüsse nach Zielqualität,Main,True
+Bestand,davon,davon Sanierungsart Tiefe Sanierung (Altbestand → Neu_20/30cm),193259296.24160194,21.717637486872807,1.3573523429295504,1.2793774088402445,Sanierungsflüsse nach Sanierungsart (getrennt ausgewiesen),Main,True
+Bestand,davon,davon Sanierungsart Teilsanierung (Altbestand → Neu_10cm),29932015.872163296,3.363629499873093,0.21022684374206832,0.19815007946639684,Sanierungsflüsse nach Sanierungsart (getrennt ausgewiesen),Main,True
+Bestand,davon,davon Sanierungsart Nachsanierung (1990-99/Neu_10cm → Neu_20/30cm),72306898.42257129,8.125534130986349,0.5078458831866468,0.47867199221038215,Sanierungsflüsse nach Sanierungsart (getrennt ausgewiesen),Main,True
+Bestand,Rückwärts,Qualitätswechsel nicht als Sanierung klassifiziert,0.0,0.0,0.0,0.0,"getrennt ausgewiesen, nicht mit Sanierung verrechnet",Main,True
+Bestand,Rate,Versorgungswechselrate,336371826.92378604,37.79999999997596,2.3624999999984975,2.226783004521643,Bestandsflüsse mit Änderung der Versorgungskategorie (umgangssprachlich „Kesseltauschrate“),Main,True
+Bestand,davon,davon nach Wärmepumpe,158003194.1318471,17.755710378007535,1.109731898625471,1.0459818545762138,Versorgungswechsel nach Zielgruppe,Main,True
+Bestand,davon,davon nach Fernwärme,115142433.58486505,12.93920489509747,0.8087003059435919,0.7622434273133496,Versorgungswechsel nach Zielgruppe,Main,True
+Bestand,davon,davon nach Biomasse,63226199.20707394,7.105084726870963,0.4440677954294352,0.4185577226320799,Versorgungswechsel nach Zielgruppe,Main,True
+Bestand,davon,davon nach Fossil (Erdgas/Öl),0.0,0.0,0.0,0.0,Versorgungswechsel nach Zielgruppe,Main,True
+Bestand,davon,davon nach Strom direkt,0.0,0.0,0.0,0.0,Versorgungswechsel nach Zielgruppe,Main,True
+Bestand,davon,davon aus Wärmepumpe,0.0,0.0,0.0,0.0,Versorgungswechsel nach Herkunftsgruppe,Main,True
+Bestand,davon,davon aus Fernwärme,0.0,0.0,0.0,0.0,Versorgungswechsel nach Herkunftsgruppe,Main,True
+Bestand,davon,davon aus Biomasse,0.0,0.0,0.0,0.0,Versorgungswechsel nach Herkunftsgruppe,Main,True
+Bestand,davon,davon aus Fossil (Erdgas/Öl),284940404.29449135,32.02036086323401,2.0012725539521257,1.8863067557921906,Versorgungswechsel nach Herkunftsgruppe,Main,True
+Bestand,davon,davon aus Strom direkt,51431422.629294746,5.779639136741955,0.3612274460463722,0.34047624872945265,Versorgungswechsel nach Herkunftsgruppe,Main,True
+Bestand,Rate,Dekarbonisierungsrate,284940404.29449135,32.02036086323401,2.0012725539521257,1.8863067557921906,"Bestandsflüsse fossil (Erdgas, Oel) → erneuerbar bzw. nicht fossil; Teilmenge der Versorgungswechsel",Main,True
+Bestand,davon,davon fossil → Wärmepumpe,124519306.63366857,13.992937023873097,0.8745585639920685,0.8243183689979388,Dekarbonisierung nach Zielgruppe,Main,True
+Bestand,davon,davon fossil → Fernwärme,97194898.45374885,10.922339112489956,0.6826461945306223,0.6434306641621721,Dekarbonisierung nach Zielgruppe,Main,True
+Bestand,davon,davon fossil → Biomasse,63226199.20707394,7.105084726870963,0.4440677954294352,0.4185577226320799,Dekarbonisierung nach Zielgruppe,Main,True
+Bestand,davon,davon fossil → Strom direkt,0.0,0.0,0.0,0.0,Dekarbonisierung nach Zielgruppe,Main,True
+Bestand,davon,davon aus Erdgas,179762881.31130314,20.20096919443415,1.2625605746521344,1.1900310814036994,Dekarbonisierung nach fossilem Ausgangsenergieträger,Main,True
+Bestand,davon,davon aus Oel,105177522.9831882,11.81939166879986,0.7387119792999912,0.6962756743884911,Dekarbonisierung nach fossilem Ausgangsenergieträger,Main,True
+Bestand,Rückwärts,Wechsel erneuerbar → fossil,0.0,0.0,0.0,0.0,"getrennt ausgewiesen, nicht mit Dekarbonisierung verrechnet",Main,True
+Bestand,Rate,PV-Ausbaurate,292766164.32818913,32.899785671128555,2.0562366044455347,1.9381133223523899,"Bestandsflüsse mit höherer PV-Kategorie (NGF, nicht kWp)",Main,True
+Bestand,davon,davon Erstausstattung (PV0 → PV > 0),240944834.80664298,27.07633049705113,1.6922706560656957,1.595055888245578,PV-Ausbau ohne vorherige PV,Main,True
+Bestand,Rückwärts,PV-Rückbau (niedrigere PV-Kategorie),0.0,0.0,0.0,0.0,getrennt ausgewiesen,Main,True
+Bestand,Rate,Flexibilisierungsrate,0.0,0.0,0.0,0.0,Bestandsflüsse noFlex → Flex,Main,True
+Bestand,Rückwärts,Flex-Rückbau (Flex → noFlex),0.0,0.0,0.0,0.0,getrennt ausgewiesen,Main,True
+Bestand,Summe,Bestandsfläche mit mindestens einer Änderung (ohne Doppelzählung),469794759.6604939,52.79348772327172,3.2995929827044823,3.110043418298366,jede Bestandsfläche höchstens einmal,Main,True
+Bestand,Summe,Bestandsfläche ohne Änderung,391601876.48350585,44.00651227672827,,,"vollständig unveränderter Typ (Bestandsanteil, keine Maßnahmenrate)",Main,True
+Extern,Rate,Neubaurate,136947047.85600019,15.38951242229454,0.9618445263934088,0.9065900716894703,explizite Neubau-NGF (getrennt vom Bestand),Main,True
+Extern,Rate,Abrissrate,28475921.85600004,3.200000000000005,0.20000000000000032,0.18851073054163492,explizite Abriss-NGF,Main,True
+Bestand,Rate,Thermische Sanierungsrate,356154639.0804411,40.02310621656918,2.501444138535574,2.4780605547343475,Bestandsflüsse mit als Verbesserung klassifiziertem Qualitätswechsel,Efficiency,True
+Bestand,davon,davon Zielqualität Neu_10cm,40737592.09977226,4.577913065588912,0.286119566599307,0.28344491128333327,Sanierungsflüsse nach Zielqualität,Efficiency,True
+Bestand,davon,davon Zielqualität Neu_20cm,19597304.125246204,2.202259632468204,0.13764122702926276,0.13635455221723733,Sanierungsflüsse nach Zielqualität,Efficiency,True
+Bestand,davon,davon Zielqualität Neu_30cm,295819742.85542274,33.242933518512075,2.0776833449070047,2.0582610912337773,Sanierungsflüsse nach Zielqualität,Efficiency,True
+Bestand,davon,davon Sanierungsart Tiefe Sanierung (Altbestand → Neu_20/30cm),247544199.58338568,27.817938350604322,1.7386211469127701,1.722368458051519,Sanierungsflüsse nach Sanierungsart (getrennt ausgewiesen),Efficiency,True
+Bestand,davon,davon Sanierungsart Teilsanierung (Altbestand → Neu_10cm),40737592.09977226,4.577913065588912,0.286119566599307,0.28344491128333327,Sanierungsflüsse nach Sanierungsart (getrennt ausgewiesen),Efficiency,True
+Bestand,davon,davon Sanierungsart Nachsanierung (1990-99/Neu_10cm → Neu_20/30cm),67872847.39728326,7.627254800375951,0.47670342502349694,0.47224718539949545,Sanierungsflüsse nach Sanierungsart (getrennt ausgewiesen),Efficiency,True
+Bestand,Rückwärts,Qualitätswechsel nicht als Sanierung klassifiziert,0.0,0.0,0.0,0.0,"getrennt ausgewiesen, nicht mit Sanierung verrechnet",Efficiency,True
+Bestand,Rate,Versorgungswechselrate,338694809.92378604,38.061046705947085,2.378815419121693,2.3565781727072093,Bestandsflüsse mit Änderung der Versorgungskategorie (umgangssprachlich „Kesseltauschrate“),Efficiency,True
+Bestand,davon,davon nach Wärmepumpe,161824111.51193553,18.185088421609194,1.1365680263505746,1.1259433502762481,Versorgungswechsel nach Zielgruppe,Efficiency,True
+Bestand,davon,davon nach Fernwärme,119879316.60471557,13.4715151655138,0.8419696978446125,0.8340989368372655,Versorgungswechsel nach Zielgruppe,Efficiency,True
+Bestand,davon,davon nach Biomasse,56991381.80713496,6.404443118824097,0.40027769492650606,0.3965358855936959,Versorgungswechsel nach Zielgruppe,Efficiency,True
+Bestand,davon,davon nach Fossil (Erdgas/Öl),0.0,0.0,0.0,0.0,Versorgungswechsel nach Zielgruppe,Efficiency,True
+Bestand,davon,davon nach Strom direkt,0.0,0.0,0.0,0.0,Versorgungswechsel nach Zielgruppe,Efficiency,True
+Bestand,davon,davon aus Wärmepumpe,0.0,0.0,0.0,0.0,Versorgungswechsel nach Herkunftsgruppe,Efficiency,True
+Bestand,davon,davon aus Fernwärme,0.0,0.0,0.0,0.0,Versorgungswechsel nach Herkunftsgruppe,Efficiency,True
+Bestand,davon,davon aus Biomasse,0.0,0.0,0.0,0.0,Versorgungswechsel nach Herkunftsgruppe,Efficiency,True
+Bestand,davon,davon aus Fossil (Erdgas/Öl),287071533.9483015,32.25984792625795,2.0162404953911217,1.9973926115383143,Versorgungswechsel nach Herkunftsgruppe,Efficiency,True
+Bestand,davon,davon aus Strom direkt,51623275.9754846,5.801198779689148,0.36257492373057176,0.3591855611688955,Versorgungswechsel nach Herkunftsgruppe,Efficiency,True
+Bestand,Rate,Dekarbonisierungsrate,287071533.9483015,32.25984792625795,2.0162404953911217,1.9973926115383143,"Bestandsflüsse fossil (Erdgas, Oel) → erneuerbar bzw. nicht fossil; Teilmenge der Versorgungswechsel",Efficiency,True
+Bestand,davon,davon fossil → Wärmepumpe,126118392.56946039,14.172635332514705,0.8857897082821691,0.877509316345851,Dekarbonisierung nach Zielgruppe,Efficiency,True
+Bestand,davon,davon fossil → Fernwärme,103961759.57170613,11.682769474919143,0.7301730921824464,0.7233474095987672,Dekarbonisierung nach Zielgruppe,Efficiency,True
+Bestand,davon,davon fossil → Biomasse,56991381.80713496,6.404443118824097,0.40027769492650606,0.3965358855936959,Dekarbonisierung nach Zielgruppe,Efficiency,True
+Bestand,davon,davon fossil → Strom direkt,0.0,0.0,0.0,0.0,Dekarbonisierung nach Zielgruppe,Efficiency,True
+Bestand,davon,davon aus Erdgas,178678266.5946752,20.079084919334623,1.254942807458414,1.2432115599554696,Dekarbonisierung nach fossilem Ausgangsenergieträger,Efficiency,True
+Bestand,davon,davon aus Oel,108393267.35362627,12.180763006923323,0.7612976879327077,0.7541810515828445,Dekarbonisierung nach fossilem Ausgangsenergieträger,Efficiency,True
+Bestand,Rückwärts,Wechsel erneuerbar → fossil,0.0,0.0,0.0,0.0,"getrennt ausgewiesen, nicht mit Dekarbonisierung verrechnet",Efficiency,True
+Bestand,Rate,PV-Ausbaurate,342063414.52133286,38.43959581022757,2.4024747381392233,2.3800163236161245,"Bestandsflüsse mit höherer PV-Kategorie (NGF, nicht kWp)",Efficiency,True
+Bestand,davon,davon Erstausstattung (PV0 → PV > 0),283990822.9489525,31.91365104990152,1.994603190618845,1.9759575730175925,PV-Ausbau ohne vorherige PV,Efficiency,True
+Bestand,Rückwärts,PV-Rückbau (niedrigere PV-Kategorie),0.0,0.0,0.0,0.0,getrennt ausgewiesen,Efficiency,True
+Bestand,Rate,Flexibilisierungsrate,0.0,0.0,0.0,0.0,Bestandsflüsse noFlex → Flex,Efficiency,True
+Bestand,Rückwärts,Flex-Rückbau (Flex → noFlex),0.0,0.0,0.0,0.0,getrennt ausgewiesen,Efficiency,True
+Bestand,Summe,Bestandsfläche mit mindestens einer Änderung (ohne Doppelzählung),520249266.5681719,58.46334532862087,3.6539590830388042,3.6198017508368903,jede Bestandsfläche höchstens einmal,Efficiency,True
+Bestand,Summe,Bestandsfläche ohne Änderung,343470352.57582784,38.59770137735025,,,"vollständig unveränderter Typ (Bestandsanteil, keine Maßnahmenrate)",Efficiency,True
+Extern,Rate,Neubaurate,42947047.85600012,4.826202074657091,0.30163762966606816,0.2988179109754765,explizite Neubau-NGF (getrennt vom Bestand),Efficiency,True
+Extern,Rate,Abrissrate,26152938.856000073,2.9389532940288827,0.18368458087680517,0.18196749124695621,explizite Abriss-NGF,Efficiency,True
+Bestand,Rate,Thermische Sanierungsrate,297273142.94356656,33.406260286494486,2.0878912679059054,1.9679495410222103,Bestandsflüsse mit als Verbesserung klassifiziertem Qualitätswechsel,District heating,True
+Bestand,davon,davon Zielqualität Neu_10cm,31706948.279420167,3.5630886686383434,0.22269304178989646,0.2099001399717608,Sanierungsflüsse nach Zielqualität,District heating,True
+Bestand,davon,davon Zielqualität Neu_20cm,51384814.69337314,5.7744015400206505,0.36090009625129066,0.34016770398438534,Sanierungsflüsse nach Zielqualität,District heating,True
+Bestand,davon,davon Zielqualität Neu_30cm,214181379.97077322,24.06877007783549,1.5042981298647182,1.4178816970660642,Sanierungsflüsse nach Zielqualität,District heating,True
+Bestand,davon,davon Sanierungsart Tiefe Sanierung (Altbestand → Neu_20/30cm),192373755.74462545,21.618124305011488,1.351132769063218,1.273515126774245,Sanierungsflüsse nach Sanierungsart (getrennt ausgewiesen),District heating,True
+Bestand,davon,davon Sanierungsart Teilsanierung (Altbestand → Neu_10cm),31706948.279420167,3.5630886686383434,0.22269304178989646,0.2099001399717608,Sanierungsflüsse nach Sanierungsart (getrennt ausgewiesen),District heating,True
+Bestand,davon,davon Sanierungsart Nachsanierung (1990-99/Neu_10cm → Neu_20/30cm),73192438.9195209,8.225047312844646,0.5140654570527904,0.48453427427620416,Sanierungsflüsse nach Sanierungsart (getrennt ausgewiesen),District heating,True
+Bestand,Rückwärts,Qualitätswechsel nicht als Sanierung klassifiziert,0.0,0.0,0.0,0.0,"getrennt ausgewiesen, nicht mit Sanierung verrechnet",District heating,True
+Bestand,Rate,Versorgungswechselrate,362174111.14052075,40.699548253798476,2.5437217658624047,2.3975942418868943,Bestandsflüsse mit Änderung der Versorgungskategorie (umgangssprachlich „Kesseltauschrate“),District heating,True
+Bestand,davon,davon nach Wärmepumpe,162260729.6472436,18.234153664871595,1.1396346040544747,1.0741667588041781,Versorgungswechsel nach Zielgruppe,District heating,True
+Bestand,davon,davon nach Fernwärme,188973796.9149596,21.236051748767338,1.3272532342979586,1.2510073840562779,Versorgungswechsel nach Zielgruppe,District heating,True
+Bestand,davon,davon nach Biomasse,10939584.578317568,1.2293428401595423,0.0768339275099714,0.07242009902643853,Versorgungswechsel nach Zielgruppe,District heating,True
+Bestand,davon,davon nach Fossil (Erdgas/Öl),0.0,0.0,0.0,0.0,Versorgungswechsel nach Zielgruppe,District heating,True
+Bestand,davon,davon nach Strom direkt,0.0,0.0,0.0,0.0,Versorgungswechsel nach Zielgruppe,District heating,True
+Bestand,davon,davon aus Wärmepumpe,0.0,0.0,0.0,0.0,Versorgungswechsel nach Herkunftsgruppe,District heating,True
+Bestand,davon,davon aus Fernwärme,0.0,0.0,0.0,0.0,Versorgungswechsel nach Herkunftsgruppe,District heating,True
+Bestand,davon,davon aus Biomasse,24704471.206714768,2.776180812029802,0.17351130075186263,0.16354371030981454,Versorgungswechsel nach Herkunftsgruppe,District heating,True
+Bestand,davon,davon aus Fossil (Erdgas/Öl),285347043.96600735,32.06605725738172,2.0041285785863576,1.8889987122434109,Versorgungswechsel nach Herkunftsgruppe,District heating,True
+Bestand,davon,davon aus Strom direkt,52122595.967798695,5.857310184386954,0.3660818865241846,0.3450518193336692,Versorgungswechsel nach Herkunftsgruppe,District heating,True
+Bestand,Rate,Dekarbonisierungsrate,285347043.96600735,32.06605725738172,2.0041285785863576,1.8889987122434109,"Bestandsflüsse fossil (Erdgas, Oel) → erneuerbar bzw. nicht fossil; Teilmenge der Versorgungswechsel",District heating,True
+Bestand,davon,davon fossil → Wärmepumpe,124965332.88026065,14.04305950968101,0.8776912193550631,0.8272710647530054,Dekarbonisierung nach Zielgruppe,District heating,True
+Bestand,davon,davon fossil → Fernwärme,149442126.50742912,16.79365490754117,1.0496034317213232,0.989307548463967,Dekarbonisierung nach Zielgruppe,District heating,True
+Bestand,davon,davon fossil → Biomasse,10939584.578317568,1.2293428401595423,0.0768339275099714,0.07242009902643853,Dekarbonisierung nach Zielgruppe,District heating,True
+Bestand,davon,davon fossil → Strom direkt,0.0,0.0,0.0,0.0,Dekarbonisierung nach Zielgruppe,District heating,True
+Bestand,davon,davon aus Erdgas,180920930.6694327,20.331105734517184,1.270694108407324,1.1976973733540788,Dekarbonisierung nach fossilem Ausgangsenergieträger,District heating,True
+Bestand,davon,davon aus Oel,104426113.29657462,11.734951522864542,0.7334344701790338,0.6913013388893322,Dekarbonisierung nach fossilem Ausgangsenergieträger,District heating,True
+Bestand,Rückwärts,Wechsel erneuerbar → fossil,0.0,0.0,0.0,0.0,"getrennt ausgewiesen, nicht mit Dekarbonisierung verrechnet",District heating,True
+Bestand,Rate,PV-Ausbaurate,294893221.00368154,33.1388150305992,2.07117593941245,1.952194447094487,"Bestandsflüsse mit höherer PV-Kategorie (NGF, nicht kWp)",District heating,True
+Bestand,davon,davon Erstausstattung (PV0 → PV > 0),241590501.4905143,27.14888770516669,1.696805481572918,1.5993302045918052,PV-Ausbau ohne vorherige PV,District heating,True
+Bestand,Rückwärts,PV-Rückbau (niedrigere PV-Kategorie),0.0,0.0,0.0,0.0,getrennt ausgewiesen,District heating,True
+Bestand,Rate,Flexibilisierungsrate,0.0,0.0,0.0,0.0,Bestandsflüsse noFlex → Flex,District heating,True
+Bestand,Rückwärts,Flex-Rückbau (Flex → noFlex),0.0,0.0,0.0,0.0,getrennt ausgewiesen,District heating,True
+Bestand,Summe,Bestandsfläche mit mindestens einer Änderung (ohne Doppelzählung),479547600.5417408,53.88946947858806,3.368091842411754,3.1746072687218,jede Bestandsfläche höchstens einmal,District heating,True
+Bestand,Summe,Bestandsfläche ohne Änderung,381849035.60225904,42.910530521411935,,,"vollständig unveränderter Typ (Bestandsanteil, keine Maßnahmenrate)",District heating,True
+Extern,Rate,Neubaurate,136947047.856,15.389512422294521,0.9618445263934076,0.9065900716894694,explizite Neubau-NGF (getrennt vom Bestand),District heating,True
+Extern,Rate,Abrissrate,28475921.856000014,3.200000000000002,0.20000000000000012,0.18851073054163478,explizite Abriss-NGF,District heating,True
+Bestand,Rate,Thermische Sanierungsrate,301803659.64123654,33.91538000896939,2.119711250560587,1.9979415819024915,Bestandsflüsse mit als Verbesserung klassifiziertem Qualitätswechsel,Electrification,True
+Bestand,davon,davon Zielqualität Neu_10cm,36237464.97706729,4.072208391110685,0.2545130244444178,0.2398921808518906,Sanierungsflüsse nach Zielqualität,Electrification,True
+Bestand,davon,davon Zielqualität Neu_20cm,52831378.77634153,5.936960107532784,0.371060006720799,0.3497439647086084,Sanierungsflüsse nach Zielqualität,Electrification,True
+Bestand,davon,davon Zielqualität Neu_30cm,212734815.88782772,23.906211510325925,1.4941382193953703,1.4083054363419925,Sanierungsflüsse nach Zielqualität,Electrification,True
+Bestand,davon,davon Sanierungsart Tiefe Sanierung (Altbestand → Neu_20/30cm),187356921.9941681,21.054354391515925,1.3158971494697453,1.2403036648209818,Sanierungsflüsse nach Sanierungsart (getrennt ausgewiesen),Electrification,True
+Bestand,davon,davon Sanierungsart Teilsanierung (Altbestand → Neu_10cm),36237464.97706729,4.072208391110685,0.2545130244444178,0.2398921808518906,Sanierungsflüsse nach Sanierungsart (getrennt ausgewiesen),Electrification,True
+Bestand,davon,davon Sanierungsart Nachsanierung (1990-99/Neu_10cm → Neu_20/30cm),78209272.67000113,8.788817226342779,0.5493010766464237,0.517745736229619,Sanierungsflüsse nach Sanierungsart (getrennt ausgewiesen),Electrification,True
+Bestand,Rückwärts,Qualitätswechsel nicht als Sanierung klassifiziert,0.0,0.0,0.0,0.0,"getrennt ausgewiesen, nicht mit Sanierung verrechnet",Electrification,True
+Bestand,Rate,Versorgungswechselrate,374876232.8018836,42.12695733020723,2.632934833137952,2.4816823443167615,Bestandsflüsse mit Änderung der Versorgungskategorie (umgangssprachlich „Kesseltauschrate“),Electrification,True
+Bestand,davon,davon nach Wärmepumpe,332125745.1515697,37.32284383485503,2.3326777396784393,2.1986739241249587,Versorgungswechsel nach Zielgruppe,Electrification,True
+Bestand,davon,davon nach Fernwärme,31338187.08846627,3.5216488930616374,0.22010305581635234,0.20745893923193384,Versorgungswechsel nach Zielgruppe,Electrification,True
+Bestand,davon,davon nach Biomasse,11412300.561847642,1.2824646022905724,0.08015403764316077,0.07554948095986962,Versorgungswechsel nach Zielgruppe,Electrification,True
+Bestand,davon,davon nach Fossil (Erdgas/Öl),0.0,0.0,0.0,0.0,Versorgungswechsel nach Zielgruppe,Electrification,True
+Bestand,davon,davon nach Strom direkt,0.0,0.0,0.0,0.0,Versorgungswechsel nach Zielgruppe,Electrification,True
+Bestand,davon,davon aus Wärmepumpe,0.0,0.0,0.0,0.0,Versorgungswechsel nach Herkunftsgruppe,Electrification,True
+Bestand,davon,davon aus Fernwärme,11002637.36687778,1.236428437753643,0.07727677735960269,0.0728375087698098,Versorgungswechsel nach Herkunftsgruppe,Electrification,True
+Bestand,davon,davon aus Biomasse,24683058.279484477,2.7737745205852815,0.1733609075365801,0.16340195663540746,Versorgungswechsel nach Herkunftsgruppe,Electrification,True
+Bestand,davon,davon aus Fossil (Erdgas/Öl),287344013.99069357,32.29046804595289,2.0181542528720557,1.9022186627730908,Versorgungswechsel nach Herkunftsgruppe,Electrification,True
+Bestand,davon,davon aus Strom direkt,51846523.16482776,5.82628632591542,0.3641428953697137,0.3432242161384539,Versorgungswechsel nach Herkunftsgruppe,Electrification,True
+Bestand,Rate,Dekarbonisierungsrate,287344013.99069357,32.29046804595289,2.0181542528720557,1.9022186627730908,"Bestandsflüsse fossil (Erdgas, Oel) → erneuerbar bzw. nicht fossil; Teilmenge der Versorgungswechsel",Electrification,True
+Bestand,davon,davon fossil → Wärmepumpe,252008760.95919743,28.319646301442354,1.7699778938401471,1.6682991290517502,Dekarbonisierung nach Zielgruppe,Electrification,True
+Bestand,davon,davon fossil → Fernwärme,23922952.469648503,2.688357142219966,0.16802232138874787,0.15837005276147093,Dekarbonisierung nach Zielgruppe,Electrification,True
+Bestand,davon,davon fossil → Biomasse,11412300.561847642,1.2824646022905724,0.08015403764316077,0.07554948095986962,Dekarbonisierung nach Zielgruppe,Electrification,True
+Bestand,davon,davon fossil → Strom direkt,0.0,0.0,0.0,0.0,Dekarbonisierung nach Zielgruppe,Electrification,True
+Bestand,davon,davon aus Erdgas,182640589.18391883,20.524353464096695,1.2827720915060434,1.2090815204411243,Dekarbonisierung nach fossilem Ausgangsenergieträger,Electrification,True
+Bestand,davon,davon aus Oel,104703424.80677474,11.766114581856197,0.7353821613660123,0.6931371423319662,Dekarbonisierung nach fossilem Ausgangsenergieträger,Electrification,True
+Bestand,Rückwärts,Wechsel erneuerbar → fossil,0.0,0.0,0.0,0.0,"getrennt ausgewiesen, nicht mit Dekarbonisierung verrechnet",Electrification,True
+Bestand,Rate,PV-Ausbaurate,294864982.3053669,33.13564168874695,2.0709776055466844,1.9520075067848541,"Bestandsflüsse mit höherer PV-Kategorie (NGF, nicht kWp)",Electrification,True
+Bestand,davon,davon Erstausstattung (PV0 → PV > 0),241046029.4596638,27.087702311150924,1.6929813944469327,1.5957257973029333,PV-Ausbau ohne vorherige PV,Electrification,True
+Bestand,Rückwärts,PV-Rückbau (niedrigere PV-Kategorie),0.0,0.0,0.0,0.0,getrennt ausgewiesen,Electrification,True
+Bestand,Rate,Flexibilisierungsrate,0.0,0.0,0.0,0.0,Bestandsflüsse noFlex → Flex,Electrification,True
+Bestand,Rückwärts,Flex-Rückbau (Flex → noFlex),0.0,0.0,0.0,0.0,getrennt ausgewiesen,Electrification,True
+Bestand,Summe,Bestandsfläche mit mindestens einer Änderung (ohne Doppelzählung),512845809.35834813,57.63137707167594,3.6019610669797464,3.3950415605943896,jede Bestandsfläche höchstens einmal,Electrification,True
+Bestand,Summe,Bestandsfläche ohne Änderung,348550826.7856517,39.168622928324055,,,"vollständig unveränderter Typ (Bestandsanteil, keine Maßnahmenrate)",Electrification,True
+Extern,Rate,Neubaurate,136947047.85599995,15.389512422294516,0.9618445263934072,0.906590071689469,explizite Neubau-NGF (getrennt vom Bestand),Electrification,True
+Extern,Rate,Abrissrate,28475921.85600005,3.2000000000000064,0.2000000000000004,0.18851073054163503,explizite Abriss-NGF,Electrification,True

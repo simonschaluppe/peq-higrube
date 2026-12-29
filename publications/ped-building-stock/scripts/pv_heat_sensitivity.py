@@ -5,7 +5,7 @@ import sys
 import numpy as np
 import pandas as pd
 import paper_figures as plots
-from stock_inputs import BASE, TARGET, SIMULATION, EFFICIENCY
+from stock_inputs import TARGET, SIMULATION, EFFICIENCY
 
 paper = Path(__file__).resolve().parents[1]
 model = paper.parents[1] / "Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert"
@@ -22,31 +22,11 @@ profiles = {
 dims = ["geometry","quality","energy","pv","flex","weather","mass"]
 sources = {"Main":TARGET,"Efficiency":EFFICIENCY}
 rules = json.loads((model/"config/flaechenstroeme/uebergaenge.json").read_text(encoding="utf8"))["regeln"]["energy"]["gruppen"]
-improvements = json.loads((model/"config/flaechenstroeme/massnahmen.json").read_text(encoding="utf8"))["thermische_sanierung"]["verbesserungen"]
 sim = pd.read_parquet(SIMULATION,columns=["scenario_name","PV_total","EUI_el_total","EUIev_el"])
 sim[dims]=sim.scenario_name.str.split("|",expand=True).apply(lambda c:c.str.strip())
 sim["power"]=sim.EUI_el_total-sim.EUIev_el
 lookup=sim.set_index(dims)[["PV_total","power"]]
 assert lookup.index.is_unique
-
-def cohorts(pathway, case):
-    cache=tables/f"pv_heat_cohorts_v7_{pathway.lower()}.csv.gz"
-    folder=model/"results/flaechenstroeme"/(f"{BASE}__"+case)
-    if not (folder/"Fluesse.csv").exists():
-        return pd.read_csv(cache,keep_default_na=False)
-    old=pd.read_csv(folder/"Fluesse.csv",sep=";")
-    new=pd.read_csv(folder/"Neubau.csv",sep=";")
-    old["cohort"]="Other existing"
-    for rule in improvements:
-        old.loc[old.pre_quality.isin(rule["pre"]) & old.post_quality.isin(rule["post"]),"cohort"]="Renovated"
-    new=new.assign(cohort="New",pre_energy="New",pre_pv="PV0")
-    data=pd.concat([old,new]).rename(columns=lambda c:c.removeprefix("post_"))
-    data["energy"]=data.energy.where(data.energy.ne("DH"),data.weather.map({"Wien":"FW_Wien","Innsbruck":"FW_erneu"}))
-    keys=dims+["pre_energy","pre_pv","cohort"]
-    data=data.groupby(keys,as_index=False).NGF_m2.sum()
-    data=data.loc[data.NGF_m2>0].reset_index(drop=True)
-    data.to_csv(cache,index=False,compression={"method":"gzip","mtime":0})
-    return data
 
 def pv_allocation(data, path):
     if path=="Reference":
@@ -107,7 +87,7 @@ def score(data):
 rows=[]
 distributions=[]
 for pathway,case in sources.items():
-    data=cohorts(pathway,case)
+    data=pd.read_parquet(tables / f"cohorts_v7_{pathway.lower()}.parquet")
     ref=score(data)
     expected=pd.read_csv(tables/"stock_v7.csv").set_index("scenario").loc[case]
     np.testing.assert_allclose(ref,[expected.pv_TWh_a,expected.electricity_TWh_a],atol=1e-5)

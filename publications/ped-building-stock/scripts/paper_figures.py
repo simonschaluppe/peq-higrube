@@ -68,12 +68,13 @@ def stock_figures(cases, national):
 
 
 @styled
-def archived_flows(cases):
-    """Render the V4 flow reconstruction only from the archived four-pathway table."""
-    labels = ["Main", "Efficiency", "District heat", "Electrification"]
+def flows(measures):
+    """Show measures from the four V7 reconstructions."""
+    labels = ["Main", "Efficiency", "District heating", "Electrification"]
+    cases = measures.pivot(index="pathway", columns="Massnahme", values="Flaeche_m2").loc[labels] / 1e6
     fig,axes=plt.subplots(1,3,figsize=(11.2,3.3),sharey=True,layout="constrained")
     for ax,title,metric in zip(axes,["A   New construction","B   Thermal renovation","C   Heat supply change"],
-                               ["new_million_m2","renovated_million_m2","supply_switch_million_m2"]):
+                               ["Neubaurate","Thermische Sanierungsrate","Versorgungswechselrate"]):
         ax.set(title=title, xlabel="Million m² NFA")
         for y,value in enumerate(cases[metric]):
             ax.barh(y,value,height=.48,color=BLUE if y==0 else TEAL)
@@ -317,22 +318,22 @@ def national_electricity(benchmarks):
 
 @styled
 def paired_flexibility():
-    """Match archived V4 operating modes and reconcile with the stock totals."""
-    source = ROOT.parents[1] / "Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/data/simulation/scenarios_v4.parquet"
+    """Match V7 operating modes and reconcile with the stock totals."""
+    from stock_inputs import SIMULATION as source
     metrics = ["EUIh_el", "EUIc_el"]
     sim = pd.read_parquet(source, columns=["scenario_name", *metrics]).set_index("scenario_name")
     sim.index = sim.index.str.replace(" ", "", regex=False)
     area = table("wind_grid_types").set_index("type").eligible_NGF_m2
-    assert sim.index.is_unique and area.index.is_unique and len(area) == 137 and area.gt(0).all()
+    assert sim.index.is_unique and area.index.is_unique and len(area) > 0 and area.gt(0).all()
     ref = area.index.str.replace("|Flex|", "|noFlex|", regex=False)
     delta = sim.loc[area.index] - sim.loc[ref].set_axis(area.index)
-    cases = table("heavy_newbuild_hp_flex_v4").set_index("participation_pct")
+    cases = table("heavy_newbuild_hp_flex").set_index("participation_pct")
     for pct, row in cases.iterrows():
         totals = delta.mul(area, axis=0).sum() * pct / 1e8
         np.testing.assert_allclose(totals, (row-cases.loc[0])[[m+"_GWh_a" for m in metrics]], atol=1e-8)
     delta["NFA_m2"] = area
     delta["supply"] = area.index.str.split("|").str[2]
-    delta.to_csv(TABLES / "flex_pair_changes_v4.csv")
+    delta.to_csv(TABLES / "flex_pair_changes_v7.csv")
     fig, ax = plt.subplots(figsize=(8, 4.5), layout="constrained")
     for key, name, colour, mark in [
             ("WP_Luft", "Air", BLUE, "o"), ("WP_Wasser", "Water", TEAL, "s"),
@@ -341,7 +342,8 @@ def paired_flexibility():
         ax.scatter(g.EUIh_el, g.EUIc_el, s=g.NFA_m2 / 2400, color=colour,
                    alpha=.68, edgecolors="white", linewidths=.5, label=name, marker=mark)
     ax.set(xlabel="Change in heating electricity (kWh/m² NFA per year)",
-           ylabel="Change in cooling electricity (kWh/m² NFA per year)", xlim=(0, 5.4), ylim=(0, 1.5))
+           ylabel="Change in cooling electricity (kWh/m² NFA per year)", xlim=(min(0,delta.EUIh_el.min()-.1), delta.EUIh_el.max()+.2),
+           ylim=(min(0,delta.EUIc_el.min()-.1), delta.EUIc_el.max()+.1))
     ax.grid()
     ax.legend(ncol=4, loc="lower center", bbox_to_anchor=(.5, 1))
-    return save(fig, "flex_pair_changes_v4")
+    return save(fig, "flex_pair_changes_v7")

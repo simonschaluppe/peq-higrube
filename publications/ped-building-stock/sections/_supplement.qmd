@@ -128,17 +128,17 @@ Heat supply, PV coverage and operational flexibility are assigned through condit
 
 ## Permitted transitions
 
-**V4 efficiency pathway.** Construction and demolition total 42.95 and 26.15 million m² NFA in 2024–2040. The 10, 20 and 30 cm envelope classes receive 12.82%, 35.00% and 52.18% of 2040 NFA. The heat-pump, district heating and biomass shares remain 30%, 45% and 25%.
+**V7 efficiency pathway.** Construction and demolition total 42.95 and 26.15 million m² NFA in 2024–2040. The 10, 20 and 30 cm envelope classes receive 12.82%, 35.00% and 52.18% of 2040 NFA. The heat-pump, district heating and biomass shares remain 30%, 45% and 25%.
 
 | Attribute | Existing floor area: permitted transitions | Demolition | New construction |
 |---|---|---|---|
 | Geometry, climate location, thermal mass | Fixed | All | All |
-| Envelope class | Pre-1919 to 1990–99 and `Neu_10cm` → `Neu_20cm`, `Neu_30cm`; pre-1919 to 1960–79 → `Neu_10cm` | Pre-1919 to 1990–99 | `Neu_20cm`, `Neu_30cm` |
+| Envelope class | Pre-1919 to 1990–99 and `Neu_10cm` → `Neu_20cm`, `Neu_30cm`; pre-1919 to 1960–79 → `Neu_10cm` | Pre-1919 to 1990–99 and `Neu_10cm` | `Neu_20cm`, `Neu_30cm` |
 | Heat supply | Natural gas, oil, direct electric → heat pumps, district heating; natural gas, oil → biomass, direct electric; biomass → heat pumps, district heating; district heating → heat pumps | All | All except natural gas and oil |
-| PV coverage | To any higher level (`PV0` → `PV30` → `PV70` → `PV90`) | All | All |
+| PV coverage | To any higher level (`PV0` → `PV30` → `PV70` → `PV90`) | All | `PV30`, `PV70`, `PV90` |
 | Flexibility | `noFlex` → `Flex` | All | All |
 
-: Archived V5 transition rules for existing floor area and permissions for demolition and new construction. Retaining the current level is permitted for all attributes. Heat pumps comprise WP_Sole, WP_Wasser, WP_Luft and WP_Sole_fc; district heating comprises FW_Wien and FW_erneu. {#tbl-stock-transitions}
+: V7 transition rules for existing floor area and permissions for demolition and new construction. Retaining the current level is permitted for all attributes. Heat pumps comprise WP_Sole, WP_Wasser, WP_Luft and WP_Sole_fc; district heating comprises FW_Wien and FW_erneu. {#tbl-stock-transitions}
 
 ## Differences from the national projection
 
@@ -223,56 +223,58 @@ Heat supply, PV coverage and operational flexibility are assigned through condit
 
 ## Stock transformation flows
 
-![Net floor area affected over 2024–2040 in the archived V4 pathways. Renovation covers pre-1990 classes upgraded to 20 or 30 cm. Renovation and heat supply change can occur on the same surviving floor area. All panels use the same scale.](results/figures/stock_transformation.svg){#fig-stock-transformation fig-alt="Efficiency combines 42.9 million square metres of construction with 256.3 million square metres of renovation. Electrification has the largest area changing heat supply."}
+![Net floor area affected over 2024–2040 in the V7 pathways. Renovation includes all permitted envelope improvements. Renovation and heat supply change can occur on the same surviving floor area. All panels use the same scale.](results/figures/stock_transformation.svg){#fig-stock-transformation fig-alt="Efficiency combines 42.9 million square metres of construction with 356.2 million square metres of renovation. Electrification has the largest area changing heat supply."}
 
-The table below uses the broader V5 definition. Differences between reconstructions cannot be attributed to the change in definition alone.
+In the main pathway, 193.3 million m² move from pre-1990 classes to 20 or 30 cm insulation (deep renovation). A further 29.9 million m² move to 10 cm (partial renovation). Improvements from the 1990–99 or 10 cm classes to 20 or 30 cm account for 72.3 million m² (subsequent renovation). The corresponding annual rates are 1.36%, 0.21% and 0.51% of starting NFA. [Measures and annual rates](results/tables/measures_v7.csv)
 
 | 2040 case | New construction | Thermal renovation | Heat supply change | Of which to district heat | Of which to heat pumps |
 |---|---:|---:|---:|---:|---:|
-| Main Transition | 136.9 | 294.9 | 336.4 | 125.6 | 151.8 |
-| Efficiency | 42.9 | 355.9 | 338.7 | 119.6 | 159.4 |
-| District heating | 136.9 | 295.4 | 362.2 | 197.1 | 154.3 |
-| Electrification | 136.9 | 299.9 | 374.9 | 34.6 | 328.6 |
+| Main | 136.9 | 295.5 | 336.4 | 115.1 | 158.0 |
+| Efficiency | 42.9 | 356.2 | 338.7 | 119.9 | 161.8 |
+| District heating | 136.9 | 297.3 | 362.2 | 189.0 | 162.3 |
+| Electrification | 136.9 | 301.8 | 374.9 | 31.3 | 332.1 |
 
-: V5 net floor area affected over 2024–2040 (million m²). Thermal renovation counts every permitted change of envelope quality, including further renovation of previously renovated area. The last two columns identify destinations within the reconstructed heat supply changes in existing buildings. {#tbl-sensitivity-flows}
+: V7 net floor area affected over 2024–2040 (million m²). Thermal renovation counts every permitted change of envelope quality, including further renovation of previously renovated area. The last two columns identify destinations within the reconstructed heat supply changes in existing buildings. {#tbl-sensitivity-flows}
+
+In the [main reconstruction](results/tables/interventions_v7_main.csv), 391.6 million m² remain unchanged. Of the 469.8 million m² with at least one intervention, 205.9 million m² undergo both renovation and a change of heating category. PV coverage also increases on 100.1 million m² of this overlap.
 
 ## Eligible heating and cooling energy {#sec-flex-operation}
 
-**Eligibility and control.** Heavy construction (204 Wh/(m² K)) represents high thermal capacity. Structural materials are unspecified. Eligible pairs have positive new-build area in 2024–2040 and both operating modes. Geometry, envelope, heat supply, PV coverage, climate and thermal mass match within each pair. V4 uses set-point adjustments of 4 K for heating and 2 K for cooling. V7 uses 2 K for both. We checked thermal cooling, cooling electricity and flexible cooling output for each pair.
+**Eligibility and control.** Heavy construction (204 Wh/(m² K)) represents high thermal capacity. Structural materials are unspecified. Eligible pairs have positive new-build area in 2024–2040 and both operating modes. Geometry, envelope, heat supply, PV coverage, climate and thermal mass match within each pair. Heating and cooling set points change by +2 K and −2 K, respectively. We checked thermal cooling, cooling electricity and flexible cooling output for each pair.
 
-We define flexibility windows using the Austrian 2020 wind signal for consistency with the klimaaktiv declaration method [@schneider2025declaration]. The signal is active above 50% of nominal wind capacity, covering 21.1% of reference hours (signal ID 10, also recorded in V7). We report two shares of total annual grid imports: electricity supplied to flexible loads during these windows (`VRGrid_to_flex`), and that quantity plus minimum-load imports attributed to the same windows (`VRGrid_to_min`). The denominator also includes ordinary imports (`Grid_to_min`) and excludes on-site PV consumption. For each group, we sum annual imports by channel across its floor area before calculating the shares. These totals cannot identify how much electricity use shifted from other hours.
+We define flexibility windows using the Austrian 2020 wind signal for consistency with the klimaaktiv declaration method [@schneider2025declaration]. The signal is active above 50% of nominal wind capacity, covering 21.1% of reference hours (signal ID 10). We report two shares of total annual grid imports: electricity supplied to flexible loads during these windows (`VRGrid_to_flex`), and that quantity plus minimum-load imports attributed to the same windows (`VRGrid_to_min`). The denominator also includes ordinary imports (`Grid_to_min`) and excludes on-site PV consumption. For each group, we sum annual imports by channel across its floor area before calculating the shares. These totals cannot identify how much electricity use shifted from other hours.
 
-**Pair differences.** Annual heating electricity rose by 1.02–4.96 kWh/m² NFA and cooling electricity by 0.09–1.31 kWh/m² NFA. Flexible loads accounted for 4.4–44.1% of annual imports across the [137 configurations](results/tables/wind_grid_types.csv).
+**Dispatch at 50% participation.** PV first supplies minimum loads. Surplus PV supplies 17.5 GWh of flexible heating and 21.6 GWh of flexible cooling. During wind windows the model allocates grid power up to 40 W/m² to remaining minimum loads first (34.1 GWh), then to flexible heating (26.4 GWh) and cooling (1.6 GWh). The latter two flows constitute `VRGrid_to_flex`. They supply additional demand above the minimum required in that operating state. The minimum load itself changes with the building’s thermal state.
 
-![Annual changes in heating and cooling electricity per m² NFA for 137 V4 pairs. Each point compares flexible with conventional operation. Symbol area scales with eligible NFA. Coincident points overlap.](results/figures/flex_pair_changes_v4.svg){#fig-flex-electricity-change fig-alt="All paired changes are positive. Heating increases by 1.02 to 4.96 and cooling by 0.09 to 1.31 kWh per square metre per year."}
+**Annual reconciliation.** Flexible supply totals 67.1 GWh. Electricity for minimum loads falls by 51.4 GWh, including 14.7 GWh less direct PV use. Heating demand rises by 30.3 GWh of heat and cooling demand by 34.3 GWh of cooling. Combined transmission and ventilation heat losses rise by 24.8 GWh during the heating period and fall by 32.2 GWh during the cooling period. These seasonal terms alone do not close the thermal balance. [Paired energy totals](results/tables/heavy_newbuild_hp_flex.csv)
 
-[Pair differences and weights](results/tables/flex_pair_changes_v4.csv)
+**Pair differences.** Annual heating electricity rose by 0.25–2.26 kWh/m² NFA and cooling electricity by 0.19–1.45 kWh/m² NFA. Flexible loads accounted for 2.6–37.5% of annual imports across the [155 configurations](results/tables/wind_grid_types.csv).
+
+![Annual changes in heating and cooling electricity per m² NFA for 155 V7 pairs. Each point compares flexible with conventional operation. Symbol area scales with eligible NFA. Coincident points overlap.](results/figures/flex_pair_changes_v7.svg){#fig-flex-electricity-change fig-alt="All paired changes are positive. Heating increases by 0.25 to 2.26 and cooling by 0.19 to 1.45 kWh per square metre per year."}
+
+[Pair differences and weights](results/tables/flex_pair_changes_v7.csv)
 
 | Eligible area participating | Participating NFA (million m²) | Thermal heating | Thermal cooling | Heating electricity | Cooling electricity |
 |---|---:|---:|---:|---:|---:|
-| 0% | 0.00 | 471.2 | 190.3 | 125.1 | 35.9 |
-| 10% | 1.73 | 487.1 | 195.9 | 129.4 | 36.9 |
-| 20% | 3.45 | 503.0 | 201.4 | 133.6 | 37.9 |
-| 50% | 8.63 | 550.7 | 218.0 | 146.4 | 41.0 |
+| 0% | 0.00 | 293.9 | 166.0 | 85.9 | 33.3 |
+| 10% | 1.74 | 300.0 | 172.9 | 87.6 | 34.7 |
+| 20% | 3.48 | 306.1 | 179.7 | 89.4 | 36.1 |
+| 50% | 8.69 | 324.2 | 200.3 | 94.6 | 40.2 |
 
-: Annual energy in GWh for the full 17.25 million m² of eligible new buildings, including those in reference operation. Electricity columns use the V4 end-use indicators EUIh_el and EUIc_el. {#tbl-flex-heat-cool}
+: Annual energy in GWh for the full 17.39 million m² of eligible new buildings, including those in reference operation. Electricity columns use the V7 end-use indicators EUIh_el and EUIc_el. {#tbl-flex-heat-cool}
 
 ## Annual grid imports by accounting channel
 
-![Annual grid imports by accounting channel. Panel A ranks eligible configurations by their combined signal share. Panel B uses all Austrian building imports in each 2040 participation case as the denominator. Labels inside the bars give flexible loads alone. Labels above include minimum loads in the same windows.](results/figures/wind_grid_imports.svg){#fig-wind-grid fig-alt="At half participation the share of annual sector imports falls from 0.368% including minimum loads in wind windows to 0.208% for flexible loads alone."}
+![Annual grid imports by accounting channel. Panel A ranks eligible configurations by their combined signal share. Panel B uses all Austrian building imports in each 2040 participation case as the denominator. Labels inside the bars give flexible loads alone. Labels above include minimum loads in the same windows.](results/figures/wind_grid_imports.svg){#fig-wind-grid fig-alt="At half participation the share of annual sector imports falls from 0.237% including minimum loads in wind windows to 0.107% for flexible loads alone."}
 
 | Participation | Ordinary imports | Signal: minimum load | Signal: flexible load | Annual sector imports | Flexible load / imports | Both signal channels / imports |
 |---|---:|---:|---:|---:|---:|---:|
-| 0% | 28,323.4 | 0.0 | 0.0 | 28,323.4 | 0.000% | 0.000% |
-| 10% | 28,303.8 | 9.1 | 11.8 | 28,324.6 | 0.042% | 0.074% |
-| 20% | 28,284.2 | 18.1 | 23.5 | 28,325.9 | 0.083% | 0.147% |
-| 50% | 28,225.3 | 45.4 | 58.9 | 28,329.6 | 0.208% | 0.368% |
+| 0% | 26,202.0 | 0.0 | 0.0 | 26,202.0 | 0.000% | 0.000% |
+| 10% | 26,187.9 | 6.8 | 5.6 | 26,200.3 | 0.021% | 0.047% |
+| 20% | 26,173.7 | 13.6 | 11.2 | 26,198.6 | 0.043% | 0.095% |
+| 50% | 26,131.3 | 34.1 | 28.0 | 26,193.4 | 0.107% | 0.237% |
 
-: Annual imports in GWh/year and shares of total sector imports. The V4 accounting assigns all imports by non-participants to the ordinary channel, including electricity they may consume during flexibility windows. The zero reference therefore denotes zero signal-attributed imports. Actual coincident sector imports and displaced off-peak demand would require hourly traces. {#tbl-wind-grid}
-
-::: {custom-style="Placeholder"}
-*TODO: \[Both flexibility tables above are V4 values. Rerun heavy_newbuild_hp_flex.py and wind_grid_and_geometry.py on V7 and replace them.\]*
-:::
+: Annual imports in GWh/year and shares of total sector imports. The [V7 accounting](results/tables/wind_grid_sector.csv) assigns all imports by non-participants to the ordinary channel, including electricity they may consume during flexibility windows. The zero reference therefore denotes zero signal-attributed imports. Actual coincident sector imports and displaced off-peak demand would require hourly traces. {#tbl-wind-grid}
 
 ## Configuration grid
 
@@ -307,9 +309,9 @@ We define flexibility windows using the Austrian 2020 wind signal for consistenc
 
 ## PV uptake assumptions
 
-**Residential heat supply.** Four- to seven-storey residential buildings receive district heat targets of 80% or 95%, with heat pumps supplying the remainder. For detached and terraced houses, heat pumps serve 60% or 85% of the area outside district heating. Other geometries retain their original supply. The fifth PV allocation extends the stress case by assigning PV30 to 10% of previously unequipped surviving area outside thermal renovation.
+**Residential heat supply.** Four- to seven-storey residential buildings receive district heat targets of 80% or 95%, with heat pumps supplying the remainder. For detached and terraced houses, heat pumps serve 60% or 85% of the area outside district heating. Other geometries retain their original supply. The alternative allocations relax the minimum PV30 requirement for new buildings after reconstruction. The fifth PV allocation extends the stress case by assigning PV30 to 10% of previously unequipped surviving area outside thermal renovation.
 
-![Achieved roof-PV classes in the main 2040 stock. Each bar spans the full net floor area of its cohort. The reference allocation comes from the reconstructed flows.](results/figures/pv_cohort_mix.svg){#fig-pv-cohort-mix fig-alt="In the reference allocation, 70% or 90% roof coverage applies to 44.9% of new area, 62.5% of renovated area and 32.0% of other surviving area."}
+![Achieved roof-PV classes in the main 2040 stock. Each bar spans the full net floor area of its cohort. The reference allocation comes from the reconstructed flows.](results/figures/pv_cohort_mix.svg){#fig-pv-cohort-mix fig-alt="In the reference allocation, 70% or 90% roof coverage applies to 76.7% of new area, 49.4% of renovated area and 26.2% of other surviving area."}
 
 | PV pathway | New area: PV0 / PV30 / PV70 / PV90 (%) | Renovated area: same order (%) | PV0 to PV30 on other surviving area (%) |
 |---|---:|---:|---:|
@@ -320,15 +322,11 @@ We define flexibility windows using the Austrian 2020 wind signal for consistenc
 
 : Assumed PV allocations by intervention cohort. PV30 denotes 30% roof coverage on a configuration. Table entries refer to fractions of net floor area. In surviving buildings the initial PV class sets a lower bound. On other surviving area the retrofit percentage applies only to previously unequipped area. {#tbl-pv-uptake-design}
 
-The archived V4 reconstruction uses the narrower renovation definition (@fig-stock-transformation, @fig-pv-cohort-mix). It assigns PV70 or PV90 to 44.9% of newly built area, 62.5% of renovated area and 32.0% of the remaining stock. These are shares of three different cohorts, with 136.9, 203.6 and 657.8 million m² of NFA, respectively. In the stress case, PV90 receives zero new area. Existing installations still leave 1.0% of renovated and 2.3% of other surviving area in PV90. [Achieved cohort shares](results/tables/pv_cohort_shares.csv)
-
-::: {custom-style="Placeholder"}
-*TODO: \[Cohort shares and cohort areas are V4 values. Rerun pv_heat_sensitivity.py on V7 and update this paragraph, pv_cohort_shares.csv, pv_cohort_mix.svg and pv_heat_sensitivity.svg. The V5 new-construction area of 136.9 million m² is confirmed by the flow reconstruction.\]*
-:::
+In the main stock, PV70 or PV90 applies to 76.7% of new floor area, 49.4% of renovated area and 26.2% of other surviving area (@fig-pv-cohort-mix). These cohorts cover 136.9, 295.5 and 565.9 million m², respectively. The stress case adds no PV90. Existing systems retain this coverage on 1.1% of renovated area and 2.4% of other surviving area. [Achieved cohort shares](results/tables/pv_cohort_shares.csv)
 
 **Achieved targets.** The 80% district heating target was met. For the 95% target, the achieved shares were 94.5% in the main stock and 93.9% in the efficiency stock. Both heat-pump targets for detached and terraced houses were met.
 
-**Annual balances.** Across four heating mixes in the main stock, moderate and low PV uptake gave deficits of 15.21–16.94 and 22.00–23.73 TWh/year, respectively. Adding PV30 to 10% of previously unequipped surviving area outside thermal renovation reduced each stress deficit by about 1.75 TWh/year. [All 40 allocations and national heating shares](results/tables/pv_heat_sensitivity.csv)
+**Annual balances.** Across four heating mixes in the main stock, low and stress PV uptake give deficits of 18.63–20.06 and 23.55–24.98 TWh/year, respectively. Adding PV30 to 10% of previously unequipped surviving area outside thermal renovation reduces each stress deficit by 1.47 TWh/year. [All 40 allocations and national heating shares](results/tables/pv_heat_sensitivity.csv) · [Main stock comparison](results/figures/pv_heat_sensitivity.svg)
 
 ## Full factorial results
 

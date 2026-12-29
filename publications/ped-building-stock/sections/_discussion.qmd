@@ -18,7 +18,7 @@ National stock models use representative buildings to estimate aggregate demand 
 
 ## 4.4 Stock development and heat supply
 
-The efficiency pathway has the lowest final energy demand. Its smaller stock produces 3.79 TWh/year less rooftop electricity than the main pathway. Electricity demand falls by only 3.11 TWh/year, so the annual surplus narrows by 0.67 TWh. The separate V4 controls suggest that adding the savings from reduced growth and improved envelopes overstates their joint effect.
+The efficiency pathway has the lowest final energy demand. Its smaller stock produces 3.79 TWh/year less rooftop electricity than the main pathway. Electricity demand falls by only 3.11 TWh/year, so the annual surplus narrows by 0.67 TWh. The reweighted controls suggest that adding the savings from reduced growth and improved envelopes overstates their joint effect.
 
 Increasing the heat-pump share from 30% to 55% of floor area at the expense of district heating reduces the annual electricity surplus from 5.71 to 3.22 TWh. The primary energy deficit narrows by 1.37 TWh/year under the assumed conversion factors. These outcomes depend on the technology mix within each heating category. Connection rates and local heat density also constrain where district heating can serve buildings [@krista2025waermewende].
 
@@ -34,13 +34,13 @@ A single-storey non-residential building generates about seven times as much PV 
 
 The national PV projection and annual balance within the building sector imply different siting choices. Balancing 30 TWh/year on roofs would leave 11.39 TWh/year of the projected national PV total for other sites. Each published non-building potential exceeds that residual (@tbl-site-audit). Austria could therefore meet its PV projection with buildings still in annual deficit, provided enough generation comes from other sites.
 
-The large effect of PV uptake reflects the 30 percentage point range tested (@fig-matrix-contrasts). Existing buildings matter because 658 million m² survive outside the V4 renovation cohort. Equipping one tenth of the initially unequipped part of this area at 30% roof coverage adds about 1.75 TWh/year.
+The large effect of PV uptake reflects the 30 percentage point range tested (@fig-matrix-contrasts). In the main pathway, 565.9 million m² survive without thermal renovation. Equipping one tenth of the initially unequipped part of this area at 30% roof coverage adds 1.47 TWh/year. The distribution of PV across cohorts depends on which feasible transitions the reconstruction selects.
 
 The main pathway tests intensive rooftop deployment. Its 41.3 TWh/year is about 2.5 times the accelerated estimate of realisable generation from Austrian roofs and façades combined (16.5 TWh/year) [@uba2023pvsites]. Even balancing demand at 30 TWh/year would exceed that estimate by 13.5 TWh/year. The estimate reflects deployment conditions and could change with policy and technology. Agreement with the national total alone gives little evidence that the assumed roof allocation is achievable.
 
 ## 4.6 Flexible operation and grid imports
 
-Purchases during high-wind hours and changes in annual demand answer different questions. The 58.9 GWh attributed to flexible loads include consumption that may have occurred during those hours under conventional control. The 26.4 GWh increase measures additional electricity use over the year. Neither quantity measures electricity shifted from other hours.
+Flexible operation increases annual electricity use while reducing grid imports. The increase in on-site PV use exceeds the additional demand. Lower imports therefore coincide with lower PV exports. Preheating and precooling change subsequent heating and cooling needs. The seasonal heat flows are consistent with additional losses from thermal storage, but the annual electricity difference does not isolate those losses. Quantifying hourly displacement requires time-aligned conventional and flexible loads.
 
 An energy community could coordinate preheating across participating buildings [@mariuzzo2026community]. Evaluating peak relief would require a conventional baseline, simultaneous district loads and observations through the recovery period.
 
@@ -48,6 +48,6 @@ An energy community could coordinate preheating across participating buildings [
 
 The aggregate heating-demand comparison masks systematic differences by geometry. Simulated demand tends to exceed TABULA ranges for compact low-rise buildings and fall below them for larger apartment blocks. The references and simulations use different climates. These comparisons cannot establish realised renovation savings.
 
-The assignment of use profiles also affects the national balance. At fixed main-pathway weights, moving from V5 to V7 reduces annual electricity demand by 2.49 TWh. The three-storey non-residential class alone accounts for a reduction of 5.16 TWh, partly offset by increases in housing. A school profile applies to all 161.1 million m² in this class. In the 2024 mapping, offices and hotels alone account for 44% of the class. The office sensitivity assumes a constant office fraction through 2040. Hotel and other service loads remain unresolved. The V5 stress test changes only user electricity, whereas the version comparison includes all end uses.
+The assignment of use profiles also affects the national balance. At fixed main-pathway weights, moving from V5 to V7 reduces annual electricity demand by 2.49 TWh. The three-storey non-residential class alone accounts for a reduction of 5.16 TWh, partly offset by increases in housing. A school profile applies to all 161.1 million m² in this class. In the 2024 mapping, offices and hotels alone account for 44% of the class. Future schedules and intensities are uncertain. The office sensitivity holds the office fraction constant through 2040 and tests annual intensity only. It cannot resolve differences in the timing of hotel, office and school loads. The V5 stress test changes only user electricity, whereas the version comparison includes all end uses.
 
 The weighting method can be applied to other stocks. The surplus shares depend on local geometry, climate, heating technologies and primary energy factors. Applying heating system counts as area shares across uses adds uncertainty to the Austrian estimates. The analysis covers building operation only. Mobility and embodied energy lie outside the balance.

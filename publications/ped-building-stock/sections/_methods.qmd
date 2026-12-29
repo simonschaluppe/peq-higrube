@@ -80,7 +80,7 @@ We applied @eq-stock-aggregation to annual flows. Summed local imports can excee
 
 We derived the reference stock `Bestand_2024_v7red` from the Austrian building and dwelling census of 31 October 2024 [@statcube2024buildings]. We selected net floor area in square metres for the three NUTS 1 regions in the 2024 classification. The extract distinguishes ten predominant uses, seven height classes by number of above-ground storeys and nine construction periods. We assigned mixed-use buildings to their predominant use. Of 1,890 cells, 1,679 contained positive areas totalling 889.9 million m² NFA. We retained these areas and calculated gross floor area as 1.25 × NFA (1,112.3 million m² GFA).
 
-Statistical use and height determine geometry. Each geometry carries a fixed use profile. For example, six non-residential use classes with three or more storeys share the same school profile. Region determines climate and construction period sets the envelope prior. We estimated a refurbished share of 28% from renovation activity and stock area (@sec-supplement). Iterative proportional fitting preserves cohort areas and structural exclusions while matching national heat-supply and PV targets. We applied the 2022 heating system mix [@aea2025energiewelt, slide 17] as target shares of 2024 NFA across residential and non-residential uses. The supplementary methods give the priors, target shares and data sources.
+Statistical use and height determine geometry. Each geometry carries a fixed use profile. For six non-residential uses with three or more storeys, we approximated daytime activity with a common school profile. Its lower plug, lighting and auxiliary loads represent an assumption of more efficient or less intensive use. We applied the same profile in both years. Region determines climate and construction period sets the envelope prior. We estimated a refurbished share of 28% from renovation activity and stock area (@sec-supplement). Iterative proportional fitting preserves cohort areas and structural exclusions while matching national heat-supply and PV targets. We applied the 2022 heating system mix [@aea2025energiewelt, slide 17] as target shares of 2024 NFA across residential and non-residential uses. The supplementary methods give the priors, target shares and data sources.
 
 Combining cohort areas and conditional distributions yields the configuration weights $A_{i,s}$, i.e. the NFA represented by each of the 43,200 simulated configurations. In the reference stock, 9,984 configurations have a positive weight, and their sum reproduces the statistical NFA. The NFA totals of the statistics, the origin cohorts and the configuration weights agree in total and by use class, construction period and region (relative tolerance $10^{-9}$).
 
@@ -98,9 +98,9 @@ We compare four bottom-up pathways with Austria’s *Transition 2040* scenario [
 |---|---|---|---|
 | Stock development | 2024 stock | Main pathway to 2040 | 2 states, V7 |
 | Pathways | Main pathway, common 2024 stock | Efficiency, district heat or electrification | 4 pathways, V7 |
-| Area and envelope | Main heat supply and PV shares | Two area trajectories × two envelope targets | 4 including main and efficiency, V4 |
-| Cohort allocation | Main or efficiency cohort areas | Four heating mixes × five PV allocations per stock | 40, V4 |
-| Flexible operation | Main pathway, eligible heat-pump pairs | 0%, 10%, 20% or 50% of eligible NFA | 4, V4 |
+| Area and envelope | Main heat supply and PV shares | Two area trajectories × two envelope targets | 4, V4.2 allocations with V7 intensities |
+| Cohort allocation | Main or efficiency cohort areas | Four heating mixes × five PV allocations per stock | 40, V7 |
+| Flexible operation | Main pathway, eligible heat-pump pairs | 0%, 10%, 20% or 50% of eligible NFA | 4, V7 |
 | Stock variants | Common transition rules | Area, demolition, untreated share, insulation, heat supply and PV uptake | 144, V4.2 allocations with V7 intensities |
 | Annual balance | Three PV levels per set, five other factors fixed | User electricity and PV allocation by geometry | 48 sets, same allocations and V7 intensities |
 | National projections | Published 2040 totals | Transition 2040, WEM and WAM (2023 and 2025 editions) | 5 external benchmarks |
@@ -125,13 +125,13 @@ $$
 r_M = \frac{100 \, A_M}{T_A \, (J_B - J_A)}
 $$ {#eq-measure-rate}
 
-in % of the starting NFA per year, where $A_M$ is the floor area affected by measure $M$ and $J_A$ and $J_B$ are the starting and target years. The archived V5 reconstruction counts all permitted envelope improvements, including partial and further renovation. The archived V4 cohort analysis counts only changes from pre-1990 classes to the 20 or 30 cm classes. Their renovation areas therefore have different definitions. We report these historical flows separately from V7 stock totals.
+in % of the starting NFA per year, where $A_M$ is the floor area affected by measure $M$ and $J_A$ and $J_B$ are the starting and target years. Thermal renovation includes every permitted improvement in envelope quality. We distinguish deep, partial and subsequent renovation (@tbl-sensitivity-flows).
 
 We applied standard occupancy profiles to all floor area, used one heat source per configuration for space and water heating and held the geometry mix fixed. The supplement compares these assumptions with Transition.
 
 ### Floor-area and heating sensitivities
 
-Efficiency combines reduced growth with improved envelopes. In the separate V4 comparison we subtract the sum of their separate savings from the combined saving to measure their interaction. The heating pathways retain the main area and envelope targets. Both assign 15% of area to biomass. District heat and heat pumps serve 55% and 30%, respectively, in the district-heating pathway. Electrification reverses these shares. All four pathways share the same 2024 stock and target PV shares (@tbl-stock-scenarios).
+Efficiency combines reduced growth with improved envelopes. To separate these effects we applied V7 intensities to all four allocations of the earlier V4.2 design. We compared the combined saving with the sum of the two individual savings. The heating pathways retain the main area and envelope targets. Both assign 15% of area to biomass. District heat and heat pumps serve 55% and 30%, respectively, in the district-heating pathway. Electrification reverses these shares. All four pathways share the same 2024 stock and target PV shares (@tbl-stock-scenarios).
 
 The reconstruction gives one feasible allocation. It counts changes between heating categories and cannot detect replacements within a category. Renovation and heating changes can affect the same floor area.
 
@@ -141,9 +141,9 @@ We crossed four residential heating mixes with five PV allocations in each of th
 
 ### Heat-pump flexibility in heavy new buildings
 
-We compared 137 pairs of heavy new buildings with heat pumps in the V4 main pathway. Only the operating mode differs within each pair. We varied participation by reassigning the same fraction of each pair’s floor area to flexible control. The rest of the stock retained its original operating modes.
+We compared 155 pairs of heavy new buildings with heat pumps in the V7 main pathway. Only the operating mode differs within each pair. We varied participation by reassigning the same fraction of each pair’s floor area to flexible control. The rest of the stock retained its original operating modes.
 
-The control adjusts heating and cooling set points by 4 K and 2 K, respectively. We report the combined change in annual electricity demand and the share of annual grid imports attributed to flexible loads during high-wind hours [@schneider2025declaration]. @sec-flex-operation gives the eligibility rules, signal and import channels.
+The control adjusts heating and cooling set points by +2 K and −2 K, respectively. Surplus PV supplies flexible heating and cooling first. During high-wind hours, grid electricity can supply the remaining flexible load. We distinguish these flows from the annual change in demand relative to conventional operation [@schneider2025declaration]. @sec-flex-operation gives the eligibility rules, signal and import channels.
 
 ### National stock variants
 

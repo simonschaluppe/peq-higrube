@@ -3,28 +3,30 @@ from pathlib import Path
 import paper_figures as plots
 import numpy as np
 import pandas as pd
-from stock_inputs import BASE, TARGET, SIMULATION
+from stock_inputs import TARGET, SIMULATION
+from stock_sensitivities import new_build
 
 paper = Path(__file__).resolve().parents[1]
 model = paper.parents[1] / "Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert"
 tables = paper / "results/tables"
 figures = paper / "results/figures"
-base = BASE
 target = TARGET
 parts = ["Grid_to_min","VRGrid_to_min","VRGrid_to_flex"]
 total = "Grid_total_flexandnotflex"
-metrics = parts + [total]
-signals = ["FLEX_signal_name","flex_signal_ratio"]
+metrics = parts + [total, "PV_total_direct", "PV_total_flex", "EUI_el_total"]
+signals = ["FLEX_signal_name","FLEX_signal_ID","flex_signal_ratio"]
 sim = pd.read_parquet(SIMULATION,
                       columns=["scenario_name",*metrics,*signals]).set_index("scenario_name")
 assert sim.index.is_unique and sim[metrics].notna().all().all()
 np.testing.assert_allclose(sim[parts].sum(axis=1), sim[total], atol=1e-8)
-assert sim.FLEX_signal_name.nunique()==1, "Expected one flexibility signal"
+np.testing.assert_allclose(sim[total]+sim.PV_total_direct+sim.PV_total_flex, sim.EUI_el_total, atol=1e-8)
+assert sim.FLEX_signal_name.eq("Wind AT 2020").all() and sim.FLEX_signal_ID.eq(10).all()
 print("signal", sim.FLEX_signal_name.iloc[0])
 
-new = pd.read_csv(model / f"results/flaechenstroeme/{base}__{target}/Neubau.csv",sep=";")
-eligible = new.loc[new.post_energy.str.startswith("WP_") & new.post_mass.eq("schwer") & new.NGF_m2.gt(0)]
-assert eligible.post_flex.eq("noFlex").all()
+new = new_build()
+eligible = new.loc[new.energy.str.startswith("WP_") & new.mass.eq("schwer") & new.NGF_m2.gt(0)].copy()
+assert eligible.flex.eq("noFlex").all()
+eligible["Ziel_Typ"] = eligible[["geometry","quality","energy","pv","flex","weather","mass"]].agg("|".join, axis=1)
 # Reconstruction keys trim the whitespace retained in some simulation weather labels.
 def normalise(key):
     return "|".join(part.strip() for part in key.split("|"))
@@ -55,6 +57,7 @@ records = []
 for p in [0,.1,.2,.5]:
     records.append(dict(participation_pct=p*100,**(base_grid+p*delta).to_dict()))
 sector = pd.DataFrame(records)
+sector["onsite_GWh"] = sector.PV_total_direct + sector.PV_total_flex
 shares(sector)
 sector.to_csv(tables/"wind_grid_sector.csv",index=False)
 pool=weighted(flex)
