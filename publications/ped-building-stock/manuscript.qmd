@@ -3,16 +3,17 @@ title: 'Annual Energy Surpluses in Austria’s Building Stock and Their Implicat
 subtitle: 'Original Research | Working manuscript | Frontiers Research Topic: Enabling Positive Energy District and Climate-Neutral Cities: Data, Governance and Flexibility'
 author: '[Authors, affiliations, corresponding author]'
 lang: en-GB
+number-sections: true
 execute:
   enabled: false
 abstract: |
-  When rooftop photovoltaics (PV) balance national building electricity demand over a year, how much floor area produces a surplus? We combined hourly simulations of 43,200 building configurations with Austrian net floor area data for 2024 and four pathways to 2040. We tested 144 additional variants in 48 sets, each with three levels of PV uptake.
+  What share of Austria’s building stock produces an annual electricity surplus when rooftop photovoltaics (PV) supply as much electricity as buildings consume? We weighted hourly simulations of 43,200 building configurations by net floor area in 2024 and four pathways to 2040. A further 144 variants formed 48 matched sets with three levels of PV uptake each.
 
-  In the main pathway, annual final energy demand excluding ambient heat falls from 133.1 to 79.4 TWh. Rooftop PV generation exceeds annual electricity demand by 5.8 TWh. Buildings with an electricity surplus account for 43.2% of net floor area. The corresponding share for primary energy is 29.7%. All four pathways retain a primary energy deficit at stock level.
+  In the main pathway, annual final energy demand excluding ambient heat falls from 133.1 to 79.4 TWh. Rooftop PV generation exceeds annual electricity demand by 5.8 TWh. Buildings with an electricity surplus account for 43.2% of net floor area. The corresponding share for primary energy is 29.7%. All four pathways retain a primary energy deficit.
 
-  At annual electricity balance, the median share of floor area with a surplus is 37.2% across the 48 sets. Building electricity demand exceeds Austria’s *Transition 2040* projection by 3.7–6.4 TWh per year. After adjusting user loads to match the projected 30 TWh, the median share at balance falls to 34.7% under uniform PV uptake. At the same installed capacity, prioritising low-rise buildings gives 32.2% and prioritising taller buildings gives 37.1%.
+  Across the 48 sets, electricity demand exceeds Austria’s *Transition 2040* projection by 3.7–6.4 TWh/year. At annual electricity balance, the median share of floor area with an electricity surplus is 37.2%. Reducing user loads to match projected demand of 30 TWh/year lowers this share to 34.7% under uniform PV uptake. At the same installed capacity of 29.54 GWp, the share is 32.2% when low-rise buildings receive PV first and 37.1% when taller buildings receive it first.
 
-  Supplying 30 TWh from roofs alone would exceed Austria’s accelerated estimate for roofs and façades by 13.5 TWh per year. Applying national surplus shares to Positive Energy Districts requires local estimates of demand and usable roof area.
+  Generating 30 TWh/year on roofs alone would exceed Austria’s accelerated estimate for roofs and façades by 13.5 TWh/year. Positive Energy Districts therefore need local estimates of demand and available roof area to determine how much floor area must produce a surplus.
 ---
 
 Keywords: positive energy districts; building stock modelling; building archetypes; energy transition; primary energy balance; electricity balance; energy system integration; Austria
@@ -32,7 +33,7 @@ Keywords: positive energy districts; building stock modelling; building archetyp
 
 {{< include sections/_supplement.qmd >}}
 
-# Data and supplementary material
+# Data and supplementary material {.unnumbered}
 
 The [project repository](https://github.com/simonschaluppe/peq-higrube) contains the stock-model notebooks and analysis scripts. The [V7 stock totals](results/tables/stock_v7.csv) cover 2024 and the four 2040 pathways. The [scenario definitions](results/tables/matrix_inputs.csv), [annual building electricity balances](results/tables/electricity_ledger.csv) and [comparisons with the national projections](results/tables/electricity_benchmarks.csv) accompany the results. The repository includes the archived floor areas used to weight V7 intensities in the 144 variants.
 

@@ -16,6 +16,7 @@ def configuration_balances():
     """Use the model's reporting functions on in-memory copies with paper factors."""
     import sys
     import matplotlib.pyplot as plt
+    from figure_style import library_style, save
     sys.path.insert(0, str(MODEL / "modell"))
     import gebaeudepool as gp
 
@@ -43,8 +44,10 @@ def configuration_balances():
         ("pv_minimum_coverage", thresholds, None),
         ("energy_demand_and_pv_v5_v7", comparison, None),
     ]:
-        gp.exportiere(PAPER / "results", fig=fig, tabelle=table, name=name, ersetzen=True)
+        gp.exportiere(PAPER / "results", tabelle=table, name=name, ersetzen=True)
         if fig is not None:
+            size = (9.6, 8.0) if name == "positive_energy_determinants" else (10.4, 4.4)
+            save(library_style(fig, size), name, png=True)
             plt.close(fig)
     return categories, effects
 

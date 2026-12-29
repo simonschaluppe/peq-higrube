@@ -1,6 +1,6 @@
 # PED building stock paper
 
-**Status** · V7 configurations and five stock states integrated from [b8721bb](https://github.com/simonschaluppe/peq-higrube/commit/b8721bb). The factorial, allocation, flow and operating experiments still use earlier inputs. See the [editorial plan](#editorial-plan) before release.
+**Status** · V7 configurations and five stock states integrated from [b8721bb](https://github.com/simonschaluppe/peq-higrube/commit/b8721bb). The flow, cohort and operating comparisons use V7. The 144 variants and four area and envelope controls use V4.2 floor-area allocations with V7 intensities. See the [editorial plan](#editorial-plan) before release.
 
 **Working title:** Annual Energy Surpluses in Austria’s Building Stock and Their Implications for Positive Energy Districts
 
@@ -127,7 +127,7 @@ In the table, `outputs/konsolidierung/` is the [current research export director
 
 ### Rebuild the paper graphics
 
-Run [03_paper_figures.ipynb](notebooks/03_paper_figures.ipynb) in order from this folder or `notebooks/`. It renders the paper figures and additional diagnostic plots from saved inputs. This is separate from the stock model's flow reconstruction notebook 03. Use Python with pandas, NumPy, Matplotlib (3.10.6 tested), PyArrow and Jupyter. The paired operating comparison reads V7. The final section displays existing V7 exports and compares V5 and V7 using the two Parquet files. No model notebook or new simulation is required. Render the paper after inspecting the plots.
+Run [03_paper_figures.ipynb](notebooks/03_paper_figures.ipynb) in order from this folder or `notebooks/`. It renders the paper figures and additional diagnostic plots from saved inputs. This is separate from the stock model's flow reconstruction notebook 03. Use Python with pandas, NumPy, Matplotlib (3.10.6 tested), PyArrow and Jupyter. The paired operating comparison reads V7. The final section recalculates the primary energy tables and figures and compares V5 and V7 using the two Parquet files. No model notebook or new simulation is required. Render the paper after inspecting the plots.
 
 | Notebook section | Source and exports |
 |---|---|
@@ -218,7 +218,7 @@ Notebook 02 §7 reads the saved V7 reference workbook, verifies its recorded has
 
 ### Integration review at the V5/V7 handover
 
-The main V7 stock has the same weights as V5. The 161.1 million m² assigned to NiWo_3G use a school profile across six statistical uses. Its electricity change of −5.16 TWh/year exceeds the net stock change of −2.49 TWh/year. Review this proxy before interpreting the national demand gap. Do not equate the effect of replacing the library with an isolated change in appliances.
+The main V7 stock has the same weights as V5. The 161.1 million m² assigned to NiWo_3G use a school profile across six statistical uses. Its electricity change of −5.16 TWh/year exceeds the net stock change of −2.49 TWh/year. The supplementary office-load sensitivity bounds one effect of this proxy. Do not equate the effect of replacing the library with an isolated change in appliances.
 
 The V7 library has 8,985 configurations meeting both annual criteria. All 648 meeting both at 30% roof coverage are single-storey. The V5 flexible heating band varies between +2 and +4 K. V7 uses +2 K. The exported signal is Wind AT 2020, ID 10.
 
@@ -229,6 +229,13 @@ The V7 library has 8,985 configurations meeting both annual criteria. All 648 me
 
 This register supersedes earlier revision lists. Sections 4, 7 and 8 document provenance and execution. Keep unresolved author decisions here so they remain visible outside the manuscript. Update this register when a dependency is resolved. Work in Quarto on main.
 
+### AP 7–9 review and handover
+
+- **Scientific review.** Reconstructed primary energy from exported carrier totals for both libraries. Reweighted V7 electricity and primary energy for all five saved stocks. No flexible area or signal-channel imports occur in these states. The 287 primary-only configurations have zero weight. The separate 50% participation case reconciles additional demand, on-site PV and imports. The two heat pathways differ in biomass use by 2.36 TWh/year despite identical biomass area shares. Treat this as a pathway comparison.
+- **Editorial and figure review.** Checked the 48 balance points, paired height contrasts, site accounting, captions and rendered links. Retain seven figures and one table in the main manuscript. The integrated supplement contains 16 figures and 21 tables. Notebook 03 regenerates the revised plots via the existing publication modules. Keep the 20% reduction and the 30 TWh demand test separate.
+- **Author decisions.** Confirm the high district heat assumption and 2022 heating-system proxy, the heavy-construction criterion and interpretation of the signal factor as model accounting. Confirm access to the FHTW statement and recover batch revisions where available. See the evidence register for details.
+- **Submission.** Prepare separate main and supplementary files with consistent cross-references, check the submission profile and confirm authorship, contributions, funding, conflicts, data rights and archival reference. Record AI assistance with numerical cross-checks, code, figure presentation and English editing for author review and disclosure.
+
 ### Decisions retained from the published draft
 
 1. **Register and scope — consolidated.** Keep the three questions in §1 identical to the introduction. The operating comparison reports annual demand changes and signal-attributed imports. Other signals, heating-only controls, recovery, coincident peaks and independent metered validation are outside this revision.
@@ -237,7 +244,7 @@ This register supersedes earlier revision lists. Sections 4, 7 and 8 document pr
 4. **Literature comparison — integrated, author check open.** See the [comparison notes](literaturrecherche-introduction.md). Check scope, year, geography, weighting, PV definition and primary energy factors before adding any numerical comparison. Keep rebound specific to the end use studied.
 5. **Methods and supplement — revised.** The design guide in §2.6 identifies the comparisons and denominators. The supplement distinguishes conditional shares from national targets and documents the V7 transition rules. Apply the same renovation definition in all flow comparisons.
 6. **Results and discussion — revised.** Section 3.4 covers the pathways and §3.6 the matrix, projections and allocation. Discussion §§4.4–4.6 separate heat, PV and operation. Separate the V5–V7 comparison across all end uses from the user-only stress test.
-7. **Figures and length — reviewed.** The seven main figures include the heating comparison and annual balance curves. Matched matrix contrasts are supplementary. Weather, mapping, the V7 flow chart, the full matrix and detailed user-load sensitivities are supplementary. The local review includes working notes. Recheck against the 10,500-word target and 12,000-word ceiling after separating the supplement. Alternative text supplied for both V5/V7 panels.
+7. **Figures and length — reviewed.** The seven main figures include the heating comparison and annual balance curves. Matched matrix contrasts are supplementary. Weather, mapping, the V7 flow chart, the full matrix and detailed user-load sensitivities are supplementary. The local review includes the supplement. The main text remains below the 10,500-word target and 12,000-word ceiling. Alternative text supplied for both V5/V7 panels.
 8. **Prepare the data handover.** Define separate input, cache and output paths per version. Record the library hash, state IDs, configuration keys, archived tool revision and signal ID. For every main claim record the output, filter, denominator and unit. Keep V4, V5 and V6 results identifiable until the complete replacement passes review.
 
 ### Evidence register for work package 2
@@ -247,7 +254,7 @@ This register supersedes earlier revision lists. Sections 4, 7 and 8 document pr
 | STATcube, `statistik_Statistik_Austria_2024.xlsx` under `Bestand_2024_v7red/eingaben`, sheet `Datenblatt 0`, F/H/J rows 11–640 | Verified 2024 NFA for AT1–AT3, 1,890 cells, 1,679 positive, 889,872,558 m². Exclude 2022 and building counts. The reference date is 31 October 2024. The source records 9 June 2026 as the last update. Neither this date nor the workbook modification date establishes the extraction date. Obtain it from the original query record if available. |
 | AEA, `aea2025energiewelt`, slide 17 | Six shares match the 2022 heating system mix. Applying these to 2024 NFA including non-residential uses is a proxy. Review with the model authors. |
 | `krista2025waermewende`, p. 10 | Economic potential for 2050 heat demand depends on connection rates. Document why the authors chose 45/30/25% of 2040 NFA for district heat, heat pumps and biomass. No demand-to-area conversion demonstrated. |
-| NGRP, TABULA and OIB RL 6 | May draft Tables 41 and 53 support the major-renovation assumption and heating defaults. The worship estimate is also in the May draft. TABULA Tables 2–5 cover housing. Verify the source pages for the annual activity inputs against the December draft before citing that edition for the rates. The workbook arithmetic is documented separately. |
+| NGRP, TABULA and OIB RL 6 | May draft Tables 41 and 53 support the major-renovation assumption and heating defaults. The worship estimate is also in the May draft. TABULA Tables 2–5 cover housing. December draft pp. 23–24 confirm the four annual renovation inputs (3.0/7.0 and 2.4/2.2 million m² GFA). Table 41 supports 196 million m². Tables 44 and 50 provide the population and per-capita figures in `flaechen_ist_und_prognose`, row 7. Other conditioned area follows service growth. Amann et al. (2026), pp. 5–7 and 40, support the four-to-one equivalence and the residential benchmark. The V7 depth classes and future rates follow from the model. |
 | PEXL and mapping | BauSIM 2024 supports the framework and controller. Mapping checked in §8. See the V7 checks below for provenance, heat factors and dispatch. Confirm the heavy-construction proxy and the scenario rationale. |
 | Demand and occupancy | Meteonorm 8.0 manual, Berger and Kernöcker §§3.1–3.2, Majcen et al. and Statistics Austria Tables 8.4–8.5 cited. The German sample is sourced to Loga and Stein’s BBSR project presentation. Do not extrapolate a correction factor. |
 | National projections and PV sites | Checked the five demand, generation and final energy rows against REP-0880, REP-0882 and REP-0995. Retain the 300/301 and 53/51 PJ discrepancies. Household and service coverage, ambient heat and self-use remain comparability limits. Confirm access to the FHTW source. Leave unlabelled floating PV and unallocated existing capacity unresolved without source data. |
@@ -271,8 +278,14 @@ The current priority is one internally consistent manuscript. Keep the title, th
 
 - **District heat decision.** Use 1.72 for space heating and DHW in `FW_erneu` in both libraries. Leave `FW_Wien` at 0.33. PEXL workbook 1.13.1_dev at peexcel revision `0706411` shows the mismatch in 💧WW!V5 and V8. The heating carrier in 🔥H!V27 and factors in ⚖!B7 and B13 agree with the exports. Each library has 4,320 affected configurations. [Stock analysis](scripts/stock_sensitivities.py) subtracts 1.39 × `EUIdhw_district_heating` from the original balance for these rows only. Apply once to the original V5/V7 inputs. Recheck the carrier fields before using a later library. Independent reconstruction from delivered energy and grid primary energy gives the same classifications. The [comparison](results/tables/district_heat_factors_v7.csv) labels the paper, original export and Vienna sensitivity separately. No upstream data changes.
 - **Batch provenance.** Repository revision `b8721bb`, `scenarios_v7.parquet`, SHA-256 `8dac35e0db07398003820c02d7b9af18c686c132b8914f2fdf83750a68d01a2e`. The embedded catalog records batch `building_sector_v7_EFH_1G_brauchbar`, schema 1_13_1_dev, 432 source files and 43,200 of 43,200 planned rows. Manifest SHA-256 `7277be05e467b27fedcba976f36c9e75f962616b71932d5131dcee314277fbea`. Source hashes were not verified by the catalog. Recover the exact workbook and runner revisions from the batch producer. The matching schema and V7 output channels support the dispatch description in §7.
-- **Paired inputs.** Match V5 and V7 by scenario name after trimming spaces. Compare NFA_mechvent / NFA_total, cooling_month5–9, cool_cop_1el and EUIc_el. Check the three omitted labels against renovation_share, EUIev_el, PV_kWp, PV_module_area and PV_total × NFA_total. The supplement distinguishes physical changes from label changes.
+- **Paired inputs.** V5 and V7 were matched by scenario name after trimming spaces. The review covered NFA_mechvent / NFA_total, cooling_month5–9, cool_cop_1el and EUIc_el. The three omitted labels were checked against renovation_share, EUIev_el, PV_kWp, PV_module_area and PV_total × NFA_total. The supplement distinguishes physical changes from label changes.
 - **Before submission.** Confirm the STATcube extraction date if recoverable, the source notes above and the final scenario assumptions. The two isolated controls retain the original four-cell design. The configuration library, stock states and paper outputs need a fixed archival reference.
+
+### Austrian stock comparison
+
+Notebook 02 §3 calls `benchmarks.electricity_scope(stock)` using the same rows as [stock_surplus.csv](results/tables/stock_surplus.csv). It removes cooling, converts the V7 NFA to GFA and reports a common-area calculation for comparison only. Keep the 2024 STATcube weights. Tosatto et al. (2026) Table 4 and Appendix S1 cover five classes in 2018. Sum Table 12 heated areas across the ten rows per 2050 scenario. Use §4.1 electricity totals (33.4/21.8 TWh). Multiplying Table 12 row intensities by area instead yields 34.63/22.66 TWh. The cause is unresolved. Retain the published totals and label the intensity estimates as derived. The common area is a rounded reference, not a 2040 allocation.
+
+A future experiment could combine less construction and more renovation with additional storeys on existing buildings. The current transitions retain geometry. Changing the height priority for PV does not simulate vertical extensions.
 
 ### Teaching reuse after numerical sign-off
 

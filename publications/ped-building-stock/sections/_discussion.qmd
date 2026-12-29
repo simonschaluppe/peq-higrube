@@ -1,30 +1,34 @@
-# 4 Discussion
+# Discussion
 
-## 4.1 When can a building meet both annual criteria?
+## When can a building meet both annual criteria?
 
 At 30% roof coverage, only single-storey configurations meet both criteria. Taller buildings have less roof area per unit of floor area [@schneider2023context]. A PED assessment in a dense district should therefore examine how much nearby low-rise roofs can contribute alongside demand reductions in taller buildings. Location and tariffs also affect economic viability [@bruck2022locations].
 
-## 4.2 What changes with the choice of balance?
+## What changes with the choice of balance?
 
 The choice of indicator changes which buildings count towards a surplus. In the main pathway, 13.5% of floor area meets the electricity criterion alone. The primary energy balance also accounts for imported heat and fuels and weights electricity exchanges. Replacing gas with a heat pump illustrates the difference. Additional electricity demand lowers the electricity balance, while displaced gas improves the primary energy balance (@tbl-paired-effects).
 
-@bruck2021critical used hourly changes in the electricity mix to weight grid exchanges in two neighbourhoods on La Palma. Our monthly factors give ordinary grid imports and PV exports the same weight within each month. V7 assigns a zero primary energy factor to signal-attributed imports. Under this convention a change in the timing of imports can improve the primary energy balance even if annual electricity use increases. It cannot establish a reduction in physical generation or emissions. Reporting imported electricity alongside the weighted indicator makes that distinction visible.
+@bruck2021critical used hourly changes in the electricity mix to weight grid exchanges in two neighbourhoods on La Palma. Our monthly factors give ordinary grid imports and PV exports the same weight within each month. V7 assigns a zero primary energy factor to signal-attributed imports. This convention applies even to minimum loads supplied through the signal channel. It can therefore improve a configuration’s primary energy balance without reducing electricity use or emissions. All five stock states use conventional operation and record zero signal-attributed imports. Their primary energy balances are independent of this convention.
 
-## 4.3 From individual configurations to a national stock
+## From individual configurations to a national stock
 
 In the main 2040 pathway, single-storey non-residential buildings make the largest net contribution. Their annual surpluses exceed their deficits by 5.18 TWh. Two-storey detached houses produce larger gross surpluses (6.63 TWh), but their deficits total 4.54 TWh (@fig-geometry-contribution). Ranking these two classes by gross surplus alone would reverse their order.
 
-Area weighting shows how a national surplus can coexist with deficits across much of the stock. In the main pathway, 56.8% of NFA meets neither criterion. A positive annual balance can also mask winter imports [@ochs2025curves]. Assessing an individual PED requires district boundaries, network connections and coincident profiles.
+Area weighting shows how a national surplus can coexist with deficits across much of the stock. In the main pathway, 56.8% of NFA meets neither criterion. A positive annual balance can also mask winter imports [@ochs2025curves]. For a district, the first step is to weight the configurations by local floor area and usable roof area. Comparing the resulting surpluses and deficits hour by hour would then show when the district still needs imports.
 
-## 4.4 Stock development and heat supply
+## Stock development and heat supply
 
-The efficiency pathway has the lowest final energy demand. Its smaller stock produces 3.79 TWh/year less rooftop electricity than the main pathway. Electricity demand falls by only 3.11 TWh/year, so the annual surplus narrows by 0.67 TWh. The reweighted controls suggest that adding the savings from reduced growth and improved envelopes overstates their joint effect.
+The efficiency pathway has the lowest final energy demand. Its annual rate of deep renovation rises to 1.74% of initial floor area, compared with 1.36% in the main pathway. Austrian monitoring reports a thermal renovation rate of 0.9% in 2024 for dwellings with a registered main residence [@amann2026monitoring, pp. 6–7, 40]. The monitoring rate combines comprehensive renovations and individual measures. Our rates cover all building uses and classify changes in envelope quality. These differences preclude a direct estimate of the required acceleration.
 
-Replacing district heating with heat pumps on 25% of NFA reduces the electricity surplus by 2.49 TWh/year. The primary energy deficit narrows by 2.80 TWh/year with a factor of 1.72 for renewable district heat. If both district heat presets use the Vienna factor, electrification instead increases the deficit by 3.70 TWh/year. The local heat supply mix therefore matters for the ranking. Connection rates and heat density also constrain district heating deployment [@krista2025waermewende].
+The smaller stock produces 3.79 TWh/year less rooftop electricity than the main pathway. Electricity demand falls by only 3.11 TWh/year, so the annual surplus narrows by 0.67 TWh. The reweighted controls suggest that adding the savings from reduced growth and improved envelopes overstates their joint effect.
 
-## 4.5 Electricity demand and the distribution of rooftop PV
+The electrification pathway assigns 25 percentage points more NFA to heat pumps than the district heating pathway. Its electricity surplus is 2.49 TWh/year smaller. Both pathways assign 15% of NFA to biomass, yet annual biomass demand differs by 2.36 TWh. The comparison therefore captures changes in which buildings use each technology as well as changes in the heating mix. With a primary energy factor of 1.72 for renewable district heat, electrification reduces the primary energy deficit by 2.80 TWh/year. If both district heat presets use the Vienna factor, electrification instead increases the deficit by 3.70 TWh/year. The local heat supply mix therefore matters for the ranking. The comparison also depends on where heat pumps enter the supply chain. Central heat pumps affect the electricity input to district heat production, which lies outside our building electricity balance [@ochs2022integration]. Connection rates and heat density constrain district heating deployment [@krista2025waermewende].
 
-The gap of 3.7–6.4 TWh/year relative to Transition reverses under both WEM projections (@tbl-matrix-benchmarks). Differences in occupancy and the coverage of building uses limit attribution to specific end uses. In particular, applying school loads to offices understates demand if offices follow the model’s office profile. The estimated office adjustment raises the median surplus share at balance from 37.2% to 37.6%. Even applying office loads to the entire three-storey non-residential class leaves all four pathways in surplus. The historical load test reverses the sign for electrification alone (@tbl-nw-loads).
+## Electricity demand and the distribution of rooftop PV
+
+Electricity demand in all 144 variants exceeds Transition by 3.7–6.4 TWh/year but falls below both WEM projections (@tbl-matrix-benchmarks). Differences in occupancy and the coverage of building uses limit attribution to specific end uses. In particular, applying school loads to offices understates demand if offices follow the model’s office profile. The estimated office adjustment raises the median surplus share at balance from 37.2% to 37.6%. Even applying office loads to the entire three-storey non-residential class leaves all four pathways in surplus. The historical load test reverses the sign for electrification alone (@tbl-nw-loads).
+
+For Austria in 2050, @tosatto2026austria report annual building electricity demand of 33.4 TWh under business as usual (BAU) and 21.8 TWh under ambitious renovation (BEST). They exclude space cooling and assume a 1% annual improvement in domestic appliance efficiency in BEST. Excluding cooling from our 2040 results gives 33.69 TWh in the main pathway and 30.60 TWh in the efficiency pathway. Both average 27.0 kWh/m² GFA per year. The similar totals for BAU and the main pathway conceal differences in floor area and specific demand (@tbl-stock-scope).
 
 Transition assumes more intensive use of space, more efficient appliances and changes in behaviour [@uba2023transition]. Greater equipment ownership or more intensive use could offset some efficiency gains. Evidence for residential lighting [@schleich2014lighting] cannot establish an aggregate rebound rate. The user electricity sensitivity measures the reduction required if other loads remain fixed. In practice, lower internal gains could raise heating demand and reduce cooling demand.
 
@@ -38,16 +42,16 @@ The large effect of PV uptake reflects the 30 percentage point range tested (@fi
 
 The main pathway tests intensive rooftop deployment. Its 41.3 TWh/year is about 2.5 times the accelerated estimate of realisable generation from Austrian roofs and façades combined (16.5 TWh/year) [@uba2023pvsites]. Even balancing demand at 30 TWh/year would exceed that estimate by 13.5 TWh/year. The estimate reflects deployment conditions and could change with policy and technology. Agreement with the national total alone gives little evidence that the assumed roof allocation is achievable.
 
-## 4.6 Flexible operation and grid imports
+## Flexible operation and grid imports
 
-Flexible operation increases annual electricity use while reducing grid imports. The increase in on-site PV use exceeds the additional demand. Lower imports therefore coincide with lower PV exports. Preheating and precooling change subsequent heating and cooling needs. The seasonal heat flows are consistent with additional losses from thermal storage, but the annual electricity difference does not isolate those losses. Quantifying hourly displacement requires time-aligned conventional and flexible loads.
+At 50% participation, flexible loads absorb 67.1 GWh. Minimum loads fall by 51.4 GWh, leaving a net increase of 15.7 GWh. On-site PV use rises by 24.3 GWh, so grid imports fall by 8.6 GWh. The 28.0 GWh imported for flexible loads during wind windows measure gross supply to those loads. They do not measure displacement from other hours. Preheating and precooling change subsequent heating and cooling needs. The seasonal heat flows are consistent with additional losses from thermal storage, but the annual electricity difference does not isolate those losses. Quantifying hourly displacement requires time-aligned conventional and flexible loads.
 
-An energy community could coordinate preheating across participating buildings [@mariuzzo2026community]. Evaluating peak relief would require a conventional baseline, simultaneous district loads and observations through the recovery period.
+District load curves reveal the magnitude and timing of winter deficits [@ochs2025curves]. Assessing how much flexible operation can reduce them requires comparing loads with and without activation over the same hours [@mugnini2023clusters]. An energy community could coordinate preheating across participating buildings [@mariuzzo2026community]. Any estimate of peak relief must also cover the recovery period.
 
-## 4.7 Confidence in the estimates and transfer to other stocks
+## Confidence in the estimates and transfer to other stocks
 
 The aggregate heating-demand comparison masks systematic differences by geometry. Simulated demand tends to exceed TABULA ranges for compact low-rise buildings and fall below them for larger apartment blocks. The references and simulations use different climates. These comparisons cannot establish realised renovation savings.
 
-At fixed main-pathway weights, moving from V5 to V7 reduces annual electricity demand by 2.49 TWh. The three-storey non-residential class alone accounts for a reduction of 5.16 TWh, partly offset by increases in housing. Its 161.1 million m² share one school profile. Offices and hotels account for 44% of this class in 2024. The office test holds the office fraction constant through 2040. It captures uncertainty in annual intensity but leaves differences in daily schedules unresolved. The version comparison also includes changes in ventilation, cooling and heating settings.
+At fixed main-pathway weights, moving from V5 to V7 reduces annual electricity demand by 2.49 TWh (@fig-v5-v7-demand, @fig-v5-v7-heating). The three-storey non-residential class alone accounts for a reduction of 5.16 TWh, partly offset by increases in housing. Its 161.1 million m² share one school profile. Offices and hotels account for 44% of this class in 2024. The office test holds the office fraction constant through 2040. It captures uncertainty in annual intensity but leaves differences in daily schedules unresolved. The version comparison also includes changes in ventilation, cooling and heating settings.
 
 The weighting method can be applied to other stocks. The surplus shares depend on local geometry, climate, heating technologies and primary energy factors. Applying heating system counts as area shares across uses adds uncertainty to the Austrian estimates. The analysis covers building operation only. Mobility and embodied energy lie outside the balance.

@@ -189,7 +189,7 @@ def allocation_plot(out):
     ax.axvline(target, color="#182c37", ls="--", lw=1.4)
     for pos, gap in zip(y, g.gap):
         ax.text(76, pos, f"{-gap:+.1f}", va="center", ha="right", fontsize=9)
-    ax.text(76, -.93, "Δ", ha="right")
+    ax.text(76, -.93, "Δ (TWh/year)", ha="right", fontsize=9)
     ax.text(target + 1, -.93, f"Transition   {target:.1f}", ha="left", fontsize=9)
     labels = {"S1":"Full", "S2":"Reduced", "S3":"Half"}
     ax.set_yticks(y, [f"{pct}%    {s}  {labels[s]}" for pct, s in zip(np.repeat([45, 60, 75], 3), g.case)])
@@ -254,6 +254,22 @@ def stock_diagnostics(ledger, areas):
     stock = ledger.rename(columns={"area":"area_code"}).join(total, on="scenario", validate="1:1")
     np.testing.assert_allclose(stock.gap, stock.balance_TWh, atol=1e-8)
     return geometry, stock
+
+
+def electricity_scope(stock):
+    """Compare gross electricity excluding cooling. Keep each study's own area."""
+    paths = stock.set_index("scenario").loc[list(PATHWAYS)].rename(index=PATHWAYS)
+    result = pd.DataFrame(index=paths.index)
+    result["year"] = 2040
+    result["GFA_Mm2"] = paths.area / 0.8
+    result["excl_cooling_TWh"] = paths.demand - paths.EUIc_el
+    # Tosatto et al. (2026), Table 12 summed heated areas and §4.1 demand.
+    result.loc["BAU"] = [2050, 883.118372, 33.4]
+    result.loc["BEST"] = [2050, 883.051206, 21.8]
+    result["kWh_m2_GFA"] = 1000 * result.excl_cooling_TWh / result.GFA_Mm2
+    # Common area for arithmetic comparison only. No change in use mix.
+    result["TWh_at_883_1_Mm2"] = result.kWh_m2_GFA * 883.1 / 1000
+    return result
 
 
 def break_even(stock, low="P15"):
@@ -685,18 +701,19 @@ def balance_figure(curves):
             ("0.0", "Uniform", "Original V7 loads", PURPLE, "s", "--")]),
         ("B   Building demand of 30 TWh/year", [
             ("Transition", k, label, PRIORITY[k], mark, line)
-            for k, label, mark, line in zip(PRIORITY, ["Low-rise first", "Uniform", "Tall first"],
+            for k, label, mark, line in zip(PRIORITY, ["Low-rise first", "Uniform", "Taller buildings first"],
                                             ["^", "o", "s"], ["--", "-", "-."])])]
     for ax, (title, series) in zip(axes, panels):
         ax.set_title(title, loc="left")
         ax.axhline(0, color=INK, lw=1.15)
+        ax.text(.018, .515, "Balance", transform=ax.transAxes, fontsize=9, va="bottom")
         ax.grid(axis="y")
         ax.set(ylim=(-4.2, 4.2), yticks=range(-4, 5, 2), xlim=(25, 45),
                xticks=range(25, 46, 5))
         for setting, strategy, label, color, marker, ls in series:
             s = curves[(curves.setting == setting) & (curves.strategy == strategy)]
             x = s.loc[s.balance_TWh.eq(0), "median"].item()
-            ax.fill_betweenx(s.balance_TWh, s["min"], s["max"], color=color, alpha=.12, lw=0)
+            ax.fill_betweenx(s.balance_TWh, s["min"], s["max"], color=color, alpha=.19, lw=0)
             ax.plot(s["median"], s.balance_TWh, color=color, lw=2.1, ls=ls, label=label)
             ax.scatter(x, 0, c=color, marker=marker, s=60, edgecolors="white", zorder=5)
             ax.annotate(f"{x:.1f}%", (x, 0), xytext=(0, 10 if strategy != "Uniform" else -18),

@@ -1,4 +1,4 @@
-## 3.6 Annual balance and national projections {#sec-electricity-matrix}
+## Annual balance and national projections {#sec-electricity-matrix}
 
 Across 144 stock variants, gross building electricity demand ranges from 33.7 to 36.4 TWh/year and rooftop generation from 18.0 to 41.3 TWh/year. All 48 sets switch from deficit to surplus between 40% and 55% of floor area equipped with PV (@fig-matrix-balances, @tbl-pv-variants).
 
@@ -14,15 +14,15 @@ All variants fall below both WEM building demand projections and exceed both WEM
 
 ### Floor area with an annual electricity surplus at sector balance
 
-At annual balance, the median share of floor area with an electricity surplus is 37.2% across the 48 sets. Reducing user electricity by 20% raises this share to 40.9% at the same PV allocation. Restoring annual balance lowers it to 34.8%. The median share of floor area equipped with PV falls from 47.8% to 40.6% (@fig-user-threshold).
+With unadjusted loads and uniform PV uptake, the median share of floor area with an electricity surplus at annual balance is 37.2% across the 48 sets. Reducing user electricity by 20% raises this share to 40.9% at the same PV allocation. Restoring annual balance lowers it to 34.8%. The median share of floor area equipped with PV falls from 47.8% to 40.6% (@fig-user-threshold).
 
-At 30 TWh/year of demand and uniform PV uptake, the surplus share at balance ranges from 34.1% to 35.2%. Annual surpluses offset a median 18.3 TWh of deficits across the stock.
+Matching demand to 30 TWh/year in each set gives a median surplus share of 34.7% at balance under uniform PV uptake (range 34.1–35.2%). Annual surpluses offset a median 18.3 TWh of deficits across the stock.
 
-![Annual electricity balance and share of net floor area with a surplus in V7. Panel A varies user loads under uniform PV uptake. Panel B varies uptake by building height at the same annual demand. At each balance, lines show the median share across 48 matched stocks and bands show the full range. Markers identify annual equality.](results/figures/balance_curves_v7.svg){#fig-balance-curves fig-alt="With uniform uptake, reducing annual demand to 30 TWh shifts the median zero crossing from 37.2% to 34.7% of floor area. At that demand, low-rise priority gives 32.2% and tall-building priority 37.1%."}
+![Annual electricity balance and share of net floor area with a surplus in V7. Panel A varies user loads under uniform PV uptake. Panel B varies uptake by building height at the same annual demand. At each annual balance, lines show the median surplus-producing share of floor area across 48 stocks. Shading spans the minimum and maximum. Markers show where rooftop generation equals demand. Positive values on the vertical axis indicate net exports.](results/figures/balance_curves_v7.svg){#fig-balance-curves fig-alt="With uniform uptake, reducing annual demand to 30 TWh shifts the median zero crossing from 37.2% to 34.7% of floor area. At that demand, low-rise priority gives 32.2% and tall-building priority 37.1%."}
 
 ### PV distribution across building geometries
 
-At 30 TWh/year, prioritising taller buildings increases the surplus share in every set compared with low-rise priority (@fig-balance-curves). The median paired difference is 4.8 percentage points (range 4.6–5.1). Median shares of floor area equipped with PV are 36.7%, 40.8% and 44.8% under low-rise, uniform and tall-building priority, respectively (@fig-geometry-priority).
+At 30 TWh/year, prioritising taller buildings increases the surplus share in every set compared with low-rise priority (@fig-balance-curves). The respective medians are 37.1% and 32.2%. The median of the 48 paired differences is 4.8 percentage points (range 4.6–5.1). Median shares of floor area equipped with PV are 36.7%, 40.8% and 44.8% under low-rise, uniform and tall-building priority, respectively (@fig-geometry-priority).
 
 At 30 TWh/year, all balanced allocations required 29.54 GWp (147.71 km² of modules). Holding equipped floor area at the uniform allocation instead gave a median surplus of 3.40 TWh/year under low-rise priority and a median deficit of 3.27 TWh/year under tall-building priority.
 
@@ -34,4 +34,4 @@ The main pathway supplies 41.25 of the 41.39 TWh/year in Transition from roofs a
 
 ![Modelled roofs plus labelled non-building additions from the FHTW statement (@tbl-site-audit). Only the no-PV share varies within the reference stock allocation (998.3 million m² NFA, 0.20% demolition, 6.4% untreated, equal insulation shares, main heat mix). Δ gives combined generation minus Transition. Floating additions and surviving non-building PV are omitted.](results/figures/pv_site_balance.svg){#fig-pv-sites fig-alt="Stacked contributions from roofs and other sites are compared with the national Transition projection. At 75% unequipped area S2 exceeds the projection and S3 falls short."}
 
-At 75% without PV, the reduced deployment case (S2) exceeds Transition by 0.39–1.11 TWh/year across the matrix. After crediting developed sites and linear infrastructure, at most 13.39–14.11 TWh/year would be required on open land. At half deployment (S3), the remaining gap before unallocated generation is 9.04–9.76 TWh/year.
+When 75% of floor area has no PV, rooftop generation plus the reduced additions at other sites (S2) exceed the Transition PV projection by 0.39–1.11 TWh/year across the matrix. @fig-pv-sites illustrates the comparison for one stock. After crediting developed sites and linear infrastructure, at most 13.39–14.11 TWh/year would be required on open land. At half deployment (S3), the remaining gap before unallocated generation is 9.04–9.76 TWh/year.
