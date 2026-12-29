@@ -142,9 +142,12 @@ def pathways(data):
     named = cases[cases.family.eq("National pathway")].set_index("scenario")
     tests = pd.read_csv(TABLES / "pv_heat_sensitivity.csv")
     ref = national().set_index("Szenario")
-    residual = ref.loc[TRANSITION, "PV national"] - pd.read_csv(ROOT / "inputs/pv_sites.csv").other_total.dropna()
-    fig, (a, b) = plt.subplots(1, 2, figsize=(11, 6), sharex=True, sharey=True)
-    fig.subplots_adjust(left=.075, right=.985, bottom=.22, top=.87, wspace=.06)
+    sites = pd.read_csv(ROOT / "inputs/pv_sites.csv").set_index("case")
+    target = ref.loc[TRANSITION, "PV national"]
+    residual = target - sites.other_total.dropna()
+    additions = sites.loc[sites.basis.eq("increment"), SITES].sum(axis=1)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(11, 7.4), sharex=True, sharey=True)
+    fig.subplots_adjust(left=.075, right=.985, bottom=.31, top=.90, wspace=.06)
     for ax, title in zip((a, b), ("A   Four pathways and 144 stock variants",
                                   "B   Forty heating and PV allocation tests")):
         ax.set_title(title, loc="left", pad=32)
@@ -167,13 +170,29 @@ def pathways(data):
         assert len(g) == 48
         a.scatter(g.demand_TWh, g.rooftop_TWh, c=colour, marker=mark, s=22, alpha=.72,
                   label=f"{share}% equipped")
-    labels = [(33.4,44.5), (31.2,34.8), (36.1,44.5), (38.65,44.5)]
+    labels = [(33.65,44.5), (31.2,34.8), (36.1,44.5), (38.65,44.5)]
     for (key, name), pos in zip(PATHWAYS.items(), labels):
         xy = named.loc[key, ["demand_TWh","rooftop_TWh"]].astype(float)
         a.scatter(*xy, marker="D", s=56, c="white", edgecolor=INK, lw=1.5, zorder=5)
         a.annotate(name, xy, xytext=pos, fontsize=8.5, weight="bold", ha="center", va="center",
                    bbox=dict(facecolor="white", edgecolor="none", pad=1),
                    arrowprops=dict(arrowstyle="-", lw=.9, color=INK), zorder=6)
+    # Magnify demand only. Both points have the same roof production.
+    detail = a.inset_axes([.018, .79, .34, .195], zorder=9)
+    detail.set(xlim=(35.44, 35.59), ylim=(0, 1), xticks=[], yticks=[])
+    for spine in detail.spines.values():
+        spine.set_visible(True)
+    detail.text(.5, .82, "Demand detail (TWh/year)", transform=detail.transAxes,
+                ha="center", va="center", fontsize=8)
+    for key, name in PATHWAYS.items():
+        if name in ("Main", "District heating"):
+            x = named.loc[key, "demand_TWh"]
+            detail.scatter(x, .41, marker="D", s=28, c=INK)
+            detail.text(x, .55, "Main" if name == "Main" else "District heat", ha="center", fontsize=7.6)
+            detail.text(x, .09, f"{x:.2f}", ha="center", fontsize=8, weight="bold")
+    for _, pair in tests.groupby(["pv_path", "dense_target_pct", "house_target_pct"]):
+        pair = pair.set_index("pathway").loc[["Efficiency", "Main"]]
+        b.plot(pair.demand_TWh, pair.pv_TWh, lw=.85, color="#879BA9", alpha=.78, zorder=2)
     for name, colour, marker in [("Main", BLUE, "o"), ("Efficiency", ORANGE, "s")]:
         g = tests[tests.pathway.eq(name)]
         b.scatter(g.demand_TWh, g.pv_TWh, color=colour, marker=marker, s=34,
@@ -189,6 +208,14 @@ def pathways(data):
     for ax, n in [(a,3),(b,2)]:
         ax.legend(loc="upper center", bbox_to_anchor=(.5,-.145), ncol=n, handletextpad=.3,
                   columnspacing=1.25)
+    # Increments leave a remainder for all sources not yet counted, including existing PV.
+    fig.text(.075, .125, "C   Transition PV remaining after FHTW additions (TWh/year)", weight="bold", fontsize=10)
+    for i, (key, label) in enumerate(zip(["S1", "S2", "S3"], ["Full", "Reduced", "Half"])):
+        x = .075 + .31*i
+        fig.text(x, .075, f"{key}   {label}", weight="bold", color=BLUE)
+        fig.text(x+.117, .075, f"{target:.2f} − {additions[key]:.2f} = {target-additions[key]:.2f}", fontsize=9)
+    fig.text(.075, .027, "This remainder includes buildings, surviving non-building systems and unquantified additions.",
+             fontsize=9, color=INK)
     return save(fig, "electricity_pathways")
 
 
