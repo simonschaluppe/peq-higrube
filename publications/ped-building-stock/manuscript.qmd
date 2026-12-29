@@ -8,11 +8,11 @@ crossref:
 execute:
   enabled: false
 abstract: |
-  Austria’s Transition 2040 scenario projects annual electricity demand of 30 TWh in buildings and 41.4 TWh of photovoltaic (PV) generation across all sites. How widely must rooftop PV be deployed, and how much of each roof must it cover, for buildings to meet their annual electricity demand? We weighted hourly simulation results for 43,200 configurations by net floor area in the 2024 stock and four pathways to 2040. We tested 144 further stock variants in 48 matched sets.
+  Austria’s Transition 2040 scenario projects annual electricity demand of 30 TWh in buildings and 41.4 TWh of photovoltaic (PV) generation across all sites. How does the annual electricity balance of the building stock depend on the share of floor area equipped with PV and the fraction of each roof covered? We weighted annual results from hourly simulations for 43,200 configurations by net floor area in the 2024 stock and four pathways to 2040. We tested 144 further stock variants in 48 matched sets.
 
-  In the main pathway, buildings with PV account for 55% of floor area. With 30%, 70% or 90% roof coverage on these buildings, rooftop generation reaches 41.3 TWh/year against demand of 35.5 TWh/year. Across all 48 sets, the annual electricity balance changes from deficit to surplus between 40% and 55% of floor area equipped with PV. At balance, a median of 37.2% of floor area produces an electricity surplus. At the projected demand of 30 TWh/year and a fixed capacity of 29.54 GWp, this share ranges from 32.2% when low-rise buildings receive PV first to 37.1% when taller buildings receive it first.
+  In the main pathway, buildings with PV account for 55% of floor area. The model assigns 30%, 70% and 90% roof coverage to these buildings. Rooftop generation reaches 41.3 TWh/year against demand of 35.5 TWh/year. Electricity surpluses occur on 43.2% of floor area and primary energy surpluses on 29.7%. Across all 48 sets, the annual electricity balance changes from deficit to surplus between 40% and 55% of floor area equipped with PV. At balance, a median of 37.2% of floor area produces an electricity surplus. At the projected demand of 30 TWh/year and a fixed capacity of 29.54 GWp, this share ranges from 32.2% when low-rise buildings receive PV first to 37.1% when taller buildings receive it first.
 
-  Full use of three alternative estimates of PV potential outside buildings leaves 10.9–21.7 TWh/year for buildings within the national projection. Even the upper end falls short of 30 TWh/year. Positive Energy District planning therefore requires explicit assumptions about local demand, roof availability and generation elsewhere.
+  Subtracting three alternative estimates of non-building PV generation from the national projection leaves 10.9–21.7 TWh/year for buildings. Even the upper end falls short of 30 TWh/year. Positive Energy District planning therefore requires explicit assumptions about local demand, roof availability and generation elsewhere.
 
 ---
 
@@ -35,7 +35,7 @@ Keywords: positive energy districts; building stock modelling; building archetyp
 
 # Data and supplementary material {.unnumbered}
 
-The [project repository](https://github.com/simonschaluppe/peq-higrube) contains the stock-model notebooks and analysis scripts. The [V7 stock totals](results/tables/stock_v7.csv) cover 2024 and the four 2040 pathways. The [scenario definitions](results/tables/matrix_inputs.csv), [annual building electricity balances](results/tables/electricity_ledger.csv) and [comparisons with the national projections](results/tables/electricity_benchmarks.csv) accompany the results. The repository includes the archived floor areas used to weight V7 intensities in the 144 variants.
+The [project repository](https://github.com/simonschaluppe/peq-higrube) contains the stock-model notebooks and analysis scripts. The [V7 stock totals](results/tables/stock_v7.csv) cover 2024 and the four 2040 pathways. The [cohort tests](results/tables/pv_heat_sensitivity.csv) and [envelope transitions for retained buildings](results/tables/interventions_v7_main.csv) document the allocation analysis. The [scenario definitions](results/tables/matrix_inputs.csv), [annual building electricity balances](results/tables/electricity_ledger.csv) and [comparisons with the national projections](results/tables/electricity_benchmarks.csv) accompany the results. The repository includes the archived floor areas used to weight V7 intensities in the 144 variants.
 
 # References {.unnumbered}
 

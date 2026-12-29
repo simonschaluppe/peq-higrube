@@ -10,7 +10,7 @@ Successive model versions refined the allocation of floor area and the simulatio
 
 ## 2.2 Building archetypes and configurations
 
-The full factorial design combines ten geometries, nine envelope classes, ten heat-supply presets, four levels of roof PV coverage, two operating modes, two climates and three thermal masses (@tbl-geometric-archetypes, @tbl-simulation-matrix). The 43,200 configurations have equal weight in the library. The model excludes façade PV and battery storage.
+The full factorial design combines ten geometries, nine envelope classes, ten heat-supply presets, four levels of roof PV coverage, two operating modes, two climates and three thermal masses (@tbl-geometric-archetypes, @tbl-simulation-matrix). The 43,200 configurations have equal weight in the library. We exclude façade PV and battery storage. The share of floor area equipped with PV refers to the entire NFA of buildings with any rooftop PV.
 
 Matched pairs differ in one dimension. The envelope preset also determines airtightness, ventilation, shading and the heating and cooling periods. The heat-supply preset specifies space and water heating, generation efficiencies and the cooling technology. The 20 and 30 cm envelope classes enable cooling from May to September. Only the 30 cm class includes mechanical ventilation with heat recovery (@tbl-service-presets). Each contrast therefore measures the combined effect of the settings within that preset.
 
@@ -18,7 +18,7 @@ Matched pairs differ in one dimension. The envelope preset also determines airti
 
 PEXL calculates hourly energy flows in the PEQ assessment workbook [@schneider2024peexcel; @schneider2026thesis, Annex B.5]. We simulated the 43,200 V7 configurations with PEXL 1.13.1_dev and input version 9. The thermal model represents up to two zones with separate heat balances and no heat exchange between zones. Each run covers 8,760 hours of a non-leap year. The model represents space heating and cooling, domestic hot water (DHW), ventilation, lighting, plug loads, auxiliary energy, conversion systems and rooftop PV. The workbook aggregates hourly flows into annual and seasonal indicators. The V7 export retains these aggregates only.
 
-We used Vienna and Innsbruck weather and a common PV yield profile (@fig-weather-pv). V7 uses the EAW-2025 profiles based on ÖNORM B 8110-5 [@oenorm2025b81105]. Residential electricity includes lighting. The profiles assume no autonomous improvement in appliance efficiency through 2045. Standard heating and cooling set points are 20 and 26 °C. Flexible control permits 22 and 24 °C, respectively. We compared median space heating demand with the draft Austrian National Building Renovation Plan [@oib2025ngrpmay, Table 53], TABULA [@amtmann2014tabula, Tables 2–5] and OIB Guideline 6 [@oib2025rl6, Sections 4.4.1–4.4.2]. This comparison uses conditioned gross floor area (GFA). We converted the simulated intensities using NFA/GFA = 0.8.
+We used Vienna and Innsbruck weather and a common PV yield profile (@fig-weather-pv). V7 uses the EAW-2025 profiles based on ÖNORM B 8110-5 [@oenorm2025b81105]. Residential electricity includes lighting. We hold appliance efficiency constant between 2024 and 2040. Standard heating and cooling set points are 20 and 26 °C. Flexible control permits 22 and 24 °C, respectively. We compared median space heating demand with the draft Austrian National Building Renovation Plan [@oib2025ngrpmay, Table 53], TABULA [@amtmann2014tabula, Tables 2–5] and OIB Guideline 6 [@oib2025rl6, Sections 4.4.1–4.4.2]. This comparison uses conditioned gross floor area (GFA). We converted the simulated intensities using NFA/GFA = 0.8.
 
 We matched each configuration to its stock weights by a unique identifier. Unless stated otherwise, energy intensities refer to NFA.
 
@@ -103,7 +103,7 @@ We compare four bottom-up pathways with Austria’s *Transition 2040* scenario [
 
 : Study design. The four controls and the 144 variants use V4.2 areas with V7 intensities. The other modelled stocks use V7 throughout. The 48 sets regroup the same 144 variants. {#tbl-design-guide}
 
-The five external projections refer to 2040. Alongside Transition we use scenarios with existing measures (WEM) and with additional measures (WAM). Each has two publication years, 2023 and 2025 (@fig-national-electricity-scenarios).
+The five external projections refer to 2040. Alongside Transition we use the 2023 and 2025 editions of two scenarios, one with existing measures (WEM) and one with additional measures (WAM) (@fig-national-electricity-scenarios).
 
 In the main pathway, NFA rises from 889.87 to 998.34 million m². The share equipped with PV rises from 20% to 55%. Buildings with 30%, 70% and 90% roof coverage account for 15%, 20% and 20% of total 2040 NFA, respectively (@tbl-stock-scenarios).
 
@@ -139,7 +139,7 @@ We crossed four residential heating mixes with five PV allocations in each of th
 
 ### Heat-pump flexibility in heavy new buildings
 
-We compared 155 pairs of heavy new buildings with heat pumps in the V7 main pathway. Only the operating mode differs within each pair. We varied participation by reassigning the same fraction of each pair’s floor area to flexible control. All other floor area retained conventional control.
+We selected 155 pairs of configurations representing heavy new buildings with heat pumps and positive floor area in the main pathway. Only the operating mode differs within each pair. We varied participation by reassigning the same fraction of each pair’s floor area to flexible control. All other floor area retained conventional control.
 
 The control adjusts heating and cooling set points by +2 K and −2 K, respectively. Surplus PV supplies flexible heating and cooling first. During high-wind hours, grid electricity can supply the remaining flexible load. We distinguish these flows from the annual change in demand relative to conventional operation [@schneider2025declaration]. [Supplementary analysis of flexible operation](#sec-flex-operation) gives the eligibility rules, signal and import channels.
 
