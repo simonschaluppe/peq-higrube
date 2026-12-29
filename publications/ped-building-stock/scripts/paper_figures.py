@@ -7,6 +7,15 @@ from figure_style import (ROOT, TABLES, BLUE, TEAL, ORANGE, GOLD, PURPLE,
                           INK, PALE, GRID, save, styled)
 
 
+PRIMARY = "#A06A0D"
+GEOMETRIES = {
+    "EFH_1G": "Detached · 1", "EFH_2G": "Detached · 2", "RH_2G": "Terraced · 2",
+    "MFH_2G": "Multi-family · 2", "MFH_4G": "Multi-family · 4",
+    "GWB_5G": "Apartment block · 5", "GWB_7G": "Apartment block · 7",
+    "NiWo_1G": "Retail / other · 1", "NiWo_2G": "Office · 2", "NiWo_3G": "School proxy · 3",
+}
+
+
 def table(name):
     return pd.read_csv(TABLES / (name + ".csv"))
 
@@ -26,37 +35,30 @@ def stock_figures(cases, national):
         ax.set_axisbelow(True)
         ax.tick_params(axis="y", length=0)
 
-    fig = plt.figure(figsize=(9.4, 7.4), layout="constrained")
-    grid = fig.add_gridspec(2, 2, height_ratios=[1.55, 1])
-    axes = [fig.add_subplot(grid[0, k]) for k in range(2)]
+    fig = plt.figure(figsize=(10.2, 5.2), layout="constrained")
+    grid = fig.add_gridspec(2, 2, width_ratios=[1, 1.35])
+    ax = fig.add_subplot(grid[:, 0])
+    panel(ax, "A   Final energy demand", "TWh/year")
     positions = [0, 1, 2, 3, 4, 5.6, 6.6, 7.6, 8.6]
     names = ["Transition 2040", "WEM 2023", "WAM 2023", "WEM 2025", "WAM 2025", *labels]
-    for k, (ax, title, benchmark, model, limits) in enumerate(zip(
-            axes, ["A   Electricity demand and rooftop PV", "B   Final energy demand"],
-            ["Gebäudestrom", "Endenergie Gebäude"], ["electricity_TWh_a", "final_TWh_a"],
-            [(28, 45), (55, 118)])):
-        panel(ax, title, "TWh per year")
-        colour = PURPLE if k else BLUE
-        for j, (y, value) in enumerate(zip(positions, [*national[benchmark], *cases[model]])):
-            if not k and j >= 5:
-                pv = cases.pv_TWh_a.iloc[j-5]
-                ax.plot([value, pv], [y, y], color=GRID, lw=2)
-                ax.scatter(pv, y, marker="|", s=180, linewidth=2.4, c=TEAL, zorder=4)
-                ax.annotate(f"{pv:.2f}", (pv, y), xytext=(6, 0), textcoords="offset points",
-                            va="center", color=TEAL, fontsize=9)
-            ax.scatter(value, y, c=colour, marker="D" if j < 5 else "o", s=32, zorder=3)
-            left = not k and j >= 5
-            ax.annotate(f"{value:.2f}" if left else f"{value:.1f}", (value, y), xytext=(-7 if left else 7, 0),
-                        textcoords="offset points", va="center", ha="right" if left else "left",
-                        color=colour, fontsize=9)
-        ax.axhline(4.8, color=GRID)
-        ax.set(ylim=(9.25, -.65), xlim=limits, yticks=positions, yticklabels=names if not k else [])
-    ax = fig.add_subplot(grid[1, :])
-    panel(ax, "C   Net floor area with an annual surplus", "Share of net floor area (%)")
+    values = [*national["Endenergie Gebäude"], *cases.final_TWh_a]
+    for j, (y, value) in enumerate(zip(positions, values)):
+        ax.scatter(value, y, c=BLUE, marker="D" if j < 5 else "o", s=32, zorder=3)
+        ax.text(value+2, y, f"{value:.1f}", va="center", color=BLUE, fontsize=9)
+    ax.axhline(4.8, color=GRID)
+    ax.set(ylim=(9.25, -.65), xlim=(55, 121), yticks=positions, yticklabels=names)
     y = np.arange(len(cases))
+    ax = fig.add_subplot(grid[0, 1])
+    panel(ax, "B   Primary energy balance", "TWh of primary energy/year")
+    ax.barh(y, cases.primary_balance_TWh_a, height=.54, color=PRIMARY)
+    for pos, value in enumerate(cases.primary_balance_TWh_a):
+        ax.text(value-1, pos, f"{value:.1f}", ha="right", va="center", fontsize=9)
+    ax.set(yticks=y, yticklabels=labels, xlim=(cases.primary_balance_TWh_a.min()-10, 0), ylim=(3.5, -.5))
+    ax = fig.add_subplot(grid[1, 1])
+    panel(ax, "C   Surplus area", "Share of net floor area (%)")
     for offset, field, colour, title in [
-        (-.16, "positive_electricity_area_pct", TEAL, "Electricity"),
-        (.16, "positive_primary_area_pct", PURPLE, "Primary energy"),
+        (-.16, "positive_electricity_area_pct", PURPLE, "Electricity"),
+        (.16, "positive_primary_area_pct", PRIMARY, "Primary energy"),
     ]:
         values = cases[field]
         ax.barh(y+offset, values, height=.28, color=colour, label=title)
@@ -163,16 +165,53 @@ def geometry(balance):
     # Both unassigned geometries remain in the unweighted library.
     absent = balance.geometry.isin(["EFH_1G", "RH_2G"])
     assert balance.loc[absent, ["surplus", "deficit"]].eq(0).all().all()
-    balance = balance.loc[~absent]
-    fig,axes=plt.subplots(1,2,figsize=(9,4),sharex=True,sharey=True,layout="constrained")
-    for ax,(year,g) in zip(axes,balance.groupby("year")):
-        ax.barh(g.geometry,g.deficit,color=ORANGE,label="Deficit")
-        ax.barh(g.geometry,g.surplus,color=TEAL,label="Surplus")
-        ax.axvline(0,color="#394349",lw=.8)
-        ax.set(title=f"{year}   |   {g.surplus.sum()+g.deficit.sum():+.1f} TWh/year",
+    order = [k for k in GEOMETRIES if k not in ("EFH_1G", "RH_2G")]
+    fig, axes = plt.subplots(1, 2, figsize=(9.8, 4.5), sharex=True, sharey=True, layout="constrained")
+    y = np.arange(len(order))
+    for ax, (year, g) in zip(axes, balance.groupby("year")):
+        g = g.set_index("geometry").loc[order]
+        for j, key in enumerate(order):
+            floors = int(key[-2])
+            ax.axhspan(j-.5, j+.5, color=BLUE if key.startswith("NiWo") else ORANGE,
+                       alpha=.035+.016*floors, lw=0)
+        ax.barh(y, g.deficit, color=ORANGE, height=.58, label="Deficit")
+        ax.barh(y, g.surplus, color=TEAL, height=.58, label="Surplus")
+        ax.axvline(0, color=INK, lw=.8)
+        ax.set(yticks=y, yticklabels=[GEOMETRIES[k] for k in order], ylim=(7.5,-.5),
                xlabel="Annual electricity balance (TWh/year)")
-    axes[0].legend(loc="upper right")
+        ax.set_title(f"{year}   |   {g.surplus.sum()+g.deficit.sum():+.1f} TWh/year", loc="left")
+    axes[1].legend(loc="lower right", bbox_to_anchor=(1.02,1), ncol=2, columnspacing=.9, handlelength=1.3)
     return save(fig,"electricity_by_geometry")
+
+
+@styled
+def determinants():
+    """Compare surplus frequencies for the same subsets of the unweighted library."""
+    data = table("positive_energy_shares_summary")
+    systems = {"WP_Luft":"Air-source HP", "WP_Sole":"Ground-source HP",
+               "WP_Sole_fc":"Ground HP + free cooling", "WP_Wasser":"Groundwater HP",
+               "FW_Wien":"Vienna district heat", "FW_erneuerbar":"Renewable district heat",
+               "Biomasse":"Biomass", "Erdgas":"Gas", "Oel":"Oil", "Elektro":"Direct electric"}
+    fig, axes = plt.subplots(2, 4, figsize=(10, 7.6), sharex=True, sharey="row")
+    fig.subplots_adjust(left=.215, right=.98, bottom=.08, top=.86, hspace=.45, wspace=.12)
+    rows = [(GEOMETRIES, ["0.0","0.3","0.7","0.9"], ["0%", "30%", "70%", "90%"]),
+            (systems, ["unsaniert","10 cm","20 cm","30 cm"], ["Unrefurbished","10 cm","20 cm","30 cm"])]
+    y = np.arange(10)
+    for row, (labels, levels, titles) in enumerate(rows):
+        for ax, level, title in zip(axes[row], levels, titles):
+            g = data[data.spalte.eq(level)].pivot(index="zeile",columns="kriterium",values="anteil").loc[list(labels)]
+            ax.set(yticks=y, yticklabels=list(labels.values()), ylim=(9.5,-.5),
+                   xticks=[0,50,100], xlim=(-5,105), title=title)
+            ax.tick_params(labelbottom=True)
+            ax.grid(axis="x")
+            ax.hlines(y, 0, 100, colors=GRID, lw=.55)
+            ax.scatter(100*g.strom_positiv, y-.13, c=PURPLE, s=22, label="Electricity", zorder=3)
+            ax.scatter(100*g.pe_positiv, y+.13, c=PRIMARY, s=21, marker="D", label="Primary energy", zorder=3)
+    fig.text(.215,.932,"A   Geometry and roof coverage", weight="bold", fontsize=12)
+    fig.text(.215,.47,"B   Heat supply and insulation", weight="bold", fontsize=12)
+    fig.legend(*axes[0,0].get_legend_handles_labels(), loc="upper right", ncol=2, bbox_to_anchor=(.99,.972))
+    fig.supxlabel("Share of configurations with an annual surplus (%)", x=.6, fontsize=10)
+    return save(fig, "positive_energy_determinants", png=True)
 
 
 @styled

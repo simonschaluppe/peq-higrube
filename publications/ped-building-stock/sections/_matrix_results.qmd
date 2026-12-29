@@ -1,6 +1,10 @@
 ## 3.6 Annual balance and national projections {#sec-electricity-matrix}
 
+The four pathways all exceed the Transition demand projection and generate more electricity on roofs than buildings consume annually (@fig-electricity-pathways, A). In the 40 cohort tests, only the reference PV allocation achieves an annual surplus in either stock (@fig-electricity-pathways, B).
+
 Across 144 stock variants, gross building electricity demand ranges from 33.7 to 36.4 TWh/year and rooftop generation from 18.0 to 41.3 TWh/year. All 48 sets switch from deficit to surplus between 40% and 55% of floor area equipped with PV (@fig-matrix-balances, @tbl-pv-variants).
+
+![Annual building electricity demand and rooftop PV generation in 2040. A shows four pathways (diamonds) and 144 variants grouped by the share of net floor area equipped with PV. Main and district heating overlap at 35.48 and 35.54 TWh/year of demand. B shows five PV allocations and four heating mixes per stock. Above the diagonal, generation exceeds demand. Dashed lines show projected demand (WAM and WEM each include both editions). The shaded band gives the residual building contribution to Transition PV if other sites deliver their estimated potential (@tbl-site-audit).](results/figures/electricity_pathways.svg){#fig-electricity-pathways fig-alt="All four pathways lie above annual balance. In the 144 variants, only those with 55% of net floor area equipped with PV achieve a surplus. All cases in both panels exceed projected Transition demand."}
 
 Raising the share of area without PV from 45% to 75% reduces the annual balance by 21.6 to 22.5 TWh/year at fixed stock area, demolition, envelope and heat supply. Changing the heat-pump, district heating and biomass shares from 30/45/25% to 39/38/20% and adding 2% gas and 1% oil reduces the balance by 0.9 to 1.2 TWh/year across 72 matched pairs (@fig-matrix-contrasts). The [paired results](results/tables/matrix_paired_contrasts.csv) give the changes in demand and generation separately.
 
@@ -31,7 +35,5 @@ We assessed direct PV use separately with unadjusted V7 loads. At equal installe
 ### Allocation of PV generation
 
 The main pathway supplies 41.25 of the 41.39 TWh/year in Transition from roofs alone. Even the lowest rooftop output across the 144 variants (18.0 TWh/year) exceeds the accelerated estimate for roofs and façades (16.5 TWh/year, @tbl-site-audit). With 75% of floor area without PV, other sites would need to supply 22.64–23.36 TWh/year. Conversely, using the three Austrian non-building potentials in full leaves 21.69, 13.09 and 10.89 TWh/year for buildings.
-
-![Modelled roofs plus labelled non-building additions from the FHTW statement (@tbl-site-audit). Only the no-PV share varies within the reference stock allocation (998.3 million m² NFA, 0.20% demolition, 6.4% untreated, equal insulation shares, main heat mix). Δ gives combined generation minus Transition. Floating additions and surviving non-building PV are omitted.](results/figures/pv_site_balance.svg){#fig-pv-sites fig-alt="Stacked contributions from roofs and other sites are compared with the national Transition projection. At 75% unequipped area S2 exceeds the projection and S3 falls short."}
 
 When 75% of floor area has no PV, rooftop generation plus the reduced additions at other sites (S2) exceed the Transition PV projection by 0.39–1.11 TWh/year across the matrix. @fig-pv-sites illustrates the comparison for one stock. After crediting developed sites and linear infrastructure, at most 13.39–14.11 TWh/year would be required on open land. At half deployment (S3), the remaining gap before unallocated generation is 9.04–9.76 TWh/year.

@@ -393,8 +393,6 @@ In the main stock, PV70 or PV90 applies to 76.7% of new floor area, 49.4% of ren
 
 : Annual electricity in TWh/year. Ranges cover the 144 reweighted stock variants. {#tbl-matrix-benchmarks}
 
-![Gross demand and rooftop output in 144 reweighted stock variants and four pathways (diamonds). Vertical lines mark projected building demand. Shading shows the building contribution required to reach Transition PV output across the three non-building potentials in @tbl-site-audit.](results/figures/electricity_pathways.svg){#fig-electricity-pathways fig-alt="All matrix cases exceed the Transition building electricity projection. Rooftop generation ranges from 18.0 to 41.3 TWh per year."}
-
 **Scope.** We converted PJ to TWh by dividing by 3.6. Gross building electricity demand includes user loads, space heating, cooling, hot water and ventilation before deducting on-site PV use. It excludes mobility. The projections follow household and service accounts. The model assigns mixed uses by predominant building use. Differences in occupancy, end-use coverage and auxiliary loads prevent attribution of the gap to any single end use.
 
 **Source checks.** REP-0995 Table E gives 53 PJ of WEM 2025 PV. Table 19 gives 51 PJ. Using 51 lowers the residual by 0.56 TWh/year and leaves every matrix roof above WEM. For Transition, REP-0882 summary Table B gives 300 PJ of building final energy. REP-0880 Table 10 gives 301 PJ. The latter reduces the model-minus-projection gap by 0.28 TWh/year. Table 10 reports 129 PJ of heat and 63 PJ of biomass including biomethane. Tables 17 and 21 give 78 PJ of building district heat and 60 PJ of building biomass under different definitions. We retain the published totals. No ambient-heat correction is inferred from these differences [@uba2023transition; @uba2023zusammenfassung; @uba2025szenarien].
@@ -411,6 +409,8 @@ In the main stock, PV70 or PV90 applies to 76.7% of new floor area, 49.4% of ren
 : Annual generation by site in 2040. UBA rows are realisable potentials from REP-0874 Tables 10–12 and 15. S1–S3 are partial additions from the FHTW statement, Figure 0-1 and p. 3 [@uba2023pvsites; @schneider2025pvsites]. {#tbl-site-audit}
 
 **Reconciliation.** We retained the published UBA totals, leaving the 0.1 TWh/year rounding discrepancy in the first row unallocated. The model covers roofs only. The UBA building category also includes façades. The full building residual falls to roofs only if façade generation is zero. We varied site assumptions independently of the national projections.
+
+![Modelled roofs plus labelled non-building additions from the FHTW statement (@tbl-site-audit). Only the no-PV share varies within the reference stock allocation (998.3 million m² NFA, 0.20% demolition, 6.4% untreated, equal insulation shares, main heat mix). Δ gives combined generation minus Transition. Floating additions and surviving non-building PV are omitted.](results/figures/pv_site_balance.svg){#fig-pv-sites fig-alt="Stacked contributions from roofs and other sites are compared with the national Transition projection. At 75% unequipped area S2 exceeds the projection and S3 falls short."}
 
 **Existing systems.** FHTW reports 5.19 TWh of PV generation in 2023 across all sites. Adding the full amount would double-count surviving rooftop systems. S1 and S2 retain the labelled additions. S3 halves S1. The source gives no numerical value for floating PV. Each additional TWh from floating or surviving non-building systems reduces the residual by one TWh.
 

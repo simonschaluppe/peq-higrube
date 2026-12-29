@@ -25,8 +25,11 @@ def framework():
          [("2040 pathways", "Construction, renovation,\nheat supply and PV uptake"),
           ("National projections", "Transition, WEM and WAM\nDemand and total PV output"),
           ("Sector contribution", "Electricity demand gap and\nPV required at other sites")])]
-    fig, ax = plt.subplots(figsize=(10.5, 5.35), layout="constrained")
-    ax.set(xlim=(0, 3), ylim=(0, 3))
+    fig, ax = plt.subplots(figsize=(10.5, 6.05), layout="constrained")
+    ax.set(xlim=(0, 3), ylim=(0, 3.38))
+    ax.text(1.5, 3.22, "10 geometries  ×  9 envelopes  ×  10 heat supplies  ×  4 PV levels  ×  2 controls  ×  2 climates  ×  3 thermal masses",
+            ha="center", va="center", color=BLUE, fontsize=9.6, weight="bold")
+    ax.axhline(3.05, color=BLUE, lw=.8)
     ax.axis("off")
 
     def arrow(start, end):

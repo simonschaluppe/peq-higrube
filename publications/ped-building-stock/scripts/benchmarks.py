@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from figure_style import ROOT, TABLES, styled, save, PRIORITY, ORANGE, TEAL, PURPLE, SITE, INK
+from figure_style import ROOT, TABLES, styled, save, PRIORITY, BLUE, ORANGE, TEAL, PURPLE, SITE, INK
 
 from stock_inputs import MODEL, SIMULATION, PATHWAYS, TARGET as MAIN
 
@@ -137,37 +137,58 @@ def summary(data):
 
 @styled
 def pathways(data):
-    """Projections enter as separate constraints on the two axes."""
-    fig, ax = plt.subplots(figsize=(9, 5.5), layout="constrained")
-    ref = national()
+    """Gross demand and roof production share the same annual boundary in both panels."""
     cases = data[data.Szenario.eq(TRANSITION)]
-    symbols = {"P00": ("o", TEAL, "45%"), "P15": ("s", ORANGE, "60%"),
-               "P30": ("^", PURPLE, "75%")}
-    for code, (mark, colour, label) in symbols.items():
+    named = cases[cases.family.eq("National pathway")].set_index("scenario")
+    tests = pd.read_csv(TABLES / "pv_heat_sensitivity.csv")
+    ref = national().set_index("Szenario")
+    residual = ref.loc[TRANSITION, "PV national"] - pd.read_csv(ROOT / "inputs/pv_sites.csv").other_total.dropna()
+    fig, (a, b) = plt.subplots(1, 2, figsize=(11, 6), sharex=True, sharey=True)
+    fig.subplots_adjust(left=.075, right=.985, bottom=.22, top=.87, wspace=.06)
+    for ax, title in zip((a, b), ("A   Four pathways and 144 stock variants",
+                                  "B   Forty heating and PV allocation tests")):
+        ax.set_title(title, loc="left", pad=32)
+        ax.set(xlim=(29, 40), ylim=(8, 47), xticks=range(30, 41, 2), yticks=range(10, 46, 5))
+        ax.grid(axis="y", alpha=.55)
+        ax.axhspan(residual.min(), residual.max(), color="#DDF1E6", zorder=-3)
+        ax.plot([29, 40], [29, 40], lw=1.5, color=INK, zorder=1)
+        ax.text(30.42, 29.8, "Annual balance", rotation=13, va="top", fontsize=9)
+        for key, x in ref.Gebäudestrom.items():
+            ax.axvline(x, color=PURPLE if key == TRANSITION else "#9AABBA",
+                       lw=1.25 if key == TRANSITION else .9, ls="--", zorder=0)
+        for text, keys in [("Transition", [TRANSITION]), ("WAM", ["wam_2023","wam_2025"]),
+                           ("WEM", ["wem_2023","wem_2025"])]:
+            x = ref.loc[keys, "Gebäudestrom"].mean()
+            ax.text(x, 47.7, text, fontsize=9, ha="center", color=PURPLE if key == TRANSITION else INK)
+        ax.set_xlabel("Gross building electricity demand (TWh/year)", labelpad=7)
+    a.set_ylabel("Rooftop PV generation (TWh/year)", labelpad=7)
+    for code, mark, colour, share in [("P00","o",TEAL,55), ("P15","s",ORANGE,40), ("P30","^",PURPLE,25)]:
         g = cases[cases.family.eq(MATRIX) & cases.pv.eq(code)]
         assert len(g) == 48
-        ax.scatter(g.demand_TWh, g.rooftop_TWh, c=colour, marker=mark, s=22, alpha=.68,
-                   label=label + " without PV")
-    named = cases[cases.family.eq("National pathway")].set_index("scenario")
-    offsets = [(-42, 13), (-55, -8), (12, -24), (10, 12)]
-    for (case, label), offset in zip(PATHWAYS.items(), offsets):
-        point = named.loc[case, ["demand_TWh", "rooftop_TWh"]].astype(float)
-        ax.scatter(*point, marker="D", s=38, c="white", edgecolor="black", zorder=5)
-        ax.annotate(label, point, xytext=offset, textcoords="offset points", fontsize=9,
-                    arrowprops=dict(arrowstyle="-", lw=.65), zorder=6)
-    for name, demand, _, pv, _ in ref.itertuples(index=False, name=None):
-        ax.axvline(demand, color="#939ca3", lw=.85, ls=":", zorder=0)
-        ax.text(demand, 5.7, name.replace("_", " ").replace("transition", "Transition").upper(),
-                fontsize=9, rotation=90, ha="right", color=INK)
-    limits = pd.read_csv(ROOT / "inputs/pv_sites.csv").other_total.dropna()
-    target = ref.loc[ref.Szenario.eq(TRANSITION), "PV national"].item()
-    ax.axhspan(target-limits.max(), target-limits.min(), color="#e1efe9", zorder=-2)
-    ax.text(30.35, 19, "Transition residual\nfor buildings", fontsize=9, color="#215f55")
-    ax.set(xlim=(29, 42.6), ylim=(5, 46), xlabel="Gross building electricity demand (TWh/year)",
-           ylabel="Modelled rooftop generation (TWh/year)")
-    ax.scatter([], [], marker="D", s=38, c="white", edgecolor=INK, label="Four pathways")
-    ax.plot([], [], ls=":", color=INK, label="National projections")
-    ax.legend(loc="upper center", bbox_to_anchor=(.5, 1.12), ncol=5, frameon=False, fontsize=8.5, columnspacing=1.1)
+        a.scatter(g.demand_TWh, g.rooftop_TWh, c=colour, marker=mark, s=22, alpha=.72,
+                  label=f"{share}% equipped")
+    labels = [(33.4,44.5), (31.2,34.8), (36.1,44.5), (38.65,44.5)]
+    for (key, name), pos in zip(PATHWAYS.items(), labels):
+        xy = named.loc[key, ["demand_TWh","rooftop_TWh"]].astype(float)
+        a.scatter(*xy, marker="D", s=56, c="white", edgecolor=INK, lw=1.5, zorder=5)
+        a.annotate(name, xy, xytext=pos, fontsize=8.5, weight="bold", ha="center", va="center",
+                   bbox=dict(facecolor="white", edgecolor="none", pad=1),
+                   arrowprops=dict(arrowstyle="-", lw=.9, color=INK), zorder=6)
+    for name, colour, marker in [("Main", BLUE, "o"), ("Efficiency", ORANGE, "s")]:
+        g = tests[tests.pathway.eq(name)]
+        b.scatter(g.demand_TWh, g.pv_TWh, color=colour, marker=marker, s=34,
+                  linewidths=.6, edgecolors="white", zorder=4, label=name + " stock")
+    for path, group in tests.groupby("pv_path"):
+        y = group.pv_TWh.mean() if path != "Reference" else 42.6
+        if path.startswith("Stress"):
+            y += 1.0 if "+" in path else -1.2
+        b.text(39.8, y, path, fontsize=8.5, ha="right", va="center")
+    a.text(30.28, 12.2, f"Transition PV left for buildings\n{residual.min():.1f}–{residual.max():.1f} TWh/year",
+           color="#165B46", fontsize=9.5, weight="bold",
+           bbox=dict(facecolor="#DDF1E6", edgecolor="none", pad=2))
+    for ax, n in [(a,3),(b,2)]:
+        ax.legend(loc="upper center", bbox_to_anchor=(.5,-.145), ncol=n, handletextpad=.3,
+                  columnspacing=1.25)
     return save(fig, "electricity_pathways")
 
 
