@@ -231,32 +231,32 @@ PV_total,preset_recorded_flexibility_system,Keine Flexibilität,v5_v7,kWh/m² NF
 PV_total,preset_recorded_flexibility_system,PV + Signal,v5_v7,kWh/m² NFA·a,21600,38.087,38.093,0.000,-0.073,0.071,0.130,0.540
 PV_total,weather_name,Innsbruck 2020,v5_v7,kWh/m² NFA·a,21600,38.087,38.093,0.000,-0.073,0.071,0.140,0.470
 PV_total,weather_name,Wien 2020,v5_v7,kWh/m² NFA·a,21600,38.087,38.093,0.000,-0.073,0.071,0.140,0.470
-PEI_saldo_project,gesamt,alle,v5_v7,kWh/m² NFA·a,43200,-86.733,-82.541,-4.533,-11.479,58.269,0.420,0.000
-PEI_saldo_project,huelle,unsaniert,v5_v7,kWh/m² NFA·a,28800,-141.899,-135.209,-9.093,-12.123,58.274,0.373,0.000
-PEI_saldo_project,huelle,10 cm,v5_v7,kWh/m² NFA·a,4800,-54.312,-46.071,6.434,-5.527,64.420,0.652,0.000
-PEI_saldo_project,huelle,20 cm,v5_v7,kWh/m² NFA·a,4800,-30.712,-24.578,2.271,-6.893,62.673,0.592,0.000
-PEI_saldo_project,huelle,30 cm,v5_v7,kWh/m² NFA·a,4800,-6.966,-9.243,-5.523,-11.215,47.646,0.294,0.000
+PEI_saldo_project,gesamt,alle,v5_v7,kWh/m² NFA·a,43200,-87.397,-83.533,-4.533,-11.477,58.268,0.420,0.000
+PEI_saldo_project,huelle,unsaniert,v5_v7,kWh/m² NFA·a,28800,-142.643,-135.928,-9.076,-12.123,58.273,0.373,0.000
+PEI_saldo_project,huelle,10 cm,v5_v7,kWh/m² NFA·a,4800,-55.203,-46.724,6.434,-5.527,64.420,0.652,0.000
+PEI_saldo_project,huelle,20 cm,v5_v7,kWh/m² NFA·a,4800,-32.287,-25.692,2.271,-6.893,62.673,0.592,0.000
+PEI_saldo_project,huelle,30 cm,v5_v7,kWh/m² NFA·a,4800,-8.825,-10.471,-5.523,-11.215,47.646,0.294,0.000
 PEI_saldo_project,versorgung,WP_Sole,v5_v7,kWh/m² NFA·a,4320,-38.245,-40.451,-5.826,-13.368,55.822,0.300,0.000
 PEI_saldo_project,versorgung,WP_Wasser,v5_v7,kWh/m² NFA·a,4320,-31.269,-34.106,-6.135,-12.846,55.502,0.292,0.000
 PEI_saldo_project,versorgung,WP_Luft,v5_v7,kWh/m² NFA·a,4320,-63.135,-62.724,-4.257,-13.972,57.669,0.359,0.000
 PEI_saldo_project,versorgung,WP_Sole_fc,v5_v7,kWh/m² NFA·a,4320,-37.776,-39.783,-5.532,-13.368,55.822,0.300,0.000
 PEI_saldo_project,versorgung,FW_Wien,v5_v7,kWh/m² NFA·a,4320,-32.612,-31.117,-6.496,-11.123,52.631,0.289,0.000
-PEI_saldo_project,versorgung,FW_erneuerbar,v5_v7,kWh/m² NFA·a,4320,-230.517,-216.776,4.741,-11.113,56.613,0.546,0.000
+PEI_saldo_project,versorgung,FW_erneuerbar,v5_v7,kWh/m² NFA·a,4320,-249.312,-231.888,4.765,-11.074,56.585,0.546,0.000
 PEI_saldo_project,versorgung,Biomasse,v5_v7,kWh/m² NFA·a,4320,-183.124,-172.352,1.797,-11.085,55.485,0.523,0.000
 PEI_saldo_project,versorgung,Erdgas,v5_v7,kWh/m² NFA·a,4320,-167.702,-157.302,1.461,-11.089,58.281,0.517,0.000
 PEI_saldo_project,versorgung,Oel,v5_v7,kWh/m² NFA·a,4320,-196.136,-183.699,2.639,-11.081,58.282,0.534,0.000
 PEI_saldo_project,versorgung,Elektro,v5_v7,kWh/m² NFA·a,4320,-220.210,-212.208,3.750,-11.576,57.029,0.537,0.000
-PEI_saldo_project,preset_recorded_geometry,EFH_1G,v5_v7,kWh/m² NFA·a,4320,-81.636,-85.532,-7.160,-11.095,27.481,0.244,0.000
-PEI_saldo_project,preset_recorded_geometry,GWB_7G,v5_v7,kWh/m² NFA·a,4320,-88.566,-95.997,-9.367,-13.368,11.536,0.160,0.000
-PEI_saldo_project,preset_recorded_geometry,EFH_2G,v5_v7,kWh/m² NFA·a,4320,-105.857,-107.280,-8.151,-11.216,21.678,0.197,0.000
-PEI_saldo_project,preset_recorded_geometry,NiWo_2G,v5_v7,kWh/m² NFA·a,4320,-61.859,-54.289,9.231,3.396,24.972,0.999,0.000
-PEI_saldo_project,preset_recorded_geometry,NiWo_3G,v5_v7,kWh/m² NFA·a,4320,-127.558,-69.795,58.269,2.202,77.958,1.000,0.000
-PEI_saldo_project,preset_recorded_geometry,RH_2G,v5_v7,kWh/m² NFA·a,4320,-99.386,-101.369,-8.843,-11.515,19.864,0.183,0.000
-PEI_saldo_project,preset_recorded_geometry,MFH_2G,v5_v7,kWh/m² NFA·a,4320,-86.419,-89.099,-8.639,-11.637,18.956,0.184,0.000
-PEI_saldo_project,preset_recorded_geometry,MFH_4G,v5_v7,kWh/m² NFA·a,4320,-81.662,-88.260,-9.488,-12.847,10.331,0.154,0.000
-PEI_saldo_project,preset_recorded_geometry,NiWo_1G,v5_v7,kWh/m² NFA·a,4320,-24.455,-11.213,10.352,-2.761,35.211,0.915,0.000
-PEI_saldo_project,preset_recorded_geometry,GWB_5G,v5_v7,kWh/m² NFA·a,4320,-85.188,-91.641,-9.447,-13.110,11.831,0.160,0.000
-PEI_saldo_project,preset_recorded_flexibility_system,Keine Flexibilität,v5_v7,kWh/m² NFA·a,21600,-101.554,-95.440,-4.831,-11.148,58.296,0.427,0.000
-PEI_saldo_project,preset_recorded_flexibility_system,PV + Signal,v5_v7,kWh/m² NFA·a,21600,-70.436,-69.817,-4.407,-12.945,46.267,0.412,0.000
-PEI_saldo_project,weather_name,Innsbruck 2020,v5_v7,kWh/m² NFA·a,21600,-88.228,-84.879,-4.545,-11.473,58.269,0.419,0.000
-PEI_saldo_project,weather_name,Wien 2020,v5_v7,kWh/m² NFA·a,21600,-84.887,-80.537,-4.526,-11.485,58.268,0.420,0.000
+PEI_saldo_project,preset_recorded_geometry,EFH_1G,v5_v7,kWh/m² NFA·a,4320,-84.242,-85.532,-7.160,-11.093,27.481,0.244,0.000
+PEI_saldo_project,preset_recorded_geometry,GWB_7G,v5_v7,kWh/m² NFA·a,4320,-90.401,-96.664,-9.362,-13.368,11.536,0.160,0.000
+PEI_saldo_project,preset_recorded_geometry,EFH_2G,v5_v7,kWh/m² NFA·a,4320,-108.877,-110.565,-8.151,-11.216,21.678,0.197,0.000
+PEI_saldo_project,preset_recorded_geometry,NiWo_2G,v5_v7,kWh/m² NFA·a,4320,-62.201,-54.289,9.231,3.396,24.972,0.999,0.000
+PEI_saldo_project,preset_recorded_geometry,NiWo_3G,v5_v7,kWh/m² NFA·a,4320,-127.970,-70.391,58.268,2.202,77.958,1.000,0.000
+PEI_saldo_project,preset_recorded_geometry,RH_2G,v5_v7,kWh/m² NFA·a,4320,-101.202,-103.222,-8.843,-11.493,19.864,0.183,0.000
+PEI_saldo_project,preset_recorded_geometry,MFH_2G,v5_v7,kWh/m² NFA·a,4320,-88.154,-90.833,-8.633,-11.637,18.956,0.184,0.000
+PEI_saldo_project,preset_recorded_geometry,MFH_4G,v5_v7,kWh/m² NFA·a,4320,-82.769,-89.072,-9.476,-12.847,10.331,0.154,0.000
+PEI_saldo_project,preset_recorded_geometry,NiWo_1G,v5_v7,kWh/m² NFA·a,4320,-24.872,-12.100,10.352,-2.761,35.211,0.915,0.000
+PEI_saldo_project,preset_recorded_geometry,GWB_5G,v5_v7,kWh/m² NFA·a,4320,-86.161,-92.359,-9.443,-13.110,11.831,0.160,0.000
+PEI_saldo_project,preset_recorded_flexibility_system,Keine Flexibilität,v5_v7,kWh/m² NFA·a,21600,-102.226,-96.560,-4.831,-11.147,58.294,0.427,0.000
+PEI_saldo_project,preset_recorded_flexibility_system,PV + Signal,v5_v7,kWh/m² NFA·a,21600,-71.020,-70.676,-4.407,-12.945,46.267,0.412,0.000
+PEI_saldo_project,weather_name,Innsbruck 2020,v5_v7,kWh/m² NFA·a,21600,-88.985,-85.873,-4.545,-11.466,58.268,0.419,0.000
+PEI_saldo_project,weather_name,Wien 2020,v5_v7,kWh/m² NFA·a,21600,-85.786,-81.660,-4.526,-11.481,58.268,0.420,0.000
