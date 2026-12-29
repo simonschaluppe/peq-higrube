@@ -302,3 +302,7 @@ Use the five tracked stock distributions and the V7 library as the starting poin
 ### Review revision after d341af3
 
 **AP 10 · Scope.** The opening, questions and conclusions distinguish annual building balance from the residual national PV allocation. Deployment is measured by NFA equipped and coverage per roof. The 48 crossings apply to the prescribed mixes only. Retain the title and annual boundaries. AI assistance covered drafting and reconciling the questions and results. TODO for authors — confirm the emphasis on these two comparisons before submission.
+
+**AP 11 · Methods.** §2.5 links the 28% starting assumption to the GFA calculation in S7. §2.6 gives construction and demolition relative to 2024 NFA. §3.4 reports annualised reconstructed improvements from [measures_v7.csv](results/tables/measures_v7.csv), Main, stage 2, divided by initial NFA and 16 years. Do not equate these with dwelling-based monitoring. The design table distinguishes reused weights and external benchmarks.
+
+**TODO for the model authors.** Confirm which zones were active by geometry in the V7 batch and archive the corresponding thermal model reference (PEXL documentation, Envelope, RC model). Two independent zones describe model capability only. Verify whether SIA 2024 underlies any non-residential hourly shapes independently of the EAW-2025 annual loads. Retain the 50/50 school proxy without attributing its consumption to efficiency. Confirm the fitting tolerance used for the 2040 weights separately from the reported 2024 reproduction error.
