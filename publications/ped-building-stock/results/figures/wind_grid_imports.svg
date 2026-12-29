@@ -154,7 +154,7 @@ L 0 3
      </g>
     </g>
     <g id="text_15">
-     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #182f42" x="14.798438" y="145.934922" transform="rotate(-90 14.798438 145.934922)">Share of annual grid imports (%)</text>
+     <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #182f42" x="14.798438" y="145.934922" transform="rotate(-90 14.798438 145.934922)">Share of all building grid imports (%)</text>
     </g>
    </g>
    <g id="FillBetweenPolyCollection_1">
@@ -787,7 +787,7 @@ L 46.029251 207.616806
 L 43.793063 207.794015
 L 41.556875 207.960735
 z
-" clip-path="url(#pa9a88a1e4d)" style="fill: #e8ae43"/>
+" clip-path="url(#pa9a88a1e4d)" style="fill: url(#hf4624a5593); stroke: #916a2d"/>
    </g>
    <g id="FillBetweenPolyCollection_3">
     <path d="M 41.556875 25.558281
@@ -1149,7 +1149,7 @@ L 67.656875 53.707187
 L 67.656875 47.407187
 L 49.656875 47.407187
 z
-" style="fill: #e8ae43"/>
+" style="fill: url(#hf4624a5593); stroke: #916a2d; stroke-linejoin: miter"/>
     </g>
     <g id="text_18">
      <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182f42" x="74.856875" y="53.707187" transform="rotate(-0 74.856875 53.707187)">Signal: minimum load</text>
@@ -1300,7 +1300,7 @@ L 520.54905 266.311563
 L 520.54905 266.311563
 L 454.640348 266.311563
 z
-" clip-path="url(#p14964b5f96)" style="fill: #e8ae43"/>
+" clip-path="url(#p14964b5f96)" style="fill: url(#hf4624a5593); stroke: #916a2d; stroke-linejoin: miter"/>
    </g>
    <g id="patch_15">
     <path d="M 537.026226 248.935778
@@ -1308,7 +1308,7 @@ L 602.934928 248.935778
 L 602.934928 227.801174
 L 537.026226 227.801174
 z
-" clip-path="url(#p14964b5f96)" style="fill: #e8ae43"/>
+" clip-path="url(#p14964b5f96)" style="fill: url(#hf4624a5593); stroke: #916a2d; stroke-linejoin: miter"/>
    </g>
    <g id="patch_16">
     <path d="M 619.412103 231.557708
@@ -1316,7 +1316,7 @@ L 685.320806 231.557708
 L 685.320806 189.285718
 L 619.412103 189.285718
 z
-" clip-path="url(#p14964b5f96)" style="fill: #e8ae43"/>
+" clip-path="url(#p14964b5f96)" style="fill: url(#hf4624a5593); stroke: #916a2d; stroke-linejoin: miter"/>
    </g>
    <g id="patch_17">
     <path d="M 701.797981 179.409774
@@ -1324,7 +1324,7 @@ L 767.706683 179.409774
 L 767.706683 73.708938
 L 701.797981 73.708938
 z
-" clip-path="url(#p14964b5f96)" style="fill: #e8ae43"/>
+" clip-path="url(#p14964b5f96)" style="fill: url(#hf4624a5593); stroke: #916a2d; stroke-linejoin: miter"/>
    </g>
    <g id="patch_18">
     <path d="M 438.987031 266.311563
@@ -1369,5 +1369,49 @@ L 783.36 266.311563
   <clipPath id="p14964b5f96">
    <rect x="438.987031" y="25.558281" width="344.372969" height="240.753281"/>
   </clipPath>
+ </defs>
+ <defs>
+  <pattern id="hf4624a5593" patternUnits="userSpaceOnUse" x="0" y="0" width="72" height="72">
+   <rect x="0" y="0" width="73" height="73" fill="#e8ae43"/>
+   <path d="M -36 36
+L 36 -36
+M -32 40
+L 40 -32
+M -28 44
+L 44 -28
+M -24 48
+L 48 -24
+M -20 52
+L 52 -20
+M -16 56
+L 56 -16
+M -12 60
+L 60 -12
+M -8 64
+L 64 -8
+M -4 68
+L 68 -4
+M 0 72
+L 72 0
+M 4 76
+L 76 4
+M 8 80
+L 80 8
+M 12 84
+L 84 12
+M 16 88
+L 88 16
+M 20 92
+L 92 20
+M 24 96
+L 96 24
+M 28 100
+L 100 28
+M 32 104
+L 104 32
+M 36 108
+L 108 36
+" style="fill: #916a2d; stroke: #916a2d; stroke-width: 1.0; stroke-linecap: butt; stroke-linejoin: miter"/>
+  </pattern>
  </defs>
 </svg>

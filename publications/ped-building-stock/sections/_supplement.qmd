@@ -132,7 +132,7 @@ We independently calculated primary energy imports from grid primary energy and 
 
 ## S7 Stock mapping and refurbishment priors
 
-![Building stock mapping for the reference stock `Bestand_2024_v7red`: net floor area flows from statistical use classes to geometric archetypes and envelope classes, in million m² NFA. All columns share one vertical scale. The mapping workflow and its control totals are shown in @fig-modelling-framework. The archived flow table (`results/tables/stock_mapping_flows.csv`) uses the same 6,636 origin cohorts as V7.](results/figures/stock_mapping.svg){#fig-stock-mapping fig-alt="Alluvial diagram of net floor area from ten statistical use classes to eight geometric archetypes and on to eight envelope classes."}
+![Allocation of the 2024 stock by statistical use, geometry and envelope class. Ribbon widths represent net floor area on a common scale. Left ribbons identify use and right ribbons identify envelope class. The numbers after geometry labels give storeys (@tbl-geometric-archetypes). The [archived mapping](results/tables/stock_mapping_flows.csv) retains V5 identifiers. Its geometry and envelope totals match V7.](results/figures/stock_mapping.svg){#fig-stock-mapping fig-alt="Alluvial diagram of net floor area from ten statistical use classes to eight geometric archetypes and on to eight envelope classes."}
 
 Use and storey count determine geometry (@fig-stock-mapping). We split three-storey residential area equally between MFH_2G and MFH_4G. Eastern and Southern Austria use Vienna weather, Western Austria uses Innsbruck weather. Communal residences follow the non-residential thermal-mass distribution. Construction period sets the initial envelope shares, including renovated area in the 10–30 cm classes. Calibration preserves the area of each period and excludes combinations with zero initial shares.
 
@@ -148,15 +148,15 @@ Heat supply, PV coverage and operational flexibility are assigned through condit
 
 **V7 efficiency pathway.** Construction and demolition total 42.95 and 26.15 million m² NFA in 2024–2040. The 10, 20 and 30 cm envelope classes receive 12.82%, 35.00% and 52.18% of 2040 NFA. The heat-pump, district heating and biomass shares remain 30%, 45% and 25%.
 
-| Attribute | Existing floor area: permitted transitions | Demolition | New construction |
-|---|---|---|---|
-| Geometry, climate location, thermal mass | Fixed | All | All |
-| Envelope class | Pre-1919 to 1990–99 and `Neu_10cm` → `Neu_20cm`, `Neu_30cm`; pre-1919 to 1960–79 → `Neu_10cm` | Pre-1919 to 1990–99 and `Neu_10cm` | `Neu_20cm`, `Neu_30cm` |
-| Heat supply | Natural gas, oil, direct electric → heat pumps, district heating; natural gas, oil → biomass, direct electric; biomass → heat pumps, district heating; district heating → heat pumps | All | All except natural gas and oil |
-| PV coverage | To any higher level (`PV0` → `PV30` → `PV70` → `PV90`) | All | `PV30`, `PV70`, `PV90` |
-| Flexibility | `noFlex` → `Flex` | All | All |
+| Attribute | Permitted changes in retained buildings | Demolition | New construction |
+|:---|:---|:---|:---|
+| **Geometry, climate and thermal mass** | Fixed | ✓ | ✓ |
+| **Envelope** | Any age class or 10 cm → 20 or 30 cm. Classes before 1980 may also move to 10 cm. | Age classes and 10 cm | 20 or 30 cm |
+| **Heat supply** | Gas, oil, direct electricity or biomass → heat pumps or district heating. Gas or oil → biomass or direct electricity. District heating → heat pumps. | ✓ | All except gas and oil |
+| **PV coverage** | Any increase among 0%, 30%, 70% and 90% | ✓ | 30%, 70% or 90% |
+| **Control** | Conventional → flexible | ✓ | ✓ |
 
-: V7 transition rules for existing floor area and permissions for demolition and new construction. Retaining the current level is permitted for all attributes. Heat pumps comprise WP_Sole, WP_Wasser, WP_Luft and WP_Sole_fc; district heating comprises FW_Wien and FW_erneu. {#tbl-stock-transitions}
+: Permitted transitions in V7. A tick allows all levels of that attribute. Retained buildings may keep any existing setting. The two district heating presets and four heat pump presets are grouped by supply technology. {#tbl-stock-transitions}
 
 ## S9 Floor area and electricity demand across Austrian stock models {#sec-area-basis}
 
@@ -189,7 +189,7 @@ Heat supply, PV coverage and operational flexibility are assigned through condit
 
 ## S11 National benchmark inputs
 
-![Austria's annual electricity generation (A) and demand (B) in 2040 across five scenario projections. Stacks show the reported components and diamonds mark the published totals. Panel C shows net electricity trade, with positive values for imports and negative values for exports. Data from REP-0880 (Tables 15 and 16), REP-0882 (Table 12 and summary Table D) and REP-0995 (Tables E and 18) [@uba2023transition; @uba2023szenarien; @uba2023zusammenfassung; @uba2025szenarien].](results/figures/electricity_generation_and_demand_2040.svg){#fig-national-electricity-scenarios fig-alt="Horizontal stacked bars show published national generation and demand in 2040. Transition has the highest published totals at 457 and 450 PJ per year respectively. A separate panel shows net imports or exports for each scenario."}
+![National electricity generation (upper bar) and demand (lower bar) in 2040. Diamonds mark published totals. Arrows show reported net imports (right, positive) or exports (left, negative) in PJ/year. Data from REP-0880 (Tables 15 and 16), REP-0882 (Table 12 and summary Table D) and REP-0995 (Tables E and 18) [@uba2023transition; @uba2023szenarien; @uba2023zusammenfassung; @uba2025szenarien].](results/figures/electricity_generation_and_demand_2040.svg){#fig-national-electricity-scenarios fig-alt="Horizontal stacked bars show published national generation and demand in 2040. Transition has the highest published totals at 457 and 450 PJ per year respectively. The right column shows net trade."}
 
 | Scenario | Austrian electricity demand | Building electricity demand | Austrian PV generation | Building final energy consumption |
 |---|---:|---:|---:|---:|
@@ -200,6 +200,8 @@ Heat supply, PV coverage and operational flexibility are assigned through condit
 | WAM 2025 | 394 | 123 | 107 | 348 |
 
 : Austrian scenario benchmarks for 2040 in PJ/a. The years in the WEM and WAM labels denote the scenario editions. Sources are REP-0880 (Tables A, 15 and 16), REP-0882 (Table 12 and summary Tables B and D) and REP-0995 (Tables B, E and 18) [@uba2023transition; @uba2023szenarien; @uba2023zusammenfassung; @uba2025szenarien]. {#tbl-national-energy-references}
+
+For WEM 2025, demand minus generation gives 37 PJ compared with reported imports of 38 PJ. For WAM 2025, it gives exports of 12 PJ compared with the reported 10 PJ. We retain the published trade figures.
 
 ## S12 Reference and main pathway energy totals (V7)
 
@@ -264,6 +266,8 @@ Heat supply, PV coverage and operational flexibility are assigned through condit
 
 ![Net floor area affected over 2024–2040 in the V7 pathways. Renovation includes all permitted envelope improvements. Renovation and heat supply change can occur on the same surviving floor area. All panels use the same scale.](results/figures/stock_transformation.svg){#fig-stock-transformation fig-alt="Efficiency combines 42.9 million square metres of construction with 356.2 million square metres of renovation. Electrification has the largest area changing heat supply."}
 
+![Reconstructed envelope transitions in the main pathway (million m² NFA). Ribbons follow the initial class. Blue ribbons denote new construction. For each class, the difference between the stock and the retained area gives demolition in 2024 stock accounting and construction in the 2040 stock.](results/figures/envelope_transitions.svg){#fig-envelope-transitions fig-alt="Of 136.9 million square metres added, 42.5 enter the 20 cm class and 94.4 the 30 cm class. Demolition removes 28.5 million square metres."}
+
 In the main pathway, 193.3 million m² move from pre-1990 classes to 20 or 30 cm insulation (deep renovation). A further 29.9 million m² move to 10 cm (partial renovation). Improvements from the 1990–99 or 10 cm classes to 20 or 30 cm account for 72.3 million m² (subsequent renovation). The corresponding annual rates are 1.36%, 0.21% and 0.51% of starting NFA. In the efficiency pathway they are 1.74%, 0.29% and 0.48%. Totals use unrounded areas. Using the mean of initial and final NFA instead gives total annual renovation rates of 1.96% and 2.48% in the main and efficiency pathways, respectively. [Measures and annual rates](results/tables/measures_v7.csv)
 
 | 2040 case | New construction | Thermal renovation | Heat supply change | Of which to district heat | Of which to heat pumps |
@@ -289,7 +293,7 @@ We define flexibility windows using the Austrian 2020 wind signal for consistenc
 
 **Pair differences.** Annual heating electricity rose by 0.25–2.26 kWh/m² NFA and cooling electricity by 0.19–1.45 kWh/m² NFA. Flexible loads accounted for 2.6–37.5% of annual imports across the [155 configurations](results/tables/wind_grid_types.csv).
 
-![Annual changes in heating and cooling electricity per m² NFA for 155 V7 pairs. Each point compares flexible with conventional operation. Symbol area scales with eligible NFA. Coincident points overlap.](results/figures/flex_pair_changes_v7.svg){#fig-flex-electricity-change fig-alt="All paired changes are positive. Heating increases by 0.25 to 2.26 and cooling by 0.19 to 1.45 kWh per square metre per year."}
+![Flexible operation in 155 matched V7 pairs. The horizontal axis measures the change in combined heating and cooling electricity relative to conventional operation. The vertical axis divides additional grid supply to flexible loads during signal hours by all annual grid imports of the participating building. Symbol area scales with eligible NFA.](results/figures/flex_pair_changes_v7.svg){#fig-flex-electricity-change fig-alt="Combined electricity use rises by 0.51 to 3.47 kWh per square metre per year. Additional signal loads account for 2.6 to 37.5 percent of imports."}
 
 [Pair differences and weights](results/tables/flex_pair_changes_v7.csv)
 
@@ -304,7 +308,7 @@ We define flexibility windows using the Austrian 2020 wind signal for consistenc
 
 ## S18 Annual grid imports by accounting channel
 
-![Annual grid imports by accounting channel. Panel A ranks eligible configurations by their combined signal share. Panel B uses all Austrian building imports in each 2040 participation case as the denominator. Labels inside the bars give flexible loads alone. Labels above include minimum loads in the same windows.](results/figures/wind_grid_imports.svg){#fig-wind-grid fig-alt="At 50% participation, flexible and minimum loads in the signal channels account for 0.107% and 0.130% of annual sector imports, respectively."}
+![Annual grid imports by accounting channel. Panel A ranks configurations by the share of their total annual grid imports during signal hours. Hatching marks minimum demand that coincides with the signal. Solid green marks additional flexible demand. Panel B uses all Austrian building imports in each 2040 participation case as the denominator. Labels inside the bars give flexible loads alone. Labels above include minimum loads in the same windows.](results/figures/wind_grid_imports.svg){#fig-wind-grid fig-alt="At 50% participation, flexible and minimum loads in the signal channels account for 0.107% and 0.130% of annual sector imports, respectively."}
 
 | Participation | Ordinary imports | Signal: minimum load | Signal: flexible load | Annual sector imports | Flexible load / imports | Both signal channels / imports |
 |---|---:|---:|---:|---:|---:|---:|

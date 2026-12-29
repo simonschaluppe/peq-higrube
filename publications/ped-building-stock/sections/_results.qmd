@@ -48,7 +48,7 @@ From 2024 to 2040, annual final energy demand excluding ambient heat falls from 
 
 ![Annual energy demand and balances in 2040. A compares published final energy projections (diamonds) with modelled demand excluding ambient heat (circles). Accounting boundaries differ. B shows the annual primary energy balance of each pathway. C gives the share of net floor area with a positive annual balance under each criterion.](results/figures/stock_energy_balances.svg){#fig-stock-energy-balances fig-alt="All four pathways have a primary energy deficit. Electrification has the lowest share of floor area with an electricity surplus. Efficiency has the highest share with a primary energy surplus."}
 
-The reconstructed main pathway improves the envelope of 2.08% of 2024 NFA per year on average. Deep renovation accounts for 1.36 percentage points, partial renovation for 0.21 and subsequent upgrades for 0.51 (@tbl-sensitivity-flows).
+The reconstructed main pathway improves the envelope of 2.08% of 2024 NFA per year on average (@fig-envelope-transitions). Deep renovation accounts for 1.36 percentage points, partial renovation for 0.21 and subsequent upgrades for 0.51 (@tbl-sensitivity-flows).
 
 Across the [four pathways](results/tables/stock_v7.csv), annual electricity surpluses range from 3.22 to 5.78 TWh (@fig-stock-energy-balances). All four primary energy balances remain negative (@tbl-sensitivity-energy). The efficiency pathway reduces annual final energy demand by 19.3 TWh relative to the main pathway. [Space heating](results/tables/space_heat_changes.csv) accounts for 16.0 TWh of this reduction. Annual electricity demand falls by 3.11 TWh. Lower total user loads on a smaller floor area account for 2.46 TWh (79%) of the decrease (@tbl-stock-scope).
 

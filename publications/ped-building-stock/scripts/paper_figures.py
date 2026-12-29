@@ -69,6 +69,92 @@ def stock_figures(cases, national):
     return save(fig, "stock_energy_balances")
 
 
+def _ribbons(ax, frame, left, right, colours, x0, x1, tint_right=False):
+    """Allocate each link its observed area on a common million-m² scale."""
+    matrix = frame.reindex(index=left, columns=right, fill_value=0).fillna(0)
+    def column(totals, x):
+        cursor = 0
+        starts = {}
+        for key, value in totals.items():
+            starts[key] = cursor
+            ax.bar(x, value, bottom=cursor, width=.018, color=colours[key], zorder=3)
+            cursor += value + 34
+        return starts
+    start = column(matrix.sum(axis=1), x0)
+    end = column(matrix.sum(), x1)
+    t = np.linspace(0, 1, 80)
+    for a in left:
+        for b in right:
+            size = matrix.at[a,b]
+            if size > 0:
+                y = start[a] + (end[b]-start[a])*t*t*(3-2*t)
+                ax.fill_between(x0+(x1-x0)*t, y, y+size, linewidth=0,
+                                color=colours[b if tint_right else a], alpha=.52)
+                start[a] += size
+                end[b] += size
+    return (pd.Series(start)-matrix.sum(axis=1)/2, pd.Series(end)-matrix.sum()/2)
+
+
+@styled
+def stock_flows():
+    """Reference mapping and reconstructed envelope transitions, both in million m² NFA."""
+    from benchmarks import weights
+    from stock_inputs import BASE, TARGET
+    data = table("stock_mapping_flows")
+    uses = ["Residential, 1 dwelling", "Residential, 2 dwellings", "Residential, 3+ dwellings",
+            "Communal residences", "Wholesale and retail", "Industry and storage", "Office",
+            "Transport and communication", "Hotels and similar", "Culture, education, health"]
+    geo = [key for key in GEOMETRIES if key in data.source.values]
+    levels = ["vor1919","1919-44","1945-59","1960-79","1980-89","Neu_10cm","Neu_20cm","Neu_30cm"]
+    labels = dict(zip(levels, ["Pre-1919","1919–44","1945–59","1960–79","1980–89","10 cm","20 cm","30 cm"]))
+    colours = dict(zip(uses, ["#F49A51","#E67938","#BE492B","#923127","#8AA82E","#68869D",
+                              BLUE,"#4389A2","#9877A8",PURPLE]))
+    colours.update(zip(geo, ["#F8AA62","#EE8644","#DC5B27","#B73928","#852726","#8AA82E",BLUE,PURPLE]))
+    colours.update(zip(levels, ["#9F342C","#C35030","#D87731","#E79D3F","#ECC452","#B1BD57","#60A876",TEAL]))
+    colours.update({"Construction":BLUE, "Demolition":INK})
+    links = data.pivot(index="source", columns="target", values="nfa_m2").fillna(0)/1e6
+    base = weights(BASE)
+    keys = base.index.str.split("|")
+    observed = base.groupby([keys.str[0],keys.str[1]]).sum().unstack(fill_value=0)/1e6
+    np.testing.assert_allclose(links.loc[geo,levels], observed.loc[geo,levels], atol=1e-8)
+    np.testing.assert_allclose(links.loc[uses,geo].sum(), observed.loc[geo].sum(axis=1))
+    fig, ax = plt.subplots(figsize=(11,6.6), layout="constrained")
+    u, g = _ribbons(ax, links, uses, geo, colours, 0, .74)
+    _, q = _ribbons(ax, links, geo, levels, colours, 1.28, 2, True)
+    for x, title, pos, names, align in [
+            (-.04,"Statistical use",u,{}, "right"), (1.01,"Geometry · storeys",g,GEOMETRIES,"center"),
+            (2.04,"Envelope class",q,labels,"left")]:
+        ax.text(x,-55,title,ha=align,weight="bold")
+        for key, y in pos.items():
+            ax.text(x,y,names.get(key,key),va="center",ha=align,fontsize=9)
+    ax.set(xlim=(-.87,2.52), ylim=(1215,-95))
+    ax.axis("off")
+    mapping = save(fig,"stock_mapping")
+
+    pairs = table("interventions_v7_main")
+    links = pairs.pivot_table(index="pre_quality",columns="post_quality",values="NGF_m2",
+                              aggfunc="sum",fill_value=0)/1e6
+    def classes(w):
+        return w.groupby(w.index.str.split("|").str[1]).sum()/1e6
+    links["Demolition"] = classes(base) - links.sum(axis=1)
+    links.loc["Construction",levels] = classes(weights(TARGET)) - links[levels].sum()
+    links = links.fillna(0)
+    if links.min().min() < -1e-6:
+        raise ValueError("Surviving area exceeds stock area")
+    links = links.clip(lower=0)
+    fig, ax = plt.subplots(figsize=(9,6.3), layout="constrained")
+    start, end = _ribbons(ax, links, levels+["Construction"], levels+["Demolition"], colours, 0, 1)
+    for x, title, pos, totals, align in [
+            (-.04,"2024 and additions",start,links.sum(axis=1),"right"),
+            (1.04,"2040 and removals",end,links.sum(),"left")]:
+        ax.text(x,-62,title,ha=align,weight="bold")
+        for key, y in pos.items():
+            ax.text(x,y,f"{labels.get(key,key)}    {totals[key]:.1f}",va="center",ha=align,fontsize=9)
+    ax.set(xlim=(-.56,1.56), ylim=(1330,-105))
+    ax.axis("off")
+    return mapping, save(fig,"envelope_transitions")
+
+
 @styled
 def flows(measures):
     """Show measures from the four V7 reconstructions."""
@@ -141,14 +227,16 @@ def wind(per_type, sector):
     fig,(ax,bx)=plt.subplots(1,2,figsize=(11,4.2),layout="constrained")
     ordered=per_type.sort_values("signal_pct")
     x=np.arange(1,len(ordered)+1)
-    ax.stackplot(x,ordered.flex_signal_pct,ordered.minimum_signal_pct,100-ordered.signal_pct,
+    layers = ax.stackplot(x,ordered.flex_signal_pct,ordered.minimum_signal_pct,100-ordered.signal_pct,
                  colors=[TEAL,GOLD,PALE],labels=["Signal: flexible load","Signal: minimum load","Ordinary imports"])
-    ax.set(xlabel="Flexible configurations, ranked by signal share",ylabel="Share of annual grid imports (%)",xlim=(1,len(x)),ylim=(0,100))
+    layers[1].set_hatch("///")
+    layers[1].set_edgecolor("#916A2D")
+    ax.set(xlabel="Flexible configurations, ranked by signal share",ylabel="Share of all building grid imports (%)",xlim=(1,len(x)),ylim=(0,100))
     ax.set_title("A   Individual heat-pump configurations",loc="left")
     ax.legend(loc="upper left",fontsize=9,frameon=True,facecolor="white",edgecolor="none",framealpha=1)
     xx=np.arange(len(sector))
     bx.bar(xx,sector.flex_signal_pct,color=TEAL)
-    bx.bar(xx,sector.minimum_signal_pct,bottom=sector.flex_signal_pct,color=GOLD)
+    bx.bar(xx,sector.minimum_signal_pct,bottom=sector.flex_signal_pct,color=GOLD,hatch="///",edgecolor="#916A2D")
     for j, share in enumerate(sector.flex_signal_pct):
         if share > 0:
             bx.text(j, share/2, f"{share:.3f}%", color="white", weight="bold",
@@ -320,37 +408,33 @@ def national_electricity(benchmarks):
     demand = {"gebaeude":"Buildings", "industrie":"Industry", "verkehr":"Transport",
               "landwirtschaft":"Agriculture", "transportverluste":"Grid losses",
               "verbrauch_sektor_energie":"Energy sector", "umwandlungseinsatz":"Conversion"}
-    fig, axes = plt.subplots(3, 1, figsize=(9.4, 8), layout="constrained",
-                             gridspec_kw={"height_ratios":[1,1,1]})
+    fig, ax = plt.subplots(figsize=(10.5, 6), layout="constrained")
     y = np.arange(5)
-    for ax, title, frame, keys, total, colors in [
-        (axes[0], "A   Electricity generation", gen, generation, total_g,
-         [BLUE, "#88B2D4", TEAL, "#93C6BB", ORANGE, PURPLE, GOLD]),
-        (axes[1], "B   Electricity demand", use, demand, total_d,
-         [BLUE, "#88B2D4", PURPLE, GOLD, "#93C6BB", ORANGE, "#8D9CA8"])]:
+    legends = []
+    for offset, frame, keys, total, colors, title in [
+        (-.19, gen, generation, total_g, [BLUE, "#88B2D4", "#008653", "#93C6BB", ORANGE, PURPLE, GOLD], "Generation"),
+        (.19, use, demand, total_d, [PURPLE, "#88B2D4", BLUE, GOLD, "#93C6BB", ORANGE, "#8D9CA8"], "Demand")]:
         if set(frame) != set(keys) or frame.isna().any().any():
             raise ValueError("Check source categories and missing data")
         left = np.zeros(len(y))
+        bars = []
         for (field, label), colour in zip(keys.items(), colors):
-            ax.barh(y, frame[field], left=left, height=.63, color=colour, label=label)
+            bars.append(ax.barh(y+offset, frame[field], left=left, height=.32, color=colour, label=label))
             left += frame[field].to_numpy()
-        ax.scatter(total, y, marker="D", s=32, color=INK, edgecolor="white", zorder=4)
+        ax.scatter(total, y+offset, marker="D", s=24, color=INK, edgecolor="white", zorder=4)
         for i, v in enumerate(total):
-            ax.text(v+10, i, str(v), va="center", weight="bold", fontsize=9)
-        ax.set_title(title + " (PJ/year)", loc="left")
-        ax.set(xlim=(0,500), xticks=range(0,501,100))
-        ax.legend(loc="center left", bbox_to_anchor=(1, .5), handlelength=1.1)
-    ax = axes[-1]
-    ax.set_title("C   Net electricity imports (PJ/year)", loc="left")
-    ax.axvline(0, color=INK, lw=1)
-    ax.barh(y, trade, color=[ORANGE if v > 0 else TEAL for v in trade], height=.55)
+            ax.text(v+10, i+offset, str(v), va="center", weight="bold", fontsize=9)
+        legends.append(ax.legend(handles=bars, title=title, loc="upper left",
+                                 bbox_to_anchor=(1, 1 if offset < 0 else .5), handlelength=1.1))
+    ax.add_artist(legends[0])
+    ax.set_title("National generation and demand in 2040", loc="left")
+    ax.text(563, -.51, "Net imports", ha="center", weight="bold", fontsize=9)
     for i, v in enumerate(trade):
-        ax.text(v + np.sign(v)*.8, i, f"{v:+}", va="center",
-                ha="left" if v>0 else "right", fontsize=9, weight="bold")
-    ax.set(xlim=(-15,44))
-    for ax in axes:
-        ax.set(yticks=y, yticklabels=labels, ylim=(4.6,-.6))
-        ax.grid(axis="x")
+        ax.text(563, i, ("← " if v < 0 else "→ ") + f"{v:+}", ha="center",
+                va="center", weight="bold", color=TEAL if v < 0 else ORANGE)
+    ax.set(yticks=y, yticklabels=labels, ylim=(4.6,-.65), xlim=(0,610), xticks=range(0,501,100),
+           xlabel="Electricity (PJ/year)")
+    ax.grid(axis="x")
     return save(fig, "electricity_generation_and_demand_2040", png=True)
 
 
@@ -373,16 +457,17 @@ def paired_flexibility():
     delta["NFA_m2"] = area
     delta["supply"] = area.index.str.split("|").str[2]
     delta.to_csv(TABLES / "flex_pair_changes_v7.csv")
+    grid = table("wind_grid_types").set_index("type").loc[delta.index]
+    delta["signal"] = 100 * grid.VRGrid_to_flex / grid.Grid_total_flexandnotflex
     fig, ax = plt.subplots(figsize=(8, 4.5), layout="constrained")
     for key, name, colour, mark in [
             ("WP_Luft", "Air", BLUE, "o"), ("WP_Wasser", "Water", TEAL, "s"),
             ("WP_Sole", "Ground", ORANGE, "^"), ("WP_Sole_fc", "Ground + free cooling", PURPLE, "D")]:
         g = delta[delta.supply == key]
-        ax.scatter(g.EUIh_el, g.EUIc_el, s=g.NFA_m2 / 2400, color=colour,
+        ax.scatter(g.EUIh_el + g.EUIc_el, g.signal, s=g.NFA_m2 / 2400, color=colour,
                    alpha=.68, edgecolors="white", linewidths=.5, label=name, marker=mark)
-    ax.set(xlabel="Change in heating electricity (kWh/m² NFA per year)",
-           ylabel="Change in cooling electricity (kWh/m² NFA per year)", xlim=(min(0,delta.EUIh_el.min()-.1), delta.EUIh_el.max()+.2),
-           ylim=(min(0,delta.EUIc_el.min()-.1), delta.EUIc_el.max()+.1))
+    ax.set(xlabel="Change in heating and cooling electricity (kWh/m² NFA per year)",
+           ylabel="Flexible signal load / all grid imports (%)", xlim=(0, 3.7), ylim=(0, 40))
     ax.grid()
     ax.legend(ncol=4, loc="lower center", bbox_to_anchor=(.5, 1))
     return save(fig, "flex_pair_changes_v7")
