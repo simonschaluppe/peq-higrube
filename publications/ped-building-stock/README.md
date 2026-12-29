@@ -10,9 +10,9 @@
 
 ## 1. Scientific concept
 
-1. Which combinations of building geometry, envelope standard, heat supply and PV deployment achieve a positive annual electricity balance, and which achieve a positive annual primary energy balance?
-2. What share of net floor area meets each criterion? When annual rooftop generation equals building electricity demand, how does the share with an electricity surplus depend on user demand and the allocation of PV by building height?
-3. How do construction, renovation, heat supply and rooftop PV uptake affect annual sector balances, and how do building demand and rooftop generation compare with Austrian projections for 2040?
+1. How do construction, renovation, heat supply and PV deployment affect annual building demand and rooftop generation relative to Austrian projections for 2040? How much PV generation remains for buildings under alternative assumptions about other sites?
+2. Which combinations of geometry, envelope standard, heat supply and PV coverage achieve an annual electricity or primary energy surplus, and what share of net floor area meets each criterion?
+3. When rooftop generation equals annual building electricity demand, how do user demand and the allocation of PV by building height affect the share of floor area with an electricity surplus?
 
 Transition 2040 is the central benchmark. The model excludes mobility and life-cycle impacts. A positive unrounded annual balance is required for each criterion. Use the [V7 stock totals](results/tables/stock_v7.csv) and [configuration summary](results/tables/positive_energy_shares_summary.csv) to distinguish configuration counts from represented NFA. The operating comparison is supplementary. The study does not delineate districts, simulate exchange between neighbours or quantify shifted load.
 
@@ -298,3 +298,7 @@ A future experiment could combine less construction and more renovation with add
 ### Teaching reuse after numerical sign-off
 
 Use the five tracked stock distributions and the V7 library as the starting point. Add a short worked example to the existing README and notebook 02. Reproduce the main balance, then vary one assumption and explain the effects on TWh, positive NFA and the accounting boundary. Start with heating mix at fixed PV, then compare height priorities at fixed capacity. Keep student outputs separate from paper exports. Document which later exercises need local model runs, especially the numerical flows. A fresh checkout should support the first exercise without Excel, a full simulation or changes to the model notebooks.
+
+### Review revision after d341af3
+
+**AP 10 · Scope.** The opening, questions and conclusions distinguish annual building balance from the residual national PV allocation. Deployment is measured by NFA equipped and coverage per roof. The 48 crossings apply to the prescribed mixes only. Retain the title and annual boundaries. AI assistance covered drafting and reconciling the questions and results. TODO for authors — confirm the emphasis on these two comparisons before submission.

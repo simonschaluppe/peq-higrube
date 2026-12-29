@@ -8,13 +8,12 @@ crossref:
 execute:
   enabled: false
 abstract: |
-  What share of Austria’s building stock produces an annual electricity surplus when rooftop photovoltaics (PV) supply as much electricity as buildings consume? We weighted annual results from hourly simulations of 43,200 building configurations by net floor area in 2024 and four pathways to 2040. A further 144 variants formed 48 matched sets with three levels of PV uptake each.
+  Austria’s Transition 2040 scenario projects annual electricity demand of 30 TWh in buildings and 41.4 TWh of photovoltaic (PV) generation across all sites. How widely must rooftop PV be deployed, and how much of each roof must it cover, for buildings to meet their annual electricity demand? We weighted hourly simulation results for 43,200 configurations by net floor area in the 2024 stock and four pathways to 2040. We tested 144 further stock variants in 48 matched sets.
 
-  In the main pathway, annual final energy demand excluding ambient heat falls from 133.1 to 79.4 TWh. Rooftop PV generation exceeds annual electricity demand by 5.8 TWh. Buildings with an electricity surplus account for 43.2% of net floor area. The corresponding share for primary energy is 29.7%. All four pathways retain a primary energy deficit.
+  In the main pathway, buildings with PV account for 55% of floor area. With 30%, 70% or 90% roof coverage on these buildings, rooftop generation reaches 41.3 TWh/year against demand of 35.5 TWh/year. Across all 48 sets, the annual electricity balance changes from deficit to surplus between 40% and 55% of floor area equipped with PV. At balance, a median of 37.2% of floor area produces an electricity surplus. At the projected demand of 30 TWh/year and a fixed capacity of 29.54 GWp, this share ranges from 32.2% when low-rise buildings receive PV first to 37.1% when taller buildings receive it first.
 
-  Across the 48 sets, electricity demand exceeds Austria’s *Transition 2040* projection by 3.7–6.4 TWh/year. At annual electricity balance, the median share of floor area with an electricity surplus is 37.2%. Reducing user loads to match projected demand of 30 TWh/year lowers this share to 34.7% under uniform PV uptake. At the same installed capacity of 29.54 GWp, the share is 32.2% when low-rise buildings receive PV first and 37.1% when taller buildings receive it first.
+  Full use of three alternative estimates of PV potential outside buildings leaves 10.9–21.7 TWh/year for buildings within the national projection. Even the upper end falls short of 30 TWh/year. Positive Energy District planning therefore requires explicit assumptions about local demand, roof availability and generation elsewhere.
 
-  Generating 30 TWh/year on roofs alone would exceed Austria’s accelerated estimate for roofs and façades by 13.5 TWh/year. Positive Energy Districts therefore need local estimates of demand and available roof area to determine how much floor area must produce a surplus.
 ---
 
 Keywords: positive energy districts; building stock modelling; building archetypes; energy transition; primary energy balance; electricity balance; energy system integration; Austria
