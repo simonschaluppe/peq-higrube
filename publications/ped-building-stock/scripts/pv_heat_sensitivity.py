@@ -5,7 +5,7 @@ import sys
 import numpy as np
 import pandas as pd
 import paper_figures as plots
-from stock_inputs import BASE, TARGET, SIMULATION
+from stock_inputs import BASE, TARGET, SIMULATION, EFFICIENCY
 
 paper = Path(__file__).resolve().parents[1]
 model = paper.parents[1] / "Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert"
@@ -20,7 +20,7 @@ profiles = {
     "Stress": ([55,40,5,0],[80,19,1,0],0),
     "Stress + retrofit": ([55,40,5,0],[80,19,1,0],.10)}
 dims = ["geometry","quality","energy","pv","flex","weather","mass"]
-sources = {"Main":TARGET,"Efficiency":"Paper_2040_Effizienz"}
+sources = {"Main":TARGET,"Efficiency":EFFICIENCY}
 rules = json.loads((model/"config/flaechenstroeme/uebergaenge.json").read_text(encoding="utf8"))["regeln"]["energy"]["gruppen"]
 improvements = json.loads((model/"config/flaechenstroeme/massnahmen.json").read_text(encoding="utf8"))["thermische_sanierung"]["verbesserungen"]
 sim = pd.read_parquet(SIMULATION,columns=["scenario_name","PV_total","EUI_el_total","EUIev_el"])
@@ -30,7 +30,7 @@ lookup=sim.set_index(dims)[["PV_total","power"]]
 assert lookup.index.is_unique
 
 def cohorts(pathway, case):
-    cache=tables/f"pv_heat_cohorts_{pathway.lower()}.csv.gz"
+    cache=tables/f"pv_heat_cohorts_v7_{pathway.lower()}.csv.gz"
     folder=model/"results/flaechenstroeme"/(f"{BASE}__"+case)
     if not (folder/"Fluesse.csv").exists():
         return pd.read_csv(cache,keep_default_na=False)
@@ -109,7 +109,7 @@ distributions=[]
 for pathway,case in sources.items():
     data=cohorts(pathway,case)
     ref=score(data)
-    expected=pd.read_csv(tables/"stock_sensitivities_2040.csv").set_index("scenario").loc[case]
+    expected=pd.read_csv(tables/"stock_v7.csv").set_index("scenario").loc[case]
     np.testing.assert_allclose(ref,[expected.pv_TWh_a,expected.electricity_TWh_a],atol=1e-5)
     for path in ["Reference",*profiles]:
         pv=pv_allocation(data,path)

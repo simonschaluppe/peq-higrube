@@ -13,9 +13,8 @@ def table(name):
 
 @styled
 def stock_figures(cases, national):
-    cases = cases.set_index("scenario")
-    main = cases.index[cases.index.str.startswith("Transition_")].item()
-    cases = cases.loc[[main, "Paper_2040_Effizienz", "Paper_2040_Fernwaerme", "Paper_2040_Elektrifizierung"]]
+    from stock_inputs import PATHWAYS
+    cases = cases.set_index("scenario").loc[list(PATHWAYS)]
     national = national.set_index("Szenario").loc[["transition_2040","wem_2023","wam_2023","wem_2025","wam_2025"]]
     labels = ["Main", "Efficiency", "District heat", "Electrification"]
     np.testing.assert_allclose(cases.pv_TWh_a - cases.electricity_TWh_a, cases.electricity_balance_TWh_a)
@@ -27,7 +26,6 @@ def stock_figures(cases, national):
         ax.set_axisbelow(True)
         ax.tick_params(axis="y", length=0)
 
-    # Keep the V4 cohort experiment separate from the four pathway totals.
     fig = plt.figure(figsize=(9.4, 7.4), layout="constrained")
     grid = fig.add_gridspec(2, 2, height_ratios=[1.55, 1])
     axes = [fig.add_subplot(grid[0, k]) for k in range(2)]
@@ -36,7 +34,7 @@ def stock_figures(cases, national):
     for k, (ax, title, benchmark, model, limits) in enumerate(zip(
             axes, ["A   Electricity demand and rooftop PV", "B   Final energy demand"],
             ["Gebäudestrom", "Endenergie Gebäude"], ["electricity_TWh_a", "final_TWh_a"],
-            [(28, 45), (60, 118)])):
+            [(28, 45), (55, 118)])):
         panel(ax, title, "TWh per year")
         colour = PURPLE if k else BLUE
         for j, (y, value) in enumerate(zip(positions, [*national[benchmark], *cases[model]])):
@@ -54,32 +52,36 @@ def stock_figures(cases, national):
         ax.axhline(4.8, color=GRID)
         ax.set(ylim=(9.25, -.65), xlim=limits, yticks=positions, yticklabels=names if not k else [])
     ax = fig.add_subplot(grid[1, :])
-    panel(ax, "C   Main pathway with alternative heat supply and PV uptake", "Rooftop PV minus electricity demand (TWh per year)")
-    cohort = table("pv_heat_sensitivity").query("pathway == 'Main'")
-    heat = ["dense_target_pct", "house_target_pct"]
-    values = cohort.pivot(index=heat, columns="pv_path", values="balance_TWh")
-    np.testing.assert_allclose(cohort.pv_TWh - cohort.demand_TWh, cohort.balance_TWh)
-    assert values.shape == (4, 5) and values.notna().all().all()
-    ax.axvline(0, color=INK, lw=1)
-    for name, colour, marker in zip(["Stress", "Stress + retrofit", "Low", "Moderate", "Reference"],
-                                    [ORANGE, PURPLE, INK, BLUE, TEAL], ["X", "^", "s", "D", "o"]):
-        ax.scatter(values[name], range(4), color=colour, marker=marker, s=48, label=name)
-    ax.set(yticks=range(4), yticklabels=[f"DH {dh:.0f}%   HP {hp:.0f}%" for dh, hp in values.index],
-           xlim=(-30, 5), ylim=(3.5, -0.5))
-    ax.legend(ncol=5, loc="upper center", bbox_to_anchor=(.5, -.33), columnspacing=1.5)
-    energy = save(fig,"stock_energy_balances")
+    panel(ax, "C   Net floor area with an annual surplus", "Share of net floor area (%)")
+    y = np.arange(len(cases))
+    for offset, field, colour, title in [
+        (-.16, "positive_electricity_area_pct", TEAL, "Electricity"),
+        (.16, "positive_primary_area_pct", PURPLE, "Primary energy"),
+    ]:
+        values = cases[field]
+        ax.barh(y+offset, values, height=.28, color=colour, label=title)
+        for pos, value in zip(y+offset, values):
+            ax.text(value+.4, pos, f"{value:.1f}", va="center", color=colour, fontsize=9)
+    ax.set(yticks=y, yticklabels=labels, xlim=(0, 50), ylim=(3.5, -.5))
+    ax.legend(ncol=2, loc="lower right", bbox_to_anchor=(1, 1))
+    return save(fig, "stock_energy_balances")
 
+
+@styled
+def archived_flows(cases):
+    """Render the V4 flow reconstruction only from the archived four-pathway table."""
+    labels = ["Main", "Efficiency", "District heat", "Electrification"]
     fig,axes=plt.subplots(1,3,figsize=(11.2,3.3),sharey=True,layout="constrained")
     for ax,title,metric in zip(axes,["A   New construction","B   Thermal renovation","C   Heat supply change"],
                                ["new_million_m2","renovated_million_m2","supply_switch_million_m2"]):
-        panel(ax,title,"Million m² NFA")
+        ax.set(title=title, xlabel="Million m² NFA")
         for y,value in enumerate(cases[metric]):
             ax.barh(y,value,height=.48,color=BLUE if y==0 else TEAL)
             ax.text(value+5,y,f"{value:.1f}",va="center",fontsize=9)
         ax.set(xlim=(0,435),xticks=[0,100,200,300,400],yticks=range(4),yticklabels=labels)
     axes[0].tick_params(axis="y", labelsize=11)
     axes[0].invert_yaxis()
-    return energy, save(fig,"stock_transformation")
+    return save(fig,"stock_transformation")
 
 
 @styled
@@ -112,8 +114,8 @@ def flexibility(cases):
 
 @styled
 def space_heat(values):
-    values = values.set_index("pathway").loc[["Transition","Efficiency","District heating","Electrification"]]
-    change = values.subtract(values.loc["Transition"])
+    values = values.set_index("pathway").loc[["Main","Efficiency","District heating","Electrification"]]
+    change = values.subtract(values.loc["Main"])
     fig, ax = plt.subplots(figsize=(8,2.4),layout="constrained")
     for offset,column,label,color in [(-.16,"space_heat_final_TWh","All delivered energy",BLUE),
                                         (.16,"space_heat_electricity_TWh","Electricity component",ORANGE)]:
@@ -127,7 +129,7 @@ def space_heat(values):
     ax.invert_yaxis()
     ax.set_xlim(change.min().min()-1,change.max().max()+2)
     ax.legend(loc="lower center",bbox_to_anchor=(.5,1),ncol=2,frameon=False)
-    ax.set_xlabel("Change from Transition in annual space-heating energy (TWh/year)")
+    ax.set_xlabel("Change from main pathway in annual space-heating energy (TWh/year)")
     return save(fig, "space_heat_changes")
 
 
@@ -311,32 +313,6 @@ def national_electricity(benchmarks):
         ax.grid(axis="x")
     return save(fig, "electricity_generation_and_demand_2040", png=True)
 
-
-
-@styled
-def archetypes():
-    """Reuse the model's plotting functions without running or editing its notebooks."""
-    import importlib.util
-    from figure_style import library_style
-
-    model = ROOT.parents[1] / "Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert"
-    spec = importlib.util.spec_from_file_location("gebaeudepool", model / "modell/gebaeudepool.py")
-    gp = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(gp)
-    source = model / "data/simulation/scenarios_v5.parquet"
-    data = gp.ergebnisdaten(gp.lade_parquet(source, gp.ERGEBNIS_SPALTEN))
-    balances = gp.bilanzdaten(gp.lade_parquet(source, gp.BILANZ_SPALTEN))
-    if len(data) != 43200 or len(balances) != 43200 or (balances.bilanz == "beide").sum() != 8509:
-        raise ValueError("Check V5 configuration library and balance categories")
-    heat = gp.lade_hwb_gesamt(TABLES / "heating_demand_plausibility_summary.csv")
-    shapes = gp.lade_kubaturen(model / "data/referenz/geometrie/archetypes_all.obj")
-    plots = [
-        ("energy_demand_and_pv", gp.abbildung_kennwerte(data), (11.4, 4.7)),
-        ("heating_demand_plausibility_linear",
-         gp.abbildung_hwb_gesamt(heat, skala="linear", kubaturen=shapes), (12, 7)),
-        ("energy_balances_by_archetype", gp.abbildung_bilanzen(balances), (11, 4)),
-        ("positive_energy_determinants", gp.abbildung_einflussgroessen(balances), (9.4, 7.7))]
-    return [save(library_style(fig, size), name) for name, fig, size in plots]
 
 
 @styled

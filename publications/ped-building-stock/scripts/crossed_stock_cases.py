@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import sys
 import pandas as pd
-from stock_inputs import TARGET
+from stock_inputs import TARGET, EFFICIENCY
 
 paper = Path(__file__).resolve().parents[1]
 model = paper.parents[1] / "Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert"
@@ -13,8 +13,8 @@ import szenariolauf as sl
 project = sl.gs.lade_projekt(model)
 table = pd.read_excel(model / "config/szenarien.xlsx").set_index("ID")
 ref = table.loc[TARGET]
-eff = table.loc["Paper_2040_Effizienz"]
-cross = pd.DataFrame([ref.copy(),ref.copy()], index=["Paper_2040_AreaOnly","Paper_2040_EnvelopeOnly"])
+eff = table.loc[EFFICIENCY]
+cross = pd.DataFrame([ref.copy(),ref.copy()], index=["Paper_2040_AreaOnly_v7","Paper_2040_EnvelopeOnly_v7"])
 area = ["Ziel_NGF_m2","Neubau_Wert","Abriss_Wert"]
 quality = list(table.filter(regex="^Qualitaet_").columns)
 cross.loc[cross.index[0],area] = eff[area]
@@ -46,4 +46,4 @@ for case, growth, envelope in cases:
     assert energy.Status.item()=="OK"
     records.append(dict(scenario=case, growth=growth, envelope=envelope,
                         final_TWh_a=energy.Wert.item()/1000, feasibility=protocol["status"]))
-pd.DataFrame(records).to_csv(paper/"results/tables/crossed_stock_cases.csv", index=False)
+pd.DataFrame(records).to_csv(paper/"results/tables/crossed_stock_cases_v7.csv", index=False)

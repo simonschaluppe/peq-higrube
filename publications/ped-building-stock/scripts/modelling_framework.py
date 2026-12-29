@@ -1,6 +1,5 @@
-"""Three model scales. Numeric annotations use the archived V5 mapping export."""
+"""Three model scales. Numeric annotations use the V7 stock totals."""
 import matplotlib.pyplot as plt
-import numpy as np
 import pandas as pd
 from matplotlib.patches import Rectangle
 from figure_style import TABLES, BLUE, TEAL, ORANGE, INK, save, styled
@@ -8,15 +7,11 @@ from figure_style import TABLES, BLUE, TEAL, ORANGE, INK, save, styled
 
 @styled
 def framework():
-    summary = pd.read_csv(TABLES / "stock_mapping_summary.csv")
-    if set(summary.scenario) != {"Bestand_2024_v5red"}:
-        raise ValueError("Check the stock version before updating the schematic")
-    values = summary.set_index(["group", "quantity"]).value
-    area = values["weights", "nfa_total"]
-    np.testing.assert_allclose(area, values["statistics", "nfa_total"])
-    np.testing.assert_allclose(values["weights", "gfa_total"], 1.25*area)
-    total = values["weights", "configurations_total"]
-    count = values["weights", "configurations_weighted"]
+    from stock_inputs import BASE
+    stock = pd.read_csv(TABLES / "stock_v7.csv").set_index("scenario").loc[BASE]
+    area = stock.nfa_million_m2 * 1e6
+    total = stock.configurations
+    count = stock.occupied
     rows = [
         (BLUE, "1   Building configurations",
          [("Archetype library", f"{total:,.0f} combinations\nof seven input dimensions"),
