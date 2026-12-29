@@ -291,9 +291,7 @@ We define flexibility windows using the Austrian 2020 wind signal for consistenc
 
 **Annual reconciliation.** Flexible supply totals 67.1 GWh. Electricity for minimum loads falls by 51.4 GWh, including 14.7 GWh less direct PV use. Heating demand rises by 30.3 GWh of heat and cooling demand by 34.3 GWh of cooling. Combined transmission and ventilation heat losses rise by 24.8 GWh during the heating period and fall by 32.2 GWh during the cooling period. These seasonal terms alone do not close the thermal balance. [Paired energy totals](results/tables/heavy_newbuild_hp_flex.csv)
 
-**Pair differences.** Annual heating electricity rose by 0.25–2.26 kWh/m² NFA and cooling electricity by 0.19–1.45 kWh/m² NFA. Additional grid supply to flexible loads during signal hours accounted for 2.6–37.5% of annual imports across the [155 configurations](results/tables/wind_grid_types.csv).
-
-![Flexible operation in 155 matched V7 pairs. The horizontal axis measures the change in combined heating and cooling electricity relative to conventional operation. The vertical axis divides additional grid supply to flexible loads during signal hours by all annual grid imports of the participating building. Symbol area scales with eligible NFA.](results/figures/flex_pair_changes_v7.svg){#fig-flex-electricity-change fig-alt="Combined electricity use rises by 0.51 to 3.47 kWh per square metre per year. Additional signal loads account for 2.6 to 37.5 percent of imports."}
+**Pair differences (@fig-flex-electricity-change).** Annual heating electricity rose by 0.25–2.26 kWh/m² NFA and cooling electricity by 0.19–1.45 kWh/m² NFA. Additional grid supply to flexible loads during signal hours accounted for 2.6–37.5% of annual imports across the [155 configurations](results/tables/wind_grid_types.csv).
 
 [Pair differences and weights](results/tables/flex_pair_changes_v7.csv)
 

@@ -68,6 +68,10 @@ Under reference PV uptake, the four heating mixes produce annual surpluses of 3.
 
 ## 3.5 Annual effect of flexible heat-pump operation
 
-The 155 eligible pairs represent 17.39 million m², or 5.81% of heat-pump floor area in the main pathway. At 50% participation, annual electricity demand rises by 15.7 GWh relative to conventional operation (@tbl-flex-heat-cool). Heating accounts for 8.8 GWh and cooling for 6.9 GWh (@fig-flex-electricity-change). On-site PV use increases by 24.3 GWh, reducing annual grid imports by 8.6 GWh.
+The 155 eligible pairs represent 17.39 million m², or 5.81% of heat-pump floor area in the main pathway. At 50% participation, annual electricity demand rises by 15.7 GWh relative to conventional operation (@tbl-flex-heat-cool). Heating accounts for 8.8 GWh and cooling for 6.9 GWh. On-site PV use increases by 24.3 GWh, reducing annual grid imports by 8.6 GWh.
 
 At this participation level, 39.1 GWh of surplus PV supplies flexible heating and cooling. Grid imports during high-wind hours supply another 28.0 GWh. These additional imports account for 15.3% of participating buildings’ imports and 0.107% of sector imports. Including minimum loads supplied by the grid in those windows raises the sector share to 0.237% (@fig-wind-grid, @tbl-wind-grid).
+
+Across the 155 pairs, flexible operation increases annual heating and cooling electricity by 0.51–3.47 kWh/m² NFA. Additional grid supply to flexible loads during signal hours accounts for 2.6–37.5% of each participating configuration’s annual grid imports (@fig-flex-electricity-change).
+
+![Flexible operation in 155 matched V7 pairs. The horizontal axis measures the change in combined heating and cooling electricity relative to conventional operation. The vertical axis divides additional grid supply to flexible loads during signal hours by all annual grid imports of the participating building. Symbol area scales with eligible NFA.](results/figures/flex_pair_changes_v7.svg){#fig-flex-electricity-change fig-alt="Combined electricity use rises by 0.51 to 3.47 kWh per square metre per year. Additional signal loads account for 2.6 to 37.5 percent of imports."}
