@@ -58,6 +58,6 @@ For the initial submission, upload the supplement once, including its figures an
 
 ## Source and export
 
-The [article and supplementary text](https://github.com/simonschaluppe/peq-higrube/tree/9edd021a847c796da22596fa362ebfff9c6f58e7/publications/ped-building-stock) use revision `9edd021`. The Word documents link to [archived results](https://github.com/simonschaluppe/peq-higrube/tree/297338d2a7d2063f8a949fa96b8fa5ec23befd9e/publications/ped-building-stock/results) at revision `297338d`.
+This revision updates the author contributions in `manuscript.qmd` and the Word manuscript. The scientific text, supplement and figures are unchanged from [revision `9edd021`](https://github.com/simonschaluppe/peq-higrube/tree/9edd021a847c796da22596fa362ebfff9c6f58e7/publications/ped-building-stock). The Word documents link to [archived results](https://github.com/simonschaluppe/peq-higrube/tree/297338d2a7d2063f8a949fa96b8fa5ec23befd9e/publications/ped-building-stock/results) at revision `297338d`.
 
 To reproduce the files, run `python scripts/submission.py` from the publication directory in the same checkout as this guide. The exporter writes the two documents and ten main TIFFs to `_preview/submission/` and the supplementary TIFFs to its `04-supplementary-figures/` subdirectory. The [project notes](https://github.com/simonschaluppe/peq-higrube/blob/9edd021a847c796da22596fa362ebfff9c6f58e7/publications/ped-building-stock/README.md#reading-and-rebuilding-the-paper) list the inputs and build steps.
