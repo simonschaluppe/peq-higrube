@@ -25,7 +25,7 @@ OUT = ROOT / "_preview/submission"
 TMP = ROOT / "_preview/build"
 PANDOC = os.environ.get("PED_PANDOC", "pandoc")
 NODE = os.environ.get("PED_NODE", "node")
-REV = "8395413857c2cd59bb4a2e762ff2c915535ab7ee"
+REV = "297338d2a7d2063f8a949fa96b8fa5ec23befd9e"
 ICON = re.compile(r"!\[\]\((results/figures/pathway_\w+\.svg)\)\{[^}]*\.pathway-symbol[^}]*\}")
 REPO = "https://github.com/simonschaluppe/peq-higrube/blob/" + REV + "/publications/ped-building-stock/"
 FIG = re.compile(r'^!\[(.*)\]\((results/figures/.*?)\)\{#(fig-[\w-]+) fig-alt="(.*?)"\}$', re.M)
@@ -199,6 +199,7 @@ def style_tables(doc, supplement):
         "tbl-lengths": [15, 11, 14, 14, 16, 14, 16],
         "tbl-classification-order": [20, 20, 19, 21, 20],
         "tbl-yield-test": [18, 20, 19, 18, 25],
+        "tbl-stock-pv-targets": [22, 14, 17, 15, 16, 16],
         "tbl-height-limits": [22, 18, 22, 19, 19],
         "tbl-flex-heat-cool": [18, 18, 16, 16, 16, 16],
         "tbl-package-fits": [23, 16, 45, 16],
@@ -209,7 +210,7 @@ def style_tables(doc, supplement):
         "tbl-detached": [57, 20, 23],
         "tbl-nw-loads": [20, 15, 15, 16, 16, 18],
         "tbl-stock-scope": [30, 10, 15, 22, 23],
-        "tbl-national-energy-references": [16, 14, 13, 12, 14, 15, 16],
+        "tbl-national-energy-references": [18, 17, 17, 14, 18, 16],
         "tbl-matrix-benchmarks": [22, 19, 19, 20, 20],
         "tbl-pathway-deltas": [24, 17, 17, 20, 22],
         "tbl-site-audit": [16, 13, 14, 15, 12, 13, 17],

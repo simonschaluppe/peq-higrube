@@ -7,7 +7,7 @@ The **catalogue** contains 43,200 building configurations. The **reference stock
 - [A Catalogue and simulation](#sec-catalogue). Question 1. Read a configuration and compare its balances in @fig-roof-example and @fig-positive-energy-determinants. Download the [V7 catalogue and weights](https://raw.githubusercontent.com/simonschaluppe/peq-higrube/8395413857c2cd59bb4a2e762ff2c915535ab7ee/publications/ped-building-stock/results/tables/PED-catalogue-v7.zip).
 - [B Stock mapping and transformation pathways](#sec-pathways). Question 2. Follow the [mapping coefficients](results/tables/stock_mapping_v7.csv) from the census to the 2040 endpoints in @fig-stock-mapping. Look up absolute areas in @tbl-type-weights.
 - [C Stock results and operating assumptions](#sec-stock-results). Questions 1 and 2. Compare classification before and after averaging in @tbl-classification-order. Check how the [reference stock and four stock scenarios](results/tables/stock_v7.csv) produce the contributions in @fig-geometry-contribution and the balances in @fig-stock-energy-balances. Compare the 40 cohort combinations in @fig-cohort-comparison.
-- [D Sensitivity and allocation tests](#sec-sensitivity). Questions 2 and 3. Trace one stock profile across @fig-mapping-allocation using the [factor codes](#sec-variant-keys) and [paired results](results/tables/detached_mapping.csv).
+- [D Sensitivity and allocation tests](#sec-sensitivity). Questions 2 and 3. Compare PV uptake in the four stock scenarios at two coverage targets in @tbl-stock-pv-targets. Trace one stock profile across @fig-mapping-allocation using the [factor codes](#sec-variant-keys) and [paired results](results/tables/detached_mapping.csv).
 - [E National benchmarks and PV potential](#sec-benchmarks). Question 3. Compare building demand and on-site generation with the [national projections](results/tables/national_comparison.csv) in @fig-stock-energy-balances. Reconstruct @fig-pv-sites from @tbl-roof-additions.
 
 ## A Catalogue and simulation {#sec-catalogue}
@@ -578,6 +578,25 @@ We varied only annual plug, auxiliary and lighting electricity. The ±20% tests 
 
 ### S21 PV allocation strategies by geometry {#sec-geometry-allocation}
 
+**Four stock scenarios at original demand.** We applied the three height priorities to each scenario with the joint mapping and no change in electricity use. Starting at 25% uptake in each geometry, we increased uptake to at most 55%. Geometries with equal priority advanced together. We stopped when on-site PV generation reached the specified fraction of annual building electricity demand. The 90% target illustrates a sector deficit. Neither calculation reconstructs the transition to 2040.
+
+| Stock scenario | Target | PV (GWp) | Low-rise first | Uniform | Tall first |
+|:---|---:|---:|---:|---:|---:|
+| Main | 100% | 34.94 | 42.5 | 47.3 | 50.6 |
+| Main | 90% | 31.44 | 38.2 | 42.6 | 46.3 |
+| Efficiency | 100% | 31.87 | 42.7 | 47.5 | 50.7 |
+| Efficiency | 90% | 28.68 | 38.4 | 42.8 | 46.5 |
+| District heating | 100% | 35.00 | 42.5 | 47.4 | 50.6 |
+| District heating | 90% | 31.50 | 38.3 | 42.6 | 46.4 |
+| Electrification | 100% | 37.45 | 46.6 | 50.7 | 53.1 |
+| Electrification | 90% | 33.71 | 41.0 | 45.6 | 49.1 |
+
+: [PV allocation by stock scenario and storey count](results/tables/stock_pv_targets.csv). The last three columns give the percentage of total NFA in buildings with PV. Installed capacity is the same across strategies at a given demand and target because the yield per kWp is fixed. {#tbl-stock-pv-targets}
+
+In Main at 100% coverage, *Low-rise first* equips 55.0% of NFA in single-storey buildings, 53.5% in two-storey buildings and 25.0% in each taller class. Single-storey non-residential buildings contribute a net 5.18 TWh/year and two-storey buildings contribute 3.46 TWh/year. Three-storey buildings have a net deficit of 2.55 TWh/year and those with four or more storeys a deficit of 6.09 TWh/year. At 90% coverage, the sector deficit is 3.55 TWh/year under all three strategies.
+
+**The 48 stock profiles at matched demand.** For the following comparison we adjusted user loads in each profile to obtain the same annual electricity demand of 30 TWh.
+
 ![PV allocation across eight geometries at 30 TWh/year of demand in V7. Panels A and B show the shares of net floor area with an annual surplus and with PV at sector balance. Panel C holds equipped floor area at the break-even value of the Uniform strategy for each stock profile. Dots show medians and lines span 48 stock profiles.](results/figures/geometry_priority.svg){#fig-geometry-priority fig-alt="At 30 TWh annual demand the median share with a surplus is 32.2% for Low-rise first, 34.7% for Uniform and 37.1% for Tall first."}
 
 Within each stock profile we interpolated between the saved 25% and 55% PV uptake levels for each geometry. *Uniform* increases uptake equally across geometries. *Low-rise first* starts with the fewest storeys and *Tall first* with the most. Starting at 25%, each priority group reaches 55% before the next group starts. Tied geometries advance together. We stopped at annual balance or at the equipped floor area of *Uniform* at balance. The latter constraint allows installed capacity to vary. Floor area by use, envelope, supply, controls, climate and thermal mass remained unchanged. We did not rerun the transition model for these hypothetical allocations.
@@ -634,17 +653,17 @@ Four further comparisons rank geometries by incremental generation per equipped 
 
 Panel A of @fig-stock-energy-balances divides each PV component by national generation and each building component by national demand. Both denominators are published totals. Generation, demand and reported trade are converted separately from PJ to TWh. The modelled electricity bars in panel B include plug loads, lighting and auxiliaries as user loads. Building services comprise electricity for heating, hot water, cooling and ventilation.
 
-In panel B, we apply the same illustrative 80% share to the [transport electricity inputs](https://github.com/simonschaluppe/peq-higrube/blob/8395413857c2cd59bb4a2e762ff2c915535ab7ee/Daten/sektorenmodell/strombedarf_2040.csv) of all five projections. We extend the assumption in the [Austrian allocation example](https://github.com/simonschaluppe/peq-higrube/blob/8395413857c2cd59bb4a2e762ff2c915535ab7ee/Kapitel/03-allokation.qmd) to both editions of WEM and WAM. The resulting private motorised travel estimates are 0.80 times transport electricity in PJ/year divided by 3.6. They cannot identify daily trips or where vehicles charge. National transport already includes these amounts. No travel loads are added to any PV sizing or allocation test.
+The [national transport component](https://github.com/simonschaluppe/peq-higrube/blob/8395413857c2cd59bb4a2e762ff2c915535ab7ee/Daten/sektorenmodell/strombedarf_2040.csv) appears only in panel A. The dashed lines in panel B use the Transition values for building electricity demand, national PV generation and building final energy.
 
-| Projection | National demand | Building demand | National PV | Building final energy | Transport electricity | Private travel (TWh/year) |
-|:---|---:|---:|---:|---:|---:|---:|
-| Transition 2040 | 450 | 108 | 149 | 300 | 90 | 20.00 |
-| WEM 2023 | 367 | 134 | 54 | 393 | 67 | 14.89 |
-| WAM 2023 | 407 | 122 | 107 | 347 | 70 | 15.56 |
-| WEM 2025 | 376 | 132 | 53 | 364 | 76 | 16.89 |
-| WAM 2025 | 394 | 123 | 107 | 348 | 72 | 16.00 |
+| Projection | National demand | Building demand | National PV | Building final energy | Transport electricity |
+|:---|---:|---:|---:|---:|---:|
+| Transition 2040 | 450 | 108 | 149 | 300 | 90 |
+| WEM 2023 | 367 | 134 | 54 | 393 | 67 |
+| WAM 2023 | 407 | 122 | 107 | 347 | 70 |
+| WEM 2025 | 376 | 132 | 53 | 364 | 76 |
+| WAM 2025 | 394 | 123 | 107 | 348 | 72 |
 
-: Austrian national projections for 2040 in PJ/year except for the illustrative final column in TWh/year. Demand and PV columns refer to electricity. The years in the WEM and WAM labels denote the scenario editions. Sources are REP-0880 (Tables A, 15 and 16), REP-0882 (Table 12 and summary Tables B and D) and REP-0995 (Tables B, E and 18) [@uba2023transition; @uba2023szenarien; @uba2023zusammenfassung; @uba2025szenarien]. {#tbl-national-energy-references}
+: Austrian national projections for 2040 in PJ/year. Demand and PV columns refer to electricity. The years in the WEM and WAM labels denote the scenario editions. Sources are REP-0880 (Tables A, 15 and 16), REP-0882 (Table 12 and summary Tables B and D) and REP-0995 (Tables B, E and 18) [@uba2023transition; @uba2023szenarien; @uba2023zusammenfassung; @uba2025szenarien]. {#tbl-national-energy-references}
 
 For WEM 2025, demand minus generation gives 37 PJ compared with reported imports of 38 PJ. For WAM 2025, it gives exports of 12 PJ compared with the reported 10 PJ. We retain the published trade figures. The sum of published demand components differs from the stated total by +2 PJ for Transition and −1 PJ for WEM 2023 and WEM 2025. WEM 2023 generation components also sum to 1 PJ below the published total. The bars retain the components as reported. Percentages use the published totals.
 
@@ -672,6 +691,8 @@ For WEM 2025, demand minus generation gives 37 PJ compared with reported imports
 | WEM 2025 | −1.19 / +26.53 | −4.30 / +22.74 | −1.12 / +26.53 | +1.36 / +26.53 |
 
 : Annual electricity in the four stock scenarios (TWh/year). Each projection row reports Δ demand / Δ PV with the signs defined in @tbl-matrix-benchmarks. The stock balance equals on-site PV generation minus demand. Values use unrounded inputs. [Underlying comparisons](results/tables/national_comparison.csv) {#tbl-pathway-deltas}
+
+**2024 reference.** We used the household and service shares of electricity end use reported in the Austrian energy balance [@bmwet2026electricity]. Multiplying 62.70 TWh by 33.97% and 18.02% gives 21.30 and 11.30 TWh, respectively. We summed gross electricity demand weighted by NFA separately for residential and non-residential geometries in the V7 reference stock. We did not calibrate the model to the sector accounts.
 
 **Scope.** We converted PJ to TWh by dividing by 3.6. Gross building electricity demand includes user loads, space heating, cooling, hot water and ventilation before deducting on-site PV use. It excludes mobility. The projections follow household and service accounts. The model assigns mixed uses by predominant building use. Differences in occupancy, end-use coverage and auxiliary loads prevent attribution of the gap to any single end use.
 
