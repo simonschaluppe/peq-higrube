@@ -469,6 +469,23 @@ def pages():
                   version, html)
     if figures != paths:
         raise ValueError(f"Check public figure paths: {figures ^ paths}")
+    # On a narrow viewport GLightbox overlays the full caption on the plot.
+    # Keep it in the document and accessible to screen readers while zoomed.
+    # Leave room for the annotation toolbar beside the close control.
+    style = """<style id="ped-figure-zoom">
+body.glightbox-mobile .glightbox-container .gslide-description {
+  clip-path: inset(50%);
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0;
+  overflow: hidden !important;
+  pointer-events: none;
+}
+body.glightbox-open .glightbox-container .gclose { right: 46px; }
+</style>"""
+    html = re.sub(r'<style id="ped-figure-zoom">.*?</style>\n?', "", html, flags=re.S)
+    assert html.count("</head>") == 1
+    html = html.replace("</head>", style + "\n</head>")
     page.write_text(html, encoding="utf-8", newline="\n")
     print(f"Versioned {len(paths)} inline figures and their enlargement links")
 
