@@ -82,6 +82,8 @@ We estimated that renovations by 2024 covered the equivalent of 28% of gross flo
 
 We applied the 2022 heating system mix [@aea2025energiewelt, slide 17] as target shares of 2024 NFA across residential and non-residential uses. We allocated cohort areas by iterative proportional fitting. Starting with the permitted combinations and their prior weights, we rescaled each group in turn to match its target area. Repeating these adjustments reconciled the heat-supply and PV shares with the cohort totals. Excluded combinations retained zero weight.
 
+For 2024 we assumed that 20% of NFA had rooftop PV. We assigned 15%, 3% and 2% of total NFA to the 30%, 70% and 90% coverage classes, respectively. These area assumptions determine installed capacity. We applied the same annual yield to the full stock in each year (@tbl-stock-scenarios).
+
 The resulting weights reproduce the statistical NFA by use, construction period and region within a relative tolerance of $10^{-9}$.
 
 The 2024 stock and all four 2040 pathways use conventional control. We vary participation in flexible operation separately (@fig-stock-mapping).
@@ -139,7 +141,7 @@ We crossed four residential heating mixes with five PV allocations in each of th
 
 ### Heat-pump flexibility in heavy new buildings
 
-We selected 155 pairs of configurations representing heavy new buildings with heat pumps and positive floor area in the main pathway. Only the operating mode differs within each pair. We varied participation by reassigning the same fraction of each pair’s floor area to flexible control. All other floor area retained conventional control.
+We selected 155 matched pairs with heat pumps, high thermal mass and positive new-build area in the main pathway. Only the newly built area was eligible. Only the operating mode differs within each pair. We varied participation by reassigning the same fraction of each pair’s floor area to flexible control. All other floor area retained conventional control.
 
 The control adjusts heating and cooling set points by +2 K and −2 K, respectively. Surplus PV supplies flexible heating and cooling first. During high-wind hours, grid electricity can supply the remaining flexible load. We distinguish these flows from the annual change in demand relative to conventional operation [@schneider2025declaration]. [Supplementary analysis of flexible operation](#sec-flex-operation) gives the eligibility rules, signal and import channels.
 
