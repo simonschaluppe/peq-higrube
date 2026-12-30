@@ -312,30 +312,17 @@ def scenarios():
             txt(418, y+dy, f"{totals.iloc[i]:.1f}", "center", 8.4)
     txt(508, 229, "G   Generation       D   Demand          →  Net import       ←  Net export", "right", 8.3)
     rule(236)
-    # S24. Allocate a share of the existing transport segment in A for context
-    # only. Neither building totals nor balance calculations include this load.
-    travel_fraction = .80
-    travel = use.verkehr * travel_fraction
-
-    def travel_segment(x, y, width, value=None):
-        ax.add_patch(Rectangle((x, y-5.8), width, 11.6, fc="#FFDEB5",
-                               ec="#D97725", hatch="////", lw=.65))
-        if value is not None:
-            ax.plot([x, x], [y-6.2, y+6.2], lw=1.2, color="white")
-            ax.text(x+width/2, y, f"{value:.2f}", ha="center", va="center",
-                    weight="bold", fontsize=8.3, color="#743606",
-                    bbox=dict(fc="#FFDEB5", ec="none", pad=.25))
-
     txt(0, 248, "B   Building demand and PV generation in 2040", size=10.4, bold=True)
     txt(509, 248, "TWh/year", "right", 9, True)
     key(0, 264, "Building electricity", PURPLE)
-    travel_segment(101, 264, 14)
-    txt(121, 264, f"Private motorised travel ({travel_fraction:.0%} of transport electricity in A, outside building totals)", size=8.4)
-    txt(0, 280, "Projections", bold=True, size=8.5)
-    txt(0, 292, "PV at all sites", size=8.3)
-    headings = [(91, 60, 135, "Electricity demand", PURPLE),
+    key(124, 264, "PV at all sites", PV)
+    txt(265, 264, "Dashed lines show Transition benchmarks.", size=8.35)
+    txt(0, 280, "National", bold=True, size=8.5)
+    txt(0, 292, "projections", size=8.4)
+    headings = [(91, 45, 89, "Electricity demand", PURPLE),
                 (241, 45, 89, "PV generation", PV),
                 (379, 120, 90, "Building final energy", INK)]
+    benchmarks = ["Gebäudestrom", "PV national", "Endenergie Gebäude"]
     for x, limit, width, title, colour in headings:
         txt(x+64, 280, title, "center", 8.55, True, INK if colour==PV else colour)
         for v in np.linspace(0, limit, 4):
@@ -353,7 +340,7 @@ def scenarios():
             pathway_icon(ax, 5, y, label, size=10)
         txt(14 if model else 0, y, label, size=8.45, bold=i in (0,5))
         for (x, limit, width, _, colour), col, field in zip(
-                headings, ["Gebäudestrom", "PV national", "Endenergie Gebäude"],
+                headings, benchmarks,
                 ["electricity_TWh_a", "pv_TWh_a", "final_TWh_a"]):
             value = row[field] if model else row[col]
             parts = [(value, colour if field != "final_TWh_a" else "#8D9CA8")]
@@ -367,14 +354,13 @@ def scenarios():
                 segment = width*v/limit
                 bar(xx, y, segment, 11.6, c)
                 xx += segment
-            if not model and field == "electricity_TWh_a":
-                txt(xx-4, y, f"{value:.2f}", "right", 8.4, True, "white")
-                travel_segment(xx, y, width*travel.iloc[i]/limit, travel.iloc[i])
-            else:
-                txt(x+129, y, f"{value:.2f}", "right", 8.4, True)
+            txt(x+129, y, f"{value:.2f}", "right", 8.4, True)
     rule(382)
     txt(0, 391, "Stock scenarios", size=8.4, bold=True)
-    txt(91, 391, "Private motorised travel is outside the model scope.", size=8.3)
+    txt(91, 391, "On-site PV only. Building final energy excludes ambient heat.", size=8.35)
+    for (x, limit, width, _, _), col in zip(headings, benchmarks):
+        xx = x + width * ref.loc["transition_2040", col] / limit
+        ax.plot([xx, xx], [411, 477], color=INK, linestyle=(0, (2.3, 1.8)), lw=1, zorder=4)
     key(91, 403, "User loads", PURPLE)
     key(160, 403, "Services", SERVICES)
     key(241, 403, "On-site PV", PV)

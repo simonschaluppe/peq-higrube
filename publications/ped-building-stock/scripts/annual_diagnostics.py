@@ -33,6 +33,76 @@ def classification(tables=TABLES):
                                          "geometry_mean_pct", "change_pp", "net_TWh_a"])
 
 
+def stock_targets(tables=TABLES):
+    """Apply the S21 height priorities to the four V7 scenarios at unchanged demand."""
+    from benchmarks import _priority_mix
+
+    with ZipFile(tables / "PED-catalogue-v7.zip") as archive:
+        x = pd.read_csv(archive.open("configurations.csv"), index_col="scenario_name")
+        weights = pd.read_csv(archive.open("weights_m2.csv"), index_col="scenario_name")
+        totals = pd.read_csv(archive.open("stock_totals.csv"), index_col="pathway")
+    assert x.index.is_unique and x.index.equals(weights.index)
+    demand = weights.mul(x.electricity, axis=0).sum() / 1e9
+    np.testing.assert_allclose(demand.Reference, totals.loc["2024", "electricity_TWh_a"])
+
+    # Statistik Austria, Energiebilanz 2024, published sector shares on energie.gv.at.
+    # Accounts classify by sector, V7 classifies by predominant building use.
+    nonres = x.geometry.str.startswith("NiWo")
+    ref = (weights.Reference * x.electricity).groupby(nonres).sum() / 1e9
+    reference = pd.DataFrame({
+        "building_use": ["Residential", "Non-residential"],
+        "model_TWh_a": [ref[False], ref[True]],
+        "sector": ["Households", "Services"],
+        "national_TWh_a": 62.70,
+        "sector_share_pct": [33.97, 18.02],
+    })
+    reference["sector_TWh_a"] = reference.national_TWh_a * reference.sector_share_pct / 100
+    np.testing.assert_allclose(reference.model_TWh_a.sum(), demand.Reference)
+
+    keys = ["geometry", "envelope", "heat_supply", "control", "weather", "thermal_mass"]
+    out = []
+    for stock in weights.columns.drop("Reference"):
+        rec = totals.loc[stock]
+        w = weights[stock]
+        # Within each occupied non-PV stratum, only the PV0 vs equipped split changes.
+        strata = x.assign(area=w).groupby(keys + ["roof_pv"]).area.sum().unstack()
+        shares = strata.div(strata.sum(axis=1), axis=0).dropna(how="all")
+        assert list(shares) == ["PV0", "PV30", "PV70", "PV90"]
+        np.testing.assert_allclose(shares.to_numpy(), np.tile([.45, .15, .20, .20], (len(shares), 1)))
+        np.testing.assert_allclose(demand[stock], rec.electricity_TWh_a)
+        generation = (w * x.roof_generation).groupby(x.geometry).sum() / 1e9
+        generation = generation[generation > 0]
+        np.testing.assert_allclose(generation.sum(), rec.pv_TWh_a)
+        floors = generation.index.str.extract(r"_(\d+)G$", expand=False).astype(int).to_numpy()
+        assert len(floors) == 8
+        lower = generation.to_numpy() * .25 / .55
+        room = generation.to_numpy() - lower
+        for target in (100, 90):
+            output = demand[stock] * target / 100
+            for strategy, order in [("Low-rise first", -floors), ("Uniform", np.zeros_like(floors)),
+                                    ("Tall first", floors)]:
+                rate = .25 + .30 * _priority_mix(room, output - lower.sum(), order)
+                u = x.geometry.map(pd.Series(rate, index=generation.index)).fillna(0)
+                a = w * np.where(x.roof_pv.eq("PV0"), (1-u)/.45, u/.55)
+                np.testing.assert_allclose(a.groupby([x[k] for k in keys]).sum(), strata.sum(axis=1))
+                np.testing.assert_allclose((a * x.electricity).sum() / 1e9, demand[stock])
+                np.testing.assert_allclose((a * x.roof_generation).sum() / 1e9, output)
+                net = (a * x.electricity_balance).groupby(x.geometry).sum().loc[generation.index] / 1e9
+                np.testing.assert_allclose(net.sum(), output-demand[stock], atol=1e-8)
+                row = dict(stock=stock, target_pct=target, strategy=strategy,
+                           demand_TWh_a=demand[stock], pv_TWh_a=output,
+                           capacity_GWp=rec.capacity_GWp * output / generation.sum(),
+                           equipped_pct=100*a[x.roof_pv.ne("PV0")].sum()/a.sum(),
+                           surplus_pct=100*a[x.electricity_balance > 0].sum()/a.sum())
+                for n in np.unique(floors):
+                    mask = floors == n
+                    np.testing.assert_allclose(rate[mask], rate[mask][0])
+                    row[f"equipped_{n}G_pct"] = 100 * rate[mask][0]
+                    row[f"net_{n}G_TWh_a"] = net[mask].sum()
+                out.append(row)
+    return pd.DataFrame(out), reference
+
+
 def annual_yield(tables=TABLES):
     """Scale generation only in the PV30 experiment, keeping each mapping's demand."""
     raw = pd.read_csv(tables / "detached_mapping.csv")
