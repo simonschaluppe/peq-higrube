@@ -1,4 +1,4 @@
-"""Print figures for notebook 03 section 7. Only read the frozen result tables."""
+"""Print figures for notebook 03 section 7. Read archived model outputs and national projections."""
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Rectangle
@@ -125,10 +125,16 @@ def mapping():
 
 
 def draw():
-    plots = workflow(), pairs(), geometry(), mapping()
-    # Generate the upload rasters directly with the same fonts and layout as the SVG.
+    from catalogue_comparison import stock_path, roof_example, matched_changes, scenarios
+    from benchmarks import user_threshold_figure
+    plots = {"catalogue_workflow": workflow(), "catalogue_stock_path": stock_path(),
+             "catalogue_roofs": roof_example(), "catalogue_pairs": pairs(),
+             "catalogue_changes": matched_changes(), "catalogue_geometry": geometry(),
+             "catalogue_scenarios": scenarios(), "catalogue_mapping": mapping(),
+             "user_electricity_threshold": user_threshold_figure(table("user_electricity_threshold"))}
+    # Figure 3 uses the existing V5/V7 model export displayed in section 6.
     build = ROOT / "_preview/build"
     build.mkdir(parents=True, exist_ok=True)
-    for name, plot in zip(("workflow", "pairs", "geometry", "mapping"), plots):
-        plot.savefig(build / f"catalogue_{name}.png", dpi=370, bbox_inches="tight")
-    return plots
+    for name, plot in plots.items():
+        plot.savefig(build / f"{name}.png", dpi=370, bbox_inches="tight")
+    return tuple(plots.values())

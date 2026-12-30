@@ -20,11 +20,13 @@ At this same capacity, median equipped NFA was 36.7% with low-rise priority, 40.
 
 With the prescribed roof coverage mix, uniform uptake and original simulated loads, annual balance requires PV on 46.7–48.5% of NFA across the 48 sets (median 47.8%). The share of NFA with an electricity surplus is 37.0–37.6% (median 37.2%). Reducing user electricity by 20% raises the median surplus share to 40.9% at the same PV allocation. Restoring annual balance lowers it to 34.8%. The median share of floor area equipped with PV falls from 47.8% to 40.6% (@fig-user-threshold).
 
+![Floor area with a positive annual electricity balance as user loads fall. The original PV allocation balances the stock at the initial demand. The second allocation reduces the share equipped with PV to restore annual balance at each demand level. Points show medians and shaded bands span the 48 matched sets.](results/figures/user_electricity_threshold.svg){#fig-user-threshold fig-alt="A 20% reduction in user electricity raises the median surplus share to 40.9% at fixed PV and lowers it to 34.8% after rebalancing."}
+
 ## 3.6 Austrian projections as a benchmark
 
 Across the 144 stock variants, gross building electricity demand ranges from 33.7 to 36.4 TWh/year and rooftop generation from 18.0 to 41.3 TWh/year. At 40% of net floor area equipped with PV, all 48 sets show deficits of 4.84–6.36 TWh/year. At 55%, they show surpluses of 4.68–6.22 TWh/year (@fig-matrix-balances, @tbl-pv-variants).
 
-In the main pathway, rooftop PV exceeds annual building demand by 5.78 TWh. Relative to Transition, building demand is 5.48 TWh higher and rooftop generation is 0.14 TWh below the entire national PV projection (@tbl-pathway-deltas). In the efficiency pathway, demand exceeds Transition by 2.36 TWh and rooftop generation leaves 3.92 TWh for other sites.
+The main pathway produces 41.25 TWh/year on roofs, equivalent to 99.7% of the 41.39 TWh/year projected for PV at all sites in Transition (@fig-stock-energy-balances, B). This leaves 0.14 TWh/year for other sites if that national total is held fixed. Building demand exceeds the Transition projection by 5.48 TWh/year (@tbl-pathway-deltas). In the efficiency pathway, demand exceeds Transition by 2.36 TWh and rooftop generation leaves 3.92 TWh for other sites.
 
 Across the 144 variants, final energy demand spans 61.5–84.9 TWh/year and includes the Transition projection of 83.3 TWh/year. Electricity demand exceeds Transition by 3.7–6.4 TWh/year. User loads account for 25.7–26.8 TWh/year. Heating, cooling, hot water and ventilation together require 8.0–9.6 TWh/year (@fig-electricity-pathways).
 

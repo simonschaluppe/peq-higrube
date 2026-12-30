@@ -1,18 +1,28 @@
 # 3 Results
 
-We first examine the unweighted catalogue and matched configurations (Sections 3.1–3.2). We then assign floor area and compare the resulting stocks (Sections 3.3–3.4). Finally, we vary the mapping of detached houses and the allocation of PV, and compare the results with Austrian projections (Sections 3.5–3.6).
+## 3.1 How heating demand and roof area vary across archetypes
 
-## 3.1 Energy performance of building archetypes
+For the 1960–79 envelope preset, median annual space heating demand in V7 is 260.3 kWh/m² of conditioned GFA for a single-storey detached house, 216.9 for a two-storey detached house and 97.3 for a seven-storey apartment block (@fig-heating-plausibility). The first two geometries represent the distinction tested in Section 3.5. Both are available in the catalogue even though the reference stock assigns both heights to the two-storey archetype.
 
-Across the 43,200 equally weighted V7 configurations, median annual space heating demand falls from 167.3 kWh/m² NFA in unrefurbished buildings to 66.1, 40.1 and 8.7 kWh/m² NFA at the 10, 20 and 30 cm insulation standards, respectively (@fig-energy-demand-and-pv).
+The earlier V5 medians nearly coincide with V7 for these three examples. For the 1990–99 office archetype, the median falls from 57.5 in V5 to 47.8 kWh/(m² GFA·a) in V7, crossing the renovation-plan reference of 53.7. This difference measures the joint change of simulation settings (Section S4).
+
+![Annual space heating demand by geometry, original construction period and envelope package per m² of conditioned gross floor area. The solid line and band give the V7 median and 5th–95th percentiles. The dashed line gives the V5 median for the same configurations. Diamonds show renovation-plan values and squares show TABULA estimates with their ranges. Shaded bands at the right show OIB renovation and new-build limits. The icons are schematic. Section S1 defines the geometry codes.](results/figures/heating_demand_plausibility_linear_v5_v7.svg){#fig-heating-plausibility fig-alt="Ten panels compare heating demand for six original envelope classes and three improvement packages. The two detached-house types differ most for the 1919–44 class."}
+
+The median ratio of simulated to reference space heating demand was 1.08 for the renovation plan (60 geometry–period combinations) and 1.01 for TABULA (42 residential combinations) (@fig-heating-plausibility). Of the latter, 25 fell within the published range. Eight low-rise cases exceeded it and nine larger apartment blocks fell below it.
+
+At 10, 20 and 30 cm of insulation, respectively, median demand met the less stringent OIB major-renovation limit in one, nine and ten of the ten geometries. The corresponding counts for the 2030 new-build threshold under compliance path 1 were zero, one and ten. These comparisons use conditioned GFA. The simulated weather differs from the reference climate.
+
+For the remaining catalogue comparisons we use net floor area. Across the 43,200 equally weighted V7 configurations, median annual space heating demand falls from 167.3 kWh/m² NFA in unrefurbished buildings to 66.1, 40.1 and 8.7 kWh/m² NFA at the 10, 20 and 30 cm insulation standards, respectively (@fig-energy-demand-and-pv).
 
 Median annual electricity demand is 31.8 kWh/m² NFA with district heating, biomass, gas or oil. It ranges from 62.1 to 81.2 kWh/m² NFA with heat pumps and reaches 165.4 kWh/m² NFA with direct electric heating.
 
 At 90% roof coverage, annual PV generation ranges from 32.6 kWh/m² NFA in the seven-storey residential building to 228.5 kWh/m² NFA in single-storey buildings. The common yield profile leaves geometry and roof coverage as the only sources of variation.
 
-The median ratio of simulated to reference space heating demand was 1.08 for the renovation plan (60 geometry–period combinations) and 1.01 for TABULA (42 residential combinations) (@fig-heating-plausibility). Of the latter, 25 fell within the published range. Eight low-rise cases exceeded it and nine larger apartment blocks fell below it.
+### Comparing roofs at similar electricity demand
 
-At 10, 20 and 30 cm of insulation, respectively, median demand met the less stringent OIB major-renovation limit in one, nine and ten of the ten geometries. The corresponding counts for the 2030 new-build threshold under compliance path 1 were zero, one and ten. These comparisons use conditioned GFA. The simulated weather differs from the reference climate.
+We selected 30 V7 configurations with the 20 cm package, air-source heat pump, conventional control, Vienna weather and medium thermal mass. For each of the ten geometries, we compared 30%, 70% and 90% PV roof coverage (@fig-roof-example). The four-storey multi-family building and the five-storey apartment block both use 48.9 kWh of electricity per m² NFA per year to one decimal place. At 90% coverage their roofs generate 57.1 and 45.7 kWh/m² respectively. This leaves an annual surplus of 8.3 kWh/m² for the first building and a deficit of 3.2 kWh/m² for the second.
+
+![A catalogue comparison with fixed envelope, heat supply, operating mode, climate and thermal mass. (A) Annual electricity demand comprises user loads and building services, including heating, cooling, hot water and ventilation. (B) Rooftop PV generation less gross electricity demand for three fractions of roof area covered. Each cell represents one configuration. Numbers after building types give storeys. Balances use unrounded values.](results/figures/catalogue_roofs.svg){#fig-roof-example fig-alt="In the Vienna example two of ten geometries have an electricity surplus at 30% roof coverage, seven at 70% and eight at 90%."}
 
 ## 3.2 Annual surpluses by building configuration
 
@@ -24,7 +34,11 @@ With district heating, biomass, gas or oil, 61.7% of configurations meet the ele
 
 The share meeting both criteria rises from 12.8% for unrefurbished envelopes to 29.8%, 36.7% and 43.7% at 10, 20 and 30 cm of insulation. Across geometries it ranges from zero in seven-storey residential buildings to 48.3% in single-storey non-residential buildings.
 
+![Annual surplus frequencies in the unweighted library. Each row compares electricity (circles) with primary energy (diamonds) for the same configurations. **(A)** groups them by geometry and PV roof coverage. Numbers after building types indicate storeys. **(B)** groups them by heating system and envelope preset. Original denotes the six unrefurbished classes. HP denotes heat pump.](results/figures/catalogue_pairs.svg){#fig-positive-energy-determinants fig-alt="Paired points show that no configuration achieves a surplus without PV. At 30% coverage, only single-storey buildings achieve both surpluses."}
+
 ### Matched configuration pairs
+
+The roof comparison holds the heating system fixed. To examine what happens when a single design choice changes, we paired configurations with identical settings in the other six dimensions (@fig-matched-changes). Raising PV coverage improves both median balances. Switching from gas to a heat pump moves them in opposite directions.
 
 Increasing PV coverage from 30% to 70% moves 32.8% of matched pairs into an electricity surplus and 27.8% into a primary energy surplus (@tbl-paired-effects). Improving an unrefurbished envelope to the 10 cm standard raises the median primary energy balance by 88.2 kWh/(m² NFA·a).
 
@@ -32,7 +46,7 @@ Across 4,800 pairs, moving from the 20 cm to the 30 cm package increases the pri
 
 Replacing gas heating with a heat pump lowers the median electricity balance by 31.3–50.9 kWh/(m² NFA·a), depending on the heat source. The median primary energy balance improves by 91.1–127.2 kWh/(m² NFA·a). No pair loses a primary energy surplus.
 
-![Annual surplus frequencies in the unweighted library. Each row compares electricity (circles) with primary energy (diamonds) for the same configurations. **(A)** groups them by geometry and PV roof coverage. Numbers after building types indicate storeys. **(B)** groups them by heating system and envelope preset. Original denotes the six unrefurbished classes. HP denotes heat pump.](results/figures/catalogue_pairs.svg){#fig-positive-energy-determinants fig-alt="Paired points show that no configuration achieves a surplus without PV. At 30% coverage, only single-storey buildings achieve both surpluses."}
+![Median change in the annual balance when one catalogue dimension changes. Values are the second configuration minus the first, per m² of net floor area. The panels use different scales. Positive values indicate a larger surplus or a smaller deficit. HP denotes heat pump. Each envelope change includes its associated service settings. Section S14 reports the numbers of pairs and changes in surplus status.](results/figures/catalogue_changes.svg){#fig-matched-changes fig-alt="Air-source heat pumps replacing gas reduce the median electricity balance by 50.9 and improve the primary energy balance by 91.1 kWh per square metre and year on their respective bases."}
 
 ## 3.3 From configurations to the national stock
 
@@ -40,19 +54,25 @@ From 2024 to the main 2040 pathway, net floor area rises from 889.9 to 998.3 mil
 
 In 2024, annual electricity surpluses total 3.1 TWh and deficits total 28.1 TWh. In 2040, surpluses of 23.0 TWh offset deficits of 17.2 TWh. All eight occupied geometries contribute to both sides of the balance (@fig-geometry-contribution).
 
+The 30 cm class illustrates how the stock changes (@fig-stock-mapping). Its 443.1 million m² in 2040 comprise 136.2 million m² already in that class in 2024, 212.5 million m² upgraded from other classes and 94.4 million m² of new construction. These flows describe one feasible reconstruction of the endpoint stocks.
+
 The main reconstruction assigns 295.5 million m² of thermal renovation and 336.4 million m² of heat supply changes in existing buildings. Heat supply changes affect 2.36% of 2024 floor area per year and may coincide with renovation (@fig-stock-transformation, @tbl-sensitivity-flows). The efficiency pathway raises the annual renovation rate from 2.08% to 2.50% and reduces the new construction rate from 0.96% to 0.30% of initial NFA.
 
 ![Contributions to the annual building electricity balance by geometry in the V7 reference and main stocks, weighted by net floor area. Positive and negative configuration balances are summed separately within each geometry before netting. Only the eight geometries with assigned floor area are shown. Rows show residential (orange background) and non-residential uses (blue) in order of increasing storey count. The number after each use gives the storey count.](results/figures/catalogue_geometry.svg){#fig-geometry-contribution fig-alt="The 2040 stock combines 23.0 TWh of annual surpluses and 17.2 TWh of deficits. Both occur within the same building geometries."}
 
 ## 3.4 Energy balances across the four pathways
 
+In the Austrian Transition projection, buildings account for 24.0% of national electricity demand and PV supplies 32.6% of national generation (@fig-stock-energy-balances, A). The corresponding shares in WEM 2025 are 35.1% and 15.6%. Panel B compares these two components with the four modelled building stocks. A national projection and a modelled pathway can agree on one component while differing on the other.
+
 From 2024 to 2040, annual final energy demand excluding ambient heat falls from 133.1 to 79.4 TWh in the main pathway. Electricity demand rises by 2.0 TWh to 35.5 TWh. Rooftop PV generation rises by 32.8 TWh to 41.3 TWh. An annual electricity surplus of 5.8 TWh coexists with a primary energy deficit of 40.7 TWh (@tbl-reference-main).
 
-Reconstructed deep renovation accounts for 1.36 percentage points of the annual 2.08% renovation rate (@fig-envelope-transitions, @tbl-sensitivity-flows).
+Reconstructed deep renovation accounts for 1.36 percentage points of the annual 2.08% renovation rate (@fig-stock-mapping, @tbl-sensitivity-flows).
 
 Across the [four pathways](results/tables/stock_v7.csv), annual electricity surpluses range from 3.22 to 5.78 TWh (@fig-stock-energy-balances). All four primary energy balances remain negative (@tbl-sensitivity-energy). The efficiency pathway reduces annual final energy demand by 19.3 TWh relative to the main pathway. [Space heating](results/tables/space_heat_changes.csv) accounts for 16.0 TWh of this reduction. Annual electricity demand falls by 3.11 TWh. Lower total user loads on a smaller floor area account for 2.46 TWh (79%) of the decrease (@tbl-stock-scope).
 
-Higher fan electricity per m² in the efficiency pathway almost offsets the corresponding saving in heating electricity ([service assumptions](#sec-services)).
+The main pathway uses 26.77 TWh/year for user loads and 8.71 TWh/year for building services. User loads alone thus account for 89.2% of the 30 TWh/year projected for all building electricity in Transition. Higher fan electricity per m² in the efficiency pathway almost offsets the corresponding saving in heating electricity ([service assumptions](#sec-services)).
+
+![Austrian projections and modelled building stocks in 2040. (A) G and D denote national electricity generation and demand. Percentages give PV and building shares of the respective published totals. Negative net imports denote exports. Section S11 lists sources and discrepancies. (B) Building electricity demand and PV generation use the same scale. The projections cover all PV sites. The model covers roofs only and excludes ambient heat from final energy. (C) Stock balances and the share of net floor area with a surplus under each criterion. Primary energy is in TWh of primary energy per year.](results/figures/catalogue_scenarios.svg){#fig-stock-energy-balances fig-alt="National generation and demand by component for five projections. Across four modelled stocks, annual building electricity demand ranges from 32.4 to 38.0 TWh and rooftop generation from 37.5 to 41.3 TWh. All four have an electricity surplus and a primary energy deficit."}
 
 At equal stock size, envelope targets, biomass share and PV generation, electrification uses 7.0 TWh/year less final energy and 2.5 TWh/year more electricity than the district heating pathway. The share of floor area with an electricity surplus falls from 43.2% to 41.0%. The share with a primary energy surplus rises from 30.2% to 31.0%. Applying a common district heat factor of 0.33 to both end uses in `FW_erneu` reverses the order of these two pathways by primary energy balance. All four pathways retain a primary energy deficit in this sensitivity ([District heat factors](#sec-heat-factors)).
 

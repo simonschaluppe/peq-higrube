@@ -1,11 +1,13 @@
 """Build the Frontiers upload files from the same QMD used on the project site.
 
 Requires Pandoc, Python with python-docx and Pillow, and Node with sharp.
-Build the four print figures using notebook 03 section 7 first.
+Use the saved heating export and notebook 03 section 7 for print figures.
+Run with --review after the Quarto HTML render to pin the review data links.
 """
 import os
 import re
 import shutil
+import sys
 import subprocess
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
@@ -294,7 +296,7 @@ def word_indices(doc):
     assert not body.xpath('.//m:limLoc[@m:val="undOvr"]')
 
 
-def style(path, supplement):
+def style(path, supplement, figure_count):
     doc=Document(path)
     sec=doc.sections[0]
     sec.page_width,sec.page_height=Mm(210),Mm(297)
@@ -371,7 +373,7 @@ def style(path, supplement):
             if active and not p.style.name.startswith("Heading"):
                 count+=len("".join(p._p.xpath(".//w:t/text()")).split())
         info=next(p for p in doc.paragraphs if p.text=="Original Research")
-        info.text=f"Original Research     {count:,} words     4 figures     2 tables"
+        info.text=f"Original Research     {count:,} words     {figure_count} figures     {len(doc.tables)} tables"
         print("Main text words:",count)
     style_tables(doc,supplement)
     word_indices(doc)
@@ -379,7 +381,7 @@ def style(path, supplement):
     if not supplement:
         assert len(doc.element.body.xpath(".//m:oMathPara")) == 7
     else:
-        assert len(doc.inline_shapes) == 21
+        assert len(doc.inline_shapes) == figure_count
     doc.core_properties.author="Simon Schneider, Raphael Drexel, Thomas Zelger" if not supplement else ""
     doc.core_properties.title=doc.paragraphs[0].text
     doc.core_properties.comments=""
@@ -389,7 +391,8 @@ def style(path, supplement):
 def build():
     TMP.mkdir(parents=True,exist_ok=True)
     OUT.mkdir(parents=True,exist_ok=True)
-    for idx,md in enumerate(prepare(*parts())):
+    sources = parts()
+    for idx,md in enumerate(prepare(*sources)):
         name=["Manuscript","Supplement"][idx]
         text=TMP/(name+".md")
         text.write_text(md,encoding="utf-8")
@@ -398,9 +401,24 @@ def build():
                         "--citeproc", "--csl", ROOT/"inputs/frontiers.csl",
                         "--bibliography", ROOT/"../../references.bib",
                         "--metadata", "lang=en-GB", "-o", path],cwd=TMP,check=True)
-        style(path,idx)
+        style(path, idx, len(FIG.findall(sources[idx])))
         print(path.name,path.stat().st_size)
 
 
-if __name__=="__main__":
-    build()
+def review():
+    """Package the standalone Quarto review with links to the archived source data."""
+    source = ROOT / "_preview/manuscript.html"
+    html = source.read_text(encoding="utf-8")
+    if len(re.findall(r'<img\b[^>]*\bsrc="data:image/', html)) != sum(len(FIG.findall(s)) for s in parts()):
+        raise ValueError("Check embedded figures in the standalone HTML render")
+    html = re.sub(r'href="(?:\./)?((?:results|inputs)/[^"]+)"',
+                  lambda m: f'href="{REPO}{m[1]}"', html)
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "Review.html").write_text(html, encoding="utf-8", newline="\n")
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["--review"]:
+        review()
+    else:
+        build()

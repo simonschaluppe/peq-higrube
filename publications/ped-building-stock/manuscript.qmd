@@ -26,7 +26,7 @@ execute:
 abstract: |
   Building stock models can reproduce a sector’s annual energy balance while obscuring which buildings generate surpluses. We developed an Austrian catalogue of ten building archetypes and 43,200 configurations simulated hourly. We classified annual electricity and primary energy balances for each configuration before weighting them by net floor area (NFA). We applied the catalogue to the Austrian stock in 2024 and four pathways to 2040. A separate set of 144 stock variants allowed paired comparisons of geometry mapping and rooftop photovoltaic (PV) allocation.
 
-  The mapping of detached houses changed the assessment of roof availability. With 30% of every roof covered by PV, all 48 matched sets showed annual electricity deficits when one- and two-storey houses shared a two-storey archetype. Representing the two heights separately gave surpluses in all 48 sets. At a common annual demand of 30 TWh and equal installed capacity, allocating PV to taller buildings first increased the share of NFA with an electricity surplus under both mappings. With the reference mapping, the median rose from 32.2% to 37.1%. In the main 2040 pathway, 43.2% of NFA had an electricity surplus and 29.7% had a primary energy surplus.
+  In Vienna, two residential archetypes with nearly identical electricity demand per m² and 90% roof coverage gave opposite annual balances. The four-storey building produced a surplus and the five-storey building a deficit. With 30% of every roof covered by PV, all 48 matched sets showed annual electricity deficits when one- and two-storey houses shared a two-storey archetype. Representing the two heights separately gave surpluses in all 48 sets. At a common annual demand of 30 TWh and equal installed capacity, allocating PV to taller buildings first increased the share of NFA with an electricity surplus under both mappings. With the reference mapping, the median rose from 32.2% to 37.1%. In the main 2040 pathway, 43.2% of NFA had an electricity surplus and 29.7% had a primary energy surplus.
 
   The catalogue distinguishes conclusions that depend on the stock representation from those that persist across alternative mappings. Applying these findings to Positive Energy Districts requires local evidence on conditioned floor area, roof availability, building use and energy supply.
 ---
@@ -68,7 +68,7 @@ The authors declare that the research was conducted in the absence of any commer
 
 # Acknowledgements {.unnumbered}
 
-The authors used ChatGPT and Codex (OpenAI, models including Astra 6.3 and GPT-6) for assistance with code, documentation, figure preparation, literature screening, manuscript drafting and English editing. The project’s development record also documents the use of Perplexity Computer (Perplexity AI, December 2026) for analysis notebooks, figures and methods text. The authors take responsibility for the analysis and content of this article.
+The authors used ChatGPT and Codex (OpenAI, models including Astra 6.3 and GPT-6) for assistance with code, documentation, figure preparation, literature screening, manuscript drafting and English editing. The authors take responsibility for the analysis and content of this article.
 
 # References {.unnumbered}
 
