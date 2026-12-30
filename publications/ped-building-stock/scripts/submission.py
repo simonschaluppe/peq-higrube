@@ -229,17 +229,17 @@ def style_tables(doc, supplement):
             col.width=Mm(169*w/100)
         tbl=t._tbl.tblPr
         mar=tag("tblCellMar")
-        for a,val in (("top",44),("bottom",44),("left",60),("right",60)):
+        for a,val in (("top",44),("left",60),("bottom",44),("right",60)):
             mar.append(tag(a, type="dxa",w=val))
-        tbl.append(mar)
+        tbl.insert_element_before(mar,"w:tblLook")
         borders=tag("tblBorders")
         for a in ("top","bottom","insideH"):
             borders.append(tag(a,val="single",sz=4,color="B9CAD3"))
-        tbl.append(borders)
+        tbl.insert_element_before(borders,"w:tblLayout","w:tblCellMar","w:tblLook")
         for k,r in enumerate(t.rows):
             pr=r._tr.get_or_add_trPr()
-            pr.append(tag("cantSplit"))
-            if k==0:
+            pr.insert_element_before(tag("cantSplit"),"w:trHeight","w:tblHeader")
+            if k==0 and pr.find(qn("w:tblHeader")) is None:
                 pr.append(tag("tblHeader"))
             for idx,c in enumerate(r.cells):
                 c.width=Mm(169*frac[idx]/100)
@@ -248,7 +248,9 @@ def style_tables(doc, supplement):
                 for p in c.paragraphs:
                     pf=p.paragraph_format
                     pf.space_before=pf.space_after=Pt(0)
-                    pf.keep_with_next=k==0
+                    # Keep short tables intact. Longer tables repeat the header
+                    # and can break between complete rows.
+                    pf.keep_with_next=k==0 or (len(t.rows)<=9 and k<len(t.rows)-1)
                     pf.line_spacing=1
                     for run in p.runs:
                         run.font.name="Times New Roman"
@@ -261,6 +263,8 @@ def style_tables(doc, supplement):
             assert p.text.startswith("Table "), p.text[:75]
             p.paragraph_format.keep_together=True
             p.paragraph_format.keep_with_next=True
+            if identifiers[j-1] in {"tbl-flex-heat-cool", "tbl-pv-variants", "tbl-site-audit"}:
+                p.paragraph_format.page_break_before=True
             p.paragraph_format.space_before=Pt(7)
             p.paragraph_format.space_after=Pt(5)
 
@@ -311,6 +315,11 @@ def word_indices(doc):
                 if any(c.tag != qn("m:r") for c in part):
                     raise ValueError("Complex inline index requires an equation")
                 value = math_text(part)
+                # Readers that ignore w:vertAlign would turn 10^9 into 109.
+                # Keep signed integer powers legible in plain text as well.
+                if shift == "sup" and re.fullmatch(r"[−+]?\d+", value):
+                    yield text_run(value.translate(str.maketrans("0123456789−+", "⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺")))
+                    continue
                 yield text_run(value, len(value) == 1 and value.isalpha() and
                                part.find(".//m:sty", part.nsmap) is None, shift)
             else:
@@ -391,9 +400,6 @@ def style(path, supplement, figure_count):
             is_refs=True
         if p.text in ("Figure captions","Tables"):
             is_refs=False
-        if supplement and (p.text=="Annual grid imports by accounting channel"
-                           or p.text.startswith("Table S23. ")):
-            pf.page_break_before=True
         if is_refs and p.text!="References":
             pf.space_after=Pt(3)
             pf.left_indent=Mm(5)
@@ -401,7 +407,9 @@ def style(path, supplement, figure_count):
             pf.keep_together=True
             for r in p.runs:
                 r.font.size=Pt(10.5)
-        if p.text in ("Tables", "Figure captions") and not supplement:
+        if p.text in ("References", "Tables", "Figure captions"):
+            pf.page_break_before=True
+        if supplement and p.text.startswith(("S20 User loads", "S21 PV allocation", "S25 National comparison")):
             pf.page_break_before=True
         if p._p.xpath(".//w:drawing"):
             pf.keep_with_next=True
@@ -417,6 +425,11 @@ def style(path, supplement, figure_count):
                 run.font.size=Pt(10 if supplement else 10.5)
         if p._p.xpath(".//m:oMathPara"):
             pf.keep_together=True
+            pf.keep_with_next=True
+            before=p._p.getprevious()
+            if before is not None and before.tag==qn("w:p"):
+                from docx.text.paragraph import Paragraph
+                Paragraph(before,doc).paragraph_format.keep_with_next=True
     if not supplement:
         # Count narrative paragraphs and citations only, from Introduction through Conclusions.
         active=False
