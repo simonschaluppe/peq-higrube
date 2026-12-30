@@ -34,7 +34,7 @@ L 509.724 70.9767
 L 509.724 14.5233
 L 12.276 14.5233
 z
-" clip-path="url(#pd71a80f991)" style="fill: #305c91; opacity: 0.065"/>
+" clip-path="url(#pd71a80f991)" style="fill: #f3f6f8"/>
    </g>
    <g id="patch_3">
     <path d="M 12.276 70.9767
@@ -42,7 +42,7 @@ L 15.8292 70.9767
 L 15.8292 14.5233
 L 12.276 14.5233
 z
-" clip-path="url(#pd71a80f991)" style="fill: #305c91"/>
+" clip-path="url(#pd71a80f991)" style="fill: #182f42"/>
    </g>
    <g id="patch_4">
     <path d="M 12.276 142.0767
@@ -50,7 +50,7 @@ L 509.724 142.0767
 L 509.724 85.6233
 L 12.276 85.6233
 z
-" clip-path="url(#pd71a80f991)" style="fill: #305c91; opacity: 0.065"/>
+" clip-path="url(#pd71a80f991)" style="fill: #f3f6f8"/>
    </g>
    <g id="patch_5">
     <path d="M 12.276 142.0767
@@ -58,105 +58,143 @@ L 15.8292 142.0767
 L 15.8292 85.6233
 L 12.276 85.6233
 z
-" clip-path="url(#pd71a80f991)" style="fill: #305c91"/>
+" clip-path="url(#pd71a80f991)" style="fill: #182f42"/>
    </g>
    <g id="patch_6">
+    <path d="M 134.1 128.2122
+L 142.2216 128.2122
+L 142.2216 120.1068
+L 134.1 120.1068
+z
+" clip-path="url(#pd71a80f991)" style="fill: #5fb564"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 271.152 128.2122
+L 279.2736 128.2122
+L 279.2736 120.1068
+L 271.152 120.1068
+z
+" clip-path="url(#pd71a80f991)" style="fill: #7e1141"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 391.9608 128.2122
+L 400.0824 128.2122
+L 400.0824 120.1068
+L 391.9608 120.1068
+z
+" clip-path="url(#pd71a80f991)" style="fill: #a06a0d"/>
+   </g>
+   <g id="patch_9">
     <path d="M 12.276 213.1767
 L 509.724 213.1767
 L 509.724 156.7233
 L 12.276 156.7233
 z
-" clip-path="url(#pd71a80f991)" style="fill: #00796e; opacity: 0.065"/>
+" clip-path="url(#pd71a80f991)" style="fill: #f3f6f8"/>
    </g>
-   <g id="patch_7">
+   <g id="patch_10">
     <path d="M 12.276 213.1767
 L 15.8292 213.1767
 L 15.8292 156.7233
 L 12.276 156.7233
 z
-" clip-path="url(#pd71a80f991)" style="fill: #00796e"/>
+" clip-path="url(#pd71a80f991)" style="fill: #182f42"/>
    </g>
-   <g id="patch_8">
+   <g id="patch_11">
     <path d="M 12.276 284.2767
 L 509.724 284.2767
 L 509.724 227.8233
 L 12.276 227.8233
 z
-" clip-path="url(#pd71a80f991)" style="fill: #00796e; opacity: 0.065"/>
+" clip-path="url(#pd71a80f991)" style="fill: #f3f6f8"/>
    </g>
-   <g id="patch_9">
+   <g id="patch_12">
     <path d="M 12.276 284.2767
 L 15.8292 284.2767
 L 15.8292 227.8233
 L 12.276 227.8233
 z
-" clip-path="url(#pd71a80f991)" style="fill: #00796e"/>
+" clip-path="url(#pd71a80f991)" style="fill: #182f42"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 378.2556 131.8383
+L 378.2556 116.4807
+" clip-path="url(#pd71a80f991)" style="fill: none; stroke: #d5dfe5; stroke-width: 2; stroke-linecap: square"/>
    </g>
    <g id="text_1">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #305c91" x="26.4888" y="45.785312" transform="rotate(-0 26.4888 45.785312)">1  Simulate</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="26.4888" y="45.785312" transform="rotate(-0 26.4888 45.785312)">1  Simulate</text>
    </g>
    <g id="text_2">
-    <text style="font-weight: 700; font-size: 9.6px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="139.176" y="35.5497" transform="rotate(-0 139.176 35.5497)">Geometry · envelope · heat supply · PV coverage</text>
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="134.1" y="35.5497" transform="rotate(-0 134.1 35.5497)">43,200 configurations × 8,760 hours</text>
    </g>
    <g id="text_3">
-    <text style="font-size: 9.35px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="139.176" y="55.639516" transform="rotate(-0 139.176 55.639516)">Control · climate · thermal mass   /   43,200 configurations</text>
+    <text style="font-size: 9.2px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="134.1" y="55.598125" transform="rotate(-0 134.1 55.598125)">Geometry · envelope · heat supply · PV size · control · climate · mass</text>
    </g>
-   <g id="patch_10">
+   <g id="patch_13">
     <path d="M 60.498 64.660465
-Q 60.498 78.585398 60.498 90.721478
-" style="fill: none; stroke: #305c91; stroke-width: 1.6; stroke-linecap: round"/>
-    <path d="M 62.498 86.721478
-L 60.498 90.721478
-L 58.498 86.721478
+Q 60.498 78.585398 60.498 90.274264
+" style="fill: none; stroke: #182f42; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 62.498 86.274264
+L 60.498 90.274264
+L 58.498 86.274264
 z
-" style="fill: #305c91; stroke: #305c91; stroke-width: 1.6; stroke-linecap: round"/>
+" style="fill: #182f42; stroke: #182f42; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="text_4">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #305c91" x="26.4888" y="116.842344" transform="rotate(-0 26.4888 116.842344)">2  Classify</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="26.4888" y="116.842344" transform="rotate(-0 26.4888 116.842344)">2  Classify</text>
    </g>
    <g id="text_5">
-    <text style="font-weight: 700; font-size: 9.6px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="139.176" y="106.6872" transform="rotate(-0 139.176 106.6872)">8,760 hours → annual balance per m² of net floor area (NFA)</text>
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="134.1" y="106.6872" transform="rotate(-0 134.1 106.6872)">Test two annual balances per m² of net floor area (NFA)</text>
    </g>
    <g id="text_6">
-    <text style="font-size: 9.35px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="139.176" y="126.739516" transform="rotate(-0 139.176 126.739516)">Test electricity and primary energy separately before aggregation</text>
-   </g>
-   <g id="patch_11">
-    <path d="M 60.498 135.760465
-Q 60.498 149.685398 60.498 161.821478
-" style="fill: none; stroke: #305c91; stroke-width: 1.6; stroke-linecap: round"/>
-    <path d="M 62.498 157.821478
-L 60.498 161.821478
-L 58.498 157.821478
-z
-" style="fill: #305c91; stroke: #305c91; stroke-width: 1.6; stroke-linecap: round"/>
+    <text style="font-size: 9.2px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="146.2824" y="126.698125" transform="rotate(-0 146.2824 126.698125)">On-site PV generation</text>
    </g>
    <g id="text_7">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #00796e" x="26.4888" y="187.942344" transform="rotate(-0 26.4888 187.942344)">3  Weight</text>
+    <text style="font-size: 9.2px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="283.3344" y="126.698125" transform="rotate(-0 283.3344 126.698125)">Electricity demand</text>
    </g>
    <g id="text_8">
-    <text style="font-weight: 700; font-size: 9.6px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="139.176" y="177.7872" transform="rotate(-0 139.176 177.7872)">2024 census: 889.9 million m² of NFA</text>
+    <text style="font-size: 9.2px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="404.1432" y="126.698125" transform="rotate(-0 404.1432 126.698125)">Primary energy</text>
    </g>
    <g id="text_9">
-    <text style="font-size: 9.35px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="139.176" y="197.839516" transform="rotate(-0 139.176 197.839516)">Assign area to 9,984 configurations and retain both signs</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #182f42" x="258.9696" y="127.194812" transform="rotate(-0 258.9696 127.194812)">−</text>
    </g>
-   <g id="patch_12">
-    <path d="M 60.498 206.860465
-Q 60.498 220.785398 60.498 232.921478
-" style="fill: none; stroke: #00796e; stroke-width: 1.6; stroke-linecap: round"/>
-    <path d="M 62.498 228.921478
-L 60.498 232.921478
-L 58.498 228.921478
+   <g id="patch_14">
+    <path d="M 60.498 135.760465
+Q 60.498 149.685398 60.498 161.374264
+" style="fill: none; stroke: #182f42; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 62.498 157.374264
+L 60.498 161.374264
+L 58.498 157.374264
 z
-" style="fill: #00796e; stroke: #00796e; stroke-width: 1.6; stroke-linecap: round"/>
+" style="fill: #182f42; stroke: #182f42; stroke-width: 2; stroke-linecap: round"/>
    </g>
    <g id="text_10">
-    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #00796e" x="26.4888" y="259.085312" transform="rotate(-0 26.4888 259.085312)">4  Compare</text>
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="26.4888" y="187.942344" transform="rotate(-0 26.4888 187.942344)">3  Weight</text>
    </g>
    <g id="text_11">
-    <text style="font-weight: 700; font-size: 9.6px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="139.176" y="248.8497" transform="rotate(-0 139.176 248.8497)">Four pathways to 2040 and a separate allocation test</text>
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="134.1" y="177.7497" transform="rotate(-0 134.1 177.7497)">Assign 889.9 million m² to 9,984 configurations in 2024</text>
    </g>
    <g id="text_12">
-    <text style="font-size: 9.35px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="139.176" y="268.939516" transform="rotate(-0 139.176 268.939516)">Compare energy totals and the NFA share with a surplus</text>
+    <text style="font-size: 9.2px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="134.1" y="197.798125" transform="rotate(-0 134.1 197.798125)">Sum the areas and energy flows of surplus and deficit cases separately.</text>
+   </g>
+   <g id="patch_15">
+    <path d="M 60.498 206.860465
+Q 60.498 220.785398 60.498 232.474264
+" style="fill: none; stroke: #182f42; stroke-width: 2; stroke-linecap: round"/>
+    <path d="M 62.498 228.474264
+L 60.498 232.474264
+L 58.498 228.474264
+z
+" style="fill: #182f42; stroke: #182f42; stroke-width: 2; stroke-linecap: round"/>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="26.4888" y="259.085312" transform="rotate(-0 26.4888 259.085312)">4  Compare</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 9.6px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="134.1" y="248.8497" transform="rotate(-0 134.1 248.8497)">Four pathways to 2040 and a separate PV allocation test</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9.2px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="134.1" y="268.898125" transform="rotate(-0 134.1 268.898125)">Report both energy totals and the share of NFA with a surplus.</text>
    </g>
   </g>
  </g>
