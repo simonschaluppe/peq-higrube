@@ -34,30 +34,52 @@ def heating():
     shapes = gp.lade_kubaturen(MODEL/"data/referenz/geometrie/archetypes_all.obj")
     plot = gp.abbildung_hwb_gesamt(ref, skala="linear", kubaturen=shapes, zusatz=other,
                                    label="V7 median", zusatz_label="V5 median")
-    plot.set_size_inches(7.10, 5.85)
+    plot.set_size_inches(7.10, 7.5)
     assert [a.get_title(loc="left") for a in plot.axes] == list(GEOMETRIES)
+    # OIB bands join two indicative reference levels. Hatching and contrasting
+    # outlines distinguish them on both the warm and cool background tints.
+    from matplotlib.patches import Patch
+    renovation = dict(facecolor="#FFF7E8", edgecolor="#995A19", hatch="////", lw=.85)
+    new = dict(facecolor="#F1FAFC", edgecolor="#006064", hatch="\\\\\\\\", lw=.85)
     for ax, (key, name) in zip(plot.axes, GEOMETRIES.items()):
         title = name.replace("Apartment block", "Apartment\nblock")
-        ax.set_title(title, fontsize=8.1, weight="bold", loc="left", pad=5, linespacing=1)
+        ax.set_title(title, fontsize=8.65, weight="bold", loc="left", pad=5, linespacing=1)
         type_band(ax, key)
-        ax.tick_params(axis="both", labelsize=7.1)
+        ax.tick_params(axis="both", labelsize=8.3)
         ax.tick_params(axis="y", pad=1.5)
         ax.tick_params(axis="x", pad=2)
         ax.grid(axis="y", alpha=.45)
         if ax.get_ylabel():
-            ax.set_ylabel("Heating demand (kWh/m² GFA per year)", fontsize=7.55)
-    for item in plot.legends[0].get_texts():
-        item.set_fontsize(7.35)
+            ax.set_ylabel("Heating demand (kWh/m² GFA per year)", fontsize=8.45)
+        # Guard against drawing an OIB key on another dataset if the upstream
+        # model changes the order of its artists.
+        assert [to_hex(o.get_facecolor()[0]) for o in ax.collections[:2]] == ["#c36532", "#6b8e5a"]
+        assert to_hex(ax.collections[2].get_edgecolor()[0]) == "#6b8e5a"
+        for obj, style in zip(ax.collections[:2], [renovation, new]):
+            obj.set_alpha(1)
+            obj.set(**style)
+        ax.collections[2].set(color=INK, linewidth=.85, linestyle="--", zorder=1.8)
+    base = plot.legends[0]
+    h = base.legend_handles
+    base.remove()
+    keys = [*h[:4],
+            Patch(fc=ORANGE, alpha=.13, label="Residential"),
+            Patch(fc=BLUE, alpha=.13, label="Non-residential"),
+            Patch(**renovation, label="OIB 6 renovation (14 and 20)"),
+            Patch(**new, label="OIB 6 new build (8 from 2030 and 13)"),
+            Line2D([], [], color=INK, ls="--", lw=.85, label="OIB 6 new build (9 before 2030)")]
+    plot.legend(handles=keys, loc="outside lower center", ncol=3, fontsize=8.45,
+                handlelength=2.2, columnspacing=2, handleheight=1.15)
     return save(plot, "heating_demand_plausibility_linear_v5_v7", png=False)
 
 
 def restyle_panel(ax, geom, title, colours, legend=False):
     """Update each median and its percentile segment together on an existing axis."""
-    ax.set_title(title, fontsize=8.45, loc="left", pad=7)
+    ax.set_title(title, fontsize=9.15, loc="left", pad=7)
     ax.grid(axis="y", alpha=.57)
-    ax.yaxis.label.set_size(7.8)
-    ax.tick_params(axis="y", labelsize=7.4, pad=2)
-    ax.tick_params(axis="x", labelsize=7.25, pad=2)
+    ax.yaxis.label.set_size(8.7)
+    ax.tick_params(axis="y", labelsize=8.7, pad=2)
+    ax.tick_params(axis="x", labelsize=8.7, pad=2)
     if geom:
         keys = [item.get_text() for item in ax.get_xticklabels()]
         assert keys == list(GEOMETRIES)
@@ -90,24 +112,24 @@ def demand_panels():
     both = gp.abbildung_kennwerte_vergleich(pairs)
     envelope = dict(zip(["#7a7a7a", "#c36532", "#e9be4e", "#405d77"], ENVELOPE.values()))
     roof = dict(zip(["#e9be4e", "#c36532", "#7a2e1a"], PV_LEVELS))
-    for plot, height in [(raw, 4.65), (both, 4.65)]:
+    for plot, height in [(raw, 5.1), (both, 5.1)]:
         plot.set_size_inches(7.10, height)
         restyle_panel(plot.axes[0], True, "A   Space heating", envelope, legend=plot is raw)
         restyle_panel(plot.axes[1], False, "B   Electricity demand", {"#405d77": PURPLE})
-    restyle_panel(raw.axes[2], True, "C   Roof PV", roof, legend=True)
+    restyle_panel(raw.axes[2], True, "C   On-site PV generation", roof, legend=True)
     for ax in (raw.axes[0], raw.axes[2]):
         ax.get_legend().remove()
     keys = [Line2D([], [], color=c, marker="s", markersize=5, lw=0, label=k)
             for k, c in ENVELOPE.items()]
-    keys += [Line2D([], [], color=c, marker="o", markersize=4, lw=0, label=f"{p}% roof")
+    keys += [Line2D([], [], color=c, marker="o", markersize=4, lw=0, label=f"PV{p}")
              for p, c in zip((30, 70, 90), PV_LEVELS)]
-    raw.legend(handles=keys, loc="outside lower center", ncol=7, fontsize=7.8,
+    raw.legend(handles=keys, loc="outside lower center", ncol=7, fontsize=8.7,
                handlelength=.85, columnspacing=1.45)
     both.legends[0].remove()
     handles = [Line2D([], [], color=INK, marker="o", mfc=face, markersize=4, lw=0, label=lab)
                for lab, face in [("V5", "white"), ("V7", INK)]]
     handles += [Line2D([], [], color=c, marker="s", markersize=5, lw=0, label=name)
                 for name, c in ENVELOPE.items()]
-    both.legend(handles=handles, loc="outside lower center", ncol=6, fontsize=8, handlelength=.85)
+    both.legend(handles=handles, loc="outside lower center", ncol=6, fontsize=8.7, handlelength=.85)
     return (save(raw, "energy_demand_and_pv", png=False),
             save(both, "energy_demand_and_pv_v5_v7", png=False))

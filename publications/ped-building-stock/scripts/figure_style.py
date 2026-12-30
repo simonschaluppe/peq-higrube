@@ -38,6 +38,63 @@ def styled(func):
     return draw
 
 
+def pathway_icon(ax, x, y, name, size=9):
+    """Draw the Table 2 symbol at a data position, with a fixed size in points."""
+    from matplotlib.lines import Line2D
+    from matplotlib.offsetbox import AnnotationBbox, DrawingArea
+    from matplotlib.patches import Circle
+
+    unit = size / 16
+    art = DrawingArea(size, size, 0, 0)
+
+    def line(*points):
+        xs, ys = zip(*points)
+        art.add_artist(Line2D([a*unit for a in xs], [b*unit for b in ys],
+                              color=INK, lw=1.42*unit, solid_capstyle="round",
+                              solid_joinstyle="round"))
+
+    if name == "Main":
+        line((3, 1), (3, 15), (9, 15), (9, 13), (14, 13), (14, 7),
+             (8, 7), (8, 9), (3, 9))
+        line((1, 1), (5, 1))
+    elif name in ("Efficiency", "Electrification"):
+        line((1.5, 1), (1.5, 9.5), (8, 15), (14.5, 9.5), (14.5, 1), (1.5, 1))
+        if name == "Efficiency":
+            line((4, 4), (4, 8.5), (8, 12), (12, 8.5), (12, 4))
+            line((8, 9), (8, 4))
+            line((6, 6), (8, 4), (10, 6))
+        else:
+            line((9.5, 10.8), (5.6, 6.8), (10.4, 6.8), (6.6, 2.9))
+    elif name == "District heating":
+        line((8, 13), (8, 8))
+        line((3, 3), (3, 8), (13, 8), (13, 3))
+        for u, v in [(8, 13), (3, 3), (13, 3)]:
+            art.add_artist(Circle((u*unit, v*unit), 2.15*unit, fc="white",
+                                  ec=INK, lw=1.42*unit))
+    else:
+        raise ValueError(f"Unknown pathway {name!r}")
+    return ax.add_artist(AnnotationBbox(art, (x, y), pad=0, frameon=False,
+                                        annotation_clip=False, zorder=10))
+
+
+def export_pathway_icons():
+    """Use exactly the same line art in Table 2 and the figures."""
+    from stock_inputs import PATHWAYS
+    FIGURES.mkdir(parents=True, exist_ok=True)
+    for name in PATHWAYS.values():
+        key = "pathway_" + name.lower().replace(" ", "_")
+        fig = plt.figure(figsize=(16/72, 16/72))
+        ax = fig.add_axes((0, 0, 1, 1))
+        ax.axis("off")
+        pathway_icon(ax, .5, .5, name, size=15)
+        path = FIGURES / (key + ".svg")
+        with plt.rc_context({"svg.hashsalt": key}):
+            fig.savefig(path, transparent=True, metadata={"Date": None, "Title": name})
+        svg = path.read_text(encoding="utf8")
+        path.write_text("\n".join(line.rstrip() for line in svg.splitlines()) + "\n", encoding="utf8")
+        plt.close(fig)
+
+
 def save(fig, name, *, png=None):
     """Stable vector exports. Refresh existing raster alternatives alongside them."""
     FIGURES.mkdir(parents=True, exist_ok=True)

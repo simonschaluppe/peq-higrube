@@ -157,20 +157,29 @@ def stock_flows():
 
 @styled
 def flows(measures):
-    """Show measures from the four V7 reconstructions."""
-    labels = ["Main", "Efficiency", "District heating", "Electrification"]
+    """Show measures from the four V7 reconstructions on one common scale."""
+    from figure_style import pathway_icon
+    from stock_inputs import PATHWAYS
+
+    labels = list(PATHWAYS.values())
     cases = measures.pivot(index="pathway", columns="Massnahme", values="Flaeche_m2").loc[labels] / 1e6
-    fig,axes=plt.subplots(1,3,figsize=(11.2,3.3),sharey=True,layout="constrained")
-    for ax,title,metric in zip(axes,["A   New construction","B   Thermal renovation","C   Heat supply change"],
-                               ["Neubaurate","Thermische Sanierungsrate","Versorgungswechselrate"]):
-        ax.set(title=title, xlabel="Million m² NFA")
-        for y,value in enumerate(cases[metric]):
-            ax.barh(y,value,height=.48,color=BLUE if y==0 else TEAL)
-            ax.text(value+5,y,f"{value:.1f}",va="center",fontsize=9)
-        ax.set(xlim=(0,435),xticks=[0,100,200,300,400],yticks=range(4),yticklabels=labels)
-    axes[0].tick_params(axis="y", labelsize=11)
-    axes[0].invert_yaxis()
-    return save(fig,"stock_transformation")
+    fig, axes = plt.subplots(1, 3, figsize=(7.08, 2.26), sharey=True)
+    fig.subplots_adjust(left=.18, right=.996, top=.75, bottom=.16, wspace=.105)
+    fig.text(.004, .92, "Stock transformations from 2024 to 2040", weight="bold", fontsize=10.4)
+    fig.text(.996, .92, "Million m² NFA", ha="right", fontsize=9, weight="bold")
+    for ax, title, metric in zip(axes, ["A   New construction", "B   Thermal renovation", "C   Heat supply change"],
+                                 ["Neubaurate", "Thermische Sanierungsrate", "Versorgungswechselrate"]):
+        ax.set_title(title, fontsize=9, pad=5, loc="left")
+        ax.set(xlim=(0, 480), ylim=(3.5, -.5), xticks=[0, 100, 200, 300, 400], yticks=[])
+        ax.tick_params(labelsize=8.8)
+        ax.grid(axis="x")
+        for y, value in enumerate(cases[metric]):
+            ax.barh(y, value, height=.50, color=BLUE if y==0 else TEAL)
+            ax.text(value+10, y, f"{value:.1f}", va="center", fontsize=8.8, weight="bold")
+    for y, label in enumerate(labels):
+        pathway_icon(axes[0], -321, y, label, size=11)
+        axes[0].text(-283, y, label, va="center", fontsize=8.8)
+    return save(fig, "stock_transformation")
 
 
 @styled
@@ -283,36 +292,57 @@ def determinants():
 
 @styled
 def cohorts(results, pvshares):
-    fig,axes=plt.subplots(2,2,sharex=True,sharey=True,figsize=(10,6),layout="constrained")
-    paths=["Reference","Moderate","Low","Stress"]
-    for ax,((hp,dh),group) in zip(axes.flat,results.query("pathway=='Main'").groupby(["house_target_pct","dense_target_pct"])):
-        g=group.set_index("pv_path").loc[paths]
-        for i,r in enumerate(g.itertuples()):
-            ax.plot([r.pv_TWh,r.demand_TWh],[i,i],color="#849398",lw=2,zorder=1)
-        ax.scatter(g.pv_TWh,range(4),marker="D",s=40,color=PV,label="Roof PV",zorder=2)
-        ax.scatter(g.demand_TWh,range(4),s=42,color=PURPLE,label="Building demand",zorder=3)
-        ax.set(yticks=range(4),yticklabels=paths,ylim=(3.6,-.6))
+    """Show the same five Main allocations as the paired Main/Efficiency comparison."""
+    from figure_style import pathway_icon
+
+    def title_icon(ax, height):
+        x, y = ax.transData.inverted().transform(ax.figure.transFigure.transform((.015, height)))
+        pathway_icon(ax, x, y, "Main", size=11)
+
+    paths = ["Reference", "Moderate", "Low", "Stress + retrofit", "Stress"]
+    order = range(len(paths))
+    main = results.query("pathway == 'Main'")
+    assert len(main) == 4*len(paths)
+    fig, axes = plt.subplots(2, 2, sharex=True, sharey=True, figsize=(7.08, 4.65))
+    fig.subplots_adjust(left=.202, right=.99, top=.857, bottom=.208, hspace=.20, wspace=.12)
+    fig.text(.04, .95, "Main 2040   ·   Residential heat supply and PV allocation", fontsize=10.4, weight="bold")
+    for ax, ((hp, dh), group) in zip(axes.flat, main.groupby(["house_target_pct", "dense_target_pct"])):
+        g = group.set_index("pv_path").loc[paths]
+        for i, r in enumerate(g.itertuples()):
+            ax.plot([r.pv_TWh, r.demand_TWh], [i, i], color="#849398", lw=2, zorder=1)
+        ax.scatter(g.pv_TWh, order, marker="D", s=32, color=PV, label="On-site PV generation", zorder=2)
+        ax.scatter(g.demand_TWh, order, s=34, color=PURPLE, label="Gross building electricity demand", zorder=3)
+        ax.set(yticks=order, yticklabels=paths, ylim=(len(paths)-.5, -.5), xlim=(10, 45))
+        ax.tick_params(labelsize=8.7)
         if ax in axes[0]:
-            ax.set_title(f"Dense housing · {dh:.0f}% district heat target")
+            ax.set_title(f"Dense housing · {dh:.0f}% district heat target", fontsize=8.75, pad=6)
         if ax in axes[:, 0]:
-            ax.set_ylabel(f"Houses · {hp:.0f}% HP target", labelpad=9, weight="bold")
+            ax.set_ylabel(f"Houses · {hp:.0f}% HP", fontsize=8.7, labelpad=5, weight="bold")
         ax.grid(axis="x")
-        ax.spines[["right","top"]].set_visible(False)
-    for ax in axes[-1]: ax.set_xlabel("Annual electricity (TWh)")
-    fig.legend(*axes.flat[0].get_legend_handles_labels(),loc="outside lower center",ncol=2,frameon=False)
-    heat = save(fig,"pv_heat_sensitivity")
-    fig,axes=plt.subplots(1,3,figsize=(11,3.8),sharey=True,layout="constrained")
-    for ax,cohort in zip(axes,["New","Renovated","Other existing"]):
-        data=pvshares.query("pathway=='Main' and cohort==@cohort").set_index("pv_path").loc[paths]
-        left=np.zeros(len(data))
-        for label,colour in zip(["PV0","PV30","PV70","PV90"],[PALE,*PV_LEVELS]):
-            ax.barh(range(4),data[label],left=left,color=colour,label=label)
-            left+=data[label].to_numpy()
-        np.testing.assert_allclose(left,100)
-        ax.set(title=cohort,xlabel="Share of cohort NFA (%)",xlim=(0,100),yticks=range(4),yticklabels=paths,ylim=(3.6,-.6))
-        ax.spines[["right","top"]].set_visible(False)
-    fig.legend(*axes[0].get_legend_handles_labels(),loc="outside lower center",ncol=4,frameon=False)
-    return heat, save(fig,"pv_cohort_mix")
+    title_icon(axes[0, 0], .96)
+    fig.text(.596, .103, "Annual electricity (TWh/year)", fontsize=8.7, ha="center")
+    fig.legend(*axes.flat[0].get_legend_handles_labels(), loc="lower center", ncol=2, fontsize=8.7)
+    heat = save(fig, "pv_heat_sensitivity")
+
+    fig, axes = plt.subplots(1, 3, figsize=(7.08, 2.9), sharey=True)
+    fig.subplots_adjust(left=.171, right=.98, top=.737, bottom=.245, wspace=.16)
+    fig.text(.04, .927, "Main 2040   ·   On-site PV sizing by intervention cohort", fontsize=10.4, weight="bold")
+    fig.text(.985, .927, "Share of cohort NFA (%)", fontsize=8.7, ha="right", weight="bold")
+    for ax, cohort in zip(axes, ["New", "Renovated", "Other existing"]):
+        data = pvshares.query("pathway=='Main' and cohort==@cohort").set_index("pv_path").loc[paths]
+        area = data.area_million_m2
+        np.testing.assert_allclose(area, area.iloc[0])
+        left = np.zeros(len(data))
+        for label, colour in zip(["PV0", "PV30", "PV70", "PV90"], [PALE, *PV_LEVELS]):
+            ax.barh(order, data[label], left=left, color=colour, label=label, height=.7)
+            left += data[label].to_numpy()
+        np.testing.assert_allclose(left, 100)
+        ax.set_title(f"{cohort}\n{area.iloc[0]:.1f} million m² NFA", fontsize=8.7, pad=5)
+        ax.set(xlim=(0, 100), xticks=[0, 25, 50, 75, 100], yticks=order, yticklabels=paths, ylim=(len(paths)-.5,-.5))
+        ax.tick_params(labelsize=8.7)
+    title_icon(axes[0], .945)
+    fig.legend(*axes[0].get_legend_handles_labels(), loc="lower center", ncol=4, fontsize=8.7)
+    return heat, save(fig, "pv_cohort_mix")
 
 
 @styled

@@ -3,7 +3,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Rectangle
 from catalogue_views import paired_sets, distributions
-from figure_style import ROOT, BLUE, TEAL, ORANGE, PURPLE, INK, GRID, save, styled
+from figure_style import (ROOT, BLUE, TEAL, ORANGE, PURPLE, INK, GRID, PV,
+                          export_pathway_icons, pathway_icon, save, styled)
 from paper_figures import GEOMETRIES, PRIMARY, table
 from stock_inputs import BASE
 
@@ -12,30 +13,39 @@ WIDTH = 7.05  # inches, intended for a 180 mm two-column layout
 
 @styled
 def workflow():
+    export_pathway_icons()
     base = table("stock_v7").set_index("scenario").loc[BASE]
     fig, ax = plt.subplots(figsize=(WIDTH, 3.95))
     fig.subplots_adjust(0, 0, 1, 1)
     ax.set(xlim=(0, 1), ylim=(0, 4))
     ax.axis("off")
     rows = [
-        ("Simulate", BLUE, "Geometry · envelope · heat supply · PV coverage",
-         "Control · climate · thermal mass   /   43,200 configurations"),
-        ("Classify", BLUE, "8,760 hours → annual balance per m² of net floor area (NFA)",
-         "Test electricity and primary energy separately before aggregation"),
-        ("Weight", TEAL, f"2024 census: {base.nfa_million_m2:.1f} million m² of NFA",
-         f"Assign area to {base.occupied:,.0f} configurations and retain both signs"),
-        ("Compare", TEAL, "Four pathways to 2040 and a separate allocation test",
-         "Compare energy totals and the NFA share with a surplus")]
-    for i, (head, colour, a, b) in enumerate(rows):
+        ("Simulate", "43,200 configurations × 8,760 hours",
+         "Geometry · envelope · heat supply · PV size · control · climate · mass"),
+        ("Classify", "Test two annual balances per m² of net floor area (NFA)", None),
+        ("Weight", f"Assign {base.nfa_million_m2:.1f} million m² to {base.occupied:,.0f} configurations in 2024",
+         "Sum the areas and energy flows of surplus and deficit cases separately."),
+        ("Compare", "Four pathways to 2040 and a separate PV allocation test",
+         "Report both energy totals and the share of NFA with a surplus.")]
+    for i, (head, a, b) in enumerate(rows):
         y = 3.5-i
-        ax.add_patch(Rectangle((.01,y-.397),.98,.794,facecolor=colour,alpha=.065))
-        ax.add_patch(Rectangle((.01,y-.397),.007,.794,facecolor=colour))
-        ax.text(.038,y,f"{i+1}  {head}",va="center",color=colour,fontsize=11,weight="bold")
-        ax.text(.26,y+.138,a,va="center",fontsize=9.6,weight="bold")
-        ax.text(.26,y-.145,b,va="center",fontsize=9.35)
-        if i<3:
-            ax.annotate("",xy=(.105,y-.728),xytext=(.105,y-.28),
-                        arrowprops=dict(arrowstyle="-|>",lw=1.6,color=colour))
+        ax.add_patch(Rectangle((.01, y-.397), .98, .794, facecolor="#F3F6F8"))
+        ax.add_patch(Rectangle((.01, y-.397), .007, .794, facecolor=INK))
+        ax.text(.038, y, f"{i+1}  {head}", va="center", fontsize=11, weight="bold")
+        ax.text(.25, y+.138, a, va="center", fontsize=9.6, weight="bold")
+        if b:
+            ax.text(.25, y-.145, b, va="center", fontsize=9.2)
+        else:
+            for x, label, colour in [(.25, "On-site PV generation", PV),
+                                     (.52, "Electricity demand", PURPLE),
+                                     (.758, "Primary energy", PRIMARY)]:
+                ax.add_patch(Rectangle((x, y-.202), .016, .114, fc=colour))
+                ax.text(x+.024, y-.145, label, va="center", fontsize=9.2)
+            ax.text(.496, y-.145, "−", va="center", ha="center", weight="bold", fontsize=11)
+            ax.plot([.731, .731], [y-.253, y-.037], color=GRID, lw=2)
+        if i < 3:
+            ax.annotate("", xy=(.105, y-.728), xytext=(.105, y-.28),
+                        arrowprops=dict(arrowstyle="-|>", lw=2, color=INK))
     return save(fig,"catalogue_workflow")
 
 
@@ -59,11 +69,11 @@ def pairs():
                    edgecolor=colour, lw=1.1)
         text(x+8, 9, name, 8.5, colour=colour, bold=True)
     line(0, 23, 510, 23)
-    text(0, 37, "A   Archetype and PV roof coverage", 9.8, bold=True)
+    text(0, 37, "A   Archetype and PV system size", 9.8, bold=True)
     text(510, 37, "No surplus without PV", 8.7, "right")
     text(0, 256, "B   Heat supply and envelope package", 9.8, bold=True)
     groups = [
-        (GEOMETRIES, ["0.3", "0.7", "0.9"], ["30%", "70%", "90%"], 56, PV_LEVELS),
+        (GEOMETRIES, ["0.3", "0.7", "0.9"], ["PV30", "PV70", "PV90"], 56, PV_LEVELS),
         (systems, ["unsaniert", "10 cm", "20 cm", "30 cm"], list(ENVELOPE),
          275, list(ENVELOPE.values()))]
     for labels, levels, titles, y0, colours in groups:
@@ -85,7 +95,7 @@ def pairs():
             line(left, y0+6, left+width, y0+6, hue, 2)
             text(centre, y0-2, title, 8.8, "center", INK, True)
             for x in (0, 50, 100):
-                text(left+width*x/100, y0+15, str(x), 7.7, "center")
+                text(left+width*x/100, y0+15, str(x), 8.3, "center")
             for i, pair in enumerate(g.itertuples()):
                 x1, x2 = left+width*pair.strom_positiv, left+width*pair.pe_positiv
                 y = y0+32+16*i
@@ -96,7 +106,7 @@ def pairs():
                 ax.scatter(x1, y-dy, marker="o", s=18, color=PURPLE, zorder=3)
                 ax.scatter(x2, y+dy, marker="D", s=15, facecolor="white", edgecolor=PRIMARY, lw=1, zorder=3)
     line(0, 467, 510, 467)
-    text(0, 479, "Closely spaced points are separated vertically. HP = heat pump. Original includes the six age classes.", 8.1)
+    text(0, 479, "Closely spaced points are separated vertically. HP = heat pump. Original includes the six age classes.", 8.3)
     return save(fig, "catalogue_pairs")
 
 
@@ -124,7 +134,7 @@ def geometry():
     text(0, 53, "Archetype", 8.6, bold=True)
     text(0, 69, "and storeys", 8.3)
     text(509, 53, "NFA", 8.5, "right", INK, True)
-    text(509, 69, "share", 8.2, "right")
+    text(509, 69, "share", 8.3, "right")
     for i, key in enumerate(order):
         y = 93 + 24*i
         c = BLUE if key.startswith("NiWo") else ORANGE
@@ -142,12 +152,14 @@ def geometry():
         v = v.loc[order]
         net = v.surplus + v.deficit
         assert v.deficit.between(-8, 0).all() and v.surplus.between(0, 8).all()
-        text(x, 53, title, 9.3, bold=True)
+        if year == 2040:
+            pathway_icon(ax, x+5, 53, "Main", size=10)
+        text(x+(14 if year == 2040 else 0), 53, title, 9.3, bold=True)
         text(x+174, 69, "Net", 8.3, "right", INK, True)
         centre, unit = x+66, 8.25
         for tick in range(-8, 9, 4):
             pos = centre + tick*unit
-            text(pos, 69, str(tick).replace("-", "−"), 8, "center")
+            text(pos, 69, str(tick).replace("-", "−"), 8.3, "center")
             line(pos, 80, pos, 273, GRID, .55)
         for i, key in enumerate(order):
             y = 93 + 24*i
@@ -159,7 +171,7 @@ def geometry():
         text(x, 290, f"{v.deficit.sum():.2f}".replace("-", "−"), 8.55, colour=ORANGE, bold=True)
         text(x+132, 290, f"{v.surplus.sum():+.2f}", 8.55, "right", TEAL, True)
         text(x+174, 290, f"{net.sum():+.2f}".replace("-", "−"), 8.55, "right", INK, True)
-    text(0, 307, "The NFA share of each archetype is the same in both stocks. Totals use unrounded contributions.", 8.1)
+    text(0, 307, "Each archetype has the same NFA share in both stocks. Totals use unrounded contributions.", 8.3)
     return save(fig, "catalogue_geometry")
 
 

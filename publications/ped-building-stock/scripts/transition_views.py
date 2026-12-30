@@ -6,7 +6,7 @@ from matplotlib.patches import Rectangle
 from benchmarks import MATRIX, TRANSITION
 from catalogue_views import sheet
 from figure_style import (BLUE, GRID, INK, ORANGE, PURPLE, ROOT, SITE, TABLES,
-                          TEAL, save, styled)
+                          TEAL, pathway_icon, save, styled)
 from stock_inputs import PATHWAYS
 
 # Descending order puts the highest output at the top in both panels.
@@ -25,7 +25,7 @@ def area_marker(ax, x, y, marker, face, size=17):
 
 
 def roof_panel(fig, ax, text, line, data, refs, height):
-    text(0, 9, "A   Rooftop PV and annual building electricity demand in 2040", 10.45, bold=True)
+    text(0, 9, "A   On-site PV generation and gross building electricity demand in 2040", 10.45, bold=True)
     text(509, 9, "TWh/year", 9, "right", bold=True)
     line(0, 21, 510, 21)
     # Keep exact positions including the nearly coincident Main and district heat points.
@@ -34,87 +34,100 @@ def roof_panel(fig, ax, text, line, data, refs, height):
     plot = fig.add_axes([x0 / 510, 1 - b / height, (x1 - x0) / 510, (b - t) / height])
     plot.set(xlim=(xmin, xmax), ylim=(ymin, ymax), xticks=range(30, 40),
              yticks=range(15, 46, 5))
-    plot.tick_params(labelsize=8.1)
+    plot.tick_params(labelsize=8.3)
     plot.set_xlabel("Gross building electricity demand (TWh/year)", fontsize=8.8)
-    plot.set_ylabel("Rooftop PV generation (TWh/year)", fontsize=8.8)
+    plot.set_ylabel("On-site PV generation (TWh/year)", fontsize=8.8)
     plot.grid(axis="y", alpha=.85)
     plot.plot([xmin, xmax], [xmin, xmax], color=INK, lw=1.15)
     angle = np.degrees(np.arctan((b - t) / (ymax - ymin) / ((x1 - x0) / (xmax - xmin))))
-    plot.text(31.48, 31.48, "Roof PV = building demand", fontsize=8.25, rotation=angle,
+    plot.text(31.48, 31.48, "On-site PV = building demand", fontsize=8.3, rotation=angle,
               ha="center", va="center", bbox=dict(fc="white", ec="none", pad=1), zorder=5)
 
     text(0, 33, "Projected building demand", 8.6, bold=True)
     # Each callout terminates at the actual projected demand, including both WAM vintages.
     for key, label, px in [("transition_2040", "Transition 2040", 69),
-                           ("wam_2023", "WAM 2023", 165), ("wam_2025", "WAM 2025", 223),
+                           ("wam_2023", "WAM 2023", 154), ("wam_2025", "WAM 2025", 216),
                            ("wem_2025", "WEM 2025", 277), ("wem_2023", "WEM 2023", 341)]:
         value = refs.at[key, "Gebäudestrom"]
         colour = PURPLE if key == TRANSITION else "#687F91"
         plot.axvline(value, ls=(0, (3, 3)), color=colour, lw=.9, zorder=.7)
         px0 = x0 + (x1 - x0) * (value - xmin) / (xmax - xmin)
-        text(px, 46, label, 8, "center", colour, True)
+        text(px, 46, label, 8.3, "center", colour, True)
         line(px, 53, px0, t, colour, .8)
 
     text(393, 33, "Stock variants", 8.85, bold=True)
-    text(393, 47, "48 per PV allocation", 8.15)
+    text(393, 47, "48 per PV allocation", 8.3)
     text(393, 60, "Balance range", 8.4, bold=True)
     matrix = data[data.family == MATRIX]
     for code, pct, shape, colour in GROUPS:
         group = matrix[matrix.pv == code]
         assert len(group) == 48 and group.scenario.is_unique
+        if pct == 40:
+            # The same uptake group is shaded in both panels.
+            plot.axhspan(group.rooftop_TWh.min() - 1, group.rooftop_TWh.max() + 1,
+                         fc="#E6EFF9", lw=0, zorder=-2)
         plot.scatter(group.demand_TWh, group.rooftop_TWh, c=colour, s=22, alpha=.56,
                      linewidths=.45, marker=shape, zorder=3)
         py = b - (group.rooftop_TWh.mean() - ymin) / (ymax - ymin) * (b - t)
+        if pct == 40:
+            ax.add_patch(Rectangle((389, py - 17), 121, 34, fc="#E6EFF9", lw=0, zorder=-2))
         line(392, py - 17, 510, py - 17)
         ax.scatter(397, py - 5, marker=shape, color=colour, s=24)
         text(405, py - 5, f"{pct}% NFA with PV", 8.4, colour=colour, bold=True)
         text(393, py + 9, f"{signed(group.balance_TWh.min())} to {signed(group.balance_TWh.max())}", 9)
     named = data.set_index("scenario").loc[list(PATHWAYS)]
-    labels = {"Main": (33.02, 45.37), "District heating": (35.64, 45.37),
-              "Efficiency": (31.22, 40.55), "Electrification": (38.33, 45.37)}
+    labels = {"Main": (32.85, 45.37), "District heating": (35.47, 45.37),
+              "Efficiency": (31.46, 40.55), "Electrification": (38.38, 45.37)}
+    # Offsets in typographic points leave room for the four Table 2 icons.
+    offsets = {"Main": 19, "District heating": 45, "Efficiency": 30, "Electrification": 41}
     for key, name in PATHWAYS.items():
         row = named.loc[key]
         point = row.demand_TWh, row.rooftop_TWh
         plot.scatter(*point, marker="D", s=23, linewidths=1.1, edgecolor=INK,
                      facecolor="white", zorder=6)
+        lx, ly = labels[name]
+        ix = lx - offsets[name] * (xmax - xmin) / (x1 - x0)
+        iy = ly + 5 * (ymax - ymin) / (b - t)
+        plot.scatter(ix, iy, s=144, marker="s", color="white", lw=0, zorder=7)
+        pathway_icon(plot, ix, iy, name, size=10)
         plot.annotate(f"{name}\n{row.demand_TWh:.2f}", xy=point, xytext=labels[name],
-                      ha="center", va="center", fontsize=8, weight="bold", zorder=7,
+                      ha="center", va="center", fontsize=8.3, weight="bold", zorder=7,
                       bbox=dict(fc="white", ec="none", pad=.5),
                       arrowprops=dict(arrowstyle="-", color=INK, shrinkB=2, lw=.8))
     area_marker(ax, 396, 294, "D", "white", 25)
     text(405, 294, "Four pathways", 8.35, bold=True)
-    text(393, 307, "Labels give demand", 8.1)
+    text(393, 307, "Labels give demand", 8.3)
 
 
 def national_panel(ax, text, line, sites, target):
     line(0, 326, 510, 326)
-    text(0, 341, "B   Rooftop PV plus reported additions at other sites in 2040", 10.45, bold=True)
+    text(0, 341, "B   Building PV plus reported additions at other sites in 2040", 10.45, bold=True)
     text(509, 341, "TWh/year", 9, "right", bold=True)
-    for x, label, colour in zip([0, 91, 183, 314], ["Rooftop PV", "Open land", "Developed sites",
+    for x, label, colour in zip([0, 91, 183, 314], ["On-site PV", "Open land", "Developed sites",
                                                      "Linear infrastructure"], SITE):
         ax.add_patch(Rectangle((x, 354), 8, 8, fc=colour, lw=0))
-        text(x + 12, 358, label, 8.25)
+        text(x + 12, 358, label, 8.3)
     text(0, 376, "Stock NFA", 8.4, bold=True)
     for i, (_, label, shape, face) in enumerate(SIZES):
         x = 70 + 115 * i
         area_marker(ax, x, 376, shape, face)
-        text(x + 8, 376, label + " million m²", 8.25)
-    text(509, 376, "Δ = total minus projection", 8.15, "right")
+        text(x + 8, 376, label + " million m²", 8.3)
+    text(509, 376, "Δ = total minus projection", 8.3, "right")
     line(0, 387, 510, 387)
-    x0, width = 91, 306
+    x0, width = 98, 299
     scale = width / 70
     target_x = x0 + target * scale
     text(target_x, 399, f"Transition 2040  ·  all PV sites  ·  {target:.2f} TWh/year",
          8.3, "center", PURPLE, True)
-    text(0, 414, "With PV", 8.1, bold=True)
-    text(42, 414, "Addition", 8.1, bold=True)
+    text(0, 414, "With PV", 8.3, bold=True)
+    text(46, 414, "Addition", 8.3, bold=True)
     for i, (_, label, shape, face) in enumerate(SIZES):
         x = 452 + 56 * i
-        text(x, 414, "Δ " + label, 8.05, "right", bold=True)
+        text(x, 414, "Δ " + label, 8.3, "right", bold=True)
         area_marker(ax, x - 40, 414, shape, face, 14)
     for value in range(0, 71, 10):
         x = x0 + value * scale
-        text(x, 414, str(value), 8, "center")
+        text(x, 414, str(value), 8.3, "center")
         line(x, 422, x, 617, GRID, .65)
 
     rows = sites[(sites.family == MATRIX) & (sites.Szenario == TRANSITION)
@@ -128,14 +141,14 @@ def national_panel(ax, text, line, sites, target):
 
     for j, (code, pct, shape, colour) in enumerate(GROUPS):
         mid = 452 + 68 * j
-        if j == 1:
-            ax.add_patch(Rectangle((0, mid - 32), 510, 64, color="#EEF4FA", lw=0, zorder=-2))
+        if pct == 40:
+            ax.add_patch(Rectangle((0, mid - 32), 510, 64, color="#E6EFF9", lw=0, zorder=-2))
         line(0, mid - 32, 510, mid - 32)
         ax.scatter(6, mid, marker=shape, s=24, color=colour)
         text(14, mid, f"{pct}%", 8.5, colour=colour, bold=True)
         for k, (case, name) in enumerate(ADDITIONS):
             cy = mid + (k - 1) * 20
-            text(42, cy, name, 8.2, bold=(j == 1 and k == 2))
+            text(46, cy, name, 8.3, bold=(pct == 40 and case == "S3"))
             group = rows[(rows.pv == code) & (rows.case == case)]
             for i, (area, _, marker, face) in enumerate(SIZES):
                 series = group[group.area == area]
@@ -148,15 +161,15 @@ def national_panel(ax, text, line, sites, target):
                     x += w
                 area_marker(ax, x, y, marker, face, 13)
                 text(452 + i * 56, cy, signed(row.total - target), 8.6, "right",
-                     bold=(j == 1 and k == 2))
+                     bold=(pct == 40 and case == "S3"))
     for colour, lw in [("white", 2.4), (PURPLE, 1.15)]:
         ax.plot([target_x, target_x], [405, 617], color=colour, lw=lw, zorder=5)
     line(0, 620, 510, 620)
-    text(0, 633, "Reported additions (TWh/year)", 8.25, bold=True)
+    text(0, 633, "Reported additions (TWh/year)", 8.3, bold=True)
     for x, (case, label) in zip([171, 279, 416], ADDITIONS):
         volume = rows[rows.case == case].iloc[0][SITE_FIELDS[1:]].sum()
         text(x, 633, f"{label}   {volume:.2f}", 8.4)
-    text(0, 648, "NFA = net floor area. The two bars in each row differ only in total stock area.", 8.2)
+    text(0, 648, "Blue shading marks cases where buildings with PV account for 40% of net floor area (NFA).", 8.3)
 
 
 @styled
@@ -177,21 +190,22 @@ def cohorts(data):
     text(0, 9, "Cohort PV allocations and residential heat supply in 2040", 10.6, bold=True)
     text(509, 9, "TWh/year", 9, "right", bold=True)
     line(0, 22, 510, 22)
-    text(0, 35, "PV allocation", 8.3, bold=True)
-    text(111, 35, "Targets", 8.4, "center", bold=True)
-    text(191, 35, "Roof PV", 8.4, "center", bold=True)
-    text(276, 35, "Demand", 8.4, "center", bold=True)
-    text(421, 35, "Annual electricity balance", 8.4, "center", bold=True)
-    text(97, 52, "DH", 8.2, "center")
-    text(125, 52, "HP", 8.2, "center")
-    series = [("Main", BLUE, "o", 171), ("Efficiency", ORANGE, "s", 212)]
+    text(0, 35, "PV allocation", 8.8, bold=True)
+    text(92, 35, "Targets", 8.8, "center", bold=True)
+    text(166, 35, "On-site PV", 8.8, "center", bold=True)
+    text(266, 35, "Building demand", 8.8, "center", bold=True)
+    text(421, 35, "Annual electricity balance", 8.8, "center", bold=True)
+    text(78, 52, "DH", 8.8, "center")
+    text(106, 52, "HP", 8.8, "center")
+    series = [("Main", BLUE, "o", 138), ("Efficiency", ORANGE, "s", 190)]
     for name, colour, marker, x in series:
-        for xx in (x, x + 85):
-            text(xx, 52, name, 8, "center", colour, True)
+        for xx in (x, x + 105):
+            pathway_icon(ax, xx-(12 if name == "Main" else 23), 52, name, size=10)
+            text(xx+7, 52, name, 8.8, "center", colour, True)
     scale = lambda v: 341 + (v + 25) * 5.2
     for v in range(-25, 6, 5):
         x = scale(v)
-        text(x, 52, str(v).replace("-", "−"), 8.1, "center", INK, v == 0)
+        text(x, 52, str(v).replace("-", "−"), 8.8, "center", INK, v == 0)
         line(x, 62, x, 422, GRID if v else INK, .65 if v else 1.05)
     keys = ["Reference", "Moderate", "Low", "Stress + retrofit", "Stress"]
     assert set(keys) == set(data.pv_path)
@@ -199,33 +213,34 @@ def cohorts(data):
         top = 62 + i * 72
         if i % 2 == 0:
             ax.add_patch(Rectangle((0, top), 510, 72, fc="#F3F7FA", ec="none", zorder=-2))
-        text(0, top + 36, key.replace(" + ", " +\n"), 8.6, bold=True)
+        text(0, top + 36, key.replace(" + ", " +\n"), 8.8, bold=True)
         line(0, top, 510, top)
         for j, ((dh, hp), pair) in enumerate(data[data.pv_path == key].groupby(
                 ["dense_target_pct", "house_target_pct"])):
             y = top + 9 + j * 18
-            text(97, y, f"{dh:.0f}%", 8.2, "center")
-            text(125, y, f"{hp:.0f}%", 8.2, "center")
+            text(78, y, f"{dh:.0f}%", 8.8, "center")
+            text(106, y, f"{hp:.0f}%", 8.8, "center")
             pair = pair.set_index("pathway")
             assert len(pair) == 2 and pair.index.is_unique
             x0, x1 = [scale(pair.at[name, "balance_TWh"]) for name, *_ in series]
             line(x0, y - 2.75, x1, y + 2.75, "#718797", 1.05)
             for name, colour, marker, x in series:
                 row = pair.loc[name]
-                text(x, y, f"{row.pv_TWh:.2f}", 8.4, "center", colour)
-                text(x + 85, y, f"{row.demand_TWh:.2f}", 8.4, "center", colour)
+                text(x, y, f"{row.pv_TWh:.2f}", 8.8, "center", colour)
+                text(x + 105, y, f"{row.demand_TWh:.2f}", 8.8, "center", colour)
                 py = y - 2.75 if name == "Main" else y + 2.75
                 ax.scatter(scale(row.balance_TWh), py, marker=marker, edgecolor=colour, lw=1.05,
                            facecolor=colour if name == "Main" else "white", s=18, zorder=5)
     line(0, 422, 510, 422)
     for i, (name, colour, marker, _) in enumerate(series):
-        x = 5 + i * 70
+        x = 5 + i * 72
         ax.scatter(x, 437, s=22, marker=marker, edgecolor=colour, lw=1.1,
                    facecolor=colour if i == 0 else "white")
-        text(x + 9, 437, name, 8.5, colour=colour, bold=True)
-    text(509, 437, "Balance = roof PV minus gross building demand", 8.4, "right")
-    text(0, 456, "DH    District heat target for four- to seven-storey residential buildings", 8.4)
-    text(0, 473, "HP    Heat pump target for detached and terraced houses outside district heating", 8.4)
+        pathway_icon(ax, x + 13, 437, name, size=10)
+        text(x + 22, 437, name, 8.8, colour=colour, bold=True)
+    text(509, 437, "Balance = on-site PV minus gross building electricity demand", 8.8, "right")
+    text(0, 456, "DH    District heat target for four- to seven-storey residential buildings", 8.8)
+    text(0, 473, "HP    Heat pump target for detached and terraced houses outside district heating", 8.8)
     return save(fig, "cohort_comparison")
 
 
