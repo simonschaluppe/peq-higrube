@@ -151,10 +151,10 @@ def pathways(data):
     target = ref.loc[TRANSITION, "PV national"]
     residual = target - sites.loc[sites.study.eq("UBA 2023"), "other_total"]
     additions = sites.loc[sites.basis.eq("increment"), SITES].sum(axis=1)
-    fig, (a, b) = plt.subplots(1, 2, figsize=(11, 7.4), sharex=True, sharey=True)
-    fig.subplots_adjust(left=.075, right=.985, bottom=.31, top=.90, wspace=.06)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(11.6, 9.5), sharex=True, sharey=True)
+    fig.subplots_adjust(left=.075, right=.985, bottom=.436, top=.92, wspace=.06)
     for ax, title in zip((a, b), ("A   Four pathways and 144 stock variants",
-                                  "B   Forty heating and PV allocation tests")):
+                                  "B   40 heating and PV allocation tests")):
         ax.set_title(title, loc="left", pad=32)
         ax.set(xlim=(29, 40), ylim=(8, 47), xticks=range(30, 41, 2), yticks=range(10, 46, 5))
         ax.grid(axis="y", alpha=.55)
@@ -173,13 +173,13 @@ def pathways(data):
     for code, mark, colour, share in [("P00","o",TEAL,55), ("P15","s",ORANGE,40), ("P30","^",PURPLE,25)]:
         g = cases[cases.family.eq(MATRIX) & cases.pv.eq(code)]
         assert len(g) == 48
-        a.scatter(g.demand_TWh, g.rooftop_TWh, c=colour, marker=mark, s=22, alpha=.72,
+        a.scatter(g.demand_TWh, g.rooftop_TWh, c=colour, marker=mark, s=27, alpha=.75,
                   label=f"{share}% equipped")
     labels = [(33.65,44.5), (31.2,34.8), (36.1,44.5), (38.65,44.5)]
     for (key, name), pos in zip(PATHWAYS.items(), labels):
         xy = named.loc[key, ["demand_TWh","rooftop_TWh"]].astype(float)
         a.scatter(*xy, marker="D", s=56, c="white", edgecolor=INK, lw=1.5, zorder=5)
-        a.annotate(name, xy, xytext=pos, fontsize=8.5, weight="bold", ha="center", va="center",
+        a.annotate(name, xy, xytext=pos, fontsize=9, weight="bold", ha="center", va="center",
                    bbox=dict(facecolor="white", edgecolor="none", pad=1),
                    arrowprops=dict(arrowstyle="-", lw=.9, color=INK), zorder=6)
     # Magnify demand only. Both points have the same roof production.
@@ -193,7 +193,7 @@ def pathways(data):
         if name in ("Main", "District heating"):
             x = named.loc[key, "demand_TWh"]
             detail.scatter(x, .41, marker="D", s=28, c=INK)
-            detail.text(x, .55, "Main" if name == "Main" else "District heat", ha="center", fontsize=7.6)
+            detail.text(x, .55, "Main" if name == "Main" else "District heat", ha="center", fontsize=8.4)
             detail.text(x, .09, f"{x:.2f}", ha="center", fontsize=8, weight="bold")
     for _, pair in tests.groupby(["pv_path", "dense_target_pct", "house_target_pct"]):
         pair = pair.set_index("pathway").loc[["Efficiency", "Main"]]
@@ -206,22 +206,51 @@ def pathways(data):
         y = group.pv_TWh.mean() if path != "Reference" else 42.6
         if path.startswith("Stress"):
             y += 1.0 if "+" in path else -1.2
-        b.text(39.8, y, path, fontsize=8.5, ha="right", va="center")
-    a.text(30.28, 12.2, f"Transition PV left for buildings\n{residual.min():.1f}–{residual.max():.1f} TWh/year",
+        b.text(39.8, y, path, fontsize=9, ha="right", va="center")
+    a.text(30.28, 12.2, f"REP-0874 · Building requirement\n{residual.min():.1f}–{residual.max():.1f} TWh/year",
            color="#165B46", fontsize=9.5, weight="bold",
            bbox=dict(facecolor="#DDF1E6", edgecolor="none", pad=2))
     for ax, n in [(a,3),(b,2)]:
         ax.legend(loc="upper center", bbox_to_anchor=(.5,-.145), ncol=n, handletextpad=.3,
                   columnspacing=1.25)
-    # Increments leave a remainder for all sources not yet counted, including existing PV.
-    fig.text(.075, .125, "C   Transition PV remaining after FHTW additions (TWh/year)", weight="bold", fontsize=10)
-    for i, (key, label) in enumerate(zip(["S1", "S2", "S3"], ["Full", "Reduced", "Half"])):
-        x = .075 + .31*i
-        fig.text(x, .075, f"{key}   {label}", weight="bold", color=BLUE)
-        fig.text(x+.117, .075, f"{target:.2f} − {additions[key]:.2f} = {target-additions[key]:.2f}", fontsize=9)
-    fig.text(.075, .027, "This remainder includes buildings, surviving non-building systems and unquantified additions.",
-             fontsize=9, color=INK)
+    _site_panels(fig, sites, target, additions)
     return save(fig, "electricity_pathways")
+
+
+def _site_panels(fig, sites, target, additions):
+    """Treat reported totals and partial additions separately."""
+    c = fig.add_axes([.19, .054, .415, .198])
+    fig.text(.075, .301, "C   Building PV to meet Transition (TWh/year)", weight="bold", fontsize=11)
+    totals = sites.loc[["UBA21", "UBAtrend", "UBAfast", "AITLow", "AITMedium", "AITHigh"]]
+    required = target - totals.other_total
+    potential = totals.building_potential
+    y = np.array([0, 1, 2, 3.5, 4.5, 5.5])
+    c.grid(axis="x")
+    c.axhline(2.75, color="#C8D6DE", lw=.9)
+    c.hlines(y, required, potential, lw=2, color="#AABBC5")
+    for x, colour, marker, label in [(required, PURPLE, "D", "Required from buildings"),
+                                      (potential, TEAL, "o", "Realisable on roofs and façades")]:
+        c.scatter(x, y, color=colour, marker=marker, s=56 if x is required else 38,
+                  edgecolor="white", linewidth=.5, zorder=3, label=label)
+        for pos, value, other in zip(y, x, potential if x is required else required):
+            left = value < other
+            c.text(value + (-.82 if left else .82), pos, f"{value:.2f}", ha="right" if left else "left",
+                   va="center", color=colour, weight="bold", fontsize=9)
+    c.set(yticks=y, yticklabels=["2023 · 2021 conditions", "2023 · Trend", "2023 · Accelerated",
+                               "2026 · Low", "2026 · Medium", "2026 · High"],
+          xlim=(6,42), ylim=(6.1,-.6), xticks=[10,20,30,40])
+    c.legend(loc="lower center", bbox_to_anchor=(.39,.988), ncol=2, handletextpad=.2, columnspacing=1.1)
+
+    fig.text(.65, .301, "D   FHTW additions (TWh/year)", weight="bold", fontsize=11)
+    for x, text in [(.65,"Case"), (.8,"Other sites"), (.906,"Remainder")]:
+        fig.text(x, .258, text, fontsize=9.5, weight="bold")
+    for i, (key, label) in enumerate(zip(["S1", "S2", "S3"], ["Full", "Reduced", "Half"])):
+        pos = .219 - i*.044
+        fig.text(.65, pos, f"{key}   {label}", fontsize=10)
+        fig.text(.875, pos, f"{additions[key]:.2f}", ha="right", fontsize=10, color=BLUE)
+        fig.text(.976, pos, f"{target-additions[key]:.2f}", ha="right", fontsize=10, weight="bold")
+    fig.text(.65, .052, f"Remainder = {target:.2f} minus additions.\nIncludes buildings, surviving non-building\nsystems and unquantified additions.",
+             fontsize=9.4, linespacing=1.4)
 
 
 @styled
