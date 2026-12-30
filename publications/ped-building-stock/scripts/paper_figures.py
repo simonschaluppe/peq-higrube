@@ -222,30 +222,9 @@ def space_heat(values):
     return save(fig, "space_heat_changes")
 
 
-@styled
 def wind(per_type, sector):
-    fig,(ax,bx)=plt.subplots(1,2,figsize=(11,4.2),layout="constrained")
-    ordered=per_type.sort_values("signal_pct")
-    x=np.arange(1,len(ordered)+1)
-    layers = ax.stackplot(x,ordered.flex_signal_pct,ordered.minimum_signal_pct,100-ordered.signal_pct,
-                 colors=[TEAL,GOLD,PALE],labels=["Signal: flexible load","Signal: minimum load","Ordinary imports"])
-    layers[1].set_hatch("///")
-    layers[1].set_edgecolor("#916A2D")
-    ax.set(xlabel="Flexible configurations, ranked by signal share",ylabel="Share of all building grid imports (%)",xlim=(1,len(x)),ylim=(0,100))
-    ax.set_title("A   Individual heat-pump configurations",loc="left")
-    ax.legend(loc="upper left",fontsize=9,frameon=True,facecolor="white",edgecolor="none",framealpha=1)
-    xx=np.arange(len(sector))
-    bx.bar(xx,sector.flex_signal_pct,color=TEAL)
-    bx.bar(xx,sector.minimum_signal_pct,bottom=sector.flex_signal_pct,color=GOLD,hatch="///",edgecolor="#916A2D")
-    for j, share in enumerate(sector.flex_signal_pct):
-        if share > 0:
-            bx.text(j, share/2, f"{share:.3f}%", color="white", weight="bold",
-                    fontsize=9, va="center", ha="center")
-    for j,v in enumerate(sector.signal_pct):
-        bx.annotate(f"{v:.3f}%",(j,v),xytext=(0,4),textcoords="offset points",ha="center")
-    bx.set(xticks=xx,xticklabels=["0%","10%","20%","50%"],xlabel="Eligible floor area participating",ylabel="Signal-attributed share of sector imports (%)",ylim=(0,sector.signal_pct.max()*1.25))
-    bx.set_title("B   Austrian building stock, 2040",loc="left")
-    return save(fig,"wind_grid_imports")
+    from supplement_views import signal_shares
+    return signal_shares(per_type, sector)
 
 
 @styled
@@ -457,17 +436,5 @@ def paired_flexibility():
     delta["NFA_m2"] = area
     delta["supply"] = area.index.str.split("|").str[2]
     delta.to_csv(TABLES / "flex_pair_changes_v7.csv")
-    grid = table("wind_grid_types").set_index("type").loc[delta.index]
-    delta["signal"] = 100 * grid.VRGrid_to_flex / grid.Grid_total_flexandnotflex
-    fig, ax = plt.subplots(figsize=(8, 4.5), layout="constrained")
-    for key, name, colour, mark in [
-            ("WP_Luft", "Air", BLUE, "o"), ("WP_Wasser", "Water", TEAL, "s"),
-            ("WP_Sole", "Ground", ORANGE, "^"), ("WP_Sole_fc", "Ground + free cooling", PURPLE, "D")]:
-        g = delta[delta.supply == key]
-        ax.scatter(g.EUIh_el + g.EUIc_el, g.signal, s=g.NFA_m2 / 2400, color=colour,
-                   alpha=.68, edgecolors="white", linewidths=.5, label=name, marker=mark)
-    ax.set(xlabel="Change in heating and cooling electricity (kWh/m² NFA per year)",
-           ylabel="Flexible signal load / all grid imports (%)", xlim=(0, 3.7), ylim=(0, 40))
-    ax.grid()
-    ax.legend(ncol=4, loc="lower center", bbox_to_anchor=(.5, 1))
-    return save(fig, "flex_pair_changes_v7")
+    from supplement_views import flex_scatter
+    return flex_scatter(delta)

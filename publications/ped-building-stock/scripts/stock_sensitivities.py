@@ -16,7 +16,7 @@ def configuration_balances():
     """Use the model's reporting functions on in-memory copies with paper factors."""
     import sys
     import matplotlib.pyplot as plt
-    from figure_style import library_style, save
+    from supplement_views import balance_clouds
     sys.path.insert(0, str(MODEL / "modell"))
     import gebaeudepool as gp
 
@@ -37,17 +37,15 @@ def configuration_balances():
         for group in ("huelle", "versorgung", "preset_recorded_geometry")}, names=["gruppierung"])
     pairs = gp.vergleich_paaren(load(SIMULATION.with_name("scenarios_v5.parquet")), current, "v5", "v7")
     comparison = gp.vergleich_kennwerte(pairs).set_index(["kennwert", "gruppierung", "auspraegung"])
-    for name, table, fig in [
-        ("energy_balances_by_archetype", categories, gp.abbildung_bilanzen(bil)),
-        ("positive_energy_determinants", effects, None),
-        ("positive_energy_shares", gp.anteil_matrizen(bil), None),
-        ("pv_minimum_coverage", thresholds, None),
-        ("energy_demand_and_pv_v5_v7", comparison, None),
+    for name, table in [
+        ("energy_balances_by_archetype", categories),
+        ("positive_energy_determinants", effects),
+        ("positive_energy_shares", gp.anteil_matrizen(bil)),
+        ("pv_minimum_coverage", thresholds),
+        ("energy_demand_and_pv_v5_v7", comparison),
     ]:
         gp.exportiere(PAPER / "results", tabelle=table, name=name, ersetzen=True)
-        if fig is not None:
-            save(library_style(fig, (10.4, 4.4)), name, png=True)
-            plt.close(fig)
+    plt.close(balance_clouds(bil))
     from paper_figures import determinants
     plt.close(determinants())
     return categories, effects

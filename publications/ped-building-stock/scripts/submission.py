@@ -1,7 +1,7 @@
 """Build the Frontiers upload files from the same QMD used on the project site.
 
 Requires Pandoc, Python with python-docx and Pillow, and Node with sharp.
-Use the saved heating export and notebook 03 section 7 for print figures.
+Use notebook 03 section 7 for print figures.
 Run with --review after the Quarto HTML render to pin the review data links.
 """
 import hashlib
@@ -65,9 +65,17 @@ const sharp=require(process.env.PED_MODULES?path.join(process.env.PED_MODULES,'s
 (async()=>{
  for(const item of process.argv.slice(2)){
   const target=path.basename(item,'.svg')+'.png';
-  if(fs.existsSync(target)&&fs.statSync(target).mtimeMs>fs.statSync(item).mtimeMs)continue;
+  if(fs.existsSync(target)&&fs.statSync(target).mtimeMs>fs.statSync(item).mtimeMs){
+    const cached=await sharp(target).metadata();
+    if(cached.width>=2300&&cached.width<=3400)continue;
+  }
   const dims=await sharp(item).metadata();
-  await sharp(item,{density:Math.round(72*2450/dims.width)}).flatten({background:'white'}).png().toFile(target);
+  // Some librsvg builds scale point units twice when density changes.
+  // Normalise the SVG viewport to pixels before rendering the Word copy.
+  const svg=fs.readFileSync(item,'utf8').replace(/<svg[^>]*>/,tag=>tag
+    .replace(/ width="[^"]+"/,' width="2450"')
+    .replace(/ height="[^"]+"/,' height="'+Math.round(2450*dims.height/dims.width)+'"'));
+  await sharp(Buffer.from(svg)).resize({width:2450}).flatten({background:'white'}).png().toFile(target);
  }
 })().catch(err=>{console.error(err);process.exit(1)});
 """, encoding="utf-8")
@@ -125,7 +133,7 @@ def prepare(main, supp):
             return item
         body = re.sub(r"^((?:\|[^\n]+\n)+)\n(: [^\n]+\{#tbl-[\w-]+\})$", place, body, flags=re.M)
         if at_end:
-            assert len(extras) == 2
+            assert len(extras) == 3
             body += "\n\n# Tables\n\n" + "\n\n".join(extras)
         return body
 
@@ -163,6 +171,7 @@ def style_tables(doc, supplement):
     # Keep column layouts tied to the table even when sections move.
     layouts = {
         "tbl-catalogue-summary": [21, 43, 36],
+        "tbl-pathway-inputs": [17, 11, 19, 17, 10, 26],
         "tbl-design-guide": [21, 30, 26, 23],
         "tbl-catalogue-basis": [25, 35, 40],
         "tbl-simulation-matrix": [21, 31, 16, 32],
@@ -192,6 +201,7 @@ def style_tables(doc, supplement):
         "tbl-matrix-benchmarks": [22, 19, 19, 20, 20],
         "tbl-pathway-deltas": [24, 17, 17, 20, 22],
         "tbl-site-audit": [16, 13, 14, 15, 12, 13, 17],
+        "tbl-roof-additions": [16, 13, 14, 19, 19, 19],
         "tbl-site-2026": [13, 14, 14, 14, 14, 16, 15],
     }
     identifiers = [key for _, key in TBL.findall(parts()[int(supplement)])]
@@ -368,7 +378,11 @@ def style(path, supplement, figure_count):
             is_refs=True
         if p.text in ("Figure captions","Tables"):
             is_refs=False
+        if supplement and (p.text=="Annual grid imports by accounting channel"
+                           or p.text.startswith("Table S21. ")):
+            pf.page_break_before=True
         if is_refs and p.text!="References":
+            pf.space_after=Pt(3)
             pf.left_indent=Mm(5)
             pf.first_line_indent=Mm(-5)
             pf.keep_together=True
@@ -383,9 +397,11 @@ def style(path, supplement, figure_count):
         if re.match(r"^(Figure|Table) S?\d+\. ",p.text):
             pf.keep_together=True
             pf.keep_with_next=p.text.startswith("Table ")
-            pf.space_after=Pt(10)
+            pf.space_after=Pt(7)
+            if not supplement and p.text.startswith("Table 3."):
+                pf.page_break_before=True
             for run in p.runs:
-                run.font.size=Pt(10 if supplement else 11)
+                run.font.size=Pt(10 if supplement else 10.5)
         if p._p.xpath(".//m:oMathPara"):
             pf.keep_together=True
     if not supplement:

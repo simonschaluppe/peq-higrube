@@ -12,6 +12,7 @@ GOLD, PURPLE, PALE, GRID = "#E8AE43", "#7E1141", "#DCE6ED", "#D5DFE5"
 # PEXL 1.13.1_dev CHART_metadata.csv, primary-energy end uses. Aggregate PV uses
 # the reporting green for local renewables. Scenario categories have separate keys.
 PV, SERVICES, DH, GAS, BIOMASS = "#5FB564", "#F34673", "#A22110", "#227888", "#245826"
+ENVELOPE = {"Original": "#727C86", "10 cm": "#9EAE50", "20 cm": "#48A37D", "30 cm": TEAL}
 SUPPLY = {"V1": TEAL, "V2": ORANGE}
 PV_LEVELS = ["#9BD6A4", PV, "#226234"]
 SITE = [PV, "#87B9A6", GOLD, PURPLE]
@@ -37,7 +38,7 @@ def styled(func):
     return draw
 
 
-def save(fig, name, *, png=False):
+def save(fig, name, *, png=None):
     """Stable vector exports. Refresh existing raster alternatives alongside them."""
     FIGURES.mkdir(parents=True, exist_ok=True)
     path = FIGURES / (name + ".svg")
@@ -47,7 +48,7 @@ def save(fig, name, *, png=False):
         svg = svg.replace("font-family: 'DejaVu Sans';", "font-family: 'DejaVu Sans', Arial, sans-serif;")
         lines = svg.splitlines()
         path.write_text("\n".join(line.rstrip() for line in lines) + "\n", encoding="utf8")
-        if png or path.with_suffix(".png").exists():
+        if png or (png is None and path.with_suffix(".png").exists()):
             fig.savefig(path.with_suffix(".png"), dpi=220, bbox_inches="tight")
     return fig
 
@@ -100,10 +101,9 @@ def library_style(fig, size):
 def style_supplement():
     """Apply the same type and PV keys to archived SVGs after the model exports."""
     import re
-    # In these two model exports the third panel and its legend show roof PV.
+    # The weather panel uses the original plotted model export.
     keys = {
         "simulation_weather_pv": {"#e9be4e": PV},
-        "energy_demand_and_pv": dict(zip(("#e9be4e", "#c36532", "#7a2e1a"), PV_LEVELS)),
     }
     source = (ROOT / "sections/_supplement.qmd").read_text(encoding="utf-8")
     for name in re.findall(r"\]\(results/figures/([\w-]+)\.svg\)", source):

@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 
 from benchmarks import national, weights
-from figure_style import PV, SERVICES, DH, BIOMASS, BLUE, TEAL, ORANGE, PURPLE, GOLD, INK, GRID, ROOT, save, styled
+from figure_style import ENVELOPE, PV, SERVICES, DH, BIOMASS, BLUE, TEAL, ORANGE, PURPLE, GOLD, INK, GRID, ROOT, save, styled
 from paper_figures import GEOMETRIES, PRIMARY, table
 from stock_inputs import BASE, TARGET, PATHWAYS, MODEL
 
@@ -25,7 +25,7 @@ USES = {
 CLASSES = dict(zip(
     ["vor1919", "1919-44", "1945-59", "1960-79", "1980-89", "Neu_10cm", "Neu_20cm", "Neu_30cm"],
     ["Pre-1919", "1919–44", "1945–59", "1960–79", "1980–89", "10 cm", "20 cm", "30 cm"]))
-GEOS = {k: v.replace("Apartment block", "Block").replace("School proxy", "School")
+GEOS = {k: v
         for k, v in GEOMETRIES.items() if k not in ("EFH_1G", "RH_2G")}
 
 
@@ -72,7 +72,7 @@ def stock_path():
     colours.update(zip(GEOS, ["#ED9950", "#DC7139", "#C55425", "#A33A2C",
                               "#76272A", "#7CAED6", "#437DAE", "#234E82"]))
     colours.update(zip(CLASSES, ["#992F31", "#BA4B32", "#D06B36", "#DF9646",
-                                 "#D9BA4A", "#9EAE50", "#48A37D", TEAL]))
+                                 "#D9BA4A", *list(ENVELOPE.values())[1:]]))
     colours.update(Construction=BLUE, Demolition=INK)
     fig, ax = plt.subplots(figsize=(7.08, 7.12))
     fig.subplots_adjust(0, 0, 1, 1)
@@ -83,7 +83,7 @@ def stock_path():
     # small classes for labels. Additions and removals are outside stock totals.
     cols = [
         ("Statistical use", "2024", USES, use.sum(axis=1), 0, 91),
-        ("Geometry · storeys", "2024", GEOS, geo.sum(axis=1), 139, 221),
+        ("Geometry · storeys", "2024", GEOS, geo.sum(axis=1), 125, 235),
         ("Envelope class", "2024", CLASSES, geo.sum(), 281, 355),
         ("Envelope class", "2040 · Main", CLASSES, flow.sum()[:-1], 433, 507)]
     locations = []
@@ -185,6 +185,16 @@ def matched_changes():
             side = -direction if inset else direction
             ax.text(v + side*lim*.05, yi, txt, va="center", ha="left" if side > 0 else "right",
                     color="white" if inset else INK, weight="bold", fontsize=7.9)
+    # Endpoints describe the compared presets. Bar colours encode the balance.
+    ax = axes[0]
+    ax.set_yticklabels(["", "", "", *list(rows.values())[3:]])
+    for yi, (before, after) in zip(y[:3], zip(ENVELOPE, list(ENVELOPE)[1:])):
+        trans = ax.get_yaxis_transform()
+        for x, name in ((-.95, before), (-.36, after)):
+            ax.scatter(x, yi, s=44, marker="s", color=ENVELOPE[name],
+                       transform=trans, clip_on=False, linewidths=0)
+            ax.text(x+.047, yi, name, va="center", fontsize=8.25, transform=trans)
+        ax.text(-.494, yi, "→", transform=trans, ha="center", va="center", fontsize=10)
     fig.text(.5, .012, "Median change in annual balance per m² NFA (kWh or kWh of primary energy)",
              ha="center", fontsize=8.7)
     return save(fig, "catalogue_changes")
@@ -382,6 +392,9 @@ def roof_example():
     fig.subplots_adjust(left=.245, right=.995, bottom=.12, top=.80, wspace=.12)
     y = np.arange(len(demand))
     a.grid(axis="x", alpha=.55)
+    for i, g in enumerate(GEOMETRIES):
+        a.axhspan(i-.47, i+.47, color=BLUE if g.startswith("NiWo") else ORANGE,
+                  lw=0, alpha=.033+.017*int(g[-2]), zorder=-1)
     a.barh(y, user, color=PURPLE, height=.59, label="User loads")
     a.barh(y, demand-user, left=user, color=SERVICES, height=.59, label="Building services")
     a.set(yticks=y, yticklabels=list(GEOMETRIES.values()), ylim=(9.5, -.5),

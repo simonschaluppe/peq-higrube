@@ -47,10 +47,10 @@ def distributions(df, areas):
     configs = list(df.groupby("geometry"))
     work = []
     for x, name, label, colour, start, end, step in [
-            (83, "electricity", "Electricity (kWh)", PURPLE, -560, 220, 20),
+            (91, "electricity", "Electricity (kWh)", PURPLE, -560, 220, 20),
             (219, "primary", "Primary energy (kWh)", PRIMARY, -1120, 360, 40)]:
-        text(x, 50, label, 8.2, colour=colour, bold=True)
-        text(x+126, 50, ">0 %", 7.1, "right", colour, True)
+        text(x, 50, label, 7.9, colour=colour, bold=True)
+        text(x+121, 50, ">0 %", 7.1, "right", colour, True)
         edges = np.arange(start, end+step, step)
         # Exact zeros count as balanced. Histogram edges are independent of the flag.
         for g, rows in configs:
@@ -60,7 +60,7 @@ def distributions(df, areas):
             work.append((x, colour, start, end, edges, g, counts, data.median(),
                          100*rows[name+"_positive"].mean()))
         for v in [start, 0, end]:
-            text(x+95*(v-start)/(end-start), 65, str(v).replace("-", "−"), 7.1, "center")
+            text(x+89*(v-start)/(end-start), 65, str(v).replace("-", "−"), 7.1, "center")
     tallest = max(rec[6].max() for rec in work)
     for i, (g, label) in enumerate(GEOMETRIES.items()):
         y = 93 + 34*i
@@ -68,7 +68,7 @@ def distributions(df, areas):
         shade = tint(c, .033+.017*int(g[-2]))
         ax.add_patch(Rectangle((0, y-16), 510, 32, color=shade, lw=0, zorder=-1))
         ax.add_patch(Rectangle((0, y-16), 2.2, 32, color=c, lw=0))
-        text(5, y, label.replace("Apartment block", "Block").replace("School proxy", "School"), 8.1)
+        text(5, y, label, 8.1)
         for j, v in enumerate(matrix.loc[g, order]):
             x = 368+31.7*j
             if pd.notna(v):
@@ -77,8 +77,8 @@ def distributions(df, areas):
             text(x, y, f"{v:.1f}" if pd.notna(v) else "—", 8.25, "center", INK, j==1)
     for x, col, start, end, edges, g, counts, median, positive in work:
         y = 93 + 34*list(GEOMETRIES).index(g)
-        coord = lambda v: x + 95*(v-start)/(end-start)
-        line(x, y+12, x+95, y+12, "#8798A3")
+        coord = lambda v: x + 89*(v-start)/(end-start)
+        line(x, y+12, x+89, y+12, "#8798A3")
         # A step outline preserves discrete concentrations without kernel smoothing.
         values = y+12-counts/tallest*26
         px = np.repeat(coord(edges), 2)[1:-1]
@@ -86,7 +86,7 @@ def distributions(df, areas):
         ax.plot(px, np.repeat(values,2), color=col, lw=.48)
         line(coord(0), y-14, coord(0), y+13, "#445964", .65)
         ax.scatter(coord(median), y+11.8, facecolor=INK, edgecolor="white", s=14, lw=.45, zorder=4)
-        text(x+124, y, f"{positive:.1f}", 8.25, "right", col, True)
+        text(x+121, y, f"{positive:.1f}", 8.25, "right", col, True)
     line(0, 421, 510, 421)
     text(0, 434, "●  Median      Vertical line  Zero      Height  Count per bin      —  No assigned area", 8.25)
     text(0, 449, f"Bin widths    Electricity 20 kWh     Primary energy 40 kWh        Full height = {tallest} configurations.", 8.05)
@@ -96,67 +96,106 @@ def distributions(df, areas):
 
 @styled
 def paired_sets():
-    """Each y position refers to one stock key in both panels. Reuse paired differences."""
+    """A and B use identical factor ordering. Each group contains four matched sets."""
+    from itertools import product
+    from figure_style import TABLES
+
     data = table("detached_mapping")
     assert not data.duplicated(["mapping", "stock"]).any()
     ref, split = [data.loc[data.mapping.eq(m)].set_index("stock") for m in ["Baseline", "Split"]]
-    assert len(ref) == len(split) == 48 and set(ref.index) == set(split.index)
-    order = sorted(ref.index, key=lambda k: (k.split("_")[-1], k.split("_")[1], ref.at[k,"PV30_gap_TWh"]))
-    ref, split = ref.loc[order], split.loc[order]
-    for v in [ref, split]:
-        np.testing.assert_allclose(v.Tall - v["Low-rise"], v.difference_pp)
+    demolition = {"A005": "0.05", "A010": "0.10", "A020": "0.20"}
+    original = {"U00": "0", "U06": "6.4"}
+    insulation = {"S55": "50:50", "S82": "80:20"}
+    areas = {"NGRP": "998.3", "UBA": "960.1"}
+    rows = list(product(demolition, original, insulation))
+    series = list(product(("V1", "V2"), areas))
+    keys = [[f"T2040_{area}_{a}_{u}_{s}_{mix}" for mix, area in series]
+            for a, u, s in rows]
+    # The three input PV allocations form one set. Neither panel ranks by output.
+    expected = {key for group in keys for key in group}
+    inputs = pd.read_csv(TABLES / "matrix_inputs.csv", sep=";")
+    assert set(inputs.ID) == {key + "_" + suffix for key in expected
+                              for suffix in ("P00", "P15", "P30")}
+    assert len(inputs) == 144 and expected == set(ref.index) == set(split.index)
+    for frame in (ref, split):
+        np.testing.assert_allclose(frame.Tall - frame["Low-rise"], frame.difference_pp)
+        assert frame.PV30_gap_TWh.between(-3, 3).all()
+        assert frame.difference_pp.between(4, 8).all()
     assert (ref.PV30_gap_TWh < 0).all() and (split.PV30_gap_TWh > 0).all()
     assert (split.difference_pp > ref.difference_pp).all()
-    fig, ax, text, line = sheet(474)
-    text(0, 8, "A   Geometry at 30% roof coverage", 10, bold=True)
-    text(272, 8, "B   Priority at fixed PV capacity", 10, bold=True)
-    text(0, 25, "Electricity balance (TWh/year) · original loads", 8.5)
-    text(272, 25, "Change in surplus area (percentage points)", 8.5)
-    text(0, 40, "Reference → separate detached-house heights", 8.25)
-    text(272, 40, "Tall first minus low first · 30 TWh and 29.54 GWp", 8.25)
-    axis_a = lambda v: 44+(v+3)*211/6
-    axis_b = lambda v: 279+(v-4)*218/4
-    for func, ticks in [(axis_a, range(-3,4)), (axis_b, range(4,9))]:
+
+    fig, ax, text, line = sheet(548)
+    text(0, 8, "Stock assumptions", 10, bold=True)
+    text(144, 8, "A   30% of every roof", 10, bold=True)
+    text(332, 8, "B   Fixed PV capacity", 10, bold=True)
+    text(0, 25, "12 groups × 4 matched sets", 8.4)
+    text(144, 25, "Annual electricity balance (TWh/year)", 8.3)
+    text(332, 25, "Gain in surplus area (percentage points)", 8.3)
+    text(0, 39, "25, 40 and 55% of NFA with PV", 8)
+    text(144, 39, "Original loads for each mapping", 8.2)
+    text(332, 39, "Tall first − low first at 30 TWh, 29.54 GWp", 8.1)
+    line(0, 51, 510, 51)
+    for x, name, unit in [(0, "Demolition", "(%/yr)"), (52, "Original", "class (%)"),
+                          (97, "20 / 30", "cm split")]:
+        text(x, 64, name, 8.1, bold=True)
+        text(x, 76, unit, 8.1, bold=True)
+    axis_a = lambda v: 149 + (v+3)*160/6
+    axis_b = lambda v: 337 + (v-4)*167/4
+    for axis, ticks in [(axis_a, range(-3, 4)), (axis_b, range(4, 9))]:
         for v in ticks:
-            x = func(v)
-            text(x, 58, str(v).replace("-", "−"), 8.1, "center", INK, True)
-            line(x, 68, x, 360, INK if v==0 else GRID, .85 if v==0 else .5)
-    line(0, 65, 510, 65)
-    line(265, 0, 265, 360)
-    for i, key in enumerate(order):
-        mix, case = key.split("_")[-1], key.split("_")[1]
-        c = SUPPLY[mix]
-        assert case in ["NGRP","UBA"]
-        y = 71+i*6.05 + (4 if i>=24 else 0)
-        if i%12==0:
-            text(1, y+25, mix, 8.6, colour=c, bold=True)
-            text(1, y+38, "998.3" if case=="NGRP" else "960.1", 7.65)
-            if i:
-                line(0, y-3.3, 510, y-3.3, "#A0B1BE" if i==24 else GRID)
-        for left,right in [(axis_a(ref.at[key,"PV30_gap_TWh"]),axis_a(split.at[key,"PV30_gap_TWh"])),
-                           (axis_b(ref.at[key,"difference_pp"]),axis_b(split.at[key,"difference_pp"]))]:
-            line(left, y, right, y, tint(c,.42), .78)
-            ax.scatter([left,right], [y,y], marker="o" if case=="NGRP" else "s", s=13,
-                       facecolor=c if case=="NGRP" else "white", edgecolor=c, lw=.9, zorder=4)
-    line(0, 362, 510, 362)
-    text(0, 375, "48 matched sets", 8.4, bold=True)
-    for x,name in [(99,"V1"),(128,"V2")]:
-        text(x,375,name,8.5,colour=SUPPLY[name],bold=True)
-    text(153,375,"Heat mix",8)
-    text(225, 375, "●  998.3     □  960.1   million m² of total net floor area", 8.2)
-    text(0, 395, "Median across sets", 8.5, bold=True)
-    for x, label in [(201, "Balance (A)"),(307,"Low first"),(389,"Tall first"),(507,"Paired change (B)")]:
-        text(x, 395, label, 8, "right", INK, True)
-    for i, (name, d) in enumerate([("Reference",ref),("Split by height",split)]):
-        y = 415+i*18
+            x = axis(v)
+            text(x, 76, str(v).replace("-", "−"), 8.2, "center", INK, True)
+            line(x, 85, x, 433, INK if v == 0 else GRID, .8 if v == 0 else .5)
+    for x in (144, 332):
+        text(x, 62, "Reference", 8, bold=True)
+        text(x+165, 62, "Split", 8, "right", INK, True)
+        ax.annotate("", (x+140, 62), (x+51, 62),
+                    arrowprops=dict(arrowstyle="->", color=INK, lw=.7))
+    line(135, 51, 135, 433)
+    line(323, 51, 323, 433)
+    line(0, 85, 510, 85, INK)
+    for i, (a, u, s) in enumerate(rows):
+        top = 85 + 29*i
+        if i % 4 == 0:
+            text(0, top+58, demolition[a], 9.2, bold=True)
+        if i % 2 == 0:
+            text(52, top+29, original[u], 8.8)
+        text(97, top+14.5, insulation[s], 8.6)
+        if i:
+            start = 97 if i % 2 else 52 if i % 4 else 0
+            line(start, top, 510, top, GRID if i % 4 else "#92A8B6")
+        for j, (mix, area) in enumerate(series):
+            key, y = keys[i][j], top+5.5+6*j
+            col = SUPPLY[mix]
+            for axis, field in [(axis_a, "PV30_gap_TWh"), (axis_b, "difference_pp")]:
+                left, right = axis(ref.at[key, field]), axis(split.at[key, field])
+                line(left, y, right, y, tint(col, .46), .77)
+                ax.scatter([left, right], [y, y], marker="o" if area == "NGRP" else "s",
+                           s=13, facecolor=col if area == "NGRP" else "white",
+                           edgecolor=col, lw=.9, zorder=4)
+    line(0, 433, 510, 433, INK)
+    text(0, 447, "Top to bottom in each group", 8.5, bold=True)
+    text(0, 460, "Heat mix and NFA (million m²)", 8.2)
+    for j, (mix, area) in enumerate(series):
+        x, col = 156 + j*91, SUPPLY[mix]
+        ax.scatter(x, 452, marker="o" if area == "NGRP" else "s", s=22,
+                   facecolor=col if area == "NGRP" else "white", edgecolor=col, lw=1)
+        text(x+8, 452, f"{mix}   {areas[area]}", 8.5, colour=col, bold=True)
+    line(0, 472, 510, 472)
+    text(0, 486, "Median across 48 sets", 8.5, bold=True)
+    for x, label in [(201, "Balance (A)"), (307, "Low first"), (389, "Tall first"), (507, "Paired gain (B)")]:
+        text(x, 486, label, 8.2, "right", INK, True)
+    line(0, 495, 510, 495)
+    for i, (name, d) in enumerate([("Reference", ref), ("Split by height", split)]):
+        y = 506 + i*16
         text(0, y, name, 8.6)
-        for x, col, unit in [(201,"PV30_gap_TWh"," TWh"),(307,"Low-rise","%"),(389,"Tall","%"),(507,"difference_pp"," pp")]:
+        for x, col, unit in [(201, "PV30_gap_TWh", " TWh"), (307, "Low-rise", "%"),
+                             (389, "Tall", "%"), (507, "difference_pp", " pp")]:
             value = d[col].median()
-            fmt = f"{value:+.2f}" if x==201 else (f"{value:+.1f}" if x==507 else f"{value:.1f}")
-            text(x,y,fmt.replace("-","−")+unit,8.65,"right",INK,True)
-    line(0, 403, 510, 403)
-    line(0, 444, 510, 444)
-    text(0, 459, "Each row is one matched set. Both panels run from the reference (left) to the split mapping (right).", 8.0)
+            fmt = f"{value:+.2f}" if x == 201 else (f"{value:+.1f}" if x == 507 else f"{value:.1f}")
+            text(x, y, fmt.replace("-", "−")+unit, 8.65, "right", INK, True)
+    line(0, 531, 510, 531)
+    text(0, 542, "Reference combines one- and two-storey detached houses. Split assigns a separate archetype to each height.", 8.1)
     return save(fig, "catalogue_mapping")
 
 

@@ -41,82 +41,153 @@ def workflow():
 
 @styled
 def pairs():
+    """Equal-weight catalogue surplus frequencies on a single 0–100% domain."""
+    from catalogue_views import sheet, tint
+    from figure_style import ENVELOPE, PV_LEVELS
+
     data = table("positive_energy_shares_summary")
-    systems = {"WP_Luft":"Air-source HP", "WP_Sole":"Ground-source HP",
-               "WP_Sole_fc":"Ground HP, free cooling", "WP_Wasser":"Groundwater HP",
-               "FW_Wien":"Vienna district heat", "FW_erneuerbar":"Renewable district heat",
-               "Biomasse":"Biomass", "Erdgas":"Gas", "Oel":"Oil", "Elektro":"Direct electric"}
-    fig, axes = plt.subplots(2, 4, figsize=(WIDTH, 7.6), sharex=True, sharey="row")
-    fig.subplots_adjust(left=.258, right=.985, bottom=.08, top=.88, hspace=.45, wspace=.16)
-    rows = [(GEOMETRIES, ["0.0","0.3","0.7","0.9"], ["0%", "30%", "70%", "90%"]),
-            (systems, ["unsaniert","10 cm","20 cm","30 cm"], ["Original","10 cm","20 cm","30 cm"])]
-    y = np.arange(10)
-    for row, (labels, levels, titles) in enumerate(rows):
-        for ax, level, title in zip(axes[row], levels, titles):
-            g = data[data.spalte.eq(level)].pivot(index="zeile",columns="kriterium",values="anteil").loc[list(labels)]
-            ax.set(yticks=y, yticklabels=list(labels.values()), ylim=(9.5,-.5),
-                   xticks=[0,50,100], xlim=(-10,112))
-            ax.set_title(title, fontsize=10)
-            ax.tick_params(labelbottom=True, labelsize=9.5)
-            ax.grid(axis="x")
-            ax.hlines(y, 0, 100, colors=GRID, lw=.7)
-            if row == 0:
-                for j, key in enumerate(labels):
-                    ax.axhspan(j-.5,j+.5,color=BLUE if key.startswith("NiWo") else ORANGE,
-                               alpha=.035+.016*int(key[-2]),lw=0)
-            ax.scatter(100*g.strom_positiv, y-.135, c=PURPLE, s=23, label="Electricity", zorder=3)
-            ax.scatter(100*g.pe_positiv, y+.135, facecolor="white",edgecolor=PRIMARY, s=20, marker="D", label="Primary energy", zorder=3)
-    fig.text(.01,.95,"(A)  Geometry and roof coverage", weight="bold", fontsize=10.5)
-    fig.text(.01,.465,"(B)  Heat supply and envelope package", weight="bold", fontsize=10.5)
-    fig.legend(*axes[0,0].get_legend_handles_labels(), loc="upper right", ncol=2,
-               bbox_to_anchor=(1,.99), fontsize=9.5, columnspacing=.7, handletextpad=.1)
-    fig.supxlabel("Share of configurations with an annual surplus (%)", x=.61, fontsize=10)
-    return save(fig,"catalogue_pairs")
+    systems = {"WP_Luft": "Air-source HP", "WP_Sole": "Ground-source HP",
+               "WP_Sole_fc": "Ground HP, free cooling", "WP_Wasser": "Groundwater HP",
+               "FW_Wien": "Vienna district heat", "FW_erneuerbar": "Renewable district heat",
+               "Biomasse": "Biomass", "Erdgas": "Gas", "Oel": "Oil", "Elektro": "Direct electric"}
+    absent = data.loc[data.spalte.eq("0.0") & data.kriterium.isin(["strom_positiv", "pe_positiv"])]
+    assert len(absent) == 2*len(GEOMETRIES) and absent.anteil.eq(0).all()
+    fig, ax, text, line = sheet(486)
+    text(0, 9, "Configurations with an annual surplus (%)", 10.1, bold=True)
+    for x, name, symbol, colour in [(309, "Electricity", "o", PURPLE), (389, "Primary energy", "D", PRIMARY)]:
+        ax.scatter(x, 9, marker=symbol, s=22, facecolor=colour if symbol == "o" else "white",
+                   edgecolor=colour, lw=1.1)
+        text(x+8, 9, name, 8.5, colour=colour, bold=True)
+    line(0, 23, 510, 23)
+    text(0, 37, "A   Archetype and PV roof coverage", 9.8, bold=True)
+    text(510, 37, "No surplus without PV", 8.7, "right")
+    text(0, 256, "B   Heat supply and envelope package", 9.8, bold=True)
+    groups = [
+        (GEOMETRIES, ["0.3", "0.7", "0.9"], ["30%", "70%", "90%"], 56, PV_LEVELS),
+        (systems, ["unsaniert", "10 cm", "20 cm", "30 cm"], list(ENVELOPE),
+         275, list(ENVELOPE.values()))]
+    for labels, levels, titles, y0, colours in groups:
+        for i, (key, label) in enumerate(labels.items()):
+            y = y0+32+16*i
+            if labels is GEOMETRIES:
+                c = BLUE if key.startswith("NiWo") else ORANGE
+                fill = tint(c, .033+.017*int(key[-2]))
+                ax.add_patch(Rectangle((0, y-7.5), 2.2, 15, color=c, lw=0))
+            else:
+                fill = "#EFF4F7" if i % 2 == 0 else "#F9FBFC"
+            ax.add_patch(Rectangle((0, y-7.5), 510, 15, color=fill, lw=0, zorder=-1))
+            text(5, y, label, 8.35)
+        pitch = 404 / len(levels)
+        for j, (level, title, hue) in enumerate(zip(levels, titles, colours)):
+            g = data[data.spalte.eq(level)].pivot(index="zeile", columns="kriterium", values="anteil").loc[list(labels)]
+            left, width = 115+j*pitch, pitch-18
+            centre = left+width/2
+            line(left, y0+6, left+width, y0+6, hue, 2)
+            text(centre, y0-2, title, 8.8, "center", INK, True)
+            for x in (0, 50, 100):
+                text(left+width*x/100, y0+15, str(x), 7.7, "center")
+            for i, pair in enumerate(g.itertuples()):
+                x1, x2 = left+width*pair.strom_positiv, left+width*pair.pe_positiv
+                y = y0+32+16*i
+                line(left, y, left+width, y, "#CAD5DC", .5)
+                line(x1, y, x2, y, "#667E8E", 1.05)
+                # Retain exact horizontal coordinates where the two symbols overlap.
+                dy = 3.2 if abs(x1-x2) < 6.3 else 0
+                ax.scatter(x1, y-dy, marker="o", s=18, color=PURPLE, zorder=3)
+                ax.scatter(x2, y+dy, marker="D", s=15, facecolor="white", edgecolor=PRIMARY, lw=1, zorder=3)
+    line(0, 467, 510, 467)
+    text(0, 479, "Closely spaced points are separated vertically. HP = heat pump. Original includes the six age classes.", 8.1)
+    return save(fig, "catalogue_pairs")
 
 
 @styled
 def geometry():
+    """Separate area-weighted gross contributions from the resulting net by archetype."""
+    from catalogue_views import sheet, tint
+
     g = table("electricity_by_geometry")
-    order = [k for k in GEOMETRIES if k not in ("EFH_1G","RH_2G")]
-    fig,axes = plt.subplots(1,2,figsize=(WIDTH,4.35),sharex=True,sharey=True)
-    fig.subplots_adjust(left=.226,right=.992,top=.81,bottom=.18,wspace=.10)
-    y = np.arange(len(order))
-    for ax,(year,vals) in zip(axes,g.groupby("year")):
-        v=vals.set_index("geometry").loc[order]
-        for j,key in enumerate(order):
-            ax.axhspan(j-.5,j+.5,color=BLUE if key.startswith("NiWo") else ORANGE,
-                       alpha=.035+.016*int(key[-2]),lw=0)
-        ax.barh(y,v.deficit,color=ORANGE,height=.58,label="Deficit")
-        ax.barh(y,v.surplus,color=TEAL,height=.58,label="Surplus")
-        ax.axvline(0,color=INK,lw=1.5)
-        ax.set(yticks=y,yticklabels=[GEOMETRIES[k] for k in order],ylim=(7.5,-.5))
-        ax.tick_params(labelsize=9.5)
-        ax.set_title(f"{int(year)}    {v.surplus.sum()+v.deficit.sum():+.1f} TWh/year",loc="left",fontsize=10.5)
-    fig.legend(*axes[0].get_legend_handles_labels(),loc="upper center",ncol=2,fontsize=10)
-    fig.supxlabel("Annual electricity balance (TWh/year)",x=.60,fontsize=10.5)
-    return save(fig,"catalogue_geometry")
+    area = table("catalogue_area_v7").pivot(index="geometry", columns="stock", values="nfa_m2")
+    shares = 100*area/area.sum()
+    np.testing.assert_allclose(shares.Reference, shares.Main, atol=1e-6)
+    order = [k for k in GEOMETRIES if shares.at[k, "Reference"] > 0]
+    assert len(order) == 8
+    fig, ax, text, line = sheet(312)
+    text(0, 9, "Annual electricity balance by archetype", 10.3, bold=True)
+    text(510, 9, "TWh/year", 9.4, "right", INK, True)
+    for x, col, label in [(0, ORANGE, "Deficit"), (66, TEAL, "Surplus")]:
+        ax.add_patch(Rectangle((x, 22), 10, 7, color=col, lw=0))
+        text(x+15, 26, label, 8.5)
+    ax.scatter(137, 26, marker="D", s=20, color=INK)
+    text(145, 26, "Net contribution", 8.5)
+    text(510, 26, "NFA = net floor area", 8.3, "right")
+    line(0, 38, 510, 38)
+    text(0, 53, "Archetype", 8.6, bold=True)
+    text(0, 69, "and storeys", 8.3)
+    text(509, 53, "NFA", 8.5, "right", INK, True)
+    text(509, 69, "share", 8.2, "right")
+    for i, key in enumerate(order):
+        y = 93 + 24*i
+        c = BLUE if key.startswith("NiWo") else ORANGE
+        shade = tint(c, .033+.017*int(key[-2]))
+        ax.add_patch(Rectangle((0, y-11), 510, 22, color=shade, lw=0, zorder=-1))
+        ax.add_patch(Rectangle((0, y-11), 2.2, 22, color=c, lw=0))
+        text(5, y, GEOMETRIES[key], 8.5)
+        text(508, y, f"{shares.at[key, 'Main']:.1f}%", 8.4, "right")
+    line(0, 278, 510, 278, INK)
+    text(5, 290, "Whole stock", 8.5, bold=True)
+    text(508, 290, "100%", 8.4, "right", INK, True)
+    for year, title, x in [(2024, "2024   Reference", 99), (2040, "2040   Main", 292)]:
+        v = g.loc[g.year.eq(year)].set_index("geometry")
+        assert v.loc[~v.index.isin(order), ["surplus", "deficit"]].eq(0).all().all()
+        v = v.loc[order]
+        net = v.surplus + v.deficit
+        assert v.deficit.between(-8, 0).all() and v.surplus.between(0, 8).all()
+        text(x, 53, title, 9.3, bold=True)
+        text(x+174, 69, "Net", 8.3, "right", INK, True)
+        centre, unit = x+66, 8.25
+        for tick in range(-8, 9, 4):
+            pos = centre + tick*unit
+            text(pos, 69, str(tick).replace("-", "−"), 8, "center")
+            line(pos, 80, pos, 273, GRID, .55)
+        for i, key in enumerate(order):
+            y = 93 + 24*i
+            for value, colour in [(v.at[key, "deficit"], ORANGE), (v.at[key, "surplus"], TEAL)]:
+                ax.add_patch(Rectangle((centre, y-5.8), value*unit, 11.6, color=colour, lw=0, zorder=2.1))
+            ax.scatter(centre+net[key]*unit, y, marker="D", s=29, color=INK, edgecolor="white", lw=.8, zorder=4)
+            text(x+174, y, f"{net[key]:+.2f}".replace("-", "−"), 8.6, "right", INK, True)
+        line(centre, 80, centre, 273, INK, .8)
+        text(x, 290, f"{v.deficit.sum():.2f}".replace("-", "−"), 8.55, colour=ORANGE, bold=True)
+        text(x+132, 290, f"{v.surplus.sum():+.2f}", 8.55, "right", TEAL, True)
+        text(x+174, 290, f"{net.sum():+.2f}".replace("-", "−"), 8.55, "right", INK, True)
+    text(0, 307, "The NFA share of each archetype is the same in both stocks. Totals use unrounded contributions.", 8.1)
+    return save(fig, "catalogue_geometry")
 
 
 def draw():
     from catalogue_comparison import stock_path, roof_example, matched_changes, scenarios
     from catalogue_release import export
-    from benchmarks import user_threshold_figure, allocation_plot
+    from benchmarks import user_threshold_figure
     from paper_figures import cohorts
-    from figure_style import TABLES, style_supplement
-    import pandas as pd
+    from figure_style import style_supplement
+    from catalogue_types import heating, demand_panels
+    from transition_views import draw as transitions
+    from supplement_views import balance_clouds, flex_scatter, signal_shares
     df, areas = export()
     plots = {"catalogue_workflow": workflow(), "catalogue_stock_path": stock_path(),
+             "heating_demand_plausibility_linear_v5_v7": heating(),
              "catalogue_roofs": roof_example(),
              "catalogue_distributions": distributions(df, areas),
              "catalogue_changes": matched_changes(), "catalogue_geometry": geometry(),
-             "catalogue_scenarios": scenarios(), "catalogue_mapping": paired_sets(),
+             "catalogue_scenarios": scenarios(), **transitions(),
+             "catalogue_mapping": paired_sets(),
              "catalogue_pairs": pairs(),
              "user_electricity_threshold": user_threshold_figure(table("user_electricity_threshold"))}
     for fig in cohorts(table("pv_heat_sensitivity"), table("pv_cohort_shares")):
         plt.close(fig)
-    plt.close(allocation_plot(pd.read_csv(TABLES / "pv_site_balance.csv.gz")))
+    for fig in (*demand_panels(), balance_clouds(), flex_scatter(),
+                signal_shares(table("wind_grid_types"), table("wind_grid_sector"))):
+        plt.close(fig)
     style_supplement()
-    # Figure 3 uses the existing V5/V7 model export displayed in section 6.
     build = ROOT / "_preview/build"
     build.mkdir(parents=True, exist_ok=True)
     for name, plot in plots.items():
