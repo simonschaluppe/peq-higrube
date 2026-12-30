@@ -67,10 +67,10 @@ def pairs():
     for x, name, symbol, colour in [(309, "Electricity", "o", PURPLE), (389, "Primary energy", "D", PRIMARY)]:
         ax.scatter(x, 9, marker=symbol, s=22, facecolor=colour if symbol == "o" else "white",
                    edgecolor=colour, lw=1.1)
-        text(x+8, 9, name, 8.5, colour=colour, bold=True)
+        text(x+8, 9, name, 8.8, colour=colour, bold=True)
     line(0, 23, 510, 23)
     text(0, 37, "A   Archetype and PV system size", 9.8, bold=True)
-    text(510, 37, "No surplus without PV", 8.7, "right")
+    text(510, 37, "No surplus without PV", 8.8, "right")
     text(0, 256, "B   Heat supply and envelope package", 9.8, bold=True)
     groups = [
         (GEOMETRIES, ["0.3", "0.7", "0.9"], ["PV30", "PV70", "PV90"], 56, PV_LEVELS),
@@ -86,7 +86,7 @@ def pairs():
             else:
                 fill = "#EFF4F7" if i % 2 == 0 else "#F9FBFC"
             ax.add_patch(Rectangle((0, y-7.5), 510, 15, color=fill, lw=0, zorder=-1))
-            text(5, y, label, 8.35)
+            text(5, y, label, 8.8)
         pitch = 404 / len(levels)
         for j, (level, title, hue) in enumerate(zip(levels, titles, colours)):
             g = data[data.spalte.eq(level)].pivot(index="zeile", columns="kriterium", values="anteil").loc[list(labels)]
@@ -95,7 +95,7 @@ def pairs():
             line(left, y0+6, left+width, y0+6, hue, 2)
             text(centre, y0-2, title, 8.8, "center", INK, True)
             for x in (0, 50, 100):
-                text(left+width*x/100, y0+15, str(x), 8.3, "center")
+                text(left+width*x/100, y0+15, str(x), 8.8, "center")
             for i, pair in enumerate(g.itertuples()):
                 x1, x2 = left+width*pair.strom_positiv, left+width*pair.pe_positiv
                 y = y0+32+16*i
@@ -106,7 +106,7 @@ def pairs():
                 ax.scatter(x1, y-dy, marker="o", s=18, color=PURPLE, zorder=3)
                 ax.scatter(x2, y+dy, marker="D", s=15, facecolor="white", edgecolor=PRIMARY, lw=1, zorder=3)
     line(0, 467, 510, 467)
-    text(0, 479, "Closely spaced points are separated vertically. HP = heat pump. Original includes the six age classes.", 8.3)
+    text(0, 479, "Closely spaced points are separated vertically. HP = heat pump. Original includes the six age classes.", 8.8)
     return save(fig, "catalogue_pairs")
 
 

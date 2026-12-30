@@ -56,7 +56,7 @@ def balance_clouds(balances=None):
         np.testing.assert_array_equal(counts, totals.loc[str(coverage), [
             "n_beide", "n_nur Strom", "n_nur Primärenergie", "n_keines"]].to_numpy(dtype=int))
         ax.set(xlim=limits, ylim=limits, xticks=ticks, yticks=ticks, aspect="equal")
-        ax.tick_params(labelsize=8, pad=3)
+        ax.tick_params(labelsize=9, pad=3)
         ax.grid(lw=.45)
         for k in [3, 1, 0, 2]:
             show = (outcome == k) & ~outside
@@ -64,15 +64,15 @@ def balance_clouds(balances=None):
                        alpha=.62, rasterized=True, zorder=2)
         ax.axhline(0, color=INK, lw=.7)
         ax.axvline(0, color=INK, lw=.7)
-        ax.set_title(f"{'ABCD'[i]}   {coverage:.0%} roof coverage", loc="left", fontsize=10, pad=7)
+        ax.set_title(f"{'ABCD'[i]}   PV{coverage*100:.0f}", loc="left", fontsize=10, pad=7)
         ax.text(1, 1.035, f"{outside.sum():,} below −600", transform=ax.transAxes,
-                ha="right", fontsize=8)
+                ha="right", fontsize=9)
         # All four counts refer to the full group, including the tail.
         for j, (name, colour) in enumerate(states):
             ypos = .937 - j * .073
-            ax.text(.036, ypos, name, color=INK, transform=ax.transAxes, fontsize=8)
-            ax.text(.512, ypos, f"{counts[j]:,}", ha="right", color=colour, weight="bold",
-                    transform=ax.transAxes, fontsize=8)
+            ax.text(.036, ypos, name, color=INK, transform=ax.transAxes, fontsize=9)
+            ax.text(.54, ypos, f"{counts[j]:,}", ha="right", color=colour, weight="bold",
+                    transform=ax.transAxes, fontsize=9)
     fig.text(.554, .989, "Surplus counts include all 10,800 configurations in each panel",
              fontsize=9, ha="center", va="top", weight="bold")
     fig.text(.557, .027, "Electricity balance (kWh per m² NFA per year)", ha="center", fontsize=10)

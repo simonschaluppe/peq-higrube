@@ -250,19 +250,19 @@ def potentials(inputs, target):
     fig, ax, text, line = sheet(301)
     text(0, 10, "PV on roofs and façades in 2040", 10.6, bold=True)
     text(509, 10, "TWh/year", 9, "right", bold=True)
-    text(0, 29, f"Required from buildings = {target:.2f} TWh/year in Transition minus the full potential at other sites", 8.6)
+    text(0, 29, f"Required from buildings = {target:.2f} TWh/year in Transition minus the full potential at other sites", 8.8)
     line(0, 42, 510, 42)
-    text(0, 55, "Study and case", 8.3, bold=True)
-    text(130, 55, "Other", 8.2, "center", bold=True)
-    text(130, 67, "sites", 8.2, "center", bold=True)
-    text(275, 55, "Contribution from buildings", 8.3, "center", bold=True)
-    text(423, 55, "Total", 8.2, "center", bold=True)
-    text(423, 67, "potential", 8.2, "center", bold=True)
-    text(484, 55, "Δ vs", 8.2, "center", bold=True)
-    text(484, 67, "Transition", 8.2, "center", bold=True)
+    text(0, 55, "Study and case", 8.8, bold=True)
+    text(130, 55, "Other", 8.8, "center", bold=True)
+    text(130, 67, "sites", 8.8, "center", bold=True)
+    text(275, 55, "Contribution from buildings", 8.8, "center", bold=True)
+    text(423, 55, "Total", 8.8, "center", bold=True)
+    text(423, 67, "potential", 8.8, "center", bold=True)
+    text(484, 55, "Δ vs", 8.8, "center", bold=True)
+    text(484, 67, "Transition", 8.8, "center", bold=True)
     scale = lambda value: 162 + value * 5.6
     for v in range(0, 41, 10):
-        text(scale(v), 69, str(v), 8.1, "center")
+        text(scale(v), 69, str(v), 8.8, "center")
         line(scale(v), 78, scale(v), 254)
     cases = [("UBA21", "2021 conditions"), ("UBAtrend", "Current trends"),
              ("UBAfast", "Accelerated"), ("AITLow", "Low"),
@@ -270,7 +270,7 @@ def potentials(inputs, target):
     for j, heading in enumerate(["UBA 2023", "AIT et al. 2026"]):
         y = 78 + j * 88
         line(0, y, 510, y)
-        text(0, y + 10, heading, 8.4, bold=True)
+        text(0, y + 10, heading, 8.8, bold=True)
         if j == 0:
             ax.add_patch(Rectangle((0, y), 510, 88, fc="#F3F7FA", ec="none", zorder=-2))
     for i, (key, name) in enumerate(cases):
@@ -279,10 +279,10 @@ def potentials(inputs, target):
         y = 109 + 88 * (i // 3) + (i % 3) * 22
         required, potential = target - row.other_total, row.building_potential
         total = row.other_total + potential
-        text(4, y, name, 8.45)
-        text(130, y, f"{row.other_total:.2f}", 8.4, "center")
-        text(423, y, f"{total:.2f}", 8.4, "center")
-        text(505, y, signed(total - target), 8.6, "right", bold=True)
+        text(4, y, name, 8.8)
+        text(130, y, f"{row.other_total:.2f}", 8.8, "center")
+        text(423, y, f"{total:.2f}", 8.8, "center")
+        text(505, y, signed(total - target), 8.8, "right", bold=True)
         dy = 3.2 if abs(potential - required) < 1.2 else 0
         line(scale(required), y - dy, scale(potential), y + dy, "#8296A3", 1.6)
         for v, other, marker, colour in [(required, potential, "D", PURPLE), (potential, required, "o", TEAL)]:
@@ -290,13 +290,13 @@ def potentials(inputs, target):
             py = y - dy if marker == "D" else y + dy
             ax.scatter(x, py, marker=marker, s=27, c=colour, lw=.5, edgecolors="white", zorder=6)
             side = -1 if v < other else 1
-            text(x + 5.2 * side, y, f"{v:.2f}", 8.15, "right" if side < 0 else "left", colour, True)
+            text(x + 5.2 * side, y, f"{v:.2f}", 8.8, "right" if side < 0 else "left", colour, True)
     line(0, 254, 510, 254)
     for x, label, colour, marker in [(5, "Required from buildings", PURPLE, "D"),
                                       (169, "Realisable on roofs and façades", TEAL, "o")]:
         ax.scatter(x, 268, marker=marker, s=27, c=colour)
-        text(x + 9, 268, label, 8.45, colour=colour, bold=True)
-    text(0, 287, "Δ = total potential across all sites minus the Transition projection. Positive values indicate excess potential.", 8.15)
+        text(x + 9, 268, label, 8.8, colour=colour, bold=True)
+    text(0, 287, "Δ = total potential across all sites minus the Transition projection. Positive values indicate excess potential.", 8.8)
     return save(fig, "site_potentials")
 
 

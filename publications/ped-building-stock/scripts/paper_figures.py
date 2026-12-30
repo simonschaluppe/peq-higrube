@@ -347,7 +347,7 @@ def cohorts(results, pvshares):
 
 @styled
 def matrix_grid(matrix):
-    fig, axes = plt.subplots(2,3,figsize=(10,6),sharex=True,sharey=True,layout="constrained")
+    fig, axes = plt.subplots(2,3,figsize=(7.45,5),sharex=True,sharey=True,layout="constrained")
     colors = {"V1":TEAL,"V2":ORANGE}
     for (area,demolition),ax in zip([(a,d) for a in ["NGRP","UBA"] for d in ["A020","A010","A005"]],axes.flat):
         panel = matrix[(matrix.area==area)&(matrix.demolition==demolition)]
@@ -357,12 +357,12 @@ def matrix_grid(matrix):
             ax.scatter(x+offset,row.balance_TWh,marker="o" if row.envelope=="S55" else "^",
                        edgecolors=colors[row.supply],facecolors=colors[row.supply] if row.untreated=="U06" else "none",s=27)
         ax.axhline(0,color=INK,lw=.8)
-        name = {"NGRP": "Reference", "UBA": "Transition"}[area]
-        ax.set_title(f"{name} area · {int(demolition[1:])/100:g}% demolition/yr", fontsize=9.5)
+        name = {"NGRP": "998.3", "UBA": "960.1"}[area]
+        ax.set_title(f"{name} M m² · {int(demolition[1:])/100:g}%/yr", fontsize=9.5)
         ax.set_xticks(range(3),["45%","60%","75%"])
         ax.grid(axis="y",alpha=.9)
     fig.supxlabel("Floor area assigned to the no-PV configuration")
-    fig.supylabel("Rooftop PV minus building demand (TWh/year)")
+    fig.supylabel("On-site PV minus building demand (TWh/year)")
     return save(fig, "matrix_balances")
 
 
@@ -373,7 +373,7 @@ def contrasts(pairs):
               "supply":"Heat supply V1 to V2", "P15":"No-PV area 45% to 60%", "P30":"No-PV area 45% to 75%"}
     groups = pairs.factor.where(pairs.factor.ne("pv"), pairs.alternative.str.rsplit("_",n=1).str[-1])
     changes = pairs.groupby(groups).balance_TWh.agg(["min","median","max"]).reindex(labels).dropna()
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4.1), sharey=True, layout="constrained")
+    fig, axes = plt.subplots(1, 2, figsize=(7.45, 4.1), sharey=True, layout="constrained")
     y = np.arange(len(changes))
     for ax, title, limits in zip(axes, ["A   All changes", "B   Detail near zero"], [(-24, 2), (-1.6, .8)]):
         ax.set_title(title, loc="left")
