@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 
 from benchmarks import national, weights
-from figure_style import BLUE, TEAL, ORANGE, PURPLE, GOLD, INK, GRID, ROOT, save, styled
+from figure_style import PV, SERVICES, DH, BIOMASS, BLUE, TEAL, ORANGE, PURPLE, GOLD, INK, GRID, ROOT, save, styled
 from paper_figures import GEOMETRIES, PRIMARY, table
 from stock_inputs import BASE, TARGET, PATHWAYS, MODEL
 
@@ -70,7 +70,7 @@ def stock_path():
     colours = dict(zip(USES, ["#DF8844", "#CE6237", "#A24230", "#773328", "#729348",
                                 "#62819A", BLUE, "#358C99", "#A58AA9", PURPLE]))
     colours.update(zip(GEOS, ["#ED9950", "#DC7139", "#C55425", "#A33A2C",
-                              "#76272A", "#80A148", BLUE, PURPLE]))
+                              "#76272A", "#7CAED6", "#437DAE", "#234E82"]))
     colours.update(zip(CLASSES, ["#992F31", "#BA4B32", "#D06B36", "#DF9646",
                                  "#D9BA4A", "#9EAE50", "#48A37D", TEAL]))
     colours.update(Construction=BLUE, Demolition=INK)
@@ -219,8 +219,8 @@ def scenarios():
     labels = ["Transition", "WEM 2023", "WAM 2023", "WEM 2025", "WAM 2025"]
     paths = ["Main", "Efficiency", "District heating", "Electrification"]
     gen_legend = [
-        ("pv", "PV", TEAL), ("hydro", "Hydro", BLUE), ("wind", "Wind", "#80BADC"),
-        ("biomass", "Biomass", "#9EAE50"), ("fossil", "Fossil", ORANGE),
+        ("pv", "PV", PV), ("hydro", "Hydro", BLUE), ("wind", "Wind", "#80BADC"),
+        ("biomass", "Biomass", BIOMASS), ("fossil", "Fossil", ORANGE),
         ("geothermal", "Other renewables", "#E1A347"), ("hydrogen_electricity", "Hydrogen", "#A788B6")]
     demand_legend = [
         ("gebaeude", "Buildings", PURPLE), ("industrie", "Industry", "#607691"),
@@ -228,9 +228,9 @@ def scenarios():
         ("transportverluste", "Grid losses", "#CC773E"),
         ("verbrauch_sektor_energie", "Energy sector", "#4F9B8C"),
         ("umwandlungseinsatz", "Conversion", "#8D9499")]
-    fig, ax = plt.subplots(figsize=(7.08, 8.78))
+    fig, ax = plt.subplots(figsize=(7.08, 9.02))
     fig.subplots_adjust(0, 0, 1, 1)
-    ax.set(xlim=(0, 510), ylim=(632, 0))
+    ax.set(xlim=(0, 510), ylim=(650, 0))
     ax.axis("off")
 
     def txt(x, y, s, align="left", size=8.5, bold=False, colour=INK):
@@ -247,7 +247,7 @@ def scenarios():
         bar(x, y, 6, 6, colour)
         txt(x+9, y, label, size=7.65)
 
-    txt(0, 8, "(A)  Austrian electricity generation and demand in 2040", size=10.6, bold=True)
+    txt(0, 8, "A   National electricity mix in 2040", size=10.6, bold=True)
     txt(509, 8, "TWh/year", "right", 9, True)
     for y, title, legend, positions in [
             (28, "Generation", gen_legend, [70, 127, 188, 245, 308, 360, 452]),
@@ -262,11 +262,13 @@ def scenarios():
         txt(x, 65, str(v), "center", 7.8)
         ax.plot([x, x], [74, 221], color=GRID, lw=.6, zorder=-1)
     txt(418, 65, "Total", "center", 8.2, True)
-    txt(478, 65, "Net imports", "center", 8.2, True)
+    txt(478, 65, "Net trade", "center", 8.2, True)
     for i, label in enumerate(labels):
         y = 87+30*i
+        if i % 2 == 0:
+            ax.add_patch(Rectangle((0, y-14), 510, 28, fc="#E8F0F6" if i==0 else "#F5F8FA", ec="none", zorder=-2))
         txt(0, y, label, bold=True)
-        txt(478, y, f"{imports.iloc[i]:+.1f}", "center", 8.8)
+        txt(478, y, ("→ " if imports.iloc[i]>0 else "← ")+f"{abs(imports.iloc[i]):.1f}", "center", 8.8)
         for dy, tag, frame, legend, totals in [
                 (-6, "G", gen, gen_legend, annual_g), (6, "D", use, demand_legend, annual_d)]:
             txt(80, y+dy, tag, "center", 7.8, True)
@@ -277,20 +279,21 @@ def scenarios():
                 bar(x, y+dy, width, 9.5, colour)
                 if j == 0:
                     share = 100*frame[col].iloc[i]/totals.iloc[i]
-                    txt(x+width/2, y+dy, f"{share:.1f}%", "center", 7.3, True, "white")
+                    txt(x+width/2, y+dy, f"{share:.1f}%", "center", 7.05, True, "#102918" if tag=="G" else "white")
                 x += width
             txt(418, y+dy, f"{totals.iloc[i]:.1f}", "center", 8.4)
-    rule(226)
-    txt(0, 242, "(B)  Building demand and PV generation in 2040", size=10.4, bold=True)
-    txt(509, 242, "TWh/year", "right", 9, True)
-    txt(0, 260, "National projections", bold=True, size=8.3)
-    txt(0, 273, "All PV sites", size=8.2, colour=TEAL)
-    headings = [(91, 45, "Building electricity", PURPLE), (235, 45, "PV generation", TEAL),
+    txt(508, 229, "G   Generation       D   Demand          →  Net import       ←  Net export", "right", 7.7)
+    rule(236)
+    txt(0, 248, "B   Building demand and PV supply in 2040", size=10.4, bold=True)
+    txt(509, 248, "TWh/year", "right", 9, True)
+    txt(0, 264, "Projections", bold=True, size=8.3)
+    txt(0, 275, "PV at all sites", size=8.2, colour=INK)
+    headings = [(91, 45, "Building electricity", PURPLE), (235, 45, "PV generation", PV),
                 (379, 120, "Building final energy", INK)]
     for x, limit, title, colour in headings:
-        txt(x+63, 259, title, "center", 8.55, True, colour)
+        txt(x+63, 264, title, "center", 8.55, True, INK if colour==PV else colour)
         for v in np.linspace(0, limit, 4):
-            px = x + v/limit*101
+            px = x + v/limit*95
             txt(px, 273, f"{v:.0f}", "center", 7.7)
             ax.plot([px, px], [282, 371], color=GRID, lw=.6, zorder=-1)
             ax.plot([px, px], [402, 473], color=GRID, lw=.6, zorder=-1)
@@ -298,34 +301,36 @@ def scenarios():
         model = i >= 5
         row = v7.iloc[i-5] if model else ref.iloc[i]
         y = (410 + 18*(i-5)) if model else (290 + 18*i)
-        txt(0, y, label, size=8.45)
+        if i in (0,5):
+            ax.add_patch(Rectangle((0,y-8.6),510,17.2,fc="#E8F0F6",ec="none",zorder=-2))
+        txt(0, y, label, size=8.45, bold=i in (0,5))
         for (x, limit, _, colour), col, field in zip(
                 headings, ["Gebäudestrom", "PV national", "Endenergie Gebäude"],
                 ["electricity_TWh_a", "pv_TWh_a", "final_TWh_a"]):
             value = row[field] if model else row[col]
             parts = [(value, colour if field != "final_TWh_a" else "#8D9CA8")]
             if model and field == "electricity_TWh_a":
-                parts = [(row.user_TWh_a, PURPLE), (value-row.user_TWh_a, "#BAA9D2")]
+                parts = [(row.user_TWh_a, PURPLE), (value-row.user_TWh_a, SERVICES)]
             if model and field == "final_TWh_a":
-                parts = [(row.electricity_TWh_a, PURPLE), (row.district_heat_TWh_a, BLUE),
-                         (row.biomass_TWh_a, "#9EAE50")]
+                parts = [(row.electricity_TWh_a, PURPLE), (row.district_heat_TWh_a, DH),
+                         (row.biomass_TWh_a, BIOMASS)]
             xx = x
             for v, c in parts:
-                width = 101*v/limit
+                width = 95*v/limit
                 bar(xx, y, width, 10.5, c)
                 xx += width
-            txt(x+127, y, f"{value:.1f}", "right", 8.2, True)
+            txt(x+129, y, f"{value:.2f}", "right", 8.05, True)
     rule(377)
     txt(0, 388, "Model pathways", size=8.25, bold=True)
     txt(0, 398, "Roof PV only", size=8.05, colour=TEAL)
     key(91, 390, "User loads", PURPLE)
-    key(150, 390, "Services", "#BAA9D2")
-    key(235, 390, "Rooftop PV", TEAL)
+    key(150, 390, "Services", SERVICES)
+    key(235, 390, "Rooftop PV", PV)
     key(332, 390, "Electricity", PURPLE)
-    key(387, 390, "District heat", BLUE)
-    key(453, 390, "Biomass", "#9EAE50")
+    key(387, 390, "District heat", DH)
+    key(453, 390, "Biomass", BIOMASS)
     rule(479)
-    txt(0, 494, "(C)  Annual balances and surplus area in the modelled stock", size=10.5, bold=True)
+    txt(0, 494, "C   Annual balances and surplus area by pathway", size=10.5, bold=True)
     txt(194, 514, "Balance (TWh/year)", "center", 8.8, True)
     txt(401, 514, "NFA with a surplus (%)", "center", 8.8, True)
     for x, c, name, field, perc in [
@@ -345,7 +350,12 @@ def scenarios():
     rule(536)
     for i, label in enumerate(paths):
         txt(0, 547+19*i, label, size=8.5)
-    txt(509, 622, "Both area bars run from 0 to 50% of NFA.", "right", 8)
+    txt(509, 618, "Both area bars run from 0 to 50% of net floor area (NFA).", "right", 7.9)
+    rule(626)
+    txt(0, 639, "Main vs Transition", size=8.6, bold=True)
+    demand_gap = v7.electricity_TWh_a.iloc[0] - ref["Gebäudestrom"].iloc[0]
+    ratio = v7.pv_TWh_a.iloc[0] / ref["PV national"].iloc[0]
+    txt(105, 639, f"Building electricity  {demand_gap:+.2f} TWh/year      Roof PV  {ratio:.1%} of national PV", size=8.4)
     return save(fig, "catalogue_scenarios")
 
 
@@ -373,7 +383,7 @@ def roof_example():
     y = np.arange(len(demand))
     a.grid(axis="x", alpha=.55)
     a.barh(y, user, color=PURPLE, height=.59, label="User loads")
-    a.barh(y, demand-user, left=user, color="#BAA9D2", height=.59, label="Building services")
+    a.barh(y, demand-user, left=user, color=SERVICES, height=.59, label="Building services")
     a.set(yticks=y, yticklabels=list(GEOMETRIES.values()), ylim=(9.5, -.5),
           xlim=(0, 72), xticks=[0, 20, 40, 60])
     a.tick_params(labelsize=8.5)

@@ -586,20 +586,8 @@ def user_balance_thresholds(stock, sensitivity, areas):
 
 @styled
 def user_threshold_figure(crossings):
-    """Show positive area at an unchanged PV mix and at the revised zero balance."""
-    fig, ax = plt.subplots(figsize=(7, 3.8), layout="constrained")
-    groups = crossings[crossings.test.eq("Uniform reduction")].groupby("reduction_pct")
-    for field, colour, marker, label in [
-            ("fixed_mix_positive_pct", PURPLE, "s", "Original PV allocation"),
-            ("positive_pct", TEAL, "o", "Rebalanced PV allocation")]:
-        band = groups[field].agg(["min", "median", "max"])
-        ax.fill_between(band.index, band["min"], band["max"], color=colour, alpha=.14)
-        ax.plot(band.index, band["median"], marker=marker, color=colour, label=label)
-    ax.set(xticks=band.index, xlabel="Reduction in user electricity (%)",
-           ylabel="Floor area with electricity surplus (%)")
-    ax.grid(axis="y", alpha=.2)
-    ax.legend(loc="upper left")
-    return save(fig, "user_electricity_threshold")
+    from catalogue_views import demand_response
+    return demand_response(crossings)
 
 
 def _priority_mix(capacity, target, score):

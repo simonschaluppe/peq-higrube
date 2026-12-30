@@ -19,16 +19,19 @@ author:
       - ref: uastw
 lang: en-GB
 number-sections: false
+toc-depth: 3
 crossref:
   chapters: false
 execute:
   enabled: false
 abstract: |
-  Building stock models can reproduce a sector’s annual energy balance while obscuring which buildings generate surpluses. We developed an Austrian catalogue of ten building archetypes and 43,200 configurations simulated hourly. We classified annual electricity and primary energy balances for each configuration before weighting them by net floor area (NFA). We applied the catalogue to the Austrian stock in 2024 and four pathways to 2040. A separate set of 144 stock variants allowed paired comparisons of geometry mapping and rooftop photovoltaic (PV) allocation.
+  A national electricity balance cannot reveal which buildings produce a surplus. We release an Austrian catalogue of 43,200 configurations of ten building archetypes simulated hourly. We classify annual electricity and primary energy balances for each configuration, then apply separate net floor area (NFA) weights for 2024 and four pathways to 2040.
 
-  In Vienna, two residential archetypes with nearly identical electricity demand per m² and 90% roof coverage gave opposite annual balances. The four-storey building produced a surplus and the five-storey building a deficit. With 30% of every roof covered by PV, all 48 matched sets showed annual electricity deficits when one- and two-storey houses shared a two-storey archetype. Representing the two heights separately gave surpluses in all 48 sets. At a common annual demand of 30 TWh and equal installed capacity, allocating PV to taller buildings first increased the share of NFA with an electricity surplus under both mappings. With the reference mapping, the median rose from 32.2% to 37.1%. In the main 2040 pathway, 43.2% of NFA had an electricity surplus and 29.7% had a primary energy surplus.
+  Two residential buildings in Vienna each used 48.9 kWh of electricity per m² NFA per year. With photovoltaics (PV) covering 90% of each roof, the four-storey building produced an annual surplus of 8.3 kWh/m² and the five-storey building a deficit of 3.2 kWh/m². Of the 43,200 configurations, 287 met only the primary energy criterion. None received any area in the five stock scenarios. In the Main pathway, 43.2% of NFA had an electricity surplus and 29.7% a primary energy surplus.
 
-  The catalogue distinguishes conclusions that depend on the stock representation from those that persist across alternative mappings. Applying these findings to Positive Energy Districts requires local evidence on conditioned floor area, roof availability, building use and energy supply.
+  We grouped 144 further stock variants into 48 matched sets. At 30% coverage of every roof, distinguishing one- from two-storey detached houses changed annual electricity deficits to surpluses in all 48 sets. At a fixed demand of 30 TWh/year and capacity of 29.54 GWp, prioritising taller buildings increased the share of NFA with a surplus under both mappings. The median gains were 4.8 and 7.6 percentage points.
+
+  Local floor areas can replace the Austrian weights. Assessing Positive Energy Districts also requires local evidence on roof availability, building use and energy supply.
 ---
 
 Keywords: positive energy districts; building stock modelling; building archetypes; energy transition; primary energy balance; electricity balance; energy system integration; Austria
@@ -50,7 +53,9 @@ Keywords: positive energy districts; building stock modelling; building archetyp
 
 # Data availability statement {.unnumbered}
 
-The [research repository at revision 9668473](https://github.com/simonschaluppe/peq-higrube/tree/9668473707682c058aabd07e2970ef62bea3b58e) provides the V7 annual simulation results, stock weights, input assumptions and analyses used here, including the detached-house comparison. The [stock model directory](https://github.com/simonschaluppe/peq-higrube/tree/9668473707682c058aabd07e2970ef62bea3b58e/Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert) contains `data/simulation/scenarios_v7.parquet` and the scenario-specific weights in `results/szenarien`. Section S5 explains how to join them and apply the primary energy correction. The simulation library uses PEXL 1.13.1_dev with input version 9. The five V7 stock runs record stock model 1.3.0-AP3. The 144 variants and four controls use V4.2 area allocations.
+Download the [V7 catalogue and weights](https://raw.githubusercontent.com/simonschaluppe/peq-higrube/2f4fb05b2a6511abb6e3ba0f6cee7e19acbf8a0d/publications/ped-building-stock/results/tables/PED-catalogue-v7.zip) as a single ZIP archive. The [data dictionary](https://github.com/simonschaluppe/peq-higrube/blob/2f4fb05b2a6511abb6e3ba0f6cee7e19acbf8a0d/publications/ped-building-stock/inputs/catalogue-guide.md) describes the fields, units and conventions. After extraction, run `python read_catalogue.py` to reproduce both balances and surplus shares for all five stocks using the Python standard library. The processed file includes the corrected primary energy balance and the original export value.
+
+The [research repository at revision 9668473](https://github.com/simonschaluppe/peq-higrube/tree/9668473707682c058aabd07e2970ef62bea3b58e) provides the V7 annual simulation results, stock weights, input assumptions and analyses used here, including the detached-house comparison. The [stock model directory](https://github.com/simonschaluppe/peq-higrube/tree/9668473707682c058aabd07e2970ef62bea3b58e/Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert) contains `data/simulation/scenarios_v7.parquet` and the scenario-specific weights in `results/szenarien`. Section S8 explains how to join them and apply the primary energy correction. The simulation catalogue uses PEXL 1.13.1_dev with input version 9. The five V7 stock runs record stock model 1.3.0-AP3. The 144 variants and four controls use V4.2 area allocations.
 
 The [publication directory](https://github.com/simonschaluppe/peq-higrube/tree/9668473707682c058aabd07e2970ef62bea3b58e/publications/ped-building-stock) contains the annual comparison and figure notebooks, their source tables and the execution sequence. Run notebook 02 before 03 for the annual comparisons. The analysis uses Python, pandas, NumPy, PyArrow, openpyxl and Matplotlib. Flow reconstruction uses SciPy HiGHS. The saved results support reweighting without new simulations. Recreating the hourly runs requires the original workbook and weather inputs. Third-party inputs remain subject to their respective licences.
 

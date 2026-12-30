@@ -4,7 +4,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 from figure_style import (ROOT, TABLES, BLUE, TEAL, ORANGE, GOLD, PURPLE,
-                          INK, PALE, GRID, save, styled)
+                          INK, PALE, GRID, PV, PV_LEVELS, save, styled)
 
 
 PRIMARY = "#A06A0D"
@@ -310,8 +310,8 @@ def cohorts(results, pvshares):
         g=group.set_index("pv_path").loc[paths]
         for i,r in enumerate(g.itertuples()):
             ax.plot([r.pv_TWh,r.demand_TWh],[i,i],color="#849398",lw=2,zorder=1)
-        ax.scatter(g.pv_TWh,range(4),marker="D",s=40,color=TEAL,label="Roof PV",zorder=2)
-        ax.scatter(g.demand_TWh,range(4),s=42,color=BLUE,label="Building demand",zorder=3)
+        ax.scatter(g.pv_TWh,range(4),marker="D",s=40,color=PV,label="Roof PV",zorder=2)
+        ax.scatter(g.demand_TWh,range(4),s=42,color=PURPLE,label="Building demand",zorder=3)
         ax.set(yticks=range(4),yticklabels=paths,ylim=(3.6,-.6))
         if ax in axes[0]:
             ax.set_title(f"Dense housing · {dh:.0f}% district heat target")
@@ -326,7 +326,7 @@ def cohorts(results, pvshares):
     for ax,cohort in zip(axes,["New","Renovated","Other existing"]):
         data=pvshares.query("pathway=='Main' and cohort==@cohort").set_index("pv_path").loc[paths]
         left=np.zeros(len(data))
-        for label,colour in zip(["PV0","PV30","PV70","PV90"],[PALE,"#93C6BB",TEAL,INK]):
+        for label,colour in zip(["PV0","PV30","PV70","PV90"],[PALE,*PV_LEVELS]):
             ax.barh(range(4),data[label],left=left,color=colour,label=label)
             left+=data[label].to_numpy()
         np.testing.assert_allclose(left,100)

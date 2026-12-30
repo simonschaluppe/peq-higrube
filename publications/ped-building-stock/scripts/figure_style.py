@@ -8,8 +8,13 @@ TABLES = ROOT / "results/tables"
 FIGURES = ROOT / "results/figures"
 
 INK, BLUE, TEAL, ORANGE = "#182F42", "#305C91", "#00796E", "#B65222"
-GOLD, PURPLE, PALE, GRID = "#E8AE43", "#735991", "#DCE6ED", "#D5DFE5"
-SITE = [TEAL, "#87B9A6", GOLD, PURPLE]
+GOLD, PURPLE, PALE, GRID = "#E8AE43", "#7E1141", "#DCE6ED", "#D5DFE5"
+# PEXL 1.13.1_dev CHART_metadata.csv, primary-energy end uses. Aggregate PV uses
+# the reporting green for local renewables. Scenario categories have separate keys.
+PV, SERVICES, DH, GAS, BIOMASS = "#5FB564", "#F34673", "#A22110", "#227888", "#245826"
+SUPPLY = {"V1": TEAL, "V2": ORANGE}
+PV_LEVELS = ["#9BD6A4", PV, "#226234"]
+SITE = [PV, "#87B9A6", GOLD, PURPLE]
 PRIORITY = {"Low-rise": BLUE, "Uniform": TEAL, "Tall": ORANGE}
 STYLE = {
     "font.family": "DejaVu Sans", "font.size": 10, "text.color": INK,
@@ -38,7 +43,9 @@ def save(fig, name, *, png=False):
     path = FIGURES / (name + ".svg")
     with plt.rc_context({"svg.hashsalt": name, "svg.fonttype": "none"}):
         fig.savefig(path, metadata={"Date": None}, bbox_inches="tight")
-        lines = path.read_text(encoding="utf8").splitlines()
+        svg = path.read_text(encoding="utf8")
+        svg = svg.replace("font-family: 'DejaVu Sans';", "font-family: 'DejaVu Sans', Arial, sans-serif;")
+        lines = svg.splitlines()
         path.write_text("\n".join(line.rstrip() for line in lines) + "\n", encoding="utf8")
         if png or path.with_suffix(".png").exists():
             fig.savefig(path.with_suffix(".png"), dpi=220, bbox_inches="tight")
@@ -88,3 +95,28 @@ def library_style(fig, size):
             if key in colours:
                 getattr(item, "set_" + attr)(to_rgba(colours[key], rgba[3]))
     return fig
+
+
+def style_supplement():
+    """Apply the same type and PV keys to archived SVGs after the model exports."""
+    import re
+    # In these two model exports the third panel and its legend show roof PV.
+    keys = {
+        "simulation_weather_pv": {"#e9be4e": PV},
+        "energy_demand_and_pv": dict(zip(("#e9be4e", "#c36532", "#7a2e1a"), PV_LEVELS)),
+    }
+    source = (ROOT / "sections/_supplement.qmd").read_text(encoding="utf-8")
+    for name in re.findall(r"\]\(results/figures/([\w-]+)\.svg\)", source):
+        path = FIGURES / (name + ".svg")
+        original = path.read_text(encoding="utf-8")
+        svg = original.replace("font-family: 'DejaVu Sans';",
+                               "font-family: 'DejaVu Sans', Arial, sans-serif;")
+        if name in keys:
+            head, panel = svg.split('id="axes_3"')
+            assert "PV" in panel and 'id="axes_4"' not in panel
+            for old, colour in keys[name].items():
+                assert old in panel or colour in panel
+                panel = panel.replace(old, colour)
+            svg = head + 'id="axes_3"' + panel
+        if original != svg:
+            path.write_text(svg, encoding="utf-8")

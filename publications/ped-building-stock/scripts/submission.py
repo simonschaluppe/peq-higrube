@@ -24,12 +24,12 @@ OUT = ROOT / "_preview/submission"
 TMP = ROOT / "_preview/build"
 PANDOC = os.environ.get("PED_PANDOC", "pandoc")
 NODE = os.environ.get("PED_NODE", "node")
-REV = "9668473707682c058aabd07e2970ef62bea3b58e"
+REV = "2f4fb05b2a6511abb6e3ba0f6cee7e19acbf8a0d"
 REPO = "https://github.com/simonschaluppe/peq-higrube/blob/" + REV + "/publications/ped-building-stock/"
 FIG = re.compile(r'^!\[(.*)\]\((results/figures/.*?)\)\{#(fig-[\w-]+) fig-alt="(.*?)"\}$', re.M)
 TBL = re.compile(r"^: (.*?) \{#(tbl-[\w-]+)\}$", re.M)
 EQ = re.compile(r"^\$\$ \{#(eq-[\w-]+)\}$", re.M)
-SECTIONS = re.compile(r"^#{2,3} (.*?) \{#(sec-[\w-]+)\}$", re.M)
+SECTIONS = re.compile(r"^#{2,4} (.*?) \{#(sec-[\w-]+)\}$", re.M)
 REFS = "\n\n# References\n\n::: {#refs}\n:::\n"
 
 
@@ -89,8 +89,9 @@ def prepare(main, supp):
             names[match[1]] = f"Equation {idx}"
         for match in SECTIONS.finditer(block):
             before = block[:match.start()] + match[0]
-            last = re.findall(r"^## (S\d+)\b", before, re.M)
-            sections[match[2]] = last[-1] if last else match[1].split()[0]
+            last = re.findall(r"^### (S\d+)\b", before, re.M)
+            sections[match[2]] = (last[-1] if last and not match[0].startswith("## ")
+                                  else match[1].split()[0])
     files = [m[2] for m in FIG.finditer(main + "\n" + supp)]
     assert len(files) == len(re.findall(r"^!\[", main + "\n" + supp, re.M))
     raster(files)
@@ -130,7 +131,7 @@ def prepare(main, supp):
     def format_part(body):
         body = re.sub(r"\]\(((?:results|inputs)/[^)]+)\)", lambda m: "](" + REPO + m[1] + ")", body)
         body = re.sub(r"\[([^\]]+)\]\(#(sec-[\w-]+)\)",
-                      lambda m: m[1] + ", Section " + sections[m[2]], body)
+                      lambda m: m[1] if sections[m[2]] in "ABCDE" else m[1] + ", Section " + sections[m[2]], body)
         body = SECTIONS.sub(lambda m: m[0].split(" {#")[0], body)
         body = EQ.sub(lambda m: r"\qquad (" + names[m[1]].split()[1] + ")\n$$", body)
         body = TBL.sub(lambda m: "**" + names[m[2]] + ".** " + m[1], body)
@@ -158,17 +159,42 @@ def tag(name, **attrs):
 
 
 def style_tables(doc, supplement):
-    widths = {1:[17,39,44], 2:[33,30,37]}
-    if supplement:
-        widths = {1:[10,16,13,9,10,11,11,10,10],2:[28,10,13,13,13,23],3:[29,21,30,20],
-                  4:[30,35,35],5:[28,38,34],6:[32,35,33],7:[18,44,13,25],
-                  8:[30,10,15,22,23],9:[19,19,21,19,22],10:[55,22,23],
-                  11:[16,11,12,11,11,13,12,14],12:[28,10,13,14,18,17],13:[42,28,30],
-                  14:[19,15,15,15,18,18],15:[18,18,16,16,16,16],16:[13,14,15,15,14,15,14],
-                  17:[25,35,40],18:[21,31,16,32],19:[57,20,23],20:[24,38,38],21:[16,28,28,28],
-                  22:[22,23,37,18],23:[18,16,21,22,23],24:[22,19,19,20,20],
-                  25:[24,17,17,20,22],26:[16,13,14,15,12,13,17],27:[13,14,14,14,14,16,15],
-                  28:[20,15,15,16,16,18]}
+    # Keep column layouts tied to the table even when sections move.
+    layouts = {
+        "tbl-catalogue-summary": [21, 43, 36],
+        "tbl-design-guide": [21, 30, 26, 23],
+        "tbl-catalogue-basis": [25, 35, 40],
+        "tbl-simulation-matrix": [21, 31, 16, 32],
+        "tbl-geometric-archetypes": [10, 16, 13, 9, 10, 11, 11, 10, 10],
+        "tbl-user-demand": [28, 10, 13, 13, 13, 23],
+        "tbl-service-presets": [29, 21, 30, 20],
+        "tbl-v5-v7-parameters": [30, 35, 35],
+        "tbl-performance-indicators": [32, 35, 33],
+        "tbl-paired-effects": [28, 10, 13, 14, 18, 17],
+        "tbl-pe-accounting": [28, 38, 34],
+        "tbl-use-mapping": [34, 27, 39],
+        "tbl-type-weights": [18, 12, 12, 16, 19, 23],
+        "tbl-stock-transitions": [18, 44, 13, 25],
+        "tbl-stock-scenarios": [24, 38, 38],
+        "tbl-sensitivity-flows": [19, 15, 15, 15, 18, 18],
+        "tbl-reference-main": [55, 22, 23],
+        "tbl-sensitivity-energy": [16, 11, 12, 11, 11, 13, 12, 14],
+        "tbl-annual-classes": [42, 28, 30],
+        "tbl-flex-heat-cool": [18, 18, 16, 16, 16, 16],
+        "tbl-wind-grid": [13, 14, 15, 15, 14, 15, 14],
+        "tbl-pv-uptake-design": [16, 28, 28, 28],
+        "tbl-pv-variants": [18, 16, 21, 22, 23],
+        "tbl-detached": [57, 20, 23],
+        "tbl-nw-loads": [20, 15, 15, 16, 16, 18],
+        "tbl-stock-scope": [30, 10, 15, 22, 23],
+        "tbl-national-energy-references": [19, 19, 21, 19, 22],
+        "tbl-matrix-benchmarks": [22, 19, 19, 20, 20],
+        "tbl-pathway-deltas": [24, 17, 17, 20, 22],
+        "tbl-site-audit": [16, 13, 14, 15, 12, 13, 17],
+        "tbl-site-2026": [13, 14, 14, 14, 14, 16, 15],
+    }
+    identifiers = [key for _, key in TBL.findall(parts()[int(supplement)])]
+    widths = {i: layouts[key] for i, key in enumerate(identifiers, 1)}
     assert len(doc.tables) == len(widths), len(doc.tables)
     for j,t in enumerate(doc.tables,1):
         frac=widths[j]
@@ -347,7 +373,7 @@ def style(path, supplement, figure_count):
             pf.keep_together=True
             for r in p.runs:
                 r.font.size=Pt(10.5)
-        if p.text=="Tables" and not supplement:
+        if p.text in ("Tables", "Figure captions") and not supplement:
             pf.page_break_before=True
         if p._p.xpath(".//w:drawing"):
             pf.keep_with_next=True
@@ -355,7 +381,7 @@ def style(path, supplement, figure_count):
             p.alignment=WD_ALIGN_PARAGRAPH.CENTER
         if re.match(r"^(Figure|Table) S?\d+\. ",p.text):
             pf.keep_together=True
-            pf.keep_with_next=False
+            pf.keep_with_next=p.text.startswith("Table ")
             pf.space_after=Pt(10)
             for run in p.runs:
                 run.font.size=Pt(10 if supplement else 11)

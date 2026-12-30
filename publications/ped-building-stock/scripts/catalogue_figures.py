@@ -2,6 +2,7 @@
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import Rectangle
+from catalogue_views import paired_sets, distributions
 from figure_style import ROOT, BLUE, TEAL, ORANGE, PURPLE, INK, GRID, save, styled
 from paper_figures import GEOMETRIES, PRIMARY, table
 from stock_inputs import BASE
@@ -17,9 +18,9 @@ def workflow():
     ax.set(xlim=(0, 1), ylim=(0, 4))
     ax.axis("off")
     rows = [
-        ("Simulate", BLUE, "10 geometries, seven design dimensions",
-         f"{base.configurations:,.0f} configurations × 8,760 hours in PEXL"),
-        ("Classify", BLUE, "Annual balance per m² of net floor area (NFA)",
+        ("Simulate", BLUE, "Geometry · envelope · heat supply · PV coverage",
+         "Control · climate · thermal mass   /   43,200 configurations"),
+        ("Classify", BLUE, "8,760 hours → annual balance per m² of net floor area (NFA)",
          "Test electricity and primary energy separately before aggregation"),
         ("Weight", TEAL, f"2024 census: {base.nfa_million_m2:.1f} million m² of NFA",
          f"Assign area to {base.occupied:,.0f} configurations and retain both signs"),
@@ -30,8 +31,8 @@ def workflow():
         ax.add_patch(Rectangle((.01,y-.397),.98,.794,facecolor=colour,alpha=.065))
         ax.add_patch(Rectangle((.01,y-.397),.007,.794,facecolor=colour))
         ax.text(.038,y,f"{i+1}  {head}",va="center",color=colour,fontsize=11,weight="bold")
-        ax.text(.26,y+.138,a,va="center",fontsize=10.4,weight="bold")
-        ax.text(.26,y-.145,b,va="center",fontsize=9.6)
+        ax.text(.26,y+.138,a,va="center",fontsize=9.6,weight="bold")
+        ax.text(.26,y-.145,b,va="center",fontsize=9.35)
         if i<3:
             ax.annotate("",xy=(.105,y-.728),xytext=(.105,y-.28),
                         arrowprops=dict(arrowstyle="-|>",lw=1.6,color=colour))
@@ -59,8 +60,12 @@ def pairs():
             ax.tick_params(labelbottom=True, labelsize=9.5)
             ax.grid(axis="x")
             ax.hlines(y, 0, 100, colors=GRID, lw=.7)
-            ax.scatter(100*g.strom_positiv, y-.135, c=PURPLE, s=22, label="Electricity", zorder=3)
-            ax.scatter(100*g.pe_positiv, y+.135, c=PRIMARY, s=21, marker="D", label="Primary energy", zorder=3)
+            if row == 0:
+                for j, key in enumerate(labels):
+                    ax.axhspan(j-.5,j+.5,color=BLUE if key.startswith("NiWo") else ORANGE,
+                               alpha=.035+.016*int(key[-2]),lw=0)
+            ax.scatter(100*g.strom_positiv, y-.135, c=PURPLE, s=23, label="Electricity", zorder=3)
+            ax.scatter(100*g.pe_positiv, y+.135, facecolor="white",edgecolor=PRIMARY, s=20, marker="D", label="Primary energy", zorder=3)
     fig.text(.01,.95,"(A)  Geometry and roof coverage", weight="bold", fontsize=10.5)
     fig.text(.01,.465,"(B)  Heat supply and envelope package", weight="bold", fontsize=10.5)
     fig.legend(*axes[0,0].get_legend_handles_labels(), loc="upper right", ncol=2,
@@ -92,46 +97,25 @@ def geometry():
     return save(fig,"catalogue_geometry")
 
 
-@styled
-def mapping():
-    df=table("detached_mapping")
-    assert set(df.mapping)=={"Split","Baseline"} and not df.duplicated(["mapping","stock"]).any()
-    assert df.groupby("mapping").size().eq(48).all()
-    fig, axes=plt.subplots(2,1,figsize=(WIDTH,5.25))
-    fig.subplots_adjust(left=.295,right=.965,top=.906,bottom=.12,hspace=1)
-    for a in axes:
-        a.grid(axis="x")
-        a.spines["left"].set_visible(False)
-        a.tick_params(labelsize=9.5)
-    a,b=axes
-    fig.text(.01,.945,"(A)  Every roof 30% covered, original electricity demand",weight="bold",fontsize=11)
-    fig.text(.01,.477,"(B)  Fixed PV capacity, electricity demand adjusted to 30 TWh/year",weight="bold",fontsize=11)
-    a.axvline(0,color=INK,lw=1.5)
-    a.set(xlim=(-3,3),ylim=(1.5,-.5),yticks=[0,1],yticklabels=["Reference","Split by height"],
-          xlabel="Annual electricity balance (TWh/year)")
-    b.set(xlim=(26,39),ylim=(3.6,-.6),yticks=range(4),
-          yticklabels=["Reference, low first","Reference, tall first","Split, low first","Split, tall first"],
-          xlabel="Share of NFA with an electricity surplus (%)")
-    b.axhline(1.5,color=GRID,lw=1)
-    def mark(ax,vals,y,col):
-        ax.scatter(vals,y+np.linspace(-.19,.19,len(vals)),s=10,color=col,alpha=.60)
-        ax.vlines(vals.median(),y-.32,y+.32,color=INK,lw=2.2)
-    for j,key in enumerate(["Baseline","Split"]):
-        v=df.loc[df.mapping.eq(key)].sort_values("stock")
-        mark(a,v.PV30_gap_TWh,j,[ORANGE,TEAL][j])
-        for k,priority in enumerate(["Low-rise","Tall"]):
-            mark(b,v[priority],2*j+k,[BLUE,TEAL][k])
-    return save(fig,"catalogue_mapping")
-
-
 def draw():
     from catalogue_comparison import stock_path, roof_example, matched_changes, scenarios
-    from benchmarks import user_threshold_figure
+    from catalogue_release import export
+    from benchmarks import user_threshold_figure, allocation_plot
+    from paper_figures import cohorts
+    from figure_style import TABLES, style_supplement
+    import pandas as pd
+    df, areas = export()
     plots = {"catalogue_workflow": workflow(), "catalogue_stock_path": stock_path(),
-             "catalogue_roofs": roof_example(), "catalogue_pairs": pairs(),
+             "catalogue_roofs": roof_example(),
+             "catalogue_distributions": distributions(df, areas),
              "catalogue_changes": matched_changes(), "catalogue_geometry": geometry(),
-             "catalogue_scenarios": scenarios(), "catalogue_mapping": mapping(),
+             "catalogue_scenarios": scenarios(), "catalogue_mapping": paired_sets(),
+             "catalogue_pairs": pairs(),
              "user_electricity_threshold": user_threshold_figure(table("user_electricity_threshold"))}
+    for fig in cohorts(table("pv_heat_sensitivity"), table("pv_cohort_shares")):
+        plt.close(fig)
+    plt.close(allocation_plot(pd.read_csv(TABLES / "pv_site_balance.csv.gz")))
+    style_supplement()
     # Figure 3 uses the existing V5/V7 model export displayed in section 6.
     build = ROOT / "_preview/build"
     build.mkdir(parents=True, exist_ok=True)
