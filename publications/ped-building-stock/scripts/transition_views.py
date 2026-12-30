@@ -56,7 +56,7 @@ def roof_panel(fig, ax, text, line, data, refs, height):
         line(px, 53, px0, t, colour, .8)
 
     text(393, 33, "Sensitivity cases", 8.85, bold=True)
-    text(393, 47, "48 per PV allocation", 8.3)
+    text(393, 47, "48 per uptake level", 8.3)
     text(393, 60, "Balance range", 8.4, bold=True)
     matrix = data[data.family == MATRIX]
     for code, pct, shape, colour in GROUPS:
@@ -95,7 +95,7 @@ def roof_panel(fig, ax, text, line, data, refs, height):
                       bbox=dict(fc="white", ec="none", pad=.5),
                       arrowprops=dict(arrowstyle="-", color=INK, shrinkB=2, lw=.8))
     area_marker(ax, 396, 294, "D", "white", 25)
-    text(405, 294, "Four pathways", 8.35, bold=True)
+    text(405, 294, "4 stock scenarios", 8.35, bold=True)
     text(393, 307, "Labels give demand", 8.3)
 
 

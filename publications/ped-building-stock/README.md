@@ -2,15 +2,15 @@
 
 ## Submission candidate · 30 December 2026
 
-**From individual buildings to national energy targets — A reusable building archetype catalogue for Austria’s energy transition to 2040** is the current title. The three research questions concern configuration-level electricity and primary energy surpluses, their distribution across the 2024 stock and four 2040 pathways, and the comparison of building demand and on-site generation with national projections. Aggregation, detached-house mapping and PV allocation are sensitivity tests that inform the discussion of district applications. This entry supersedes the earlier framing and figure numbering in the editorial history. The scientific inputs remain at [9668473](https://github.com/simonschaluppe/peq-higrube/tree/9668473707682c058aabd07e2970ef62bea3b58e). This is the data and analysis revision, distinct from the manuscript and journal layout revision. No additional hourly or transition simulations are part of the submission export.
+**From individual buildings to national energy targets — A reusable building archetype catalogue for Austria’s energy transition to 2040** is the current title. The three research questions concern configuration-level electricity and primary energy surpluses, their distribution across the 2024 stock and four 2040 stock scenarios, and the comparison of building demand and on-site generation with national projections. Aggregation, detached-house mapping and PV allocation are sensitivity tests that inform the discussion of district applications. This entry supersedes the earlier framing and figure numbering in the editorial history. The scientific inputs remain at [9668473](https://github.com/simonschaluppe/peq-higrube/tree/9668473707682c058aabd07e2970ef62bea3b58e). This is the data and analysis revision, distinct from the manuscript and journal layout revision. No additional hourly or transition simulations are part of the submission export.
 
-The current revision connects the two national benchmarks to building performance requirements and district targets. Section 2.6 distinguishes the V7 energy intensities from V7 and V4.2 area weights. The 144 sensitivity cases form 48 matched sets. AI assistance covered literature screening, manuscript editing, terminology and checks of existing results. No model assumptions or stock weights changed.
+The current revision connects the two national benchmarks to building performance requirements and district targets. Section 2.6 distinguishes the V7 energy intensities from V7 and V4.2 area weights. The four 2040 stock scenarios and the factorial sensitivity analysis are separate designs. The latter combines 48 stock profiles with three levels of PV uptake to give 144 sensitivity cases. Table 3 summarises the comparisons and versions. AI assistance covered literature screening, manuscript editing, terminology and checks of existing results. No model assumptions or stock weights changed.
 
 ### Reusing the catalogue
 
 [Download the V7 package](https://raw.githubusercontent.com/simonschaluppe/peq-higrube/8395413857c2cd59bb4a2e762ff2c915535ab7ee/publications/ped-building-stock/results/tables/PED-catalogue-v7.zip) or open the [data dictionary](inputs/catalogue-guide.md). Unzip and run `python read_catalogue.py`. This reproduces the four-storey example, area-weighted electricity and primary energy balances, both surplus shares and the within-type share for MFH_4G. The [release script](scripts/catalogue_release.py) reads V7 scenarios and the five Verteilung tables. It checks all 43,200 keys and the five archived stock totals before writing the CSV package and [area table](results/tables/catalogue_area_v7.csv). Use `primary_balance` directly. The raw DHW factor correction changes 41 classifications, already accounted for in the paper.
 
-The supplement groups the evidence for the three questions into five parts. A (S1–S7) defines the catalogue and inputs. B (S8–S12) links the 2024 weights to four 2040 pathways. C (S13–S17) reports the stock results and operating assumptions. D (S18–S21) covers the 144 sensitivity cases and 48 matched sets. E (S22–S25) compares national projections and PV potential. Section numbers below the current entry belong to the historical revisions.
+The supplement groups the evidence for the three questions into five parts. A (S1–S7) defines the catalogue and inputs. B (S8–S12) links the 2024 weights to four 2040 stock scenarios. C (S13–S17) reports the stock results and operating assumptions. D (S18–S21) covers the 144 sensitivity cases and 48 stock profiles. E (S22–S25) compares national projections and PV potential. Section numbers below the current entry belong to the historical revisions.
 
 ### Reproducing the annual contrasts
 
@@ -46,7 +46,7 @@ The ten main figures follow display order below. Notebook 03 §7 prepares the pr
 
 | Print figure under results/figures | Frozen input or source | Interpretation |
 |---|---|---|
-| catalogue_workflow.svg | stock_v7.csv | Four steps from simulation to stock comparison. Reference counts use Bestand_2024_v7red. |
+| catalogue_workflow.svg | stock_v7.csv, matrix_inputs.csv | Parallel stock scenarios and sensitivity analysis. The figure checks the three uptake levels for all 48 profiles. Reference counts use Bestand_2024_v7red. |
 | catalogue_stock_path.svg | V7 reference Herkunftskohorten.csv, reference and Main Verteilung.csv, interventions_v7_main.csv | Adjacent flows from use through geometry to envelope in 2024 and 2040. New construction and demolition are the residuals against surviving NFA. Each stage is checked against weights. |
 | heating_demand_plausibility_linear_v5_v7.svg | Gebaeudepool_Ergebnisse.ipynb §§6–7b, 11, heating_demand_plausibility_v5_v7_summary.csv | 43,200 matched keys. Heating per conditioned GFA with independent NGRP, TABULA and OIB references. |
 | catalogue_roofs.svg | scenarios_v7.parquet via benchmarks.configuration_rates | 30 configurations, 10 geometries, PV30, PV70 and PV90 relative to modelled roof area, Vienna, 20 cm, air-source heat pump, conventional control, medium mass. Annual electricity per NFA. |
@@ -55,13 +55,13 @@ The ten main figures follow display order below. Notebook 03 §7 prepares the pr
 | catalogue_geometry.svg | electricity_by_geometry.csv | Gross deficits, surpluses, net contributions and NFA shares in 2024 and Main. Eight geometries have positive NFA. |
 | catalogue_scenarios.svg | Daten/sektorenmodell/stromerzeugung_2040.csv and strombedarf_2040.csv, benchmarks.national, stock_v7.csv | Five national projections including all PV sites and four V7 pathways with on-site PV. Panel B shows a separate illustrative 80% of transport electricity for private motorised travel in every external projection. This is included in A and excluded from all stock indicators. Generation, demand, building final energy, annual balances and surplus NFA. |
 | catalogue_transition.svg | national_comparison.csv, pv_site_balance.csv.gz | Four labelled pathway markers and 144 stock variants in A. In B, 48 stocks × 3 uptake levels × 3 partial additions. Check 24 identical totals per area, uptake and addition. Delta is counted generation less 149/3.6 TWh/year. |
-| catalogue_mapping.svg | detached_mapping.csv, notebook 02 §8 | Original loads and universal PV30 in A. Adjusted 30 TWh/year and height priorities in B. Order by heating mix, NFA, 20/30 cm split, original share and demolition. Each line combines three uptake cases. The S18 key matches both panels. Compare the two mappings within each row. |
+| catalogue_mapping.svg | detached_mapping.csv, notebook 02 §8 | Original loads and universal PV30 in A. Adjusted 30 TWh/year and height priorities in B. Order by heating mix, NFA, 20/30 cm split, original share and demolition. Each row represents one stock profile. The highlighted example uses T2040_NGRP_A020_U06_S55_V1 from S18 in both panels. Compare the two mappings within each row. |
 | Supplement · energy_balances_by_archetype.svg | PED-catalogue-v7.zip | Identical scales on both axes. Panel counts retain the 714 points below the common primary energy limit of −600. |
 | Supplement · flex_pair_changes_v7.svg and wind_grid_imports.svg | flex_pair_changes_v7.csv, wind_grid_types.csv and wind_grid_sector.csv | 155 matched pairs. Ordinary least squares with equal weight per configuration, fitted by heat pump type within each package over each group’s observed range. S16 also tabulates the two pooled package fits. Eligibility area sets marker area. Leave each geometry out in turn. Pooled RMSE in percentage points is 3.36 for lines by package, 4.34 for a shared line, 3.75 for lines by supply and 3.56 for quadratics by package. |
 | Supplement · cohort_comparison.svg | pv_heat_sensitivity.csv | Pair Main and Efficiency for 20 combinations of housing heat supply and cohort PV allocation in S17. |
 | Supplement · site_potentials.svg | inputs/pv_sites.csv, national_comparison.csv | Six independent cases of total potential in S25. The separate table lists all 18 sums using reported additions. |
 | Supplement · catalogue_pairs.svg | positive_energy_shares_summary.csv | Frequencies by geometry and PV size, then supply and envelope. |
-| Supplement · user_electricity_threshold.svg | user_electricity_threshold.csv, notebook 03 §§5 and 7 | 48 matched sets. Surplus and equipped NFA shares with original and rebalanced PV at five user load reductions. |
+| Supplement · user_electricity_threshold.svg | user_electricity_threshold.csv, notebook 03 §§5 and 7 | 48 stock profiles. Surplus and equipped NFA shares with original and rebalanced PV at five user load reductions. |
 
 
 ### Plot conventions
@@ -144,7 +144,7 @@ For the current manuscript, keep the following comparisons separate.
 
 | Paper result | Floor areas | Simulation library |
 |---|---|---|
-| Configurations, reference, four pathways and geometry contributions | Five saved V7 stocks | V7 |
+| Configurations, reference, four stock scenarios and geometry contributions | V7 reference stock and four scenarios | V7 |
 | Area and envelope controls | Four archived V4.2 allocations | V7 |
 | 144 variants, annual balance and PV allocation | Verified V4.2 allocations | V7, with one V5 load stress test |
 | Paired profile comparison | Fixed V7 main weights for the stock effect | V7 minus V5 |
@@ -274,7 +274,7 @@ Run [notebook 02](notebooks/02_national_comparison.ipynb) in order with pandas, 
 
 | Section | Outputs under results/tables | Interpretation |
 |---|---|---|
-| 1–2 | electricity_ledger, matrix_end_uses, matrix_paired_contrasts, electricity_benchmarks, national_comparison, national_screen, pv_site_balance | Four pathways and 144 variants × five projections × six [site assumptions](inputs/pv_sites.csv). Only factorial cases enter screen counts. |
+| 1–2 | electricity_ledger, matrix_end_uses, matrix_paired_contrasts, electricity_benchmarks, national_comparison, national_screen, pv_site_balance | Four stock scenarios and 144 sensitivity cases × five projections × six [site assumptions](inputs/pv_sites.csv). Only factorial cases enter screen counts. |
 | 3 | stock_geometry_audit, stock_surplus | Classify strictly positive annual balances by configuration before summing NFA. |
 | 4 | user_electricity_sensitivity, user_electricity_area, user_electricity_threshold | Uniform reductions and the reduction for 30 TWh/year. Compare fixed PV with restored balance. |
 | 5 | nonresidential_loads, nonresidential_thresholds | Apply ±20% to non-residential user loads, transfer office loads to 26.19% or all of NiWo_3G, or substitute V5 user loads for that class alone. Requires the V7 origin cohorts and V5 library. Only 24 V1 sets bracket zero in the historical stress case. |

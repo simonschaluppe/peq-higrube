@@ -178,8 +178,7 @@ def style_tables(doc, supplement):
     layouts = {
         "tbl-catalogue-summary": [21, 43, 36],
         "tbl-pathway-inputs": [21, 10, 18, 17, 10, 24],
-        "tbl-data-versions": [28, 19, 19, 34],
-        "tbl-design-guide": [21, 30, 26, 23],
+        "tbl-design-guide": [21, 20, 25, 34],
         "tbl-catalogue-basis": [25, 35, 40],
         "tbl-simulation-matrix": [21, 31, 16, 32],
         "tbl-geometric-archetypes": [10, 16, 13, 9, 10, 11, 11, 10, 10],
@@ -411,7 +410,7 @@ def style(path, supplement, figure_count):
             pf.keep_together=True
             pf.keep_with_next=p.text.startswith("Table ")
             pf.space_after=Pt(7)
-            if not supplement and p.text.startswith("Table 4."):
+            if not supplement and p.text.startswith("Table 3."):
                 pf.page_break_before=True
             for run in p.runs:
                 run.font.size=Pt(10 if supplement else 10.5)

@@ -1,52 +1,73 @@
 """Print figures for notebook 03 section 7. Read archived model outputs and national projections."""
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 from matplotlib.patches import Rectangle
 from catalogue_views import paired_sets, distributions
-from figure_style import (ROOT, BLUE, TEAL, ORANGE, PURPLE, INK, GRID, PV,
+from figure_style import (ROOT, BLUE, TEAL, ORANGE, PURPLE, INK, GRID, TABLES,
                           export_pathway_icons, pathway_icon, save, styled)
 from paper_figures import GEOMETRIES, PRIMARY, table
 from stock_inputs import BASE
 
-WIDTH = 7.05  # inches, intended for a 180 mm two-column layout
-
-
 @styled
 def workflow():
+    """Show the two weighting designs as parallel uses of one catalogue."""
+    from catalogue_views import sheet, tint
+
     export_pathway_icons()
-    base = table("stock_v7").set_index("scenario").loc[BASE]
-    fig, ax = plt.subplots(figsize=(WIDTH, 3.95))
-    fig.subplots_adjust(0, 0, 1, 1)
-    ax.set(xlim=(0, 1), ylim=(0, 4))
-    ax.axis("off")
-    rows = [
-        ("Simulate", "43,200 configurations × 8,760 hours",
-         "Geometry · envelope · heat supply · PV size · control · climate · mass"),
-        ("Classify", "Test two annual balances per m² of net floor area (NFA)", None),
-        ("Weight", f"Assign {base.nfa_million_m2:.1f} million m² to {base.occupied:,.0f} configurations in 2024",
-         "Sum the areas and energy flows of surplus and deficit cases separately."),
-        ("Compare", "Four pathways to 2040 and a separate PV allocation test",
-         "Report both energy totals and the share of NFA with a surplus.")]
-    for i, (head, a, b) in enumerate(rows):
-        y = 3.5-i
-        ax.add_patch(Rectangle((.01, y-.397), .98, .794, facecolor="#F3F6F8"))
-        ax.add_patch(Rectangle((.01, y-.397), .007, .794, facecolor=INK))
-        ax.text(.038, y, f"{i+1}  {head}", va="center", fontsize=11, weight="bold")
-        ax.text(.25, y+.138, a, va="center", fontsize=9.6, weight="bold")
-        if b:
-            ax.text(.25, y-.145, b, va="center", fontsize=9.2)
-        else:
-            for x, label, colour in [(.25, "On-site PV generation", PV),
-                                     (.52, "Electricity demand", PURPLE),
-                                     (.758, "Primary energy", PRIMARY)]:
-                ax.add_patch(Rectangle((x, y-.202), .016, .114, fc=colour))
-                ax.text(x+.024, y-.145, label, va="center", fontsize=9.2)
-            ax.text(.496, y-.145, "−", va="center", ha="center", weight="bold", fontsize=11)
-            ax.plot([.731, .731], [y-.253, y-.037], color=GRID, lw=2)
-        if i < 3:
-            ax.annotate("", xy=(.105, y-.728), xytext=(.105, y-.28),
-                        arrowprops=dict(arrowstyle="-|>", lw=2, color=INK))
-    return save(fig,"catalogue_workflow")
+    stocks = table("stock_v7").set_index("scenario")
+    base = stocks.loc[BASE]
+    cases = pd.read_csv(TABLES / "matrix_inputs.csv", sep=";")
+    profile = cases.ID.str.rsplit("_", n=1).str[0]
+    uptake = (100 * (1 - cases.PV_PV0)).round(5)
+    assert len(stocks) == 5 and len(cases) == 144 and profile.nunique() == 48
+    assert set(uptake) == {25, 40, 55} and uptake.groupby(profile).nunique().eq(3).all()
+
+    fig, ax, text, line = sheet(307)
+
+    def arrow(x, y, end):
+        ax.annotate("", xy=(x, end), xytext=(x, y),
+                    arrowprops=dict(arrowstyle="-|>", color=INK, lw=1.1,
+                                    shrinkA=0, shrinkB=0, mutation_scale=10))
+
+    text(255, 10, f"One catalogue of {base.configurations:,.0f} building configurations",
+         12, "center", INK, True)
+    text(255, 28, "Geometry · envelope · heat supply · PV size · control · climate · thermal mass",
+         9.5, "center")
+    text(255, 45, "8,760 hours → annual electricity and primary energy balances per m² of net floor area (NFA)",
+         8.95, "center", BLUE, True)
+    line(255, 55, 255, 62, INK, 1.1)
+    line(124, 62, 386, 62, INK, 1.1)
+    for x, colour, title, first, second, result, detail in [
+        (0, TEAL, "Stock scenarios", "2024 reference stock",
+         f"{base.nfa_million_m2:.1f} million m² across {base.occupied:,.0f} configurations",
+         "4 stock scenarios for 2040",
+         ["Main · Efficiency", "District heating · Electrification"]),
+        (262, ORANGE, "Sensitivity analysis", "48 stock profiles for 2040",
+         "Floor area · demolition · original envelope share\nInsulation mix · heating mix",
+         "144 sensitivity cases",
+         ["Three PV uptake levels per profile", "25%, 40% or 55% of NFA with PV"]),
+    ]:
+        mid = x + 124
+        arrow(mid, 62, 74)
+        ax.add_patch(Rectangle((x, 77), 248, 135, fc=tint(colour, .06), lw=0))
+        line(x, 77, x+248, 77, colour, 2)
+        text(mid, 92, title, 11.3, "center", colour, True)
+        text(mid, 109, first, 9.8, "center", INK, True)
+        text(mid, 127, second, 8.8, "center")
+        arrow(mid, 141, 152)
+        text(mid, 164, result, 10.1, "center", colour, True)
+        text(mid, 182, detail[0], 9.25, "center")
+        text(mid, 197, detail[1], 9.25, "center")
+        line(mid, 212, mid, 225, INK, 1.1)
+    line(124, 225, 386, 225, INK, 1.1)
+    arrow(255, 225, 238)
+    text(255, 251, "Weight each configuration by its assigned floor area", 10.4, "center", INK, True)
+    text(255, 268, "Annual energy totals (TWh/year) and share of NFA with a surplus (%)", 9.4, "center")
+    line(0, 281, 510, 281)
+    text(255, 296, "Compare building demand and on-site PV with five national projections for 2040",
+         9.6, "center", BLUE, True)
+    return save(fig, "catalogue_workflow")
 
 
 @styled
@@ -171,7 +192,7 @@ def geometry():
         text(x, 290, f"{v.deficit.sum():.2f}".replace("-", "−"), 8.55, colour=ORANGE, bold=True)
         text(x+132, 290, f"{v.surplus.sum():+.2f}", 8.55, "right", TEAL, True)
         text(x+174, 290, f"{net.sum():+.2f}".replace("-", "−"), 8.55, "right", INK, True)
-    text(0, 307, "Each archetype has the same NFA share in both stocks. Totals use unrounded contributions.", 8.3)
+    text(0, 307, "Each archetype has the same NFA share in 2024 and Main. Totals use unrounded contributions.", 8.3)
     return save(fig, "catalogue_geometry")
 
 

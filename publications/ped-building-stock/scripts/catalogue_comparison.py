@@ -373,7 +373,7 @@ def scenarios():
             else:
                 txt(x+129, y, f"{value:.2f}", "right", 8.4, True)
     rule(382)
-    txt(0, 391, "Model pathways", size=8.4, bold=True)
+    txt(0, 391, "Stock scenarios", size=8.4, bold=True)
     txt(91, 391, "Private motorised travel is outside the model scope.", size=8.3)
     key(91, 403, "User loads", PURPLE)
     key(160, 403, "Services", SERVICES)
@@ -382,7 +382,7 @@ def scenarios():
     key(383, 403, "District heat", DH)
     key(452, 403, "Biomass", BIOMASS)
     rule(479)
-    txt(0, 494, "C   Annual balances and surplus area by pathway", size=10.5, bold=True)
+    txt(0, 494, "C   Annual balances and surplus area by stock scenario", size=10.5, bold=True)
     txt(194, 514, "Balance (TWh/year)", "center", 8.8, True)
     txt(401, 514, "NFA with a surplus (%)", "center", 8.8, True)
     for x, c, name, field, perc in [
