@@ -288,6 +288,26 @@ def weights(case):
     return w[w > 0]
 
 
+def roof_depth(areas):
+    """Uniform uptake needed at each single coverage level, ignoring transition constraints."""
+    cases = areas.filter(regex=r"^T2040_.*_P00$")
+    keys = cases.index.str.replace(r"\|PV\d+\|", "|PV0|", regex=True)
+    weights = cases.groupby(keys).sum()
+    rates = configuration_rates()
+    base = rates.loc[weights.index]
+    demand = weights.T @ base.demand / 1e9
+    rows = []
+    for coverage in [30, 70, 90]:
+        ids = weights.index.str.replace("|PV0|", f"|PV{coverage}|", regex=False)
+        equipped = rates.loc[ids].set_axis(weights.index)
+        np.testing.assert_allclose(equipped.demand, base.demand, atol=1e-8)
+        generation = weights.T @ equipped.PV_total / 1e9
+        rows.append(pd.DataFrame(dict(stock=weights.columns.str.removesuffix("_P00"),
+                    coverage_pct=coverage, demand_TWh=demand.values,
+                    all_equipped_TWh=generation.values, required_pct=100*demand.values/generation.values)))
+    return pd.concat(rows, ignore_index=True)
+
+
 def by_geometry(sim, w):
     rates = sim.loc[w.index]
     area = rates.mul(w, axis=0).groupby(w.index.str.split("|").str[0]).sum() / 1e9

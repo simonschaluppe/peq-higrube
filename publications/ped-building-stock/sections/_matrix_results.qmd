@@ -18,9 +18,13 @@ All variants fall below both WEM building demand projections and exceed both WEM
 
 ### Floor area with an annual electricity surplus at sector balance
 
-With unadjusted loads and uniform PV uptake, the median share of floor area with an electricity surplus at annual balance is 37.2% across the 48 sets. Reducing user electricity by 20% raises this share to 40.9% at the same PV allocation. Restoring annual balance lowers it to 34.8%. The median share of floor area equipped with PV falls from 47.8% to 40.6% (@fig-user-threshold).
+With the prescribed roof coverage mix and unchanged demand, annual balance requires PV on 46.7–48.5% of NFA across the 48 sets (median 47.8%). The share of NFA with an electricity surplus is 37.0–37.6% (median 37.2%).
 
-Matching demand to 30 TWh/year in each set gives a median surplus share of 34.7% at balance under uniform PV uptake (range 34.1–35.2%). Annual surpluses offset a median 18.3 TWh of deficits across the stock.
+At 30% roof coverage, equipping every building leaves all 48 stocks in deficit. At 70% coverage, annual balance requires PV on 44.3–46.0% of NFA. At 90% coverage, the range falls to 34.4–35.8% ([single-coverage calculations](results/tables/roof_depth.csv)).
+
+With the original coverage mix, reducing user electricity by 20% raises the median surplus share to 40.9% at the same PV allocation. Restoring annual balance lowers it to 34.8%. The median share of floor area equipped with PV falls from 47.8% to 40.6% (@fig-user-threshold).
+
+Matching demand to 30 TWh/year in each set gives a median equipped share of 40.8% and a median surplus share of 34.7% at balance under uniform PV uptake (range 34.1–35.2%). Annual surpluses offset a median 18.3 TWh of deficits across the stock.
 
 ![Annual electricity balance and share of net floor area with a surplus in V7. Panel A varies user loads under uniform PV uptake. Panel B varies uptake by building height at the same annual demand. At each annual balance, lines show the median surplus-producing share of floor area across 48 stocks. Shading spans the minimum and maximum. Markers show where rooftop generation equals demand. Positive values on the vertical axis indicate net exports.](results/figures/balance_curves_v7.svg){#fig-balance-curves fig-alt="With uniform uptake, reducing annual demand to 30 TWh shifts the median zero crossing from 37.2% to 34.7% of floor area. At that demand, low-rise priority gives 32.2% and tall-building priority 37.1%."}
 
