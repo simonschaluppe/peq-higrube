@@ -38,7 +38,7 @@ def styled(func):
     return draw
 
 
-def pathway_icon(ax, x, y, name, size=9):
+def pathway_icon(ax, x, y, name, size=9, colour=INK):
     """Draw the Table 2 symbol at a data position, with a fixed size in points."""
     from matplotlib.lines import Line2D
     from matplotlib.offsetbox import AnnotationBbox, DrawingArea
@@ -50,7 +50,7 @@ def pathway_icon(ax, x, y, name, size=9):
     def line(*points):
         xs, ys = zip(*points)
         art.add_artist(Line2D([a*unit for a in xs], [b*unit for b in ys],
-                              color=INK, lw=1.42*unit, solid_capstyle="round",
+                              color=colour, lw=1.42*unit, solid_capstyle="round",
                               solid_joinstyle="round"))
 
     if name == "Main":
@@ -70,7 +70,7 @@ def pathway_icon(ax, x, y, name, size=9):
         line((3, 3), (3, 8), (13, 8), (13, 3))
         for u, v in [(8, 13), (3, 3), (13, 3)]:
             art.add_artist(Circle((u*unit, v*unit), 2.15*unit, fc="white",
-                                  ec=INK, lw=1.42*unit))
+                                  ec=colour, lw=1.42*unit))
     else:
         raise ValueError(f"Unknown pathway {name!r}")
     return ax.add_artist(AnnotationBbox(art, (x, y), pad=0, frameon=False,

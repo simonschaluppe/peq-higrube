@@ -200,7 +200,7 @@ def cohorts(data):
     series = [("Main", BLUE, "o", 138), ("Efficiency", ORANGE, "s", 190)]
     for name, colour, marker, x in series:
         for xx in (x, x + 105):
-            pathway_icon(ax, xx-(12 if name == "Main" else 23), 52, name, size=10)
+            pathway_icon(ax, xx-(12 if name == "Main" else 23), 52, name, size=10, colour=colour)
             text(xx+7, 52, name, 8.8, "center", colour, True)
     scale = lambda v: 341 + (v + 25) * 5.2
     for v in range(-25, 6, 5):
@@ -236,7 +236,7 @@ def cohorts(data):
         x = 5 + i * 72
         ax.scatter(x, 437, s=22, marker=marker, edgecolor=colour, lw=1.1,
                    facecolor=colour if i == 0 else "white")
-        pathway_icon(ax, x + 13, 437, name, size=10)
+        pathway_icon(ax, x + 13, 437, name, size=10, colour=colour)
         text(x + 22, 437, name, 8.8, colour=colour, bold=True)
     text(509, 437, "Balance = on-site PV minus gross building electricity demand", 8.8, "right")
     text(0, 456, "DH    District heat target for four- to seven-storey residential buildings", 8.8)

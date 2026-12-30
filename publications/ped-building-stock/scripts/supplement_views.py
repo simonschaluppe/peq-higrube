@@ -6,13 +6,13 @@ from matplotlib.lines import Line2D
 import numpy as np
 import pandas as pd
 
-from figure_style import (BLUE, ENVELOPE, INK, ORANGE, PALE, PURPLE, TABLES,
+from figure_style import (BLUE, ENVELOPE, INK, ORANGE, PURPLE, TABLES,
                           TEAL, styled, save)
 
 # Paper-specific signal shades based on PEI_sub_flex in PEXL 1.13.1_dev.
 # The separate final-energy fields VRGrid_to_min and VRGrid_to_flex have
 # #FAF2BF and #FFFFFF in CHART_metadata.csv, respectively.
-MINIMUM, FLEX = "#E6F283", "#647911"
+IMPORTS, FLEX = "#950F53", "#E6F283"  # Grid_to_min and PEI_sub_flex
 PACKAGES = {"Neu_20cm": ("20 cm", ENVELOPE["20 cm"]), "Neu_30cm": ("30 cm", ENVELOPE["30 cm"])}
 # Matplotlib normalises the longest dimension of each marker. Correct its
 # area so equal NFA gives equal ink area even for triangles and diamonds.
@@ -99,16 +99,16 @@ def _observations(delta=None):
     return data
 
 
-def _fits(data):
+def _fits(data, group="envelope"):
     """Ordinary least squares with one observation per configuration pair."""
     rows = []
-    for key, g in data.groupby("envelope"):
+    for key, g in data.groupby(group):
         slope, intercept = np.polyfit(g.x, g.y, 1)
         error = g.y - (slope * g.x + intercept)
-        rows.append(dict(envelope=key, n=len(g), slope=slope, intercept=intercept,
+        rows.append(dict(key=key, n=len(g), slope=slope, intercept=intercept,
                          r2=1 - (error**2).sum() / ((g.y - g.y.mean())**2).sum(),
                          xmin=g.x.min(), xmax=g.x.max()))
-    return pd.DataFrame(rows).set_index("envelope")
+    return pd.DataFrame(rows).set_index("key").rename_axis(group)
 
 
 def regression_diagnostics():
@@ -134,34 +134,40 @@ def regression_diagnostics():
 def flex_scatter(delta=None):
     """Each point compares the two control modes for a single V7 configuration."""
     data = _observations(delta)
-    fits = _fits(data)
-    fig, axes = plt.subplots(1, 2, figsize=(7.1, 4.1), sharex=True, sharey=True)
-    fig.subplots_adjust(left=.105, right=.98, bottom=.167, top=.79, wspace=.098)
+    fig, axes = plt.subplots(1, 2, figsize=(7.1, 5.15), sharex=True, sharey=True)
+    fig.subplots_adjust(left=.095, right=.985, bottom=.32, top=.84, wspace=.105)
     for i, (ax, (key, (name, colour))) in enumerate(zip(axes, PACKAGES.items())):
         cases = data[data.envelope == key]
-        fit = fits.loc[key]
-        for supply, (_, c, marker, area) in PUMPS.items():
+        fits = _fits(cases, "supply")
+        for j, (supply, (_, c, marker, area)) in enumerate(PUMPS.items()):
             g = cases[cases.supply == supply]
             ax.scatter(g.x, g.y, s=g.NFA_m2/(3550 * area), color=c, marker=marker,
                        alpha=.74, edgecolors="white", linewidths=.32, zorder=3)
-        xs = np.array([fit.xmin, fit.xmax])
-        ax.plot(xs, fit.slope * xs + fit.intercept, lw=1.5, color=INK, zorder=4)
+            fit = fits.loc[supply]
+            xs = np.array([fit.xmin, fit.xmax])
+            ax.plot(xs, fit.slope * xs + fit.intercept, lw=.95, color=c, zorder=4)
+            # Align each equation under its own panel, clear of the observations.
+            ypos = -.31 - j * .105
+            sign = "+" if fit.intercept >= 0 else "−"
+            ax.plot([.012, .064], [ypos]*2, color=c, lw=.95, marker=marker, markevery=[0],
+                    markersize=4, transform=ax.transAxes, clip_on=False)
+            for x, label in [(.09, f"y = {fit.slope:.2f}x {sign} {abs(fit.intercept):.2f}"),
+                             (.565, f"R² = {fit.r2:.2f}"), (.83, f"n = {int(fit.n)}")]:
+                ax.text(x, ypos, label, fontsize=8.7, color=c, va="center", transform=ax.transAxes)
         ax.set(ylim=(0, 40), xlim=(0, 3.75), xticks=np.arange(0, 3.6, .5),
                yticks=np.arange(0, 41, 5))
         ax.tick_params(labelsize=8.5)
-        ax.grid(lw=.6)
-        ax.set_title(f"{'AB'[i]}   {name} package", loc="left", fontsize=10, pad=22)
-        ax.text(.995, 1.125, f"n = {int(fit.n)}", transform=ax.transAxes, ha="right", fontsize=9)
-        ax.plot([.005, .045], [1.052]*2, color=colour, lw=5, clip_on=False, transform=ax.transAxes)
-        ax.text(.078, 1.03, f"y = {fit.slope:.3f} x + {fit.intercept:.3f}     R² = {fit.r2:.3f}",
-                transform=ax.transAxes, fontsize=8.7)
-    axes[0].set_ylabel("Flexible signal load / grid imports (%)", fontsize=9.4)
-    fig.text(.54, .039, "Change in heating and cooling electricity (kWh per m² NFA per year)",
+        ax.grid(lw=.5)
+        ax.set_title(f"{'AB'[i]}   {name} package", loc="left", fontsize=10, pad=9)
+        ax.text(.99, 1.05, f"n = {len(cases)}", transform=ax.transAxes, ha="right", fontsize=9)
+        ax.plot([0, 1], [1.01]*2, color=colour, lw=2, clip_on=False, transform=ax.transAxes)
+    axes[0].set_ylabel("Flexible signal load / grid imports, y (%)", fontsize=9.4)
+    fig.text(.54, .222, "Change in heating and cooling electricity, x (kWh per m² NFA per year)",
              ha="center", fontsize=9.6)
-    handles = [Line2D([], [], lw=0, marker=marker, markersize=6, color=colour, label=label)
+    handles = [Line2D([], [], lw=.95, marker=marker, markersize=5, color=colour, label=label)
                for label, colour, marker, _ in PUMPS.values()]
     fig.legend(handles=handles, loc="upper center", ncol=4, fontsize=9,
-               handlelength=1, columnspacing=1.8)
+               handlelength=1.6, columnspacing=1.8)
     return save(fig, "flex_pair_changes_v7", png=False)
 
 
@@ -176,14 +182,14 @@ def signal_shares(per_type, sector):
     sector = sector.sort_values("participation_pct")
     assert len(ordered) == 155
     np.testing.assert_array_equal(sector.participation_pct, [0, 10, 20, 50])
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.1, 3.9), width_ratios=(1.03, 1))
-    fig.subplots_adjust(left=.1, right=.985, bottom=.173, top=.806, wspace=.37)
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.1, 4.35), width_ratios=(.94, 1.06))
+    fig.subplots_adjust(left=.1, right=.985, bottom=.25, top=.813, wspace=.375)
     x = np.arange(1, len(ordered)+1)
     layers = ax.stackplot(x, ordered.flex_signal_pct, ordered.minimum_signal_pct,
-                          100-ordered.signal_pct, colors=[FLEX, MINIMUM, PALE],
+                          100-ordered.signal_pct, colors=[FLEX, FLEX, IMPORTS],
                           labels=["Flexible load", "Minimum load", "Ordinary imports"])
     layers[1].set_hatch("///")
-    layers[1].set_edgecolor("#67752D")
+    layers[1].set_edgecolor(IMPORTS)
     ax.set(xlabel="Rank by share in signal hours", xlim=(1, len(x)), ylim=(0, 100),
            xticks=[1, 40, 80, 120, len(x)])
     ax.set_ylabel("Share of configuration imports (%)", fontsize=9.4)
@@ -192,13 +198,19 @@ def signal_shares(per_type, sector):
     xx = np.arange(len(sector))
     bx.bar(xx, sector.flex_signal_pct, color=FLEX, width=.83)
     bx.bar(xx, sector.minimum_signal_pct, bottom=sector.flex_signal_pct, width=.83,
-           color=MINIMUM, hatch="///", edgecolor="#67752D", lw=.4)
-    for j, (flexible, total) in enumerate(zip(sector.flex_signal_pct, sector.signal_pct)):
-        if flexible > 0:
-            bx.text(j, flexible / 2, f"{flexible:.3f}", va="center", ha="center",
-                    color="white", fontsize=8.3, weight="bold")
-        bx.annotate(f"{total:.3f}", (j, total), xytext=(0, 4), textcoords="offset points",
-                    fontsize=8.7, ha="center", weight="bold")
+           color=FLEX, hatch="///", edgecolor=IMPORTS, lw=.4)
+    # Read the GWh columns directly. Rounded percentages cannot recover these amounts.
+    for j, row in enumerate(sector.itertuples()):
+        if row.flex_signal_pct > 0:
+            bx.text(j, row.flex_signal_pct / 2, f"{row.flex_signal_pct:.3f}", va="center",
+                    ha="center", color=INK, fontsize=8.2, weight="bold")
+        bx.annotate(f"{row.signal_pct:.3f}", (j, row.signal_pct), xytext=(0, 4),
+                    textcoords="offset points", fontsize=8.6, ha="center", weight="bold")
+        for y, value in [(-.30, row.VRGrid_to_flex), (-.40, row.VRGrid_to_flex + row.VRGrid_to_min)]:
+            bx.text(j, y, f"{value:.1f}", va="center", ha="center", fontsize=8.7,
+                    weight="bold", transform=bx.get_xaxis_transform())
+    for y, label in [(-.30, "Flexible load (GWh/year)"), (-.40, "Including minimum load (GWh/year)")]:
+        bx.text(-.025, y, label, va="center", ha="right", fontsize=8.7, transform=bx.transAxes)
     bx.set(xticks=xx, xticklabels=[f"{n:.0f}%" for n in sector.participation_pct],
            xlabel="Participating share of eligible NFA", ylim=(0, .28))
     bx.set_ylabel("Share of sector imports (%)", fontsize=9.4)

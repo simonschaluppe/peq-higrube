@@ -105,8 +105,10 @@ def prepare(main, supp):
                                   else match[1].split()[0])
     files = [m[2] for m in FIG.finditer(main + "\n" + supp)]
     assert len(files) == len(re.findall(r"^!\[", main + "\n" + supp, re.M))
-    raster(files + ICON.findall(main))
-    main = ICON.sub(lambda m: "![](" + Path(m[1]).stem + ".png){width=3.5mm}", main)
+    raster(files + sorted(set(ICON.findall(main + supp))))
+    def icon(m):
+        return "![](" + Path(m[1]).stem + ".png){width=3.5mm}"
+    main, supp = ICON.sub(icon, main), ICON.sub(icon, supp)
     plate_files = []
     captions = []
 
@@ -198,8 +200,10 @@ def style_tables(doc, supplement):
         "tbl-yield-test": [18, 20, 19, 18, 25],
         "tbl-height-limits": [22, 18, 22, 19, 19],
         "tbl-flex-heat-cool": [18, 18, 16, 16, 16, 16],
+        "tbl-package-fits": [23, 16, 45, 16],
         "tbl-wind-grid": [13, 14, 15, 15, 14, 15, 14],
         "tbl-pv-uptake-design": [16, 28, 28, 28],
+        "tbl-matrix-changes": [41, 12, 15, 16, 16],
         "tbl-pv-variants": [18, 16, 21, 22, 23],
         "tbl-detached": [57, 20, 23],
         "tbl-nw-loads": [20, 15, 15, 16, 16, 18],
@@ -431,7 +435,7 @@ def style(path, supplement, figure_count):
     if not supplement:
         assert len(doc.element.body.xpath(".//m:oMathPara")) == 7
     else:
-        assert len(doc.inline_shapes) == figure_count
+        assert len(doc.inline_shapes) == figure_count + len(ICON.findall(parts()[1]))
     doc.core_properties.author="Simon Schneider, Raphael Drexel, Thomas Zelger" if not supplement else ""
     doc.core_properties.title=doc.paragraphs[0].text
     doc.core_properties.comments=""
@@ -460,7 +464,7 @@ def pages():
     page = ROOT.parents[1] / "_publication/publications/ped-building-stock/manuscript.html"
     html = page.read_text(encoding="utf-8")
     figures = {m[2] for block in parts() for m in FIG.finditer(block)}
-    figures.update(ICON.findall(parts()[0]))
+    figures.update(ICON.findall(''.join(parts())))
     # Keep decorative table symbols out of the enlarged figure gallery.
     html = re.sub(r'<a class="lightbox"[^>]*>(<img [^>]*pathway-symbol[^>]*>)</a>', r'\1', html)
     paths = set()

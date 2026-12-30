@@ -1,6 +1,6 @@
 # Supplementary methods and tables {#sec-supplement}
 
-The catalogue records configurations. A stock supplies net floor area (NFA) weights at one date, and a pathway connects the reference stock to a 2040 endpoint. A matched set contains three PV allocations under otherwise identical stock assumptions. National projections supply external benchmarks. GFA denotes gross floor area and DHW domestic hot water.
+The **catalogue** records configurations. A **stock** supplies net floor area (NFA) weights at one date, and a **pathway** connects the reference stock to a 2040 endpoint. A **matched set** contains three PV allocations under otherwise identical stock assumptions. **National projections** supply external benchmarks. GFA denotes gross floor area and DHW domestic hot water.
 
 **Reading the percentages.** PV30, PV70 and PV90 denote module area relative to reference roof area. Uptake counts the NFA of buildings with PV. The surplus share counts NFA with a strictly positive balance. Both area shares use total NFA in the population under comparison unless explicitly restricted to equipped NFA.
 
@@ -39,13 +39,13 @@ The catalogue records configurations. A stock supplies net floor area (NFA) weig
 
 | **Parameter** | **Levels** | **Unit / coding** | **Exclusions or scope** |
 |----------------|------------|--------------------|-------------------------|
-| Geometric archetype | EFH_1G, EFH_2G, RH_2G, MFH_2G, MFH_4G, NiWo_1G, NiWo_2G, NiWo_3G, GWB_5G, GWB_7G | EFH detached, RH terraced, MFH multi-family, GWB apartment block, NiWo non-residential | Digits indicate storeys. NiWo uses retail, office and school profiles for one, two and three storeys. |
-| Envelope / refurbishment standard | vor1919, `1919-44`, `1945-59`, `1960-79`, `1980-89`, `1990-99`, Neu_10cm, Neu_20cm, Neu_30cm | Construction period or insulation variant | Each geometry uses six age presets from its assigned family and the three shared improvement packages. These fix ventilation, airtightness and shading. |
-| Heat supply | WP_Sole, WP_Wasser, WP_Luft, WP_Sole_fc, FW_Wien, FW_erneu, Bio, Erdgas, Oel, Elektro | Ground, groundwater and air heat pumps, ground with free cooling, Vienna and renewable district heat, biomass, gas, oil and electricity, respectively | Space heating, DHW and cooling option bound to the same preset; WP_Sole and WP_Sole_fc differ only in cooling (without and with free cooling) |
-| PV system size | PV0, PV30, PV70, PV90 | Module area divided by modelled roof area, 0, 0.30, 0.70, 0.90 | Common roof profile, no separate façade simulation |
-| Control | noFlex, Flex | Conventional, flexible | Flex uses PV and the external signal to adjust temperature set points |
-| Climate location | Innsbruck, Wien | Innsbruck, Vienna | Hourly Meteonorm 8 data for current climate (Section 2.3) |
-| Thermal mass | Leicht, mittel, schwer | 60, 124, 204 Wh/m²K | Effective thermal mass |
+| Geometric archetype | `EFH_1G`, `EFH_2G`, `RH_2G`, `MFH_2G`, `MFH_4G`, `NiWo_1G`, `NiWo_2G`, `NiWo_3G`, `GWB_5G`, `GWB_7G` | EFH detached, RH terraced, MFH multi-family, GWB apartment block, NiWo non-residential | Digits indicate storeys. NiWo uses retail, office and school profiles for one, two and three storeys. |
+| Envelope / refurbishment standard | `vor1919`, `1919-44`, `1945-59`, `1960-79`, `1980-89`, `1990-99`, `Neu_10cm`, `Neu_20cm`, `Neu_30cm` | Construction period or insulation variant | Each geometry uses six age presets from its assigned family and the three shared improvement packages. These fix ventilation, airtightness and shading. |
+| Heat supply | `WP_Sole`, `WP_Wasser`, `WP_Luft`, `WP_Sole_fc`, `FW_Wien`, `FW_erneu`, `Bio`, `Erdgas`, `Oel`, `Elektro` | Ground, groundwater and air heat pumps, ground with free cooling, Vienna and renewable district heat, biomass, gas, oil and electricity, respectively | Space heating, DHW and cooling option bound to the same preset; WP_Sole and WP_Sole_fc differ only in cooling (without and with free cooling) |
+| PV system size | `PV0`, `PV30`, `PV70`, `PV90` | Module area divided by modelled roof area, 0, 0.30, 0.70, 0.90 | Common roof profile, no separate façade simulation |
+| Control | `noFlex`, `Flex` | Conventional, flexible | Flex uses PV and the external signal to adjust temperature set points |
+| Climate location | `Innsbruck`, `Wien` | Innsbruck, Vienna | Hourly Meteonorm 8 data for current climate (Section 2.3) |
+| Thermal mass | `Leicht`, `mittel`, `schwer` | 60, 124, 204 Wh/m²K | Effective thermal mass |
 
 : Simulation parameter matrix and V7 configuration grid. The matrix combines 10 geometries, 9 envelope/refurbishment standards, 10 heat-supply systems, 4 PV sizes, 2 flexibility levels, 2 locations and 3 thermal-mass levels, yielding $10 \times 9 \times 10 \times 4 \times 2 \times 2 \times 3 = 43,200$ unique configurations. {#tbl-simulation-matrix}
 
@@ -78,14 +78,19 @@ Hourly climate data for the two locations, Innsbruck and Vienna, were generated 
 
 V7 uses heating and cooling set points of 20 and 26 °C. Flexible operation shifts these to 22 and 24 °C. Effective heat capacity is 60, 124 or 204 Wh/(m² K). Each envelope preset defines airtightness, ventilation and movable shading. DHW storage operates between 60 and 70 °C. @tbl-user-demand reports the EAW-2025 profiles [@oenorm2025b81105].
 
-| Geometry (use) | DHW | Plug loads | Lighting | Auxiliary energy | Plug loads, lighting and auxiliary energy |
+| Geometry | DHW | Plug loads | Lighting | Auxiliary energy | Plug loads, lighting and auxiliary energy |
 |---|---:|---:|---:|---:|---:|
-| Residential (all seven geometries) | 12.75 | 26.75 | 0.00 | 1.75 | 28.50 |
-| NiWo_1G (retail and other uses) | 2.55 | 6.54 | 12.32 | 0.70 | 19.56 |
-| NiWo_2G (office) | 3.00 | 19.50 | 8.43–10.49 | 1.75 | 29.68–31.74 |
-| NiWo_3G (primary and secondary education) | 3.38 | 8.55 | 10.26–12.11 | 0.88 | 19.69–21.53 |
+| Residential^a^ | 12.75 | 26.75 | 0.00 | 1.75 | 28.50 |
+| NiWo_1G^b^ | 2.55 | 6.54 | 12.32 | 0.70 | 19.56 |
+| NiWo_2G^c^ | 3.00 | 19.50 | 8.43–10.49 | 1.75 | 29.68–31.74 |
+| NiWo_3G^d^ | 3.38 | 8.55 | 10.26–12.11 | 0.88 | 19.69–21.53 |
 
-: Annual V7 intensities in kWh/(m² NFA·a). Residential lighting is included in plug loads. The separate lighting column records only additional lighting demand. Ranges span configurations within a geometry. Totals use unrounded inputs. {#tbl-user-demand}
+: Annual V7 intensities in kWh/(m² NFA·a). The lighting column records only additional lighting demand. Ranges span configurations within a geometry. Totals use unrounded inputs. {#tbl-user-demand}
+
+^a^ All seven residential geometries. Plug loads include residential lighting.\
+^b^ Retail and other uses.\
+^c^ Offices.\
+^d^ Primary and secondary education.
 
 PV generation is calculated from a single normalised hourly yield profile of an east–west oriented roof array with 15° tilt (Vienna), with an annual profile yield of 1,128 kWh/kWp before the 0.90 model factor and 1,015.49 kWh/kWp after it (@fig-weather-pv c). The same profile is used at both climate locations. Module area equals the system size ratio times the reference roof area. At 5 m²/kWp the largest system reaches 633 kWp. The reference profile gives 14.22 MWh/year for the 14 kWp PV70 example in Section 2.2. If a façade supplied 80% of that specific yield, 50 m² of reference modules and 25 m² on the façade would give the same annual generation as 70 m² of reference modules. The 80% here is a numerical illustration with no assumed local façade potential.
 
@@ -401,11 +406,20 @@ We define flexibility windows using the Austrian 2020 wind signal for consistenc
 
 **Annual reconciliation.** At 50% participation, 8.69 million m² participate (0.87% of 2040 NFA). Annual heating and cooling electricity increase by 8.8 and 6.9 GWh. Grid supply to flexible loads during wind windows accounts for 15.3% of participants’ annual imports and 0.107% of sector imports (@fig-wind-grid, @tbl-wind-grid). Flexible supply totals 67.1 GWh. Electricity for minimum loads falls by 51.4 GWh, including 14.7 GWh less direct PV use. Heating demand rises by 30.3 GWh of heat and cooling demand by 34.3 GWh of cooling. Combined transmission and ventilation heat losses rise by 24.8 GWh during the heating period and fall by 32.2 GWh during the cooling period. These seasonal terms alone do not close the thermal balance. [Paired energy totals](results/tables/heavy_newbuild_hp_flex.csv)
 
-![Flexible operation in 155 matched V7 pairs. The change in annual heating and cooling electricity is flexible minus conventional operation. The vertical axis gives additional flexible supply from the grid during signal hours as a percentage of all annual grid imports of the flexible configuration. Symbol shape identifies heat pump type and area scales with eligible NFA. Lines give ordinary least squares fits within the observed range of each envelope package.](results/figures/flex_pair_changes_v7.svg){#fig-flex-electricity-change fig-alt="Combined electricity use rises by 0.51 to 3.47 kWh per square metre per year. Additional signal loads account for 2.6 to 37.5 percent of imports."}
+![Flexible operation in 155 matched V7 pairs. The change in annual heating and cooling electricity is flexible minus conventional operation. The vertical axis gives additional flexible supply from the grid during signal hours as a percentage of all annual grid imports of the flexible configuration. Colour and shape identify the heat pump type. Marker area scales with eligible NFA. Each line is an ordinary least squares fit for one heat pump type within the 20 cm (A) or 30 cm (B) package, restricted to its observed range. Equations, R² and pair counts appear below each panel.](results/figures/flex_pair_changes_v7.svg){#fig-flex-electricity-change fig-alt="Combined electricity use rises by 0.51 to 3.47 kWh per square metre per year. Additional signal loads account for 2.6 to 37.5 percent of imports."}
 
 **Pair differences (@fig-flex-electricity-change).** Combined heating and cooling electricity rose by 0.51–3.47 kWh/m² NFA per year. Annual heating electricity rose by 0.25–2.26 kWh/m² NFA and cooling electricity by 0.19–1.45 kWh/m² NFA. Additional grid supply to flexible loads during signal hours accounted for 2.6–37.5% of annual imports across the [155 configurations](results/tables/wind_grid_types.csv).
 
-**Descriptive fits.** We gave each configuration equal weight, irrespective of its NFA. The 20 cm package contributed 51 pairs and the 30 cm package 104. We held out each of the eight geometries in turn and pooled the errors for the omitted configurations. Separate straight lines by package gave a root mean square error of 3.36 percentage points, compared with 4.34 for a common line, 3.75 for lines by heat pump type and 3.56 for quadratic curves by package. The packages also differ in ventilation. The fits cannot isolate the effect of insulation or quantify how much electricity shifted between hours.
+**Descriptive fits.** We gave each configuration equal weight, irrespective of its NFA. The eight lines in @fig-flex-electricity-change describe groups of 6 to 29 pairs. Pooling heat pump types within each package gives the following relationships between the change in electricity use ($x$) and the flexible share of grid imports during signal hours ($y$).
+
+| Package | Pairs | Fitted share (%) | R² |
+|---|---:|:---|---:|
+| 20 cm | 51 | $y = 8.15x + 5.59$ | 0.66 |
+| 30 cm | 104 | $y = 6.29x + 0.84$ | 0.63 |
+
+: Linear fits across all four heat pump types within each package. Units and denominators follow @fig-flex-electricity-change. {#tbl-package-fits}
+
+**Comparison of pooled models.** We held out each of the eight geometries in turn and pooled the errors for the omitted configurations. Separate straight lines by package gave a root mean square error of 3.36 percentage points, compared with 4.34 for a common line, 3.75 for lines by heat pump type and 3.56 for quadratic curves by package. The packages also differ in ventilation. The fits cannot isolate the effect of insulation or quantify how much electricity shifted between hours.
 
 [Pair differences and weights](results/tables/flex_pair_changes_v7.csv)
 
@@ -420,7 +434,7 @@ We define flexibility windows using the Austrian 2020 wind signal for consistenc
 
 #### Annual grid imports by accounting channel
 
-![Grid imports during wind signal hours. (A) The denominator is each configuration’s annual grid imports. The 155 configurations are ranked by the combined share in signal hours. (B) The denominator is annual grid imports of the entire building stock. At 50% participation, additional flexible load (solid dark lime) accounts for 0.107% of these imports. Including minimum load (hatched light lime) raises the share to 0.237%.](results/figures/wind_grid_imports.svg){#fig-wind-grid fig-alt="At 50% participation, flexible and minimum loads in the signal channels account for 0.107% and 0.130% of annual sector imports, respectively."}
+![Grid imports during wind signal hours. (A) The denominator is each configuration’s annual grid imports. The 155 configurations are ranked by the combined share in signal hours. (B) The denominator is annual grid imports of the entire building stock. At 50% participation, flexible load (lime) accounts for 28.0 GWh/year or 0.107% of these imports. Including minimum load (hatched) raises the total to 62.1 GWh/year or 0.237%. Purple indicates ordinary imports outside the two signal channels.](results/figures/wind_grid_imports.svg){#fig-wind-grid fig-alt="At 50% participation, flexible and minimum loads in the signal channels account for 0.107% and 0.130% of annual sector imports, respectively."}
 
 | Participation | Ordinary imports | Signal: minimum load | Signal: flexible load | Annual sector imports | Flexible load / imports | Both signal channels / imports |
 |---|---:|---:|---:|---:|---:|---:|
@@ -483,9 +497,19 @@ The four controls and the 144 variants in @tbl-design-guide use V4.2 area alloca
 
 : Annual results for the 144 reweighted stock variants. {#tbl-pv-variants}
 
-![Effect of changing one assumption at a time. Lines span matched pairs and dots mark the median. Panel B enlarges the range near zero. Arrows label medians outside this range. Changes are relative to the first setting named; the smaller stock is compared with the larger.](results/figures/matrix_contrasts.svg){#fig-matrix-contrasts fig-alt="Increasing unequipped floor area from 45% to 75% reduces the balance by about 22 TWh per year. The heating mix changes it by about 1.0 TWh."}
+The largest change in annual balance occurs when the share of NFA equipped with PV falls from 55% to 25% (@tbl-matrix-changes). All 48 matched sets move from a surplus at 55% to a deficit at both lower uptake levels.
 
-![Annual building electricity balance by stock NFA (million m²) and annual demolition rate. Within each panel, colour identifies heat supply (teal V1, orange V2), shape identifies insulation mix (circle 50:50, triangle 80:20), and fill identifies untreated area (open 0%, filled 6.4%). Values above zero indicate an annual surplus.](results/figures/matrix_balances.svg){#fig-matrix-balances fig-alt="Annual balances for all 144 combinations. Every case with 45% of floor area without PV has a surplus. All cases with 60% or 75% have deficits."}
+| Change in one assumption | Pairs | Median | Minimum | Maximum |
+|:---|---:|---:|---:|---:|
+| NFA with PV, 55% → 25% | 48 | −22.071 | −22.502 | −21.640 |
+| NFA with PV, 55% → 40% | 48 | −11.036 | −11.251 | −10.820 |
+| Heat supply, V1 → V2 | 72 | −1.011 | −1.164 | −0.872 |
+| Insulation mix, S55 → S82 | 72 | +0.255 | +0.078 | +0.429 |
+| Stock area, NGRP → UBA | 72 | +0.208 | −0.247 | +0.657 |
+| Original envelopes, U06 → U00 | 72 | +0.030 | −0.017 | +0.079 |
+| Demolition, A020 → A005 | 48 | −0.002 | −0.007 | −0.0003 |
+
+: Change in annual electricity balance (TWh/year) across [matched pairs](results/tables/matrix_paired_contrasts.csv). Each value is the balance at the second setting minus the balance at the first, holding the other five factors constant. {#tbl-matrix-changes}
 
 ### S19 Structural sensitivity to detached-house geometry {#sec-detached}
 
@@ -587,8 +611,8 @@ Four further comparisons rank geometries by incremental generation per equipped 
 
 | Stock | Year | GFA (million m²) | Electricity excluding cooling (TWh/year) | Electricity intensity (kWh/m² GFA per year) |
 |---|---:|---:|---:|---:|
-| Main | 2040 | 1,247.93 | 33.69 | 27.0 |
-| Efficiency | 2040 | 1,133.33 | 30.60 | 27.0 |
+| ![](results/figures/pathway_main.svg){width=14px .pathway-symbol .nolightbox} Main | 2040 | 1,247.93 | 33.69 | 27.0 |
+| ![](results/figures/pathway_efficiency.svg){width=14px .pathway-symbol .nolightbox} Efficiency | 2040 | 1,133.33 | 30.60 | 27.0 |
 | BAU | 2050 | 883.12 | 33.4 | 37.8 |
 | BEST | 2050 | 883.05 | 21.8 | 24.7 |
 
@@ -698,6 +722,6 @@ The FHTW scenarios quantify additions at selected sites. In @fig-pv-sites, Full,
 
 #### Additional national comparisons
 
-At original demand and annual balance, median on-site generation alone exceeds both WAM national PV projections by 5.29 TWh/year and the WEM projections by 20.01–20.29 TWh/year. The two WEM projections allow more building electricity demand than any of the 144 variants but less national PV generation than any variant generates on site (@tbl-matrix-benchmarks). Moving from 55% to 25% equipped NFA reduces the annual balance by 21.6–22.5 TWh/year. The two heating mixes differ by 0.9–1.2 TWh/year at fixed uptake (@fig-matrix-contrasts).
+At original demand and annual balance, median on-site generation alone exceeds both WAM national PV projections by 5.29 TWh/year and the WEM projections by 20.01–20.29 TWh/year. The two WEM projections allow more building electricity demand than any of the 144 variants but less national PV generation than any variant generates on site (@tbl-matrix-benchmarks). Moving from 55% to 25% equipped NFA reduces the annual balance by 21.6–22.5 TWh/year. The two heating mixes differ by 0.9–1.2 TWh/year at fixed uptake (@tbl-matrix-changes).
 
 At 25% of NFA equipped, other sites would need to supply 22.64–23.36 TWh/year. The partial FHTW additions leave 14.19–27.79 TWh/year for buildings and unquantified sources (@tbl-roof-additions and @fig-pv-sites).
