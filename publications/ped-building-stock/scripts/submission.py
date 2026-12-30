@@ -111,18 +111,24 @@ def prepare(main, supp):
     main, supp = ICON.sub(icon, main), ICON.sub(icon, supp)
     plate_files = []
     captions = []
+    supplement_dir = OUT / "04-supplementary-figures"
+    supplement_dir.mkdir(exist_ok=True)
 
     def plate(m):
         number = names[m[3]]
         cap = "**" + number + ".** " + m[1]
         basename = Path(m[2]).with_suffix(".png").name
         with Image.open(TMP / basename) as im:
-            if number.startswith("Figure S"):
+            label = number.split()[1]
+            is_supplement = label.startswith("S")
+            directory = supplement_dir if is_supplement else OUT
+            prefix = "S" if is_supplement else ""
+            plate = directory / f"Figure_{prefix}{int(label.removeprefix('S')):02}.tif"
+            im.convert("RGB").save(plate, compression="tiff_lzw", dpi=(im.width*25.4/180,)*2)
+            # Keep S figures in the Word supplement and out of the main figure ZIP.
+            if is_supplement:
                 width = min(170, 172 * im.width / im.height)
                 return f"![{m[4]}]({basename}){{width={width:.1f}mm}}\n\n" + cap
-            index = len(plate_files) + 1
-            plate = OUT / f"Figure_{index:02}.tif"
-            im.convert("RGB").save(plate, compression="tiff_lzw", dpi=(im.width*25.4/180,)*2)
             plate_files.append(plate)
             captions.append(re.sub(r"(?<!\*)\(([A-D])\)(?!\*)",r"**(\1)**",cap))
             return ""

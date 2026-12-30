@@ -33,8 +33,31 @@ Each TIFF uses RGB colour and lossless LZW compression. The image width is 2,450
 | [09](03-figures/Figure_09.tif) | Building electricity demand, on-site PV and other PV sites |
 | [10](03-figures/Figure_10.tif) | Detached-house geometry and PV allocation across 48 stock profiles |
 
+## Supplementary figures for the authors
+
+[04-supplementary-figures](04-supplementary-figures/) contains individual RGB TIFF copies of Figures S1–S14, in the same order and at the same resolution as in the supplement. Each file includes all panels. The captions appear alongside the figures in [Supplement.docx](02-supplement/Supplement.docx).
+
+For the initial submission, upload the supplement once, including its figures and captions. Keep these TIFFs available if the editor requests separate supplementary images. The [Frontiers guidelines](https://www.frontiersin.org/guidelines/author-guidelines#supplementary-material) list Word documents and individual images among the accepted supplementary formats.
+
+| Figure | Subject |
+|---|---|
+| [S1](04-supplementary-figures/Figure_S01.tif) | Weather and PV inputs |
+| [S2](04-supplementary-figures/Figure_S02.tif) | Annual demand and on-site PV generation in V7 |
+| [S3](04-supplementary-figures/Figure_S03.tif) | Annual distributions in V5 and V7 |
+| [S4](04-supplementary-figures/Figure_S04.tif) | Electricity and primary energy balances at four PV sizes |
+| [S5](04-supplementary-figures/Figure_S05.tif) | Surplus frequencies in the unweighted catalogue |
+| [S6](04-supplementary-figures/Figure_S06.tif) | Floor area affected by stock transformation |
+| [S7](04-supplementary-figures/Figure_S07.tif) | Flexible operation in matched pairs |
+| [S8](04-supplementary-figures/Figure_S08.tif) | Grid imports during wind signal hours |
+| [S9](04-supplementary-figures/Figure_S09.tif) | PV size classes by uptake assumption |
+| [S10](04-supplementary-figures/Figure_S10.tif) | Electricity balances across cohort combinations |
+| [S11](04-supplementary-figures/Figure_S11.tif) | Changes in user loads and the annual balance |
+| [S12](04-supplementary-figures/Figure_S12.tif) | Balance curves across 48 stock profiles |
+| [S13](04-supplementary-figures/Figure_S13.tif) | PV allocation across eight geometries |
+| [S14](04-supplementary-figures/Figure_S14.tif) | PV generation requirements and roof and façade potential |
+
 ## Source and export
 
 The [article and supplementary text](https://github.com/simonschaluppe/peq-higrube/tree/9edd021a847c796da22596fa362ebfff9c6f58e7/publications/ped-building-stock) use revision `9edd021`. The Word documents link to [archived results](https://github.com/simonschaluppe/peq-higrube/tree/297338d2a7d2063f8a949fa96b8fa5ec23befd9e/publications/ped-building-stock/results) at revision `297338d`.
 
-To reproduce the files, run `python scripts/submission.py` from the publication directory in the same checkout as this guide. The exporter reads the saved results and writes the two documents and ten TIFFs to `_preview/submission/`. The [project notes](https://github.com/simonschaluppe/peq-higrube/blob/9edd021a847c796da22596fa362ebfff9c6f58e7/publications/ped-building-stock/README.md#reading-and-rebuilding-the-paper) list the inputs and build steps.
+To reproduce the files, run `python scripts/submission.py` from the publication directory in the same checkout as this guide. The exporter writes the two documents and ten main TIFFs to `_preview/submission/` and the supplementary TIFFs to its `04-supplementary-figures/` subdirectory. The [project notes](https://github.com/simonschaluppe/peq-higrube/blob/9edd021a847c796da22596fa362ebfff9c6f58e7/publications/ped-building-stock/README.md#reading-and-rebuilding-the-paper) list the inputs and build steps.
