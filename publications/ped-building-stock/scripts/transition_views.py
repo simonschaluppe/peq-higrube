@@ -55,7 +55,7 @@ def roof_panel(fig, ax, text, line, data, refs, height):
         text(px, 46, label, 8.3, "center", colour, True)
         line(px, 53, px0, t, colour, .8)
 
-    text(393, 33, "Stock variants", 8.85, bold=True)
+    text(393, 33, "Sensitivity cases", 8.85, bold=True)
     text(393, 47, "48 per PV allocation", 8.3)
     text(393, 60, "Balance range", 8.4, bold=True)
     matrix = data[data.family == MATRIX]
@@ -240,7 +240,7 @@ def cohorts(data):
         text(x + 22, 437, name, 8.8, colour=colour, bold=True)
     text(509, 437, "Balance = on-site PV minus gross building electricity demand", 8.8, "right")
     text(0, 456, "DH    District heat target for four- to seven-storey residential buildings", 8.8)
-    text(0, 473, "HP    Heat pump target for detached and terraced houses outside district heating", 8.8)
+    text(0, 473, "HP    Heat pump target for single-dwelling buildings outside district heating", 8.8)
     return save(fig, "cohort_comparison")
 
 

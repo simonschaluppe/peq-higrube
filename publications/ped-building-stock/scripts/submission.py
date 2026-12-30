@@ -130,6 +130,7 @@ def prepare(main, supp):
     # Move captions above each table. Main tables follow the article text.
     def place_tables(body, at_end=False):
         extras = []
+        expected = len(TBL.findall(body))
         def place(m):
             item = m[2] + "\n\n" + m[1].strip()
             if at_end:
@@ -138,7 +139,7 @@ def prepare(main, supp):
             return item
         body = re.sub(r"^((?:\|[^\n]+\n)+)\n(: [^\n]+\{#tbl-[\w-]+\})$", place, body, flags=re.M)
         if at_end:
-            assert len(extras) == 3
+            assert len(extras) == expected, (len(extras), expected)
             body += "\n\n# Tables\n\n" + "\n\n".join(extras)
         return body
 
@@ -177,6 +178,7 @@ def style_tables(doc, supplement):
     layouts = {
         "tbl-catalogue-summary": [21, 43, 36],
         "tbl-pathway-inputs": [21, 10, 18, 17, 10, 24],
+        "tbl-data-versions": [28, 19, 19, 34],
         "tbl-design-guide": [21, 30, 26, 23],
         "tbl-catalogue-basis": [25, 35, 40],
         "tbl-simulation-matrix": [21, 31, 16, 32],
@@ -409,7 +411,7 @@ def style(path, supplement, figure_count):
             pf.keep_together=True
             pf.keep_with_next=p.text.startswith("Table ")
             pf.space_after=Pt(7)
-            if not supplement and p.text.startswith("Table 3."):
+            if not supplement and p.text.startswith("Table 4."):
                 pf.page_break_before=True
             for run in p.runs:
                 run.font.size=Pt(10 if supplement else 10.5)
