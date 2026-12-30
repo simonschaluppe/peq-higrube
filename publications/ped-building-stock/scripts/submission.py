@@ -25,7 +25,8 @@ OUT = ROOT / "_preview/submission"
 TMP = ROOT / "_preview/build"
 PANDOC = os.environ.get("PED_PANDOC", "pandoc")
 NODE = os.environ.get("PED_NODE", "node")
-REV = "2f4fb05b2a6511abb6e3ba0f6cee7e19acbf8a0d"
+REV = "8395413857c2cd59bb4a2e762ff2c915535ab7ee"
+ICON = re.compile(r"!\[\]\((results/figures/pathway_\w+\.svg)\)\{[^}]*\.pathway-symbol[^}]*\}")
 REPO = "https://github.com/simonschaluppe/peq-higrube/blob/" + REV + "/publications/ped-building-stock/"
 FIG = re.compile(r'^!\[(.*)\]\((results/figures/.*?)\)\{#(fig-[\w-]+) fig-alt="(.*?)"\}$', re.M)
 TBL = re.compile(r"^: (.*?) \{#(tbl-[\w-]+)\}$", re.M)
@@ -75,7 +76,8 @@ const sharp=require(process.env.PED_MODULES?path.join(process.env.PED_MODULES,'s
   const svg=fs.readFileSync(item,'utf8').replace(/<svg[^>]*>/,tag=>tag
     .replace(/ width="[^"]+"/,' width="2450"')
     .replace(/ height="[^"]+"/,' height="'+Math.round(2450*dims.height/dims.width)+'"'));
-  await sharp(Buffer.from(svg)).resize({width:2450}).flatten({background:'white'}).png().toFile(target);
+  const width=target.startsWith('pathway_') ? 96 : 2450;
+  await sharp(Buffer.from(svg)).resize({width}).flatten({background:'white'}).png().toFile(target);
  }
 })().catch(err=>{console.error(err);process.exit(1)});
 """, encoding="utf-8")
@@ -103,7 +105,8 @@ def prepare(main, supp):
                                   else match[1].split()[0])
     files = [m[2] for m in FIG.finditer(main + "\n" + supp)]
     assert len(files) == len(re.findall(r"^!\[", main + "\n" + supp, re.M))
-    raster(files)
+    raster(files + ICON.findall(main))
+    main = ICON.sub(lambda m: "![](" + Path(m[1]).stem + ".png){width=3.5mm}", main)
     plate_files = []
     captions = []
 
@@ -171,7 +174,7 @@ def style_tables(doc, supplement):
     # Keep column layouts tied to the table even when sections move.
     layouts = {
         "tbl-catalogue-summary": [21, 43, 36],
-        "tbl-pathway-inputs": [17, 11, 19, 17, 10, 26],
+        "tbl-pathway-inputs": [21, 10, 18, 17, 10, 24],
         "tbl-design-guide": [21, 30, 26, 23],
         "tbl-catalogue-basis": [25, 35, 40],
         "tbl-simulation-matrix": [21, 31, 16, 32],
@@ -190,6 +193,10 @@ def style_tables(doc, supplement):
         "tbl-reference-main": [55, 22, 23],
         "tbl-sensitivity-energy": [16, 11, 12, 11, 11, 13, 12, 14],
         "tbl-annual-classes": [42, 28, 30],
+        "tbl-lengths": [15, 11, 14, 14, 16, 14, 16],
+        "tbl-classification-order": [20, 20, 19, 21, 20],
+        "tbl-yield-test": [18, 20, 19, 18, 25],
+        "tbl-height-limits": [22, 18, 22, 19, 19],
         "tbl-flex-heat-cool": [18, 18, 16, 16, 16, 16],
         "tbl-wind-grid": [13, 14, 15, 15, 14, 15, 14],
         "tbl-pv-uptake-design": [16, 28, 28, 28],
@@ -197,7 +204,7 @@ def style_tables(doc, supplement):
         "tbl-detached": [57, 20, 23],
         "tbl-nw-loads": [20, 15, 15, 16, 16, 18],
         "tbl-stock-scope": [30, 10, 15, 22, 23],
-        "tbl-national-energy-references": [19, 19, 21, 19, 22],
+        "tbl-national-energy-references": [16, 14, 13, 12, 14, 15, 16],
         "tbl-matrix-benchmarks": [22, 19, 19, 20, 20],
         "tbl-pathway-deltas": [24, 17, 17, 20, 22],
         "tbl-site-audit": [16, 13, 14, 15, 12, 13, 17],
@@ -379,7 +386,7 @@ def style(path, supplement, figure_count):
         if p.text in ("Figure captions","Tables"):
             is_refs=False
         if supplement and (p.text=="Annual grid imports by accounting channel"
-                           or p.text.startswith("Table S21. ")):
+                           or p.text.startswith("Table S23. ")):
             pf.page_break_before=True
         if is_refs and p.text!="References":
             pf.space_after=Pt(3)
@@ -416,7 +423,7 @@ def style(path, supplement, figure_count):
             if active and not p.style.name.startswith("Heading"):
                 count+=len("".join(p._p.xpath(".//w:t/text()")).split())
         info=next(p for p in doc.paragraphs if p.text=="Original Research")
-        info.text=f"Original Research     {count:,} words     {figure_count} figures     {len(doc.tables)} tables"
+        info.text=f"Original Research     {count:,} words     {figure_count} figures     {len(doc.tables)} tables     British English"
         print("Main text words:",count)
     style_tables(doc,supplement)
     word_indices(doc)
@@ -453,6 +460,9 @@ def pages():
     page = ROOT.parents[1] / "_publication/publications/ped-building-stock/manuscript.html"
     html = page.read_text(encoding="utf-8")
     figures = {m[2] for block in parts() for m in FIG.finditer(block)}
+    figures.update(ICON.findall(parts()[0]))
+    # Keep decorative table symbols out of the enlarged figure gallery.
+    html = re.sub(r'<a class="lightbox"[^>]*>(<img [^>]*pathway-symbol[^>]*>)</a>', r'\1', html)
     paths = set()
 
     def version(m):
@@ -487,20 +497,19 @@ body.glightbox-open .glightbox-container .gclose { right: 46px; }
     assert html.count("</head>") == 1
     html = html.replace("</head>", style + "\n</head>")
     page.write_text(html, encoding="utf-8", newline="\n")
-    print(f"Versioned {len(paths)} inline figures and their enlargement links")
+    print(f"Versioned {len(paths)} inline images including pathway symbols")
 
 
 def review():
     """Package the standalone Quarto review with links to the archived source data."""
     source = ROOT / "_preview/manuscript.html"
     html = source.read_text(encoding="utf-8")
-    if len(re.findall(r'<img\b[^>]*\bsrc="data:image/', html)) != sum(len(FIG.findall(s)) for s in parts()):
+    if len(re.findall(r'<img\b[^>]*\bsrc="data:image/', html)) != sum(len(FIG.findall(s)) + len(ICON.findall(s)) for s in parts()):
         raise ValueError("Check embedded figures in the standalone HTML render")
     html = re.sub(r'href="(?:\./)?((?:results|inputs)/[^"]+)"',
                   lambda m: f'href="{REPO}{m[1]}"', html)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "Review.html").write_text(html, encoding="utf-8", newline="\n")
-
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--review"]:

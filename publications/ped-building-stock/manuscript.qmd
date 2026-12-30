@@ -25,17 +25,16 @@ crossref:
 execute:
   enabled: false
 abstract: |
-  A national electricity balance cannot reveal which buildings produce a surplus. We release an Austrian catalogue of 43,200 configurations of ten building archetypes simulated hourly. We classify annual electricity and primary energy balances for each configuration, then apply separate net floor area (NFA) weights for 2024 and four pathways to 2040.
+  **Introduction** An annual electricity balance can conceal large differences between buildings. We examine how aggregation and photovoltaic (PV) allocation affect estimates of the floor area contributing an annual surplus.
 
-  Two residential buildings in Vienna each used 48.9 kWh of electricity per m² NFA per year. With photovoltaics (PV) covering 90% of each roof, the four-storey building produced an annual surplus of 8.3 kWh/m² and the five-storey building a deficit of 3.2 kWh/m². Of the 43,200 configurations, 287 met only the primary energy criterion. None received any area in the five stock scenarios. In the Main pathway, 43.2% of NFA had an electricity surplus and 29.7% a primary energy surplus.
+  **Methods** We publish annual indicators from hourly simulations of 43,200 configurations of ten Austrian building archetypes. Separate net floor area weights represent the 2024 stock and four pathways to 2040. We compare classification by configuration with classification by archetype mean. In 48 matched sets we also vary the representation of detached houses and the allocation of PV capacity.
 
-  We grouped 144 further stock variants into 48 matched sets. At 30% coverage of every roof, distinguishing one- from two-storey detached houses changed annual electricity deficits to surpluses in all 48 sets. At a fixed demand of 30 TWh/year and capacity of 29.54 GWp, prioritising taller buildings increased the share of NFA with a surplus under both mappings. The median gains were 4.8 and 7.6 percentage points.
+  **Results** In the central 2040 pathway, configurations with an electricity surplus accounted for 43.2% of net floor area. The corresponding share for primary energy was 29.7%. Classifying whole archetypes by their mean balance yielded 77.1% and 8.1%, respectively, with unchanged national totals. At 30 TWh of annual demand and 29.54 GWp of installed capacity, allocating PV to taller buildings first increased the share of floor area with an electricity surplus. Median paired gains were 4.8 and 7.6 percentage points for the two mappings of detached houses.
 
-  Local floor areas can replace the Austrian weights. Assessing Positive Energy Districts also requires local evidence on roof availability, building use and energy supply.
+  **Discussion** District planners can use the catalogue to compare the distribution of contributions under local floor area weights. The allocation result depends on the assumed system sizes, uptake limits and common generation profile. Assessing actual districts also requires evidence on local sites and the timing of energy exchanges.
 ---
 
 Keywords: positive energy districts; building stock modelling; building archetypes; energy transition; primary energy balance; electricity balance; energy system integration; Austria
-
 
 {{< include sections/_introduction.qmd >}}
 
@@ -53,11 +52,11 @@ Keywords: positive energy districts; building stock modelling; building archetyp
 
 # Data availability statement {.unnumbered}
 
-Download the [V7 catalogue and weights](https://raw.githubusercontent.com/simonschaluppe/peq-higrube/2f4fb05b2a6511abb6e3ba0f6cee7e19acbf8a0d/publications/ped-building-stock/results/tables/PED-catalogue-v7.zip) as a single ZIP archive. The [data dictionary](https://github.com/simonschaluppe/peq-higrube/blob/2f4fb05b2a6511abb6e3ba0f6cee7e19acbf8a0d/publications/ped-building-stock/inputs/catalogue-guide.md) describes the fields, units and conventions. After extraction, run `python read_catalogue.py` to reproduce both balances and surplus shares for all five stocks using the Python standard library. The processed file includes the corrected primary energy balance and the original export value.
+Download the [V7 catalogue and weights](https://raw.githubusercontent.com/simonschaluppe/peq-higrube/8395413857c2cd59bb4a2e762ff2c915535ab7ee/publications/ped-building-stock/results/tables/PED-catalogue-v7.zip) as a single ZIP archive. The [data dictionary](https://github.com/simonschaluppe/peq-higrube/blob/8395413857c2cd59bb4a2e762ff2c915535ab7ee/publications/ped-building-stock/inputs/catalogue-guide.md) describes the fields, units and conventions. After extraction, run `python read_catalogue.py` to reproduce both balances and surplus shares for all five stocks using the Python standard library. The processed file includes the corrected primary energy balance and the original export value.
 
 The [research repository at revision 9668473](https://github.com/simonschaluppe/peq-higrube/tree/9668473707682c058aabd07e2970ef62bea3b58e) provides the V7 annual simulation results, stock weights, input assumptions and analyses used here, including the detached-house comparison. The [stock model directory](https://github.com/simonschaluppe/peq-higrube/tree/9668473707682c058aabd07e2970ef62bea3b58e/Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert) contains `data/simulation/scenarios_v7.parquet` and the scenario-specific weights in `results/szenarien`. Section S8 explains how to join them and apply the primary energy correction. The simulation catalogue uses PEXL 1.13.1_dev with input version 9. The five V7 stock runs record stock model 1.3.0-AP3. The 144 variants and four controls use V4.2 area allocations.
 
-The [publication directory](https://github.com/simonschaluppe/peq-higrube/tree/9668473707682c058aabd07e2970ef62bea3b58e/publications/ped-building-stock) contains the annual comparison and figure notebooks, their source tables and the execution sequence. Run notebook 02 before 03 for the annual comparisons. The [current figure notebook](https://github.com/simonschaluppe/peq-higrube/blob/main/publications/ped-building-stock/notebooks/03_paper_figures.ipynb) reproduces the publication graphics and the regression diagnostics from the archived data in Section 7. The analysis uses Python, pandas, NumPy, PyArrow, openpyxl and Matplotlib. Flow reconstruction uses SciPy HiGHS. The saved results support reweighting without new simulations. Recreating the hourly runs requires the original workbook and weather inputs. Third-party inputs remain subject to their respective licences.
+The [original analysis directory](https://github.com/simonschaluppe/peq-higrube/tree/9668473707682c058aabd07e2970ef62bea3b58e/publications/ped-building-stock) provides the underlying stock comparisons. The [annual diagnostics](https://github.com/simonschaluppe/peq-higrube/blob/8395413857c2cd59bb4a2e762ff2c915535ab7ee/publications/ped-building-stock/notebooks/02_national_comparison.ipynb) in Section 9 use the archived tables and the released catalogue. The [figure notebook](https://github.com/simonschaluppe/peq-higrube/blob/8395413857c2cd59bb4a2e762ff2c915535ab7ee/publications/ped-building-stock/notebooks/03_paper_figures.ipynb) reproduces the publication graphics and the regression diagnostics from the archived data in Section 7. The analysis uses Python, pandas, NumPy, PyArrow, openpyxl and Matplotlib. Flow reconstruction uses SciPy HiGHS. The saved results support reweighting without new simulations. Recreating the hourly runs requires the original workbook and weather inputs. Third-party inputs remain subject to their respective licences.
 
 # Author contributions {.unnumbered}
 
@@ -73,7 +72,7 @@ The authors declare that the research was conducted in the absence of any commer
 
 # Acknowledgements {.unnumbered}
 
-The authors used ChatGPT and Codex (OpenAI, models including Astra 6.3 and GPT-6) for assistance with code, documentation, figure preparation, literature screening, manuscript drafting and English editing. The authors take responsibility for the analysis and content of this article.
+The authors used ChatGPT and Codex (OpenAI, models including Astra 6.3 and GPT-6) for assistance with code, documentation, figure preparation, annual sensitivity checks, literature screening, manuscript drafting and English editing. The authors take responsibility for the analysis and content of this article.
 
 # References {.unnumbered}
 
