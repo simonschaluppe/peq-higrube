@@ -2,7 +2,7 @@
 
 ## Submission candidate · 30 December 2026
 
-**An Austrian building archetype catalogue for assessing annual electricity and primary energy balances** is the current title. The three questions now follow classification before or after averaging, detached-house mapping and the allocation of a fixed PV capacity. This entry supersedes the earlier framing and figure numbering in the editorial history. The scientific inputs remain at [9668473](https://github.com/simonschaluppe/peq-higrube/tree/9668473707682c058aabd07e2970ef62bea3b58e). This is the data and analysis revision, distinct from the manuscript and journal layout revision. No additional hourly or transition simulations are part of the submission export.
+**From individual buildings to national energy targets — A reusable building archetype catalogue for Austria’s energy transition to 2040** is the current title. The three research questions concern configuration-level electricity and primary energy surpluses, their distribution across the 2024 stock and four 2040 pathways, and the comparison of building demand and on-site generation with national projections. Aggregation, detached-house mapping and PV allocation are sensitivity tests that inform the discussion of district applications. This entry supersedes the earlier framing and figure numbering in the editorial history. The scientific inputs remain at [9668473](https://github.com/simonschaluppe/peq-higrube/tree/9668473707682c058aabd07e2970ef62bea3b58e). This is the data and analysis revision, distinct from the manuscript and journal layout revision. No additional hourly or transition simulations are part of the submission export.
 
 ### Reusing the catalogue
 
@@ -28,7 +28,7 @@ For the supplementary matrix and balance curves in notebook 03 §§4–5 use the
 
 > This Original Research article addresses data quality and interoperability in the assessment of Positive Energy Districts. It connects building energy simulation with stock modelling through a catalogue of 43,200 configurations and a separate table of floor area weights. A documented key links the two tables. Users can replace national weights with local building data and reproduce annual electricity and primary energy indicators without repeating the hourly simulations.
 >
-> The Austrian application demonstrates how the order of classification and aggregation changes estimates of the floor area contributing a surplus, even when national energy totals remain identical. Matched comparisons then show how the representation of detached houses and the allocation of photovoltaic capacity affect these estimates. The analysis distinguishes building electricity demand from national photovoltaic generation across all sites.
+> We apply the catalogue to Austria’s 2024 building stock and four pathways to 2040. All four pathways yield an annual electricity surplus and a primary energy deficit at the assumed level of on-site generation. We compare building electricity demand and on-site PV output with national projections across all sites and test how aggregation, building geometry and PV allocation affect the estimated share of floor area with a surplus.
 >
 > The contribution to the Research Topic lies in identifying which information district energy assessments need to retain when combining heterogeneous building data. The study also distinguishes annual screening from questions requiring local observations, spatial siting information and hourly exchange data.
 

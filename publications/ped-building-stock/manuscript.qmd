@@ -1,5 +1,5 @@
 ---
-title: 'An Austrian building archetype catalogue for assessing annual electricity and primary energy balances'
+title: 'From individual buildings to national energy targets — A reusable building archetype catalogue for Austria’s energy transition to 2040'
 subtitle: 'Original Research'
 author:
   - name: Simon Schneider
@@ -25,13 +25,13 @@ crossref:
 execute:
   enabled: false
 abstract: |
-  **Introduction** An annual electricity balance can conceal large differences between buildings. We examine how aggregation and photovoltaic (PV) allocation affect estimates of the floor area contributing an annual surplus.
+  **Introduction** National energy scenarios leave open which buildings can achieve annual electricity and primary energy surpluses. For Positive Energy District (PED) planning, each building type’s contribution depends on its performance and share of local floor area.
 
-  **Methods** We publish annual indicators from hourly simulations of 43,200 configurations of ten Austrian building archetypes. Separate net floor area weights represent the 2024 stock and four pathways to 2040. We compare classification by configuration with classification by archetype mean. In 48 matched sets we also vary the representation of detached houses and the allocation of PV capacity.
+  **Methods** We developed a reusable catalogue of annual indicators from hourly simulations of 43,200 configurations of ten Austrian building archetypes. Separate floor area weights represent Austria’s 2024 stock and four pathways to 2040. We compared building electricity demand and on-site photovoltaic (PV) generation with national projections and tested sensitivity to aggregation, building geometry and PV allocation.
 
-  **Results** In the central 2040 pathway, configurations with an electricity surplus accounted for 43.2% of net floor area. The corresponding share for primary energy was 29.7%. Classifying whole archetypes by their mean balance yielded 77.1% and 8.1%, respectively, with unchanged national totals. At 30 TWh of annual demand and 29.54 GWp of installed capacity, allocating PV to taller buildings first increased the share of floor area with an electricity surplus. Median paired gains were 4.8 and 7.6 percentage points for the two mappings of detached houses.
+  **Results** With PV on buildings representing 55% of net floor area, all four pathways yielded annual electricity surpluses of 3.2–5.8 TWh and primary energy deficits in 2040. In the central pathway, the share of floor area with an electricity surplus rose from 12.0% in 2024 to 43.2% in 2040. The corresponding share for primary energy rose from 2.7% to 29.7%. Classifying whole archetypes by their mean balances changed the 2040 estimates to 77.1% and 8.1%, respectively, with unchanged energy totals. Annual building electricity demand reached 35.5 TWh, exceeding Austria’s Transition 2040 projection by 5.5 TWh. On-site PV alone generated 41.3 TWh, close to the 41.4 TWh projected across all sites nationally.
 
-  **Discussion** District planners can use the catalogue to compare the distribution of contributions under local floor area weights. The allocation result depends on the assumed system sizes, uptake limits and common generation profile. Assessing actual districts also requires evidence on local sites and the timing of energy exchanges.
+  **Discussion** Planners can apply local floor area weights to identify which buildings could offset deficits elsewhere. Translating national targets into PED plans also requires evidence on feasible PV sites, heat supply and the timing of energy exchanges.
 ---
 
 Keywords: positive energy districts; building stock modelling; building archetypes; energy transition; primary energy balance; electricity balance; energy system integration; Austria
