@@ -10,7 +10,9 @@ Raising the share of area without PV from 45% to 75% reduces the annual balance 
 
 ### Comparison with national projections
 
-Final energy demand spans 61.5–84.9 TWh/year and includes the Transition projection of 83.3 TWh/year. Electricity demand exceeds Transition by 3.7–6.4 TWh/year. User loads account for 25.7–26.8 TWh/year. Heating, cooling, hot water and ventilation together require 8.0–9.6 TWh/year (@fig-electricity-pathways).
+In the main pathway, rooftop PV exceeds annual building demand by 5.78 TWh. Relative to Transition, building demand is 5.48 TWh higher and rooftop generation is 0.14 TWh below the entire national PV projection (@tbl-pathway-deltas). In the efficiency pathway, demand exceeds Transition by 2.36 TWh and rooftop generation leaves 3.92 TWh for other sites.
+
+Across the 144 variants, final energy demand spans 61.5–84.9 TWh/year and includes the Transition projection of 83.3 TWh/year. Electricity demand exceeds Transition by 3.7–6.4 TWh/year. User loads account for 25.7–26.8 TWh/year. Heating, cooling, hot water and ventilation together require 8.0–9.6 TWh/year (@fig-electricity-pathways).
 
 The main pathway reaches 30 TWh/year if user electricity falls by 20.5%. A 20% reduction brings 90 of the 144 [variants](results/tables/user_electricity_sensitivity.csv) to or below this level. Reducing only non-residential user loads by 20% saves 1.74 TWh/year in the main pathway. Applying office loads to the estimated office share of the three-storey class increases demand by 0.43 TWh/year (@tbl-nw-loads).
 
@@ -26,7 +28,9 @@ With the original coverage mix, reducing user electricity by 20% raises the medi
 
 Matching demand to 30 TWh/year in each set gives a median equipped share of 40.8% and a median surplus share of 34.7% at balance under uniform PV uptake (range 34.1–35.2%). Annual surpluses offset a median 18.3 TWh of deficits across the stock.
 
-![Annual electricity balance and share of net floor area with a surplus in V7. Panel A varies user loads under uniform PV uptake. Panel B varies uptake by building height at the same annual demand. At each annual balance, lines show the median surplus-producing share of floor area across 48 stocks. Shading spans the minimum and maximum. Markers show where rooftop generation equals demand. Positive values on the vertical axis indicate net exports.](results/figures/balance_curves_v7.svg){#fig-balance-curves fig-alt="With uniform uptake, reducing annual demand to 30 TWh shifts the median zero crossing from 37.2% to 34.7% of floor area. At that demand, low-rise priority gives 32.2% and tall-building priority 37.1%."}
+![Annual electricity balance across 48 matched stocks. A and B show the share of net floor area with a surplus. Markers indicate annual balance. C shows the area that must carry PV at each roof coverage level under original loads. Mix denotes the prescribed 3:4:4 allocation. Values above 100% indicate infeasibility. D compares each stock at balance with five projections. Positive differences indicate higher modelled values. Points show medians and bands or horizontal lines span the 48 stocks.](results/figures/balance_curves_v7.svg){#fig-balance-curves fig-alt="At original demand, 47.8% of floor area has PV and 37.2% produces a surplus at the median balance point. At 30% roof coverage all stocks fall short. Median demand exceeds Transition by 5.01 TWh/year. Rooftop output falls 6.38 TWh/year below national PV."}
+
+At annual balance under original loads (@fig-balance-curves, A), annual demand and rooftop generation both have a median of 35.01 TWh. Panel D compares this value with each projection. Median demand exceeds Transition by 5.01 TWh/year, leaving 6.38 TWh/year of the projected national PV total for other sites. At the lower Transition demand of 30 TWh/year, that remainder rises to 11.39 TWh/year. At original demand, median rooftop generation alone exceeds both WAM national PV projections by 5.29 TWh/year and the WEM projections by 20.01–20.29 TWh/year.
 
 ### PV distribution across building geometries
 

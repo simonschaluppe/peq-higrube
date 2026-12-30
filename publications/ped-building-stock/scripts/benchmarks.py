@@ -836,8 +836,9 @@ def balance_curves():
 @styled
 def balance_figure(curves):
     """Median surplus-producing NFA at a given balance, not a fit to pooled points."""
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4.65), sharex=True, sharey=True,
-                            layout="constrained")
+    fig = plt.figure(figsize=(11.8, 8.6), layout="constrained")
+    grid = fig.add_gridspec(2, 2, height_ratios=[1.15, 1], hspace=.1, wspace=.06)
+    axes = [fig.add_subplot(grid[0, i]) for i in range(2)]
     panels = [
         ("A   Uniform rooftop PV allocation", [
             ("Transition", "Uniform", "Adjusted to 30 TWh/year", TEAL, "o", "-"),
@@ -864,5 +865,50 @@ def balance_figure(curves):
                         bbox=dict(boxstyle="round,pad=.15", facecolor="white", edgecolor="none"))
         ax.legend(loc="upper left", handlelength=2.1, fontsize=9)
     axes[0].set_ylabel("Annual electricity balance (TWh/year)")
-    fig.supxlabel("Net floor area with an annual electricity surplus (%)", fontsize=10)
+    for ax in axes:
+        ax.set_xlabel("Net floor area with an electricity surplus (%)")
+
+    thresholds = pd.read_csv(TABLES / "user_electricity_threshold.csv")
+    original = thresholds[thresholds.reduction_pct.eq(0)]
+    depth = pd.read_csv(TABLES / "roof_depth.csv")
+    ax = fig.add_subplot(grid[1, 0])
+    ax.set_title("C   Equipped area at original demand", loc="left")
+    ax.axvspan(100, 114, color="#F8E9E1")
+    ax.axvline(100, ls="--", color=ORANGE, lw=1.2)
+    ax.grid(axis="x")
+    for j, level in enumerate([30, None, 70, 90]):
+        values = (original.pv_equipped_pct if level is None else
+                  depth.loc[depth.coverage_pct.eq(level), "required_pct"])
+        mid = values.median()
+        colour = ORANGE if mid > 100 else PURPLE if level is None else BLUE
+        ax.barh(j, mid, height=.42, color=colour, alpha=.19)
+        ax.plot([values.min(), values.max()], [j, j], color=colour, lw=3)
+        ax.scatter(mid, j, s=52, color=colour, zorder=3)
+        ax.text(mid-(10 if mid>100 else 4), j, f"{mid:.1f}%", ha="right", va="center", weight="bold", color=INK)
+        if mid > 100:
+            ax.text(4, j, "Full uptake falls short", va="center", color=ORANGE, weight="bold")
+    ax.set(yticks=range(4), yticklabels=["30%", "Mix", "70%", "90%"], ylim=(3.6,-.6),
+           ylabel="Roof coverage", xlabel="Required net floor area with PV (%)",
+           xlim=(0,114), xticks=range(0,101,20))
+
+    # At zero annual balance, rooftop output equals gross building demand for each stock.
+    ax = fig.add_subplot(grid[1, 1])
+    ax.set_title("D   Model minus projection at annual balance", loc="left")
+    ref = national().set_index("Szenario").loc[[TRANSITION, "wam_2023", "wam_2025", "wem_2023", "wem_2025"]]
+    ax.axvline(0, ymax=.85, lw=1, color=INK)
+    ax.grid(axis="x")
+    for field, offset, colour, marker, name in [
+            ("Gebäudestrom", -.16, PURPLE, "s", "Building demand"),
+            ("PV national", .16, TEAL, "o", "Rooftop PV vs national PV")]:
+        for j, reference in enumerate(ref[field]):
+            delta = original.demand - reference
+            y = j + offset
+            ax.plot([delta.min(),delta.max()], [y,y], color=colour, lw=2)
+            ax.scatter(delta.median(), y, color=colour, marker=marker, s=40,
+                       label=name if j==0 else None, zorder=4)
+            ax.text(delta.max()+.55, y, f"{delta.median():+.2f}", va="center", color=colour,
+                    weight="bold", fontsize=9, bbox=dict(facecolor="white",edgecolor="none",pad=.4))
+    ax.set(yticks=range(5), yticklabels=["Transition", "WAM 2023", "WAM 2025", "WEM 2023", "WEM 2025"],
+           xlim=(-10,27), ylim=(4.55,-1.18), xlabel=f"Difference (TWh/year)  ·  Median demand = PV = {original.demand.median():.2f} TWh/year")
+    ax.legend(loc="upper left", ncol=2, columnspacing=.7, handletextpad=.3, frameon=True, facecolor="white", framealpha=1, edgecolor="none")
     return save(fig, "balance_curves_v7")

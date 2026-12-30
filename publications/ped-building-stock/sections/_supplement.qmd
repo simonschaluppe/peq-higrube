@@ -389,15 +389,28 @@ In the main stock, PV70 or PV90 applies to 76.7% of new floor area, 49.4% of ren
 
 ## S23 National comparison and site assumptions {#sec-site-audit}
 
-| National projection | Gross building demand | National PV | Model minus projected demand | National PV less modelled rooftop PV |
+| Projection | Building demand | National PV | Δ demand | Δ PV |
 |---|---:|---:|---:|---:|
-| WEM 2023 | 37.2 | 15.0 | -3.5 to -0.9 | -26.3 to -3.0 |
-| WAM 2023 | 33.9 | 29.7 | -0.2 to 2.5 | -11.5 to 11.7 |
-| Transition 2040 | 30.0 | 41.4 | 3.7 to 6.4 | 0.1 to 23.4 |
-| WEM 2025 | 36.7 | 14.7 | -3.0 to -0.3 | -26.5 to -3.3 |
-| WAM 2025 | 34.2 | 29.7 | -0.5 to 2.2 | -11.5 to 11.7 |
+| Transition 2040 | 30.00 | 41.39 | +3.70 to +6.37 | −23.36 to −0.14 |
+| WAM 2023 | 33.89 | 29.72 | −0.19 to +2.48 | −11.69 to +11.53 |
+| WAM 2025 | 34.17 | 29.72 | −0.47 to +2.20 | −11.69 to +11.53 |
+| WEM 2023 | 37.22 | 15.00 | −3.52 to −0.86 | +3.03 to +26.25 |
+| WEM 2025 | 36.67 | 14.72 | −2.97 to −0.30 | +3.31 to +26.53 |
 
-: Annual electricity in TWh/year. Ranges cover the 144 reweighted stock variants. {#tbl-matrix-benchmarks}
+: Annual electricity in TWh/year across the 144 stock variants. Δ demand is gross building demand minus projected building demand. Δ PV is rooftop generation minus projected national PV generation across all sites. {#tbl-matrix-benchmarks}
+
+| Annual quantity | Main | Efficiency | District heating | Electrification |
+| :--- | ---: | ---: | ---: | ---: |
+| Demand | 35.48 | 32.36 | 35.54 | 38.03 |
+| Roof PV | 41.25 | 37.47 | 41.25 | 41.25 |
+| Balance | +5.78 | +5.10 | +5.71 | +3.22 |
+| Transition | +5.48 / −0.14 | +2.36 / −3.92 | +5.54 / −0.14 | +8.03 / −0.14 |
+| WAM 2023 | +1.59 / +11.53 | −1.52 / +7.74 | +1.65 / +11.53 | +4.14 / +11.53 |
+| WAM 2025 | +1.31 / +11.53 | −1.80 / +7.74 | +1.38 / +11.53 | +3.86 / +11.53 |
+| WEM 2023 | −1.74 / +26.25 | −4.86 / +22.47 | −1.68 / +26.25 | +0.81 / +26.25 |
+| WEM 2025 | −1.19 / +26.53 | −4.30 / +22.74 | −1.12 / +26.53 | +1.36 / +26.53 |
+
+: Annual electricity in the four pathways (TWh/year). Each projection row reports Δ demand / Δ PV with the signs defined in @tbl-matrix-benchmarks. The stock balance equals rooftop generation minus demand. Values use unrounded inputs. [Underlying comparisons](results/tables/national_comparison.csv) {#tbl-pathway-deltas}
 
 **Scope.** We converted PJ to TWh by dividing by 3.6. Gross building electricity demand includes user loads, space heating, cooling, hot water and ventilation before deducting on-site PV use. It excludes mobility. The projections follow household and service accounts. The model assigns mixed uses by predominant building use. Differences in occupancy, end-use coverage and auxiliary loads prevent attribution of the gap to any single end use.
 
