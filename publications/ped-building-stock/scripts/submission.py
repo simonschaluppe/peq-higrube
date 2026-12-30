@@ -4,6 +4,7 @@ Requires Pandoc, Python with python-docx and Pillow, and Node with sharp.
 Use the saved heating export and notebook 03 section 7 for print figures.
 Run with --review after the Quarto HTML render to pin the review data links.
 """
+import hashlib
 import os
 import re
 import shutil
@@ -431,6 +432,31 @@ def build():
         print(path.name,path.stat().st_size)
 
 
+def pages():
+    """Version both inline images and lightbox targets after the public Quarto render."""
+    page = ROOT.parents[1] / "_publication/publications/ped-building-stock/manuscript.html"
+    html = page.read_text(encoding="utf-8")
+    figures = {m[2] for block in parts() for m in FIG.finditer(block)}
+    paths = set()
+
+    def version(m):
+        attribute, src = m.groups()
+        data = (page.parent / src).read_bytes()
+        if data != (ROOT / src).read_bytes():
+            raise ValueError(f"Stale figure in public render: {src}")
+        if attribute == "src":
+            paths.add(src)
+        key = hashlib.sha256(data).hexdigest()[:12]
+        return f'{attribute}="{src}?v={key}"'
+
+    html = re.sub(r'(src|href)="(results/figures/[-\w]+\.(?:png|svg))(?:\?v=[0-9a-f]+)?"',
+                  version, html)
+    if figures != paths:
+        raise ValueError(f"Check public figure paths: {figures ^ paths}")
+    page.write_text(html, encoding="utf-8", newline="\n")
+    print(f"Versioned {len(paths)} inline figures and their enlargement links")
+
+
 def review():
     """Package the standalone Quarto review with links to the archived source data."""
     source = ROOT / "_preview/manuscript.html"
@@ -446,5 +472,7 @@ def review():
 if __name__ == "__main__":
     if sys.argv[1:] == ["--review"]:
         review()
+    elif sys.argv[1:] == ["--pages"]:
+        pages()
     else:
         build()
