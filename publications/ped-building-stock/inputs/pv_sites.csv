@@ -1,7 +1,10 @@
-case,ground,developed,linear,floating,other_total,building_potential,basis,source
-UBA21,11.8,5.2,2.0,0.6,19.7,10.6,total,REP-0874 Tables 10 and 15
-UBAtrend,17.5,7.3,2.7,0.8,28.3,12.9,total,REP-0874 Tables 11 and 15
-UBAfast,17.9,7.8,2.9,1.9,30.5,16.5,total,REP-0874 Tables 12 and 15
-S1,17,7.5,2.7,,,,increment,FHTW 2025 Fig. 0-1 full
-S2,14.5,6.75,2.5,,,,increment,FHTW 2025 Fig. 0-1 reduced
-S3,8.5,3.75,1.35,,,,increment,FHTW 2025 p. 3 half of S1 labelled components
+case,ground,developed,linear,floating,other_total,building_potential,basis,source,study,year,sealed_built,unsealed
+UBA21,11.8,5.2,2.0,0.6,19.7,10.6,total,REP-0874 Tables 10 and 15,UBA 2023,2040,,
+UBAtrend,17.5,7.3,2.7,0.8,28.3,12.9,total,REP-0874 Tables 11 and 15,UBA 2023,2040,,
+UBAfast,17.9,7.8,2.9,1.9,30.5,16.5,total,REP-0874 Tables 12 and 15,UBA 2023,2040,,
+S1,17,7.5,2.7,,,,increment,FHTW 2025 Fig. 0-1 full,FHTW 2025,2040,,
+S2,14.5,6.75,2.5,,,,increment,FHTW 2025 Fig. 0-1 reduced,FHTW 2025,2040,,
+S3,8.5,3.75,1.35,,,,increment,FHTW 2025 p. 3 half of S1 labelled components,FHTW 2025,2040,,
+AITLow,,,,,10.67,21.34,total,"BW000033155 Tables 9, 12, 13 and 14",AIT et al. 2026,2040,5.32,5.35
+AITMedium,,,,,12.02,27.47,total,"BW000033155 Tables 9, 12, 13 and 14",AIT et al. 2026,2040,5.94,6.08
+AITHigh,,,,,13.46,37.21,total,"BW000033155 Tables 9, 12, 13 and 14",AIT et al. 2026,2040,6.60,6.86

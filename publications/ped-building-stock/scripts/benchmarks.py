@@ -100,7 +100,7 @@ def reconcile(pairs, uses):
 def allocate(data):
     """S4 inverse calculation and forward site tests. No 2023 stock added to 2040 totals."""
     sites = pd.read_csv(ROOT / "inputs/pv_sites.csv")
-    sites["known_total"] = sites[SITES].sum(axis=1)
+    sites["known_total"] = sites[SITES + ["sealed_built", "unsealed"]].sum(axis=1, min_count=1)
     sites["rounding"] = sites.other_total - sites.known_total
     assert sites.rounding.dropna().abs().max() < 0.11
     cols = KEY + ["pv", "Szenario", "PV national", "rooftop_TWh", "remaining_national_PV_TWh"]
@@ -110,6 +110,10 @@ def allocate(data):
     out["roof_needed_signed"] = out["PV national"] - other
     out["roof_needed"] = out.roof_needed_signed.clip(lower=0)
     out["gap"] = out.remaining_national_PV_TWh - other
+    out["potential_total"] = out.other_total + out.building_potential
+    out["potential_gap"] = out["PV national"] - out.potential_total
+    out["roof_minus_building_potential"] = out.rooftop_TWh - out.building_potential
+    # Ground and land equivalents remain undefined for the distinct 2026 categories.
     out["ground_signed"] = out.remaining_national_PV_TWh - (other - out.ground)
     out["ground_needed"] = out.ground_signed.clip(lower=0)
     out["ground_margin"] = out.ground - out.ground_needed
@@ -117,8 +121,9 @@ def allocate(data):
     out["site_MWp"] = out.ground_needed * 1000 / (15.84 / 15.32)
     out["site_ha"] = out.site_MWp / (15.32 / 13.3)
     np.testing.assert_allclose(out.gap, out.roof_needed_signed - out.rooftop_TWh, atol=1e-9)
-    np.testing.assert_allclose(out.gap, out.ground_signed - out.ground, atol=1e-9)
-    assert len(out) == 6 * len(data) and not out.duplicated(KEY + ["Szenario", "case"]).any()
+    land = out.loc[out.ground.notna()]
+    np.testing.assert_allclose(land.gap, land.ground_signed - land.ground, atol=1e-9)
+    assert len(out) == len(sites) * len(data) and not out.duplicated(KEY + ["Szenario", "case"]).any()
     return out
 
 
@@ -144,7 +149,7 @@ def pathways(data):
     ref = national().set_index("Szenario")
     sites = pd.read_csv(ROOT / "inputs/pv_sites.csv").set_index("case")
     target = ref.loc[TRANSITION, "PV national"]
-    residual = target - sites.other_total.dropna()
+    residual = target - sites.loc[sites.study.eq("UBA 2023"), "other_total"]
     additions = sites.loc[sites.basis.eq("increment"), SITES].sum(axis=1)
     fig, (a, b) = plt.subplots(1, 2, figsize=(11, 7.4), sharex=True, sharey=True)
     fig.subplots_adjust(left=.075, right=.985, bottom=.31, top=.90, wspace=.06)

@@ -161,7 +161,9 @@ We compare annual model outputs with five projections for 2040 (@tbl-national-en
 
 **Demand.** We subtract projected household and service electricity from modelled residential and non-residential demand before PV self-consumption and excluding mobility. Replacing the building component alone changes national demand by this difference. Other uses, losses, conversion inputs and generation remain fixed. This accounting exercise leaves any imbalance unresolved.
 
-**PV allocation.** Subtracting rooftop output from national PV gives the signed requirement at other sites. Conversely, subtracting assumed non-building output gives the required building contribution. We test three Austrian site projections and three deployment sensitivities [@uba2023pvsites; @schneider2025pvsites]. We report negative residuals as excess generation. [Supplementary site analysis](#sec-site-audit) documents coverage and the conversion to equivalent site area.
+**PV allocation.** Let $P$ denote projected national PV generation and $R$ modelled rooftop generation. The remainder for all other sites, including façades, is $P-R$. Conversely, if non-building sites supply $O$, buildings must contribute $P-O$ to match the projection. We compare this requirement with the estimated potential for roofs and façades combined. A negative remainder indicates excess generation.
+
+We use three cases each from two Austrian assessments [@uba2023pvsites; @ait2026potenziale]. We retain each study’s site categories and compare their totals. In a separate calculation we subtract only the non-building additions specified by @schneider2025pvsites. This leaves buildings, surviving non-building systems and unquantified additions in the remainder ([Site assumptions](#sec-site-audit)).
 
 **Final energy.** We compare final energy excluding ambient heat with published totals before any carrier adjustment. Differences retain unresolved accounting effects ([Supplementary site analysis](#sec-site-audit)). We assess primary energy separately.
 

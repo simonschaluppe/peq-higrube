@@ -324,3 +324,7 @@ Notebook 03 §1 uses the reported net trade series independently of rounded comp
 **Remaining human checks.** Review at final print scale and approve interpretation and sources. Resolve the model and trade questions above, confirm authorship, contributions, funding, competing interests, AI disclosure and data rights, then archive the precise code and data revision. No change to the original model, no new simulation and no hourly load-shift estimate.
 
 **Website review.** The 155-pair plot now accompanies §3.5. Import channels and annual reconciliation remain in the supplement. The temporary review layout has eight main figures. Check the submission layout before finalising.
+
+### PV allocation revision · AP 15–18
+
+**AP 15.** Notebook 02 §2 calls benchmarks.allocate. [Site inputs](inputs/pv_sites.csv) distinguish the 2023 assessment, the 2026 assessment (BW000033155, Tables 9, 12–14) and partial FHTW increments. [Site results](results/tables/pv_site_balance.csv.gz) contain 148 stocks × 5 projections × 9 site cases. All 4,440 earlier rows retain their numerical results. The legacy field roof_needed_signed is the remainder including façades and, for increments, omitted sources. Positive potential_gap indicates insufficient total potential. Ground-area equivalents are undefined for the 2026 categories. No attribution of the change between studies to a single driver.

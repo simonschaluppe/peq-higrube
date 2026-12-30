@@ -410,6 +410,16 @@ In the main stock, PV70 or PV90 applies to 76.7% of new floor area, 49.4% of ren
 
 : Annual generation by site in 2040. UBA rows are realisable potentials from REP-0874 Tables 10–12 and 15. S1–S3 are partial additions from the FHTW statement, Figure 0-1 and p. 3 [@uba2023pvsites; @schneider2025pvsites]. {#tbl-site-audit}
 
+| 2026 case | Sealed or built land | Unsealed land | Roofs and façades | Total potential | Required from buildings | National shortfall (+) or excess (−) |
+|:---|---:|---:|---:|---:|---:|---:|
+| Low | 5.32 | 5.35 | 21.34 | 32.01 | 30.72 | +9.38 |
+| Medium | 5.94 | 6.08 | 27.47 | 39.49 | 29.37 | +1.90 |
+| High | 6.60 | 6.86 | 37.21 | 50.67 | 27.93 | −9.28 |
+
+: Realisable PV generation in Austria in 2040 (TWh/year) [@ait2026potenziale, Tables 9 and 12–14]. We calculate the last two columns by subtracting non-building generation and total potential, respectively, from the Transition projection of 149 PJ divided by 3.6. {#tbl-site-2026}
+
+The 2026 study aggregates non-building sites into two land classes. Its estimates replace the entire non-building contribution in this comparison. We do not map the individual 2023 categories onto these classes or convert the 2026 estimates to equivalent open land. The projection and potentials come from separate studies. Their combination tests consistency under full use of the stated non-building potential.
+
 **Reconciliation.** We retained the published UBA totals, leaving the 0.1 TWh/year rounding discrepancy in the first row unallocated. The model covers roofs only. The UBA building category also includes façades. The full building residual falls to roofs only if façade generation is zero. We varied site assumptions independently of the national projections.
 
 ![Modelled roofs plus labelled non-building additions from the FHTW statement (@tbl-site-audit). Only the no-PV share varies within the reference stock allocation (998.3 million m² NFA, 0.20% demolition, 6.4% untreated, equal insulation shares, main heat mix). Δ gives combined generation minus Transition. Floating additions and surviving non-building PV are omitted.](results/figures/pv_site_balance.svg){#fig-pv-sites fig-alt="Stacked contributions from roofs and other sites are compared with the national Transition projection. At 75% unequipped area S2 exceeds the projection and S3 falls short."}
