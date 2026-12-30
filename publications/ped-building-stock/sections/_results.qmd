@@ -1,5 +1,7 @@
 # 3 Results
 
+At the same annual electricity demand and PV capacity, the share of floor area producing a surplus varied with the allocation of PV. We trace this difference from the roof area and energy demand of individual configurations to their weights in the stock. Section 3.5 compares allocations at balance. Section 3.6 places them against the Austrian projections.
+
 ## 3.1 Energy performance of building archetypes
 
 Across the 43,200 equally weighted V7 configurations, median annual space heating demand falls from 167.3 kWh/m² NFA in unrefurbished buildings to 66.1, 40.1 and 8.7 kWh/m² NFA at the 10, 20 and 30 cm insulation standards, respectively (@fig-energy-demand-and-pv).
@@ -48,11 +50,11 @@ From 2024 to 2040, annual final energy demand excluding ambient heat falls from 
 
 ![Annual energy demand and balances in 2040. A compares published final energy projections (diamonds) with modelled demand excluding ambient heat (circles). Accounting boundaries differ. B shows the annual primary energy balance of each pathway. C gives the share of net floor area with a positive annual balance under each criterion.](results/figures/stock_energy_balances.svg){#fig-stock-energy-balances fig-alt="All four pathways have a primary energy deficit. Electrification has the lowest share of floor area with an electricity surplus. Efficiency has the highest share with a primary energy surplus."}
 
-In the main pathway, deep renovation accounts for 1.36 percentage points of the annual renovation rate, partial renovation for 0.21 and subsequent upgrades for 0.51 (@fig-envelope-transitions, @tbl-sensitivity-flows).
+Reconstructed deep renovation accounts for 1.36 percentage points of the annual 2.08% renovation rate (@fig-envelope-transitions, @tbl-sensitivity-flows).
 
 Across the [four pathways](results/tables/stock_v7.csv), annual electricity surpluses range from 3.22 to 5.78 TWh (@fig-stock-energy-balances). All four primary energy balances remain negative (@tbl-sensitivity-energy). The efficiency pathway reduces annual final energy demand by 19.3 TWh relative to the main pathway. [Space heating](results/tables/space_heat_changes.csv) accounts for 16.0 TWh of this reduction. Annual electricity demand falls by 3.11 TWh. Lower total user loads on a smaller floor area account for 2.46 TWh (79%) of the decrease (@tbl-stock-scope).
 
-The share of floor area with heat recovery rises from 44.4% in the main pathway to 52.2% in the efficiency pathway. Per m² NFA, annual heating electricity falls from 3.18 to 2.93 kWh while ventilation electricity rises from 2.43 to 2.69 kWh. A 25% reduction in ventilation electricity saves 0.61 TWh/year in each pathway and raises the share of floor area with an electricity surplus by 0.52 and 0.41 percentage points, respectively ([Ventilation and cooling assumptions](#sec-services)).
+In the efficiency pathway, higher ventilation electricity almost offsets the saving in heating electricity per m² ([service assumptions](#sec-services)).
 
 At equal stock size, envelope targets, biomass share and PV generation, electrification uses 7.0 TWh/year less final energy and 2.5 TWh/year more electricity than the district heating pathway. The share of floor area with an electricity surplus falls from 43.2% to 41.0%. The share with a primary energy surplus rises from 30.2% to 31.0%. Applying a common district heat factor of 0.33 to both end uses in `FW_erneu` reverses the order of these two pathways by primary energy balance. All four pathways retain a primary energy deficit in this sensitivity ([District heat factors](#sec-heat-factors)).
 
@@ -62,16 +64,8 @@ In the [four reweighted controls](results/tables/crossed_v7.csv), reduced growth
 
 ### Sensitivity to PV uptake and housing heat supply
 
-Across the 40 V7 cohort allocations, changing PV uptake reversed the sign of the electricity balance in both stocks. Varying the heating mix within each PV allocation preserved the sign.
+Across 40 cohort allocations, all eight cases with reference PV uptake produce an annual electricity surplus. The other 32 show deficits. Changing the heating mix within each PV allocation preserves the sign (@tbl-pv-uptake-design).
 
-Under reference PV uptake, the four heating mixes produce annual surpluses of 3.84–5.27 TWh in the main stock and 3.27–4.56 TWh in the efficiency stock. Under moderate PV uptake, deficits reach 10.94–12.36 and 11.49–12.79 TWh/year, respectively (@tbl-pv-uptake-design).
+### Supplementary operating comparison
 
-## 3.5 Annual effect of flexible heat-pump operation
-
-The 155 eligible pairs represent 17.39 million m² of new construction, or 5.81% of heat-pump floor area in the main pathway. At 50% participation, flexible control covers 8.69 million m² (0.87% of total 2040 NFA). Annual electricity demand rises by 15.7 GWh relative to conventional operation (@tbl-flex-heat-cool). Heating accounts for 8.8 GWh and cooling for 6.9 GWh. On-site PV use increases by 24.3 GWh, reducing annual grid imports by 8.6 GWh.
-
-At this participation level, 39.1 GWh of surplus PV supplies flexible heating and cooling. Grid imports during high-wind hours supply another 28.0 GWh. These additional imports account for 15.3% of participating buildings’ imports and 0.107% of sector imports. Including minimum loads supplied by the grid in those windows raises the sector share to 0.237% (@fig-wind-grid, @tbl-wind-grid).
-
-Across the 155 pairs, flexible operation increases annual heating and cooling electricity by 0.51–3.47 kWh/m² NFA. Additional grid supply to flexible loads during signal hours accounts for 2.6–37.5% of each participating configuration’s annual grid imports (@fig-flex-electricity-change).
-
-![Flexible operation in 155 matched V7 pairs. The horizontal axis measures the change in combined heating and cooling electricity relative to conventional operation. The vertical axis divides additional grid supply to flexible loads during signal hours by all annual grid imports of the participating building. Symbol area scales with eligible NFA.](results/figures/flex_pair_changes_v7.svg){#fig-flex-electricity-change fig-alt="Combined electricity use rises by 0.51 to 3.47 kWh per square metre per year. Additional signal loads account for 2.6 to 37.5 percent of imports."}
+The 155 heat-pump pairs represent 17.39 million m² of new construction. At 50% participation (@tbl-flex-heat-cool), annual electricity demand rises by 15.7 GWh. On-site PV use increases by 24.3 GWh, reducing imports by 8.6 GWh. The 28.0 GWh supplied by the grid to flexible loads during wind windows measure gross supply. Estimating displacement between hours requires time-aligned loads ([supplementary results](#sec-flex-operation)).

@@ -293,9 +293,11 @@ We define flexibility windows using the Austrian 2020 wind signal for consistenc
 
 **Dispatch at 50% participation.** PV first supplies minimum loads. Surplus PV supplies 17.5 GWh of flexible heating and 21.6 GWh of flexible cooling. During wind windows the model allocates grid power up to 40 W/m² to remaining minimum loads first (34.1 GWh), then to flexible heating (26.4 GWh) and cooling (1.6 GWh). The latter two flows constitute `VRGrid_to_flex`. They supply additional demand above the minimum required in that operating state. The minimum load itself changes with the building’s thermal state.
 
-**Annual reconciliation.** Flexible supply totals 67.1 GWh. Electricity for minimum loads falls by 51.4 GWh, including 14.7 GWh less direct PV use. Heating demand rises by 30.3 GWh of heat and cooling demand by 34.3 GWh of cooling. Combined transmission and ventilation heat losses rise by 24.8 GWh during the heating period and fall by 32.2 GWh during the cooling period. These seasonal terms alone do not close the thermal balance. [Paired energy totals](results/tables/heavy_newbuild_hp_flex.csv)
+**Annual reconciliation.** At 50% participation, 8.69 million m² participate (0.87% of 2040 NFA). Annual heating and cooling electricity increase by 8.8 and 6.9 GWh. Grid supply to flexible loads during wind windows accounts for 15.3% of participants’ annual imports and 0.107% of sector imports (@fig-wind-grid, @tbl-wind-grid). Flexible supply totals 67.1 GWh. Electricity for minimum loads falls by 51.4 GWh, including 14.7 GWh less direct PV use. Heating demand rises by 30.3 GWh of heat and cooling demand by 34.3 GWh of cooling. Combined transmission and ventilation heat losses rise by 24.8 GWh during the heating period and fall by 32.2 GWh during the cooling period. These seasonal terms alone do not close the thermal balance. [Paired energy totals](results/tables/heavy_newbuild_hp_flex.csv)
 
-**Pair differences (@fig-flex-electricity-change).** Annual heating electricity rose by 0.25–2.26 kWh/m² NFA and cooling electricity by 0.19–1.45 kWh/m² NFA. Additional grid supply to flexible loads during signal hours accounted for 2.6–37.5% of annual imports across the [155 configurations](results/tables/wind_grid_types.csv).
+![Flexible operation in 155 matched V7 pairs. The horizontal axis measures the change in combined heating and cooling electricity relative to conventional operation. The vertical axis divides additional grid supply to flexible loads during signal hours by all annual grid imports of the participating building. Symbol area scales with eligible NFA.](results/figures/flex_pair_changes_v7.svg){#fig-flex-electricity-change fig-alt="Combined electricity use rises by 0.51 to 3.47 kWh per square metre per year. Additional signal loads account for 2.6 to 37.5 percent of imports."}
+
+**Pair differences (@fig-flex-electricity-change).** Combined heating and cooling electricity rose by 0.51–3.47 kWh/m² NFA per year. Annual heating electricity rose by 0.25–2.26 kWh/m² NFA and cooling electricity by 0.19–1.45 kWh/m² NFA. Additional grid supply to flexible loads during signal hours accounted for 2.6–37.5% of annual imports across the [155 configurations](results/tables/wind_grid_types.csv).
 
 [Pair differences and weights](results/tables/flex_pair_changes_v7.csv)
 
@@ -308,7 +310,7 @@ We define flexibility windows using the Austrian 2020 wind signal for consistenc
 
 : Annual energy in GWh for the full 17.39 million m² of eligible new buildings, including those in reference operation. Electricity columns use the V7 end-use indicators EUIh_el and EUIc_el. {#tbl-flex-heat-cool}
 
-## S18 Annual grid imports by accounting channel
+### Annual grid imports by accounting channel
 
 ![Annual grid imports by accounting channel. Panel A ranks configurations by the share of total annual grid imports assigned to the two signal channels. Hatching marks minimum demand that coincides with the signal. Solid green marks additional flexible demand. Panel B uses all Austrian building imports in each 2040 participation case as the denominator. Labels inside the bars give flexible loads alone. Labels above include minimum loads in the same windows.](results/figures/wind_grid_imports.svg){#fig-wind-grid fig-alt="At 50% participation, flexible and minimum loads in the signal channels account for 0.107% and 0.130% of annual sector imports, respectively."}
 
@@ -321,7 +323,26 @@ We define flexibility windows using the Austrian 2020 wind signal for consistenc
 
 : Annual imports in GWh/year and shares of total sector imports. The [V7 accounting](results/tables/wind_grid_sector.csv) assigns all imports by non-participants to the ordinary channel, including electricity they may consume during flexibility windows. The zero reference therefore denotes zero signal-attributed imports. Actual coincident sector imports and displaced off-peak demand would require hourly traces. {#tbl-wind-grid}
 
-## S19 Configuration grid
+## S18 Configuration grid
+
+| Component and basis | V7 representation | Simplification and potential refinement |
+|:---|:---|:---|
+| Geometry and use, engineering proxies | Workbook dimensions (@tbl-geometric-archetypes), weighted by census use and above-ground storeys | Original dimensional derivation undocumented. Check roof and conditioned area against building records. |
+| Construction and envelope, engineering inputs | Six age classes and three improved packages. See input ranges below. | Source of individual U-values unresolved. Check component data by age and renovation history. |
+| Occupancy, standard profiles | EAW-2025 annual loads (@tbl-user-demand), including residential lighting | Hourly profile lineage unresolved. Calibrate schedules and separate offices, schools and hotels. |
+| Heating and DHW, engineering inputs | One supply preset for both uses, coefficients below | Separate water heaters and seasonal performance require system data. |
+| Ventilation, engineering packages | Heat recovery in the 30 cm class, winter efficiency 80% | Decouple system adoption and envelope quality using measured uptake. |
+| Cooling, engineering packages | May–September in the 20 and 30 cm classes (@tbl-service-presets) | Cooling follows the package. Estimate adoption by use and region. |
+| Thermal mass, engineering inputs | Three effective capacities of 60, 124 and 204 Wh/(m² K) | Check assignments against construction materials. |
+| Climate, weather data and spatial proxy | Two Meteonorm 8 series for three regions (@fig-weather-pv) | Test local weather and future summer conditions. |
+| PV, scenario assumptions | Roof coverage and equipped NFA vary separately. One Vienna profile, 5 m²/kWp and 1,015.49 kWh/kWp annually | Constrain usable roof area, shading, orientation and regional yield. |
+| Flexible operation, control assumption | PV surplus and wind windows change temperature limits by 2 K | Check response and recovery against time-aligned loads. |
+
+: Basis of the V7 catalogue. Engineering inputs describe the recorded model settings. The statistical evidence concerns floor area and use. Proposed refinements indicate where independent data would improve the representation. {#tbl-catalogue-basis}
+
+**Recorded thermal inputs.** We grouped V7 fields `hull_transmittance_walls`, `hull_transmittance_roof`, `hull_transmittance_windows_north` and `vent_infiltration_ACH` by envelope class. Across the six age classes, wall, roof and north-window U-values span 0.25–1.90, 0.15–2.10 and 1.14–3.10 W/(m² K), respectively. For 10, 20 and 30 cm the corresponding triples are (0.202, 0.160, 1.40), (0.134, 0.104, 1.10) and (0.101, 0.077, 0.80). Infiltration rates fall from 0.45 per hour before 1990 to 0.30 in the 1990–99 and 10 cm classes, 0.15 at 20 cm and 0.06 at 30 cm.
+
+**Recorded generation inputs.** We grouped `heat_cop_1el`, `heat_cop_2th`, `DHW_1_efficiency` and `cool_cop_1el` by supply preset, using the electric heating channel for heat pumps and direct electricity and the thermal channel for the remaining systems. Space heating and DHW coefficients of performance are 3.0 and 2.5 for air-source heat pumps, 4.5 and 3.0 for both ground-source variants and 5.0 and 3.5 for groundwater. Cooling coefficients are 4.0 for air, 5.5 for ground and groundwater, 15 for free cooling and 4.5 for other presets. Thermal generation efficiencies for heating and DHW are 0.85 for biomass and oil, 0.90 for gas and 0.98 for district heat. Direct electric conversion uses 1.00. These are configuration inputs, independent of distribution and storage losses. They do not measure seasonal performance.
 
 | **Parameter** | **Levels** | **Unit / coding** | **Exclusions or scope** |
 |----------------|------------|--------------------|-------------------------|
@@ -336,9 +357,33 @@ We define flexibility windows using the Austrian 2020 wind signal for consistenc
 
 : Simulation parameter matrix and V7 configuration grid. The matrix combines 10 geometries, 9 envelope/refurbishment standards, 10 heat-supply systems, 4 roof-PV coverage levels, 2 flexibility levels, 2 locations and 3 thermal-mass levels, yielding $10 \times 9 \times 10 \times 4 \times 2 \times 2 \times 3 = 43,200$ unique configurations. {#tbl-simulation-matrix}
 
+## S19 Structural sensitivity to detached-house geometry {#sec-detached}
+
+The stock analysis notebook (`Gebaeudesektormodell_Analyse.ipynb`, §13) records a deliberate simplification. It omits the one-storey detached and terraced archetypes from the baseline. The register distinguishes storeys by the share of their external boundary above ground (more than half). Building NFA sums usable areas across levels [@statatRegisterDefinitions, Sections 8.4–8.5]. One above-ground storey therefore does not establish how much conditioned area lies beneath a usable roof.
+
+The 2024 origin cohorts assign 95.074 million m² of one-storey and 133.488 million m² of two-storey single-dwelling buildings to EFH_2G. We transferred 41.597% of each EFH_2G weight to EFH_1G using the unrounded national fraction. This assumes the same conditional mix of envelope, supply, PV, operation, climate and mass for both heights. The transfer covers 102.58–106.66 million m² in the 2040 variants. We preserved NFA in each matched stratum. We changed neither the saved weights nor the reconstructed flows. The test does not track individual one-storey cohorts over time.
+
+| Indicator | Baseline | Split by height |
+|:---|---:|---:|
+| 2024 rooftop capacity (GWp) | 8.33 | 9.33 |
+| 2024 full-year generation (TWh) | 8.46 | 9.48 |
+| 2040 capacity at 55% equipped NFA (GWp) | 39.85 | 44.63 |
+| Demand at original loads (TWh/year) | 35.01 | 35.12 |
+| Equipped NFA at balance (%) | 47.8 | 42.8 |
+| Surplus NFA at balance (%) | 37.2 | 33.8 |
+| Annual balance at universal 30% roof coverage (TWh/year, range) | −2.46 to −1.09 | +1.41 to +2.84 |
+| Sets able to balance at 30% coverage | 0/48 | 48/48 |
+| Low-rise priority at 30 TWh/year (% surplus NFA) | 32.2 | 27.4 |
+| Tall-building priority at 30 TWh/year (% surplus NFA) | 37.1 | 34.9 |
+| Paired difference, tall minus low-rise (percentage points) | 4.8 | 7.6 |
+
+: [Detached-house reweighting](results/tables/detached_mapping.csv). The 2040 entries give medians across 48 sets unless indicated. Uptake and surplus shares at original loads use the prescribed coverage mix. The final three rows use demand adjusted separately to 30 TWh/year in each set and mapping. We took differences before calculating medians. {#tbl-detached}
+
+V7 gives EFH_1G 133.9 m² of roof per 107.1 m² NFA and EFH_2G 83.9 per 134.4 m². This changes capacity at fixed coverage. At fixed annual generation, the common specific yield keeps capacity constant across allocations. The height split leaves only about 65 MWp for all non-rooftop systems within the reported 9.398 GWp installed nationally at the end of 2024 [@bmimi2025marktPV, p. 19]. A revised baseline would need joint evidence on conditioned area, roof suitability and observed PV deployment.
+
 ## S20 Stock inputs and flow rates
 
-| Parameter | Reference stock | Transition 2040 |
+| Parameter | Reference stock | Main pathway 2040 |
 |---|---|---|
 | Year and modelled floor area | 2024, 889.87 million m² NFA | 2040, 998.34 million m² NFA |
 | Age-based envelope classes (% of NFA) | Pre-1919 4.97%, 1919–44 0.84%, 1945–59 1.62%, 1960–79 17.00%, 1980–89 10.54%, 1990–99 0% | Pre-1919 2.00%, 1919–44 0.70%, 1945–59 0.70%, 1960–79 1.00%, 1980–89 2.00%, 1990–99 0% |

@@ -612,11 +612,12 @@ def _priority_mix(capacity, target, score):
     return fraction
 
 
-def geometry_tests(areas):
+def geometry_tests(areas, ref=None):
     """Reallocate PV within each geometry's P30–P00 segment, with the saved matrix weights."""
     cases = pd.read_csv(TABLES / "stock_surplus.csv")
     cases = cases[cases.family.eq(MATRIX)]
-    ref = pd.read_csv(TABLES / "user_electricity_threshold.csv")
+    if ref is None:
+        ref = pd.read_csv(TABLES / "user_electricity_threshold.csv")
     # P30 = 25% equipped, P00 = 55%. Compare full distributions, not average types.
     low = sorted(k for k in cases.scenario if k.endswith("P30"))
     high = [k[:-3] + "P00" for k in low]
@@ -686,7 +687,7 @@ def geometry_tests(areas):
         np.testing.assert_allclose(uniform.positive_pct, block.positive_pct, atol=3e-5, rtol=0)
         np.testing.assert_allclose(uniform.equipped_pct, block.pv_equipped_pct, atol=3e-5, rtol=0)
     result = pd.DataFrame(rows)
-    assert len(result) == 48*6*9 and not result.duplicated(["library","stock","setting","strategy"]).any()
+    assert len(result) == 48*r.setting.nunique()*9 and not result.duplicated(["library","stock","setting","strategy"]).any()
     return result, pd.DataFrame(drivers, columns=["library","stock","setting","geometry",
         "million_m2","kWh_per_equipped_m2","positive_per_equipped_pct"])
 
@@ -912,3 +913,52 @@ def balance_figure(curves):
            xlim=(-10,27), ylim=(4.55,-1.18), xlabel=f"Difference (TWh/year)  ·  Median demand = PV = {original.demand.median():.2f} TWh/year")
     ax.legend(loc="upper left", ncol=2, columnspacing=.7, handletextpad=.3, frameon=True, facecolor="white", framealpha=1, edgecolor="none")
     return save(fig, "balance_curves_v7")
+
+def detached_mapping(areas, snapshot):
+    """Split the detached proxy within each identical V7 stratum, without refitting stocks."""
+    cohorts = pd.read_csv(snapshot / "Herkunftskohorten.csv", sep=";")
+    houses = cohorts[cohorts.geometry.eq("EFH_2G")]
+    assert houses.use.eq("Wohngebäude mit einer Wohnung").all()
+    one = houses.loc[houses.storey.eq("1 Geschoß"), "ngf"].sum()
+    fraction = one / houses.ngf.sum()
+    original = areas.filter(regex="^T2040_").copy()
+    # Include historical configurations no longer present in any future allocation.
+    original = pd.concat([original,
+                          weights(snapshot.name).rename("reference")], axis=1).fillna(0)
+    detached = original.index.str.startswith("EFH_2G|")
+    assert not original.index.str.startswith("EFH_1G|").any()
+    moved = original.loc[detached] * fraction
+    np.testing.assert_allclose(moved.reference.sum(), one, rtol=0, atol=.01)
+    split = original.copy()
+    split.loc[detached] -= moved
+    split = pd.concat([split, moved.rename(index=lambda k: k.replace("EFH_2G|", "EFH_1G|"))])
+    np.testing.assert_allclose(original.sum(), split.sum(), rtol=0, atol=.01)
+    rates = configuration_rates()
+    pv = pd.read_parquet(SIMULATION, columns=["scenario_name", "PV_kWp", "NFA_total"])
+    pv.index = pv.scenario_name.str.replace(" ", "", regex=False)
+    capacity = pv.PV_kWp / pv.NFA_total
+    meta = pd.read_csv(TABLES / "electricity_ledger.csv").query("family == @MATRIX")
+    outputs = []
+    for name, frame in [("Baseline", original), ("Split", split)]:
+        w = frame.drop(columns="reference")
+        values = rates.loc[w.index]
+        ledger = meta.copy()
+        ledger["balance_TWh"] = ledger.scenario.map(w.T @ (values.PV_total-values.demand) / 1e9)
+        _, stock = stock_diagnostics(ledger.drop(columns=["demand_TWh", "rooftop_TWh"]), w)
+        tests, _ = user_electricity(stock)
+        _, crossings = user_balance_thresholds(stock, tests, w)
+        ref = crossings[crossings.reduction_pct.eq(0) | crossings.test.eq("Transition demand")]
+        priority, _ = geometry_tests(w, ref)
+        result = priority.query("setting == 'Transition'").pivot(
+            index="stock", columns="strategy", values="positive_pct")[["Tall", "Low-rise"]]
+        result["difference_pp"] = result.Tall - result["Low-rise"]
+        point = ref[ref.reduction_pct.eq(0)].set_index(ref[ref.reduction_pct.eq(0)].low.str[:-4])
+        result = result.join(point[["demand", "pv_equipped_pct", "positive_pct"]])
+        full = roof_depth(w).query("coverage_pct == 30").set_index("stock")
+        result["PV30_gap_TWh"] = full.all_equipped_TWh - full.demand_TWh
+        result["reference_GWp"] = frame.reference @ capacity.loc[frame.index] / 1e6
+        result["reference_PV_TWh"] = frame.reference @ rates.loc[frame.index].PV_total / 1e9
+        result["P00_GWp"] = (w.T @ capacity.loc[w.index] / 1e6).reindex(result.index+"_P00").values
+        result["redistributed_million_m2"] = moved.sum().reindex(result.index+"_P00").values / 1e6 if name=="Split" else 0
+        outputs.append(result.assign(mapping=name).reset_index())
+    return pd.concat(outputs, ignore_index=True).rename(columns={"demand":"demand_TWh"})

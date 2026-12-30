@@ -2,7 +2,9 @@
 
 ## 2.1 Overall modelling framework
 
-PEXL simulates hourly energy flows for individual building configurations. We multiply each annual energy intensity by the Austrian net floor area (NFA) assigned to that configuration and sum across the stock. We then compare these totals with national projections (@fig-modelling-framework).
+An **archetype** describes a representative geometry and its use. A **configuration** combines that archetype with an envelope, energy supply, roof coverage, operating mode, climate and thermal mass. A **stock representation** assigns national net floor area (NFA) to configurations. A **scenario** specifies a future composition and assumptions about how the stock changes.
+
+PEXL simulates each configuration hourly. We retain its annual balance and the NFA assigned to it, so that each national total can be traced to the buildings contributing surpluses and deficits (@fig-modelling-framework). We used the IEA EBC Annex 70 reporting guideline [@nageli2022reporting] to distinguish input sources, model assumptions, consistency checks and limits to inference (@tbl-catalogue-basis).
 
 ![From hourly building simulations to the national comparison. We combine annual indicators with net floor area (NFA) weights. The 2040 pathways change the weights. National projections supply the benchmarks.](results/figures/modelling_framework.svg){#fig-modelling-framework fig-alt="PEXL simulates 43,200 configurations. In 2024, 9,984 represent 889.9 million square metres. Their weighted energy totals and the 2040 projections determine the demand gap and residual PV requirement."}
 
@@ -10,15 +12,15 @@ Successive model versions refined the allocation of floor area and the simulatio
 
 ## 2.2 Building archetypes and configurations
 
-The full factorial design combines ten geometries, nine envelope classes, ten heat-supply presets, four levels of roof PV coverage, two operating modes, two climates and three thermal masses (@tbl-geometric-archetypes, @tbl-simulation-matrix). The 43,200 configurations have equal weight in the library. We exclude façade PV and battery storage. The share of floor area equipped with PV refers to the entire NFA of buildings with any rooftop PV.
+The full factorial design combines ten geometries, nine envelope classes, ten heat-supply presets, four levels of roof PV coverage, two operating modes, two climates and three thermal masses (@tbl-geometric-archetypes, @tbl-simulation-matrix). The 43,200 combinations systematically sample the design space. We give them equal weight when describing the library. Their national representativeness depends on the mapping and area weights in Section 2.5. We exclude façade PV and battery storage. The share of floor area equipped with PV refers to the entire NFA of buildings with any rooftop PV.
 
 Matched pairs differ in one dimension. The envelope preset also determines airtightness, ventilation, shading and the heating and cooling periods. The heat-supply preset specifies space and water heating, generation efficiencies and the cooling technology. The 20 and 30 cm envelope classes enable cooling from May to September. Only the 30 cm class includes mechanical ventilation with heat recovery (@tbl-service-presets). Each contrast therefore measures the combined effect of the settings within that preset.
 
 ## 2.3 Hourly energy simulation and data processing
 
-PEXL calculates hourly energy flows in the PEQ assessment workbook [@schneider2024peexcel; @schneider2026thesis, Annex B.5]. We simulated the 43,200 V7 configurations with PEXL 1.13.1_dev and input version 9. The thermal model represents up to two zones with separate heat balances and no heat exchange between zones. Each run covers 8,760 hours of a non-leap year. The model represents space heating and cooling, domestic hot water (DHW), ventilation, lighting, plug loads, auxiliary energy, conversion systems and rooftop PV. The workbook aggregates hourly flows into annual and seasonal indicators. The V7 export retains these aggregates only.
+[PEXL](https://simonschaluppe.github.io/peexcel/) calculates hourly energy flows in the PEQ assessment workbook [@schneider2024peexcel; @schneider2026thesis, Annex B.5]. We simulated the 43,200 V7 configurations with PEXL 1.13.1_dev and input version 9. The thermal model represents up to two zones with separate heat balances and no heat exchange between zones. Each run covers 8,760 hours of a non-leap year. The model represents space heating and cooling, domestic hot water (DHW), ventilation, lighting, plug loads, auxiliary energy, conversion systems and rooftop PV. The workbook aggregates hourly flows into annual and seasonal indicators. The V7 export retains these aggregates only.
 
-We used Vienna and Innsbruck weather and a common PV yield profile (@fig-weather-pv). V7 uses the EAW-2025 profiles based on ÖNORM B 8110-5 [@oenorm2025b81105]. Residential electricity includes lighting. We hold appliance efficiency constant between 2024 and 2040. Standard heating and cooling set points are 20 and 26 °C. Flexible control permits 22 and 24 °C, respectively. We compared median space heating demand with the draft Austrian National Building Renovation Plan [@oib2025ngrpmay, Table 53], TABULA [@amtmann2014tabula, Tables 2–5] and OIB Guideline 6 [@oib2025rl6, Sections 4.4.1–4.4.2]. This comparison uses conditioned gross floor area (GFA). We converted the simulated intensities using NFA/GFA = 0.8.
+We used Vienna and Innsbruck weather and a common PV yield profile (@fig-weather-pv). V7 uses the EAW-2025 preset for standard use profiles (see ÖNORM B 8110-5 [@oenorm2025b81105]). Residential electricity includes lighting. We hold appliance efficiency constant between 2024 and 2040. Standard heating and cooling set points are 20 and 26 °C. Flexible control permits 22 and 24 °C, respectively. We compared median space heating demand with the draft Austrian National Building Renovation Plan [@oib2025ngrpmay, Table 53], TABULA [@amtmann2014tabula, Tables 2–5] and OIB Guideline 6 [@oib2025rl6, Sections 4.4.1–4.4.2]. This comparison uses conditioned gross floor area (GFA). We converted the simulated intensities using NFA/GFA = 0.8.
 
 We matched each configuration to its stock weights by a unique identifier. Unless stated otherwise, energy intensities refer to NFA.
 
@@ -71,6 +73,16 @@ S_{s,k}=100\,\frac{\sum_i A_{i,s}\,\mathbf{1}(b_{i,k}>0)}{\sum_i A_{i,s}}.
 $$ {#eq-stock-attainment}
 
 The indicator equals one for a strictly positive balance and zero otherwise. The first sum yields kWh/a on the energy basis of the criterion and is divided by $10^9$ for reporting in TWh/a. Each stock export contains one row per configuration. Configurations assigned zero area contribute to the library counts only.
+
+At annual electricity balance ($B_{s,\mathrm{el}}=0$), let $p_s=S_{s,\mathrm{el}}/100$ be the fraction of NFA with a surplus. Let $\bar b_{+,s}$ be the area-weighted mean surplus per m² within that fraction and $\bar d_{0-,s}$ the area-weighted mean deficit magnitude per m² over the remaining area, including zeros. For a stock with both surpluses and deficits, @eq-stock-attainment implies
+
+$$
+p_s \bar b_{+,s}=(1-p_s)\bar d_{0-,s},
+\qquad
+p_s=\frac{\bar d_{0-,s}}{\bar b_{+,s}+\bar d_{0-,s}}.
+$$ {#eq-surplus-share}
+
+This accounting identity describes a given allocation. Both means can change when PV moves between buildings. If every configuration balances exactly, the strict surplus share is zero by definition.
 
 We summed each configuration’s hourly flows over the year before applying the area weights in @eq-stock-aggregation. Summed local imports can exceed imports calculated after pooling generation and demand across buildings. Annual balances alone cannot recover coincident exchange.
 
@@ -139,11 +151,9 @@ The reconstruction gives one feasible allocation. It counts changes between heat
 
 We crossed four residential heating mixes with five PV allocations in each of the main and efficiency stocks. Geometry serves as a proxy for network access. We held cohort areas fixed and varied PV uptake by renovation status (@tbl-pv-uptake-design).
 
-### Heat-pump flexibility in heavy new buildings
+### Supplementary operating comparison
 
-We selected 155 matched pairs with heat pumps, high thermal mass and positive new-build area in the main pathway. Only the newly built area was eligible. Only the operating mode differs within each pair. We varied participation by reassigning the same fraction of each pair’s floor area to flexible control. All other floor area retained conventional control.
-
-The control adjusts heating and cooling set points by +2 K and −2 K, respectively. Surplus PV supplies flexible heating and cooling first. During high-wind hours, grid electricity can supply the remaining flexible load. We distinguish these flows from the annual change in demand relative to conventional operation [@schneider2025declaration]. [Supplementary analysis of flexible operation](#sec-flex-operation) gives the eligibility rules, signal and import channels.
+For 155 matched heat-pump pairs in heavy new buildings, we varied flexible control from zero to 50% of eligible new NFA. Surplus PV and a wind signal activate heating and cooling [@schneider2025declaration]. We distinguish annual changes from consumption attributed to signal hours ([operating comparison](#sec-flex-operation)).
 
 ### National stock variants
 
@@ -158,6 +168,8 @@ We varied six factors independently across 144 stock variants (@tbl-design-guide
 **Annual electricity balance point.** We grouped the 144 cases into 48 sets of three with identical non-PV assumptions. After each change in user demand, we recalculated the sign of each configuration’s annual electricity balance. We then interpolated the two adjacent floor-area allocations bracketing zero stock balance ([Interpolation method](#sec-balance-interpolation)). We first held the original break-even allocation fixed and then adjusted it to restore balance. A separate test reduced user electricity in each set to match the projected building demand of 30 TWh/year.
 
 **PV allocation by geometry.** We varied the share of floor area assigned to PV configurations from 25% to 55% within each of the eight occupied geometries. We prioritised buildings by storey count or use and compared them with uniform deployment. We first adjusted uptake to balance annual demand. We then held the total net floor area in buildings with PV at the uniform break-even value and compared annual generation ([PV allocation rules](#sec-geometry-allocation)). All configurations use the same annual PV yield per kWp. At fixed demand, annual balance therefore requires the same installed capacity across allocations. We compared direct PV use only under the original simulated loads.
+
+**Structural sensitivity.** The baseline assigns one- and two-storey single-dwelling buildings to the same two-storey archetype. We additionally reassigned the statistical one-storey fraction of each such configuration to its one-storey counterpart. We kept the six other dimensions and total NFA fixed and carried the same fraction into all 144 variants. We repeated the annual balance, single-coverage and height-priority comparisons without reconstructing transitions ([mapping sensitivity](#sec-detached)).
 
 ## 2.7 Assessment of energy system contribution
 

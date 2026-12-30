@@ -18,9 +18,9 @@ Transition 2040 is the central benchmark. The model excludes mobility and life-c
 
 | Question | Results and interpretation | Limit for the conclusion |
 |---|---|---|
-| 1 | §§3.1–3.2 and 4.1–4.2, joint attainment by geometry and coverage | Equal configuration weights describe the library. |
-| 2 | §§3.3, 3.6 and 4.3–4.5, weighted shares and annual equality | A conditional share of NFA along each allocation path. No universal PED quota. |
-| 3 | §§3.3–3.4, 3.6 and 4.4–4.7, matched contrasts and national scenarios | Report the demand gap and residual PV by projection. No metered validation. |
+| 1 | §§3.3–3.4, 3.6 and 4.4. Pathways, projection differences and residual PV. | Different accounting boundaries preclude metered validation. |
+| 2 | §§3.1–3.4 and 4.3. Configuration contrasts and criterion-specific NFA. | Library counts carry equal weight. Only mapped cases contribute to the stock. |
+| 3 | §§3.5, 4.1–4.2 and 4.5. Demand, equal capacity and alternative mapping. | Conditional shares at annual equality. No universal PED quota. |
 
 ## 2. Lightweight publication structure
 
@@ -120,8 +120,8 @@ In the table, `outputs/konsolidierung/` is the [current research export director
 | 3.2, @tbl-paired-effects, @fig-positive-energy-determinants | Publication notebook 03 §6 recomputes matched effects, paired surplus frequencies and minimum coverage. | `positive_energy_determinants`, `positive_energy_shares`, `pv_minimum_coverage`. Regenerate after any upstream figure export. | V7, paper factors |
 | 3.3–3.4 and 4.3–4.4 | Stock notebooks 01 and 04, five V7 distributions and annual indicators. Publication notebook 03 §§1–2 and 6. | [Totals and state IDs](results/tables/stock_v7.csv), [geometry](results/tables/electricity_by_geometry.csv), [heating](results/tables/space_heat_changes.csv), [fixed-weight changes](results/tables/profile_effects_v5_v7.csv) | V7, paired diagnostic V7 minus V5 |
 | 2.7 and 3.4 | Analysis §§3–4, 7–9 and 11. §2.7 takes the published 2040 benchmarks in PJ/a from `fundstellen.csv`. `szenarienvergleich.csv` gives the same references in TWh/a and the saved building-demand substitution. The separate allocation with private motorised transport is recorded in `strombilanz_national.csv` in PJ/a. Use `szenariosummen.csv` (including `PEI_saldo_project_kWh_a`), `energietraeger_vergleich.csv` and `anwendungen_vergleich.csv` for the stock results. | Review `results/figures/stock_energy_balances.png` with matched annual boundaries and the conventional PE series. The scenario comparison chart uses the contextual PE metric. Confirm the building-only national PV split, align the building-sector demand definitions across the 2040 projections, including ambient heat, district heating and biomass, and identify any comparable national PE benchmark. | Draft |
-| 3.5 | V7 operating pairs and wind imports (§7) | Four participation levels, eligible NFA, annual sector imports and on-site PV | V7 |
-| 3.6 | Notebook 02 (§8) | Matrix, projections, user demand and allocation checks | V7 reweighting |
+| S17 | V7 operating pairs and wind imports (§7) | Four participation levels, eligible NFA, annual sector imports and on-site PV | V7 |
+| 3.5–3.6 | Notebook 02 (§8) | Matrix, projections, user demand and allocation checks | V7 reweighting |
 
 ## 5. Editing and rendering
 
@@ -141,7 +141,7 @@ Run [03_paper_figures.ipynb](notebooks/03_paper_figures.ipynb) in order from thi
 
 ### Figure selection for review
 
-Eight main figures currently accompany one scenario guide (@tbl-design-guide). In manuscript order these cover the model, heating demand against published references (conditioned GFA), surplus shares, weighted geometry contributions, pathway energy and surplus shares, flexible operation, the national comparison and annual balance. The paired points include all ten geometries. Only eight receive stock weights. The site allocation chart and equal-module-area check are in the supplement.
+Seven main figures currently accompany one scenario guide (@tbl-design-guide). In manuscript order these cover the model, heating demand against published references (conditioned GFA), surplus shares, weighted geometry contributions, pathway energy and surplus shares, annual balance and the national comparison. The paired points include all ten geometries. Eight receive baseline stock weights. S19 separately tests a ninth geometry. The site allocation chart and equal-module-area check are in the supplement.
 
 Figure 5 compares final energy, primary balances and surplus shares. Figure 7 includes both the four V7 pathways and the 40 cohort tests based on reconstructed V7 areas.
 
@@ -229,6 +229,16 @@ The V7 library has 8,985 configurations meeting both annual criteria. All 648 me
 
 This register supersedes earlier revision lists. Sections 4, 7 and 8 document provenance and execution. Keep unresolved author decisions here so they remain visible outside the manuscript. Update this register when a dependency is resolved. Work in Quarto on main.
 
+### Submission revision following 35d115a
+
+This entry supersedes the earlier figure and section numbering below. The title and three questions remain unchanged. Figure 6 now shows the annual balance curves and Figure 7 the national comparison. S17 combines the flexibility plot and channel accounting. S18 documents the factorial grid and its input basis. S19 reports the detached-house test. The baseline stays unchanged.
+
+**Reproduction.** Run notebook 02 setup and §1, then set `snapshot = b.MODEL / "results/szenarien/Bestand_2024_v7red"` (or run §7) and execute §8. [benchmarks.detached_mapping](scripts/benchmarks.py) reads the origin cohorts, baseline weights, matrix allocations and V7 library. It uses the existing ledger and scenario IDs. [Output](results/tables/detached_mapping.csv) has 48 rows per mapping. Tall and Low-rise are surplus NFA percentages at 30 TWh/year. Remaining demand and area columns use original loads. P00 means 55% equipped. No flow or simulation runs. The stock run logs for the five V7 cases give 1.3.0-AP3. Dependency notes are in the model directory’s requirements_getestet.txt.
+
+**Author review and disclosure.** OpenAI Codex assisted with restructuring, English editing, the distribution identity, checking literature and V7 inputs, implementation and execution of the reweighting, and HTML review. Authors should record the actual tool version, independently verify the analysis and references and approve the disclosure. Confirm the empirical basis of geometry dimensions and U-values, profile lineage, active zones, fitting tolerance and original batch revision where recoverable. The analysis notebook §13 describes the omitted geometries as a simplification. No empirical justification for the collapse of both heights was located. Review the split as a sensitivity given the 9.33 GWp implied rooftop capacity. Retain the author and rights checks below. Freeze a revision including the new code and CSV before release. The manuscript link to 35d115a identifies the inputs only.
+
+**After submission.** In the living HIGRUBE documentation prioritise observed roof and conditioned areas, differentiated non-residential uses, site-specific PV constraints, occupancy and consumption calibration, structural uncertainty and hourly flexibility with recovery. Keep the teaching example separate from the article.
+
 ### AP 7–9 review and handover
 
 - **Scientific review.** Reconstructed primary energy from exported carrier totals for both libraries. Reweighted V7 electricity and primary energy for all five saved stocks. No flexible area or signal-channel imports occur in these states. The 287 primary-only configurations have zero weight. The separate 50% participation case reconciles additional demand, on-site PV and imports. The two heat pathways differ in biomass use by 2.36 TWh/year despite identical biomass area shares. Treat this as a pathway comparison.
@@ -244,7 +254,7 @@ This register supersedes earlier revision lists. Sections 4, 7 and 8 document pr
 4. **Literature comparison — integrated, author check open.** See the [comparison notes](literaturrecherche-introduction.md). Check scope, year, geography, weighting, PV definition and primary energy factors before adding any numerical comparison. Keep rebound specific to the end use studied.
 5. **Methods and supplement — revised.** The design guide in §2.6 identifies the comparisons and denominators. The supplement distinguishes conditional shares from national targets and documents the V7 transition rules. Apply the same renovation definition in all flow comparisons.
 6. **Results and discussion — revised.** Section 3.4 covers the pathways and §3.6 the matrix, projections and allocation. Discussion §§4.4–4.6 separate heat, PV and operation. Separate the V5–V7 comparison across all end uses from the user-only stress test.
-7. **Figures and length — reviewed.** The eight review figures include the heating comparison and annual balance curves. Matched matrix contrasts are supplementary. Weather, mapping, the V7 flow chart, the full matrix and detailed user-load sensitivities are supplementary. The local review includes the supplement. The main text remains below the 10,500-word target and 12,000-word ceiling. Alternative text supplied for both V5/V7 panels.
+7. **Figures and length — reviewed.** The seven main figures include the heating comparison and annual balance curves. Matched matrix contrasts are supplementary. Weather, mapping, the V7 flow chart, the full matrix and detailed user-load sensitivities are supplementary. The local review includes the supplement. The main text remains below the 10,500-word target and 12,000-word ceiling. Alternative text supplied for both V5/V7 panels.
 8. **Prepare the data handover.** Define separate input, cache and output paths per version. Record the library hash, state IDs, configuration keys, archived tool revision and signal ID. For every main claim record the output, filter, denominator and unit. Keep V4, V5 and V6 results identifiable until the complete replacement passes review.
 
 ### Evidence register for work package 2
