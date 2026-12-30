@@ -1,6 +1,22 @@
 ---
-title: 'Annual Energy Surpluses in Austria’s Building Stock and Their Implications for Positive Energy Districts'
+title: 'An Austrian building archetype catalogue for assessing annual electricity and primary energy balances'
 subtitle: 'Original Research'
+author:
+  - name: Simon Schneider
+    email: simon.schneider@technikum-wien.at
+    corresponding: true
+    affiliations:
+      - id: uastw
+        name: University of Applied Sciences Technikum Wien
+        department: Research Group Climate-fit Buildings and Districts, Faculty Industrial Engineering
+        city: Vienna
+        country: Austria
+  - name: Raphael Drexel
+    affiliations:
+      - ref: uastw
+  - name: Thomas Zelger
+    affiliations:
+      - ref: uastw
 lang: en-GB
 number-sections: false
 crossref:
@@ -8,14 +24,11 @@ crossref:
 execute:
   enabled: false
 abstract: |
-  National energy scenarios specify annual demand and generation. What distribution of building performance is compatible with those totals? We combined hourly simulations of 43,200 building configurations with Austrian net floor area in 2024 and four pathways to 2040. In 48 matched sets of three additional stock variants, we varied rooftop photovoltaic (PV) deployment to balance annual building electricity demand.
+  Building stock models can reproduce a sector’s annual energy balance while obscuring which buildings generate surpluses. We developed an Austrian catalogue of ten building archetypes and 43,200 configurations simulated hourly. We classified annual electricity and primary energy balances for each configuration before weighting them by net floor area (NFA). We applied the catalogue to the Austrian stock in 2024 and four pathways to 2040. A separate set of 144 stock variants allowed paired comparisons of geometry mapping and rooftop photovoltaic (PV) allocation.
 
-  At Austria’s projected demand of 30 TWh/year, 29.54 GWp of PV balanced every set under a common yield assumption. The median share of floor area with an electricity surplus was 32.2% with low-rise priority and 37.1% with tall-building priority. Distinguishing one- and two-storey detached houses in the stock mapping increased the median paired difference from 4.8 to 7.6 percentage points.
+  The mapping of detached houses changed the assessment of roof availability. With 30% of every roof covered by PV, all 48 matched sets showed annual electricity deficits when one- and two-storey houses shared a two-storey archetype. Representing the two heights separately gave surpluses in all 48 sets. At a common annual demand of 30 TWh and equal installed capacity, allocating PV to taller buildings first increased the share of NFA with an electricity surplus under both mappings. With the reference mapping, the median rose from 32.2% to 37.1%. In the main 2040 pathway, 43.2% of NFA had an electricity surplus and 29.7% had a primary energy surplus.
 
-  At the original modelled demand and uniform PV uptake, the median surplus share at balance was 37.2%. Reducing user electricity by 20% raised this share to 40.9% with PV unchanged and lowered it to 34.8% when deployment fell to restore balance. Replacing gas boilers with heat pumps increased electricity demand but improved primary energy balances. In the main pathway, rooftop generation reached 41.3 TWh/year, above the highest Austrian estimate examined for realisable generation on roofs and façades combined (37.2 TWh/year).
-
-  A national balance therefore leaves the surplus share undetermined. Positive Energy District assessments need local demand, roof availability and explicit rules for crediting exports and charging imported heat.
-
+  The catalogue distinguishes conclusions that depend on the stock representation from those that persist across alternative mappings. Applying these findings to Positive Energy Districts requires local evidence on conditioned floor area, roof availability, building use and energy supply.
 ---
 
 Keywords: positive energy districts; building stock modelling; building archetypes; energy transition; primary energy balance; electricity balance; energy system integration; Austria
@@ -35,11 +48,27 @@ Keywords: positive energy districts; building stock modelling; building archetyp
 
 {{< include sections/_supplement.qmd >}}
 
-# Data and supplementary material {.unnumbered}
+# Data availability statement {.unnumbered}
 
-The [research repository at revision 35d115a](https://github.com/simonschaluppe/peq-higrube/tree/35d115a3329ce361741141c81fdf24050d994ba0) contains the inputs used here. The V7 simulation library (PEXL 1.13.1_dev, input version 9) supplies annual intensities. The five V7 stock runs record stock model 1.3.0-AP3. The 144 variants and four controls reuse V4.2 allocations. [District heat factors](#sec-heat-factors) documents the difference between the exported and corrected primary energy indicators.
+The [research repository at revision 9668473](https://github.com/simonschaluppe/peq-higrube/tree/9668473707682c058aabd07e2970ef62bea3b58e) provides the V7 annual simulation results, stock weights, input assumptions and analyses used here, including the detached-house comparison. The [stock model directory](https://github.com/simonschaluppe/peq-higrube/tree/9668473707682c058aabd07e2970ef62bea3b58e/Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert) contains `data/simulation/scenarios_v7.parquet` and the scenario-specific weights in `results/szenarien`. Section S5 explains how to join them and apply the primary energy correction. The simulation library uses PEXL 1.13.1_dev with input version 9. The five V7 stock runs record stock model 1.3.0-AP3. The 144 variants and four controls use V4.2 area allocations.
 
-The [stock totals](results/tables/stock_v7.csv), [configuration classifications](results/tables/positive_energy_shares_summary.csv), [balance points](results/tables/user_electricity_threshold.csv), [capacity comparisons](results/tables/geometry_capacity.csv), [mapping sensitivity](results/tables/detached_mapping.csv) and [national comparisons](results/tables/national_comparison.csv) give the principal results. Publication notebooks 02 and 03 use Python, pandas, NumPy, PyArrow, openpyxl and Matplotlib. Flow reconstruction uses SciPy HiGHS. Reweighting the saved outputs requires no new workbook simulations. Recreating the hourly runs requires the original workbook and weather inputs. Access to the repository does not establish redistribution rights for third-party inputs.
+The [publication directory](https://github.com/simonschaluppe/peq-higrube/tree/9668473707682c058aabd07e2970ef62bea3b58e/publications/ped-building-stock) contains the annual comparison and figure notebooks, their source tables and the execution sequence. Run notebook 02 before 03 for the annual comparisons. The analysis uses Python, pandas, NumPy, PyArrow, openpyxl and Matplotlib. Flow reconstruction uses SciPy HiGHS. The saved results support reweighting without new simulations. Recreating the hourly runs requires the original workbook and weather inputs. Third-party inputs remain subject to their respective licences.
+
+# Author contributions {.unnumbered}
+
+SS developed the concept and the PEXL software and wrote the original manuscript. RD developed the model, carried out the simulations and analysed the archetype catalogue. TZ reviewed the manuscript and conducted quality assurance.
+
+# Funding {.unnumbered}
+
+The authors received no financial support for the research, authorship or publication of this article.
+
+# Conflict of interest {.unnumbered}
+
+The authors declare that the research was conducted in the absence of any commercial or financial relationships that could be construed as a potential conflict of interest.
+
+# Acknowledgements {.unnumbered}
+
+The authors used ChatGPT and Codex (OpenAI, models including Astra 6.3 and GPT-6) for assistance with code, documentation, figure preparation, literature screening, manuscript drafting and English editing. The project’s development record also documents the use of Perplexity Computer (Perplexity AI, December 2026) for analysis notebooks, figures and methods text. The authors take responsibility for the analysis and content of this article.
 
 # References {.unnumbered}
 

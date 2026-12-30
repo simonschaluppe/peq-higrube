@@ -1,41 +1,35 @@
-## 3.5 Different distributions at the same annual electricity balance {#sec-electricity-matrix}
+## 3.5 Geometry mapping and PV allocation at annual balance {#sec-electricity-matrix}
 
-We first adjusted user loads in each of the 48 sets to match the Transition projection for building electricity demand. At 30 TWh/year, all balanced allocations required 29.54 GWp of PV (147.71 km² of modules). Prioritising taller buildings increased the share of NFA producing a surplus in every set (@fig-balance-curves). The median rose from 32.2% with low-rise priority to 37.1% with tall-building priority. The median paired increase was 4.8 percentage points (range 4.6–5.1).
+We used the 48 matched sets to separate two questions. First, what happens at a fixed fraction of roof area covered by modules if the same floor area is assigned to different building shapes? Second, what happens at fixed installed capacity if we change which buildings receive PV (@fig-mapping-allocation)?
+
+### Mapping detached houses at fixed roof coverage
+
+With the original simulated loads and the baseline mapping at 30% roof coverage, equipping every building leaves annual deficits of 1.09–2.46 TWh across the 48 stocks. At 70% coverage, annual balance requires PV on 44.3–46.0% of NFA. At 90% coverage, the range falls to 34.4–35.8% ([single-coverage calculations](results/tables/roof_depth.csv)).
+
+Distinguishing one- and two-storey detached houses lowers median equipped NFA at balance from 47.8% to 42.8% and surplus NFA from 37.2% to 33.8% under the original loads. Universal 30% roof coverage then produces surpluses of 1.41–2.84 TWh/year in all 48 sets. Section S19 documents the reassignment and its effect on the 2024 reference stock.
+
+### Allocating a fixed capacity by building height
+
+For a separate comparison we adjusted user loads in each of the 48 sets to match the Transition projection for building electricity demand. With a common yield per kWp and demand fixed at 30 TWh/year, all balanced allocations required 29.54 GWp of PV (147.71 km² of modules). With the baseline mapping, prioritising taller buildings increased the share of NFA producing a surplus in every set (@fig-balance-curves). The median rose from 32.2% with low-rise priority to 37.1% with tall-building priority. The median paired increase was 4.8 percentage points (range 4.6–5.1). When we distinguished the two detached-house heights, the median paired difference rose to 7.6 percentage points (@tbl-detached).
+
+![Two tests of building geometry across the same 48 matched sets. (A) Annual electricity balance at original demand with 30% of every roof covered. (B) Share of net floor area with an electricity surplus after user loads are adjusted to 30 TWh/year of total demand and PV is allocated to balance that demand. Each point represents one matched set. Vertical offsets separate points within each group. Dark vertical marks show medians.](results/figures/catalogue_mapping.svg){#fig-mapping-allocation fig-alt="Splitting detached houses by height changes all 48 deficits into surpluses at fixed coverage. At fixed capacity, prioritising tall buildings gives a larger surplus share under both mappings."}
 
 At this same capacity, median equipped NFA was 36.7% with low-rise priority, 40.8% with uniform uptake and 44.8% with tall-building priority (@fig-geometry-priority). Holding equipped area at the uniform value instead produced a median surplus of 3.40 TWh/year with low-rise priority and a deficit of 3.27 TWh/year with tall-building priority. Under the original simulated loads, tall-building priority increased direct PV use by a median 1.09 TWh/year at equal capacity.
-
-![Annual electricity balance across 48 matched stocks under the baseline geometry mapping. A compares original and adjusted demand under uniform uptake. B varies height priority at 30 TWh/year. Markers indicate the share of net floor area with a surplus at balance. C shows the area that must carry PV at each roof coverage level under original loads. Mix denotes the prescribed 3:4:4 allocation. Values above 100% indicate infeasibility. D compares each stock at balance with five projections. Positive differences indicate higher modelled values. Points show medians and bands or horizontal lines span the 48 stocks.](results/figures/balance_curves_v7.svg){#fig-balance-curves fig-alt="At original demand, 47.8% of floor area has PV and 37.2% produces a surplus at the median balance point. At 30% roof coverage all stocks fall short. Median demand exceeds Transition by 5.01 TWh/year. Rooftop output falls 6.38 TWh/year below national PV."}
 
 ### Demand reduction with fixed and adjusted PV
 
 With the prescribed roof coverage mix, uniform uptake and original simulated loads, annual balance requires PV on 46.7–48.5% of NFA across the 48 sets (median 47.8%). The share of NFA with an electricity surplus is 37.0–37.6% (median 37.2%). Reducing user electricity by 20% raises the median surplus share to 40.9% at the same PV allocation. Restoring annual balance lowers it to 34.8%. The median share of floor area equipped with PV falls from 47.8% to 40.6% (@fig-user-threshold).
 
-### Roof coverage and geometry mapping
-
-Under the baseline mapping at 30% roof coverage, equipping every building leaves annual deficits of 1.09–2.46 TWh across the 48 stocks. At 70% coverage, annual balance requires PV on 44.3–46.0% of NFA. At 90% coverage, the range falls to 34.4–35.8% ([single-coverage calculations](results/tables/roof_depth.csv)).
-
-Distinguishing one- and two-storey detached houses lowers median equipped NFA at balance from 47.8% to 42.8% and surplus NFA from 37.2% to 33.8% under the original loads. Universal 30% roof coverage then produces surpluses of 1.41–2.84 TWh/year in all 48 sets. At 30 TWh/year, the median paired difference between tall-building and low-rise priority increases to 7.6 percentage points (@tbl-detached).
-
-## 3.6 Implications for Austrian projections
+## 3.6 Austrian projections as a benchmark
 
 Across the 144 stock variants, gross building electricity demand ranges from 33.7 to 36.4 TWh/year and rooftop generation from 18.0 to 41.3 TWh/year. At 40% of net floor area equipped with PV, all 48 sets show deficits of 4.84–6.36 TWh/year. At 55%, they show surpluses of 4.68–6.22 TWh/year (@fig-matrix-balances, @tbl-pv-variants).
-
-![Electricity demand and PV generation in 2040. A shows four pathways (diamonds) and 144 variants by equipped share of net floor area. B pairs stocks at the same heating targets and PV rules. Above the diagonal, roofs produce an annual surplus. Dashed lines indicate projected demand (Transition and both editions of WAM and WEM). Shading shows the residual building requirement using REP-0874. C compares the building requirement with realisable potential within each study case (@tbl-site-audit, @tbl-site-2026). D deducts only the specified non-building additions.](results/figures/electricity_pathways.svg){#fig-electricity-pathways fig-alt="The four pathways exceed annual demand. At 55% uptake all stock variants have a surplus. Only the accelerated 2023 case and the High 2026 case have building potential above the residual requirement. FHTW additions leave 14.19 to 27.79 TWh per year unallocated."}
 
 In the main pathway, rooftop PV exceeds annual building demand by 5.78 TWh. Relative to Transition, building demand is 5.48 TWh higher and rooftop generation is 0.14 TWh below the entire national PV projection (@tbl-pathway-deltas). In the efficiency pathway, demand exceeds Transition by 2.36 TWh and rooftop generation leaves 3.92 TWh for other sites.
 
 Across the 144 variants, final energy demand spans 61.5–84.9 TWh/year and includes the Transition projection of 83.3 TWh/year. Electricity demand exceeds Transition by 3.7–6.4 TWh/year. User loads account for 25.7–26.8 TWh/year. Heating, cooling, hot water and ventilation together require 8.0–9.6 TWh/year (@fig-electricity-pathways).
 
-The main pathway reaches 30 TWh/year if user electricity falls by 20.5%. A 20% reduction brings 90 of the 144 [variants](results/tables/user_electricity_sensitivity.csv) to or below this level. Reducing only non-residential user loads by 20% saves 1.74 TWh/year in the main pathway. Applying office loads to the estimated office share of the three-storey class increases demand by 0.43 TWh/year (@tbl-nw-loads).
+With all other end uses held fixed, the main pathway reaches 30 TWh/year if user electricity falls by 20.5%. A 20% reduction brings 90 of the 144 [variants](results/tables/user_electricity_sensitivity.csv) to or below this level. Reducing only non-residential user loads by 20% saves 1.74 TWh/year in the main pathway. Applying office loads to the estimated office share of the three-storey class increases demand by 0.43 TWh/year (@tbl-nw-loads).
 
-At annual balance under original loads (@fig-balance-curves, A), annual demand and rooftop generation both have a median of 35.01 TWh. Panel D compares this value with each projection. Median demand exceeds Transition by 5.01 TWh/year, leaving 6.38 TWh/year of the projected national PV total for other sites. At the lower Transition demand of 30 TWh/year, that remainder rises to 11.39 TWh/year. At original demand, median rooftop generation alone exceeds both WAM national PV projections by 5.29 TWh/year and the WEM projections by 20.01–20.29 TWh/year.
+At annual balance under original loads (@fig-balance-curves, A), annual demand and rooftop generation both have a median of 35.01 TWh. Panel D compares this value with each projection. Median demand exceeds Transition by 5.01 TWh/year, leaving 6.38 TWh/year of projected PV generation to be located away from roofs. At the lower Transition demand of 30 TWh/year, that remainder rises to 11.39 TWh/year. Section S23 compares both editions of the WEM and WAM projections.
 
-The two WEM projections allow more building electricity demand than any of the 144 variants but less national PV generation than any variant generates on roofs alone (@tbl-matrix-benchmarks). Moving from 55% to 25% equipped NFA reduces the annual balance by 21.6–22.5 TWh/year. The two heating mixes differ by 0.9–1.2 TWh/year at fixed uptake (@fig-matrix-contrasts).
-
-### Allocation of PV generation
-
-At 25% of NFA equipped, other sites would need to supply 22.64–23.36 TWh/year. Subtracting the non-building potentials in the 2023 assessment from the national projection leaves 10.89–21.69 TWh/year for buildings (@tbl-site-audit). The 2026 assessment gives 27.93–30.72 TWh/year (@tbl-site-2026 and @fig-electricity-pathways, C).
-
-In the 2026 Low and Medium cases, total PV potential falls short of Transition by 9.38 and 1.90 TWh/year. High exceeds it by 9.28 TWh/year. Across the four modelled pathways, rooftop generation ranges from 37.47 to 41.25 TWh/year. The High estimate for roofs and façades combined is 37.21 TWh/year.
-
-The partial FHTW additions leave 14.19–27.79 TWh/year for buildings and unquantified sources (@fig-electricity-pathways, D and @fig-pv-sites).
+The contribution required from buildings depends on the assumed output at other sites. Subtracting the non-building potentials in the 2023 assessment from the national projection leaves 10.89–21.69 TWh/year for buildings (@tbl-site-audit). The 2026 assessment gives 27.93–30.72 TWh/year (@tbl-site-2026 and @fig-electricity-pathways, C). In the 2026 Low and Medium cases, total PV potential falls short of Transition by 9.38 and 1.90 TWh/year. High exceeds it by 9.28 TWh/year. Across the four modelled pathways, rooftop generation ranges from 37.47 to 41.25 TWh/year. The High estimate for roofs and façades combined is 37.21 TWh/year. The 2025 assessment by @schneider2025pvsites specifies additions at selected sites only. Its residual also includes existing systems and unspecified additions (Section S23).

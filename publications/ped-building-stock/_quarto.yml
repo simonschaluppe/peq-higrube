@@ -9,6 +9,7 @@ project:
     - "inputs/pv_sites.csv"
 
 bibliography: ../../references.bib
+csl: inputs/frontiers.csl
 
 format:
   html:

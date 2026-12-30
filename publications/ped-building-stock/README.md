@@ -1,5 +1,27 @@
 # PED building stock paper
 
+## Submission candidate · 30 December 2026
+
+**An Austrian building archetype catalogue for assessing annual electricity and primary energy balances** is the current title. The three questions now follow configuration effects, statistical mapping and the Austrian PV allocation application. This entry supersedes the earlier framing and figure numbering in the editorial history. The scientific inputs remain at [9668473](https://github.com/simonschaluppe/peq-higrube/tree/9668473707682c058aabd07e2970ef62bea3b58e). This is the data and analysis revision, distinct from the manuscript and journal layout revision. No additional hourly or transition simulations are part of the submission export.
+
+### Reading and rebuilding the paper
+
+1. Start with the seven configuration attributes in §2.2 and S18. S1 documents the engineering geometries, S7 the conditional area mappings and S19 the detached-house comparison. Section S5 follows a real occupied key through the area join and primary energy correction. The dimensions are author-designed approximations to STATcube classes. The choice of EFH_2G reflects a heating-demand concern and a hypothesis about usable attics. The reason for the RH_2G exclusion remains open.
+2. Keep the saved analytical outputs for the submission. For a print-figure refresh run the setup of [notebook 03](notebooks/03_paper_figures.ipynb) and §7. This calls [catalogue_figures.py](scripts/catalogue_figures.py), which reads the four tables below. Do not refresh simulations, weights or other notebooks to change prose. The new SVGs are tracked. High-resolution raster figures are written to the ignored preview folder.
+3. Run `quarto render manuscript.qmd --to html` here for the combined web review. For the Word and TIFF upload files run `python scripts/submission.py` from this folder, after generating the print figures. Use Python with python-docx, lxml and Pillow, Pandoc with citeproc, and Node.js with sharp. If the executables are outside PATH, set `PED_PANDOC` and `PED_NODE` to their paths. Set `PED_MODULES` to the node_modules directory containing sharp if not resolved locally. The script writes `Manuscript.docx`, `Supplement.docx`, four numbered TIFFs and `Figures.zip` in `_preview/submission/`. The ZIP contains the same four TIFFs. Upload these once. Journal figure captions and native tables are at the end of the manuscript. The website keeps its inline layout and combined numbering. The author-date style is the [Frontiers CSL](https://github.com/citation-style-language/styles/blob/master/frontiers.csl) by Sebastian Karcher and contributors, dated 2024-02-20, licensed CC BY-SA 3.0 with attribution retained in [the style file](inputs/frontiers.csl).
+4. Check the final journal proof for equations, labels and table breaks. The paper and the supplement have independent bibliographies. In the upload files Figure S and Table S labels follow display order within the supplement. Section S numbers are section identifiers. The first page counts narrative words including in-text references but excludes headings, equations, tables, figure captions, abstract, declarations and bibliography.
+
+| Print figure under results/figures | Input under results/tables | Interpretation |
+|---|---|---|
+| catalogue_workflow.svg | stock_v7.csv | Four steps from simulation to stock comparison. Reference counts use Bestand_2024_v7red. |
+| catalogue_pairs.svg | positive_energy_shares_summary.csv | Frequencies within the unweighted library by geometry and coverage, then supply and envelope. |
+| catalogue_geometry.svg | electricity_by_geometry.csv | Annual gross surpluses and deficits in 2024 and the main pathway. Eight geometries have positive NFA. |
+| catalogue_mapping.svg | detached_mapping.csv, notebook 02 §8 | Original loads and uniform 30% coverage in A. Adjusted 30 TWh/year and height priorities in B. Vertical offsets separate observations within each group. |
+
+### Author decisions and remaining checks
+
+Simon Schneider confirmed the byline, contact, contribution split, absence of funding or competing interests and permission to reference the existing public annual simulation results and stock weights. The unposted dissertation was removed from the paper citations. The energy comparison with solar requirements is qualitative. No statutory national installation level, density target or new load estimate is inferred. Before submission confirm the tool/version disclosure with the co-authors, including the entry in [943d186](https://github.com/simonschaluppe/peq-higrube/commit/943d18673cc3adfa6198f3e89c411e23c10f2721) concerning Perplexity Computer, and obtain final approval of interpretation and files. Codex assisted with the catalogue-centred revision, print plots, source mapping, render checks and journal export. No new numerical validation was undertaken.
+
 **Status** · V7 configurations and five stock states integrated from [b8721bb](https://github.com/simonschaluppe/peq-higrube/commit/b8721bb). The flow, cohort and operating comparisons use V7. The 144 variants and four area and envelope controls use V4.2 floor-area allocations with V7 intensities. See the [editorial plan](#editorial-plan) before release.
 
 **Working title:** Annual Energy Surpluses in Austria’s Building Stock and Their Implications for Positive Energy Districts

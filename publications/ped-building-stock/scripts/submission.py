@@ -1,0 +1,406 @@
+"""Build the Frontiers upload files from the same QMD used on the project site.
+
+Requires Pandoc, Python with python-docx and Pillow, and Node with sharp.
+Build the four print figures using notebook 03 section 7 first.
+"""
+import os
+import re
+import shutil
+import subprocess
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
+
+from PIL import Image
+from docx import Document
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Mm, Pt, RGBColor
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "_preview/submission"
+TMP = ROOT / "_preview/build"
+PANDOC = os.environ.get("PED_PANDOC", "pandoc")
+NODE = os.environ.get("PED_NODE", "node")
+REV = "9668473707682c058aabd07e2970ef62bea3b58e"
+REPO = "https://github.com/simonschaluppe/peq-higrube/blob/" + REV + "/publications/ped-building-stock/"
+FIG = re.compile(r'^!\[(.*)\]\((results/figures/.*?)\)\{#(fig-[\w-]+) fig-alt="(.*?)"\}$', re.M)
+TBL = re.compile(r"^: (.*?) \{#(tbl-[\w-]+)\}$", re.M)
+EQ = re.compile(r"^\$\$ \{#(eq-[\w-]+)\}$", re.M)
+SECTIONS = re.compile(r"^#{2,3} (.*?) \{#(sec-[\w-]+)\}$", re.M)
+REFS = "\n\n# References\n\n::: {#refs}\n:::\n"
+
+
+def parts():
+    source = (ROOT / "manuscript.qmd").read_text(encoding="utf-8-sig")
+    source = re.sub(r"\{\{< include (\S+) >\}\}",
+                    lambda m: (ROOT / m[1]).read_text(encoding="utf-8-sig"), source)
+    _, meta, body = source.split("---\n", 2)
+    title = re.search(r"^title: '(.*)'", meta, re.M)[1]
+    names = re.findall(r"^  - name: (.*)", meta, re.M)
+    mail = re.search(r"email: (.+)", meta)[1]
+    dept = re.search(r"department: (.*)", meta)[1]
+    university = re.search(r"        name: (.*)", meta)[1]
+    abstract = meta.split("abstract: |\n")[1].replace("\n  ", "\n").strip()
+    body, rest = body.split("# Supplementary methods and tables {#sec-supplement}")
+    supplement, declarations = rest.split("# Data availability statement {.unnumbered}")
+    declarations = "# Data availability statement\n" + declarations.split("# References")[0]
+    main = (f"# {title}\n\n**{names[0]}\\*, {', '.join(names[1:])}**\n\n"
+            f"{dept}, {university}, Vienna, Austria\n\n"
+            f"\\* Correspondence to {names[0]}, [{mail}](mailto:{mail})\n\n"
+            "Original Research\n\n# Abstract\n\n" + abstract + "\n\n" + body.strip()
+            + "\n\n" + declarations.replace(" {.unnumbered}", "") + REFS)
+    return main, "# Supplementary methods and tables\n\n" + supplement.strip() + REFS
+
+
+def raster(paths):
+    # Rasterise SVG figures for consistent display in Word without external fonts on the reader's PC.
+    script = TMP / "figures.cjs"
+    script.write_text("""
+const fs=require('node:fs'),path=require('node:path');
+const sharp=require(process.env.PED_MODULES?path.join(process.env.PED_MODULES,'sharp'):'sharp');
+(async()=>{
+ for(const item of process.argv.slice(2)){
+  const target=path.basename(item,'.svg')+'.png';
+  if(fs.existsSync(target)&&fs.statSync(target).mtimeMs>fs.statSync(item).mtimeMs)continue;
+  const dims=await sharp(item).metadata();
+  await sharp(item,{density:Math.round(72*2450/dims.width)}).flatten({background:'white'}).png().toFile(target);
+ }
+})().catch(err=>{console.error(err);process.exit(1)});
+""", encoding="utf-8")
+    subprocess.run([NODE, script, *[ROOT / p for p in paths if p.endswith(".svg")]],
+                   cwd=TMP, check=True)
+    for path in paths:
+        if path.endswith(".png"):
+            shutil.copyfile(ROOT / path, TMP / Path(path).name)
+
+
+def prepare(main, supp):
+    names = {}
+    sections = {}
+    for block, tag in [(main, ""), (supp, "S")]:
+        for idx, match in enumerate(FIG.finditer(block), 1):
+            names[match[3]] = f"Figure {tag}{idx}"
+        for idx, match in enumerate(TBL.finditer(block), 1):
+            names[match[2]] = f"Table {tag}{idx}"
+        for idx, match in enumerate(EQ.finditer(block), 1):
+            names[match[1]] = f"Equation {idx}"
+        for match in SECTIONS.finditer(block):
+            before = block[:match.start()] + match[0]
+            last = re.findall(r"^## (S\d+)\b", before, re.M)
+            sections[match[2]] = last[-1] if last else match[1].split()[0]
+    files = [m[2] for m in FIG.finditer(main + "\n" + supp)]
+    assert len(files) == len(re.findall(r"^!\[", main + "\n" + supp, re.M))
+    raster(files)
+    plate_files = []
+    captions = []
+
+    def plate(m):
+        number = names[m[3]]
+        cap = "**" + number + ".** " + m[1]
+        basename = Path(m[2]).with_suffix(".png").name
+        with Image.open(TMP / basename) as im:
+            if number.startswith("Figure S"):
+                width = min(170, 172 * im.width / im.height)
+                return f"![{m[4]}]({basename}){{width={width:.1f}mm}}\n\n" + cap
+            index = len(plate_files) + 1
+            plate = OUT / f"Figure_{index:02}.tif"
+            im.convert("RGB").save(plate, compression="tiff_lzw", dpi=(im.width*25.4/180,)*2)
+            plate_files.append(plate)
+            captions.append(re.sub(r"(?<!\*)\(([A-D])\)(?!\*)",r"**(\1)**",cap))
+            return ""
+
+    # Move captions above each table. Main tables follow the article text.
+    def place_tables(body, at_end=False):
+        extras = []
+        def place(m):
+            item = m[2] + "\n\n" + m[1].strip()
+            if at_end:
+                extras.append(item)
+                return ""
+            return item
+        body = re.sub(r"^((?:\|[^\n]+\n)+)\n(: [^\n]+\{#tbl-[\w-]+\})$", place, body, flags=re.M)
+        if at_end:
+            assert len(extras) == 2
+            body += "\n\n# Tables\n\n" + "\n\n".join(extras)
+        return body
+
+    def format_part(body):
+        body = re.sub(r"\]\(((?:results|inputs)/[^)]+)\)", lambda m: "](" + REPO + m[1] + ")", body)
+        body = re.sub(r"\[([^\]]+)\]\(#(sec-[\w-]+)\)",
+                      lambda m: m[1] + ", Section " + sections[m[2]], body)
+        body = SECTIONS.sub(lambda m: m[0].split(" {#")[0], body)
+        body = EQ.sub(lambda m: r"\qquad (" + names[m[1]].split()[1] + ")\n$$", body)
+        body = TBL.sub(lambda m: "**" + names[m[2]] + ".** " + m[1], body)
+        body = re.sub(r"@(tbl|fig|eq)-[\w-]+",lambda m:names[m[0][1:]],body)
+        body = body.replace("§§", "Sections ").replace("§", "Section ")
+        body = body.replace("✓", "All")
+        body = body.replace("A tick allows all levels", "‘All’ allows all levels")
+        body = re.sub(r"\n{3,}", "\n\n", body)
+        assert not re.search(r"\{#(?:fig|tbl|eq|sec)-|@(fig|tbl|eq)-",body)
+        return body
+
+    main = place_tables(FIG.sub(plate, main), True) + "\n# Figure captions\n\n" + "\n\n".join(captions)
+    supp = place_tables(FIG.sub(plate, supp))
+    with ZipFile(OUT / "Figures.zip", "w", ZIP_DEFLATED) as z:
+        for path in plate_files:
+            z.write(path, path.name)
+    return format_part(main), format_part(supp)
+
+
+def tag(name, **attrs):
+    n = OxmlElement("w:" + name)
+    for k, v in attrs.items():
+        n.set(qn("w:" + k), str(v))
+    return n
+
+
+def style_tables(doc, supplement):
+    widths = {1:[17,39,44], 2:[33,30,37]}
+    if supplement:
+        widths = {1:[10,16,13,9,10,11,11,10,10],2:[28,10,13,13,13,23],3:[29,21,30,20],
+                  4:[30,35,35],5:[28,38,34],6:[32,35,33],7:[18,44,13,25],
+                  8:[30,10,15,22,23],9:[19,19,21,19,22],10:[55,22,23],
+                  11:[16,11,12,11,11,13,12,14],12:[28,10,13,14,18,17],13:[42,28,30],
+                  14:[19,15,15,15,18,18],15:[18,18,16,16,16,16],16:[13,14,15,15,14,15,14],
+                  17:[25,35,40],18:[21,31,16,32],19:[57,20,23],20:[24,38,38],21:[16,28,28,28],
+                  22:[22,23,37,18],23:[18,16,21,22,23],24:[22,19,19,20,20],
+                  25:[24,17,17,20,22],26:[16,13,14,15,12,13,17],27:[13,14,14,14,14,16,15],
+                  28:[20,15,15,16,16,18]}
+    assert len(doc.tables) == len(widths), len(doc.tables)
+    for j,t in enumerate(doc.tables,1):
+        frac=widths[j]
+        if len(t.columns)!=len(frac):
+            raise ValueError((j,len(t.columns),len(frac)))
+        t.autofit=False
+        for col, w in zip(t.columns, frac):
+            col.width=Mm(169*w/100)
+        tbl=t._tbl.tblPr
+        mar=tag("tblCellMar")
+        for a,val in (("top",44),("bottom",44),("left",60),("right",60)):
+            mar.append(tag(a, type="dxa",w=val))
+        tbl.append(mar)
+        borders=tag("tblBorders")
+        for a in ("top","bottom","insideH"):
+            borders.append(tag(a,val="single",sz=4,color="B9CAD3"))
+        tbl.append(borders)
+        for k,r in enumerate(t.rows):
+            pr=r._tr.get_or_add_trPr()
+            pr.append(tag("cantSplit"))
+            if k==0:
+                pr.append(tag("tblHeader"))
+            for idx,c in enumerate(r.cells):
+                c.width=Mm(169*frac[idx]/100)
+                if k==0 or k%2==0:
+                    c._tc.get_or_add_tcPr().append(tag("shd",fill="DCE9EE" if k==0 else "F3F6F8"))
+                for p in c.paragraphs:
+                    pf=p.paragraph_format
+                    pf.space_before=pf.space_after=Pt(0)
+                    pf.keep_with_next=k==0
+                    pf.line_spacing=1
+                    for run in p.runs:
+                        run.font.name="Times New Roman"
+                        run.font.size=Pt(9 if len(t.columns)>=6 else 10)
+                        run.bold=k==0
+        nxt=t._tbl.getprevious()
+        if nxt is not None and nxt.tag==qn("w:p"):
+            from docx.text.paragraph import Paragraph
+            p=Paragraph(nxt,doc)
+            assert p.text.startswith("Table "), p.text[:75]
+            p.paragraph_format.keep_together=True
+            p.paragraph_format.keep_with_next=True
+            p.paragraph_format.space_before=Pt(7)
+            p.paragraph_format.space_after=Pt(5)
+
+
+def word_indices(doc):
+    """Keep indices on one baseline to the right of their base in Word.
+
+    Retain native editable display equations. Use native Word character
+    formatting for the simple inline symbols, which otherwise disappear in
+    some DOCX previews. Reject unsupported inline structures rather than
+    silently discarding part of an equation.
+    """
+    from docx.text.run import Run
+
+    def math_text(node):
+        return "".join(node.itertext())
+
+    def text_run(text, italic=False, shift=None):
+        run = Run(OxmlElement("w:r"), doc)
+        run.font.name = "Times New Roman"
+        run.italic = italic
+        if shift == "sub":
+            run.font.subscript = True
+        elif shift == "sup":
+            run.font.superscript = True
+        run.text = text
+        return run._r
+
+    def inline(node):
+        for child in node:
+            if child.tag == qn("m:r"):
+                val = math_text(child)
+                upright = child.find("m:rPr/m:sty", child.nsmap)
+                # Preserve spacing around relations and binary operators in text.
+                if val in {"=", "≥", "<", "+", "×"} or (
+                        val == "−" and child.getprevious() is not None
+                        and math_text(child.getprevious()) != "="):
+                    val = "\u2009" + val + "\u2009"
+                yield text_run(val, val.isalpha() and upright is None)
+            elif child.tag == qn("m:acc"):
+                if child.find("m:accPr/m:chr", child.nsmap).get(qn("m:val")) != "‾":
+                    raise ValueError("Check new accent before Word export")
+                yield text_run(math_text(child) + "\u0305", True)
+            elif child.tag in (qn("m:sSub"), qn("m:sSup")):
+                shift = "sub" if child.tag == qn("m:sSub") else "sup"
+                yield from inline(child.find(qn("m:e")))
+                part = child.find(qn("m:" + shift))
+                if any(c.tag != qn("m:r") for c in part):
+                    raise ValueError("Complex inline index requires an equation")
+                value = math_text(part)
+                yield text_run(value, len(value) == 1 and value.isalpha() and
+                               part.find(".//m:sty", part.nsmap) is None, shift)
+            else:
+                raise ValueError(f"Unhandled inline math element {child.tag}")
+
+    body = doc.element.body
+    for expr in body.xpath(".//w:p/m:oMath"):
+        runs = list(inline(expr))
+        for run in runs:
+            expr.addprevious(run)
+        expr.getparent().remove(expr)
+
+    for loc in body.xpath(".//m:naryPr/m:limLoc"):
+        loc.set(qn("m:val"), "subSup")
+    for sub in body.xpath(".//m:sSub/m:sub"):
+        if len(sub) < 2:
+            continue
+        if any(c.tag != qn("m:r") for c in sub):
+            raise ValueError("Check non-text display index")
+        value = math_text(sub)
+        sub.clear()
+        run = OxmlElement("m:r")
+        prop = OxmlElement("m:rPr")
+        sty = OxmlElement("m:sty")
+        sty.set(qn("m:val"), "p")
+        prop.append(sty)
+        run.append(prop)
+        text = OxmlElement("m:t")
+        text.text = value
+        run.append(text)
+        sub.append(run)
+    assert not body.xpath(".//m:sSub/m:sub[count(m:r)>1]")
+    assert not body.xpath('.//m:limLoc[@m:val="undOvr"]')
+
+
+def style(path, supplement):
+    doc=Document(path)
+    sec=doc.sections[0]
+    sec.page_width,sec.page_height=Mm(210),Mm(297)
+    sec.left_margin=sec.right_margin=Mm(20)
+    sec.top_margin,sec.bottom_margin=Mm(20),Mm(21)
+    sec.footer_distance=Mm(10)
+    if not supplement:
+        sec._sectPr.insert_element_before(tag("lnNumType",countBy=1,start=1,restart="continuous",distance=265),
+                                         "w:pgNumType","w:cols","w:docGrid")
+    foot=sec.footer.paragraphs[0]
+    foot.alignment=WD_ALIGN_PARAGRAPH.CENTER
+    foot._p.append(tag("fldSimple",instr="PAGE"))
+    for st in doc.styles:
+        if st.type not in (1,2):
+            continue
+        st.font.name="Times New Roman"
+        st.font.color.rgb=RGBColor.from_string("000000")
+        if st.type==1:
+            st.font.size=Pt(11 if supplement else 12)
+            pf=st.paragraph_format
+            pf.space_after=Pt(6)
+            pf.space_before=Pt(0)
+            pf.line_spacing=1
+            if st.name.startswith("Heading") or st.name=="Title":
+                st.font.bold=True
+                st.font.size=Pt({"Heading 1":15,"Heading 2":13,"Heading 3":12,"Title":18}.get(st.name,12))
+                pf.space_before=Pt(9)
+                pf.keep_with_next=True
+                pf.keep_together=True
+        if st.name in ("Verbatim Char","Source Code"):
+            st.font.name="Consolas"
+            st.font.size=Pt(9)
+        if st.name=="Hyperlink":
+            st.font.color.rgb=RGBColor.from_string("1C526D")
+    doc.paragraphs[0].style=doc.styles["Title"]
+    is_refs=False
+    for p in doc.paragraphs:
+        pf=p.paragraph_format
+        pf.widow_control=True
+        pf.line_spacing=1
+        if p.text=="References":
+            is_refs=True
+        if p.text in ("Figure captions","Tables"):
+            is_refs=False
+        if is_refs and p.text!="References":
+            pf.left_indent=Mm(5)
+            pf.first_line_indent=Mm(-5)
+            pf.keep_together=True
+            for r in p.runs:
+                r.font.size=Pt(10.5)
+        if p.text=="Tables" and not supplement:
+            pf.page_break_before=True
+        if p._p.xpath(".//w:drawing"):
+            pf.keep_with_next=True
+            pf.space_after=Pt(0)
+            p.alignment=WD_ALIGN_PARAGRAPH.CENTER
+        if re.match(r"^(Figure|Table) S?\d+\. ",p.text):
+            pf.keep_together=True
+            pf.keep_with_next=False
+            pf.space_after=Pt(10)
+            for run in p.runs:
+                run.font.size=Pt(10 if supplement else 11)
+        if p._p.xpath(".//m:oMathPara"):
+            pf.keep_together=True
+    if not supplement:
+        # Count narrative paragraphs and citations only, from Introduction through Conclusions.
+        active=False
+        count=0
+        for p in doc.paragraphs:
+            if p.text=="1 Introduction":
+                active=True
+            if p.text=="Data availability statement":
+                break
+            if active and not p.style.name.startswith("Heading"):
+                count+=len("".join(p._p.xpath(".//w:t/text()")).split())
+        info=next(p for p in doc.paragraphs if p.text=="Original Research")
+        info.text=f"Original Research     {count:,} words     4 figures     2 tables"
+        print("Main text words:",count)
+    style_tables(doc,supplement)
+    word_indices(doc)
+    # Word's paper data, including all equations, stay editable.
+    if not supplement:
+        assert len(doc.element.body.xpath(".//m:oMathPara")) == 7
+    else:
+        assert len(doc.inline_shapes) == 21
+    doc.core_properties.author="Simon Schneider, Raphael Drexel, Thomas Zelger" if not supplement else ""
+    doc.core_properties.title=doc.paragraphs[0].text
+    doc.core_properties.comments=""
+    doc.save(path)
+
+
+def build():
+    TMP.mkdir(parents=True,exist_ok=True)
+    OUT.mkdir(parents=True,exist_ok=True)
+    for idx,md in enumerate(prepare(*parts())):
+        name=["Manuscript","Supplement"][idx]
+        text=TMP/(name+".md")
+        text.write_text(md,encoding="utf-8")
+        path=OUT/(name+".docx")
+        subprocess.run([PANDOC, text, "-f", "markdown-implicit_figures", "-t", "docx",
+                        "--citeproc", "--csl", ROOT/"inputs/frontiers.csl",
+                        "--bibliography", ROOT/"../../references.bib",
+                        "--metadata", "lang=en-GB", "-o", path],cwd=TMP,check=True)
+        style(path,idx)
+        print(path.name,path.stat().st_size)
+
+
+if __name__=="__main__":
+    build()
