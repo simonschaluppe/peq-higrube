@@ -97,7 +97,7 @@ def prepare(main, supp):
         for idx, match in enumerate(TBL.finditer(block), 1):
             names[match[2]] = f"Table {tag}{idx}"
         for idx, match in enumerate(EQ.finditer(block), 1):
-            names[match[1]] = f"Equation {idx}"
+            names[match[1]] = f"Equation {tag}{idx}"
         for match in SECTIONS.finditer(block):
             before = block[:match.start()] + match[0]
             last = re.findall(r"^### (S\d+)\b", before, re.M)
@@ -453,9 +453,11 @@ def style(path, supplement, figure_count):
     style_tables(doc,supplement)
     word_indices(doc)
     # Word's paper data, including all equations, stay editable.
-    if not supplement:
-        assert len(doc.element.body.xpath(".//m:oMathPara")) == 7
-    else:
+    source = parts()[int(supplement)]
+    expected = len(re.findall(r"^\$\$[ \t]*$.*?^\$\$", source, re.M | re.S))
+    actual = len(doc.element.body.xpath(".//m:oMathPara"))
+    assert actual == expected and expected > 0, (path.name, actual, expected)
+    if supplement:
         assert len(doc.inline_shapes) == figure_count + len(ICON.findall(parts()[1]))
     doc.core_properties.author="Simon Schneider, Raphael Drexel, Thomas Zelger" if not supplement else ""
     doc.core_properties.title=doc.paragraphs[0].text

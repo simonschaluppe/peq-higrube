@@ -62,7 +62,8 @@ The ten main figures follow display order below. Notebook 03 §7 prepares the pr
 | Supplement · flex_pair_changes_v7.svg and wind_grid_imports.svg | flex_pair_changes_v7.csv, wind_grid_types.csv and wind_grid_sector.csv | 155 matched pairs. Ordinary least squares with equal weight per configuration, fitted by heat pump type within each package over each group’s observed range. S16 also tabulates the two pooled package fits. Eligibility area sets marker area. Leave each geometry out in turn. Pooled RMSE in percentage points is 3.36 for lines by package, 4.34 for a shared line, 3.75 for lines by supply and 3.56 for quadratics by package. |
 | Supplement · cohort_comparison.svg | pv_heat_sensitivity.csv | Pair Main and Efficiency for 20 combinations of housing heat supply and cohort PV allocation in S17. |
 | Supplement · site_potentials.svg | inputs/pv_sites.csv, national_comparison.csv | Six independent cases of total potential in S25. The separate table lists all 18 sums using reported additions. |
-| Supplement · catalogue_pairs.svg | positive_energy_shares_summary.csv | Frequencies by geometry and PV size, then supply and envelope. |
+| Supplement · catalogue_pairs.svg | `catalogue_release.catalogue()` | Individual annual balances and surplus frequencies across the 43,200 unweighted V7 configurations, grouped by geometry and PV size, then heat supply and envelope. |
+| Supplement · stock_transformation.svg | measures_v7.csv, interventions_v7_main.csv | Scenario totals, changes in heating systems and joint interventions on the surviving area in Main. |
 | Supplement · user_electricity_threshold.svg | user_electricity_threshold.csv, notebook 03 §§5 and 7 | 48 stock profiles. Surplus and equipped NFA shares with original and rebalanced PV at five user load reductions. |
 
 

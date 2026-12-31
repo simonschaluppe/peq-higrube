@@ -155,30 +155,135 @@ def stock_flows():
     return mapping, save(fig,"envelope_transitions")
 
 
+def _main_interventions(ax, text, line, flows, main):
+    """Use only the disjoint surviving V7 areas. Heating flows are a subset of panel C."""
+    from figure_style import DH, GAS, BIOMASS, pathway_icon
+
+    area = flows.NGF_m2 / 1e6
+    heat = flows.pre_energy.ne(flows.post_energy)
+    renovation = flows.pre_quality.ne(flows.post_quality)
+    np.testing.assert_allclose([area[heat].sum(), area[renovation].sum()],
+                               main[["Versorgungswechselrate", "Thermische Sanierungsrate"]])
+    fuels = {"Erdgas": "Gas", "Oel": "Oil", "Elektro": "Direct electric"}
+    targets = {"DH": ("District heating", DH), "HP": ("Heat pumps", BLUE),
+               "Bio": ("Biomass", BIOMASS)}
+    destination = flows.post_energy.str.replace(r"^WP_.+", "HP", regex=True)
+    links = area[heat].groupby([flows.pre_energy, destination]).sum().unstack(fill_value=0)
+    assert set(links.index) == set(fuels) and set(links.columns) == set(targets)
+    links = links.loc[list(fuels), list(targets)]
+    np.testing.assert_allclose(links.values.sum(), area[heat].sum())
+
+    text(0, 315, "B   Changes in heat supply", 10.5, bold=True)
+    pathway_icon(ax, 452, 315, "Main", size=12)
+    text(465, 315, "Main", 9.5, bold=True)
+    text(0, 333, "2024 source", 8.7, bold=True)
+    text(255, 333, f"{area[heat].sum():.1f} million m² change system", 8.7, "center")
+    text(509, 333, "2040 destination", 8.7, "right", INK, True)
+    scale = 105 / area[heat].sum()
+
+    def nodes(sums, x, labels, colours, left):
+        cursor = 346
+        starts = {}
+        for key, value in sums.items():
+            height = value*scale
+            starts[key] = cursor
+            ax.bar(x, height, bottom=cursor, width=5, color=colours[key], lw=0, zorder=3)
+            y = cursor + height/2
+            text(0 if left else x+10, y, labels[key], 8.8)
+            text(x-10 if left else 509, y, f"{value:.1f}", 9, "right", INK, True)
+            cursor += height + 12
+        return starts
+
+    start = nodes(links.sum(axis=1), 129, fuels, dict(Erdgas=GAS, Oel=INK, Elektro=PURPLE), True)
+    end = nodes(links.sum(axis=0), 373, {k: v[0] for k, v in targets.items()},
+                {k: v[1] for k, v in targets.items()}, False)
+    t = np.linspace(0, 1, 80)
+    for source in fuels:
+        for target in targets:
+            thickness = links.at[source, target]*scale
+            if thickness == 0:
+                continue
+            y = start[source] + (end[target]-start[source]) * t*t*(3-2*t)
+            ax.fill_between(129+244*t, y, y+thickness, fc=targets[target][1],
+                            alpha=.61, edgecolor="white", lw=.4, zorder=1)
+            start[source] += thickness
+            end[target] += thickness
+    line(0, 490, 510, 490)
+    text(0, 507, "C   Overlap of interventions on surviving floor area", 10.5, bold=True)
+    pathway_icon(ax, 452, 507, "Main", size=12)
+    text(465, 507, "Main", 9.5, bold=True)
+    pv = flows.pv_upgrade
+    assert pv.dtype == bool
+    colours = ["#30814C", "#BDC9D4"]
+    text(0, 528, "Thermal", 8.5, bold=True)
+    text(0, 539, "renovation", 8.5, bold=True)
+    text(68, 528, "Heat supply", 8.5, bold=True)
+    text(68, 539, "change", 8.5, bold=True)
+    for j, title in enumerate(["Larger PV system", "Unchanged PV size"]):
+        x = 138 + 116*j
+        ax.barh(534, 8, left=x, height=8, color=colours[j])
+        text(x+12, 534, title, 8.35)
+    text(402, 534, "Larger PV", 8.3, "right", colours[0], True)
+    text(467, 534, "Unchanged", 8.3, "right", INK, True)
+    text(509, 534, "Total", 8.3, "right", INK, True)
+    line(0, 548, 510, 548)
+    grouped = area.groupby([renovation, heat, pv]).sum().unstack(fill_value=0)
+    np.testing.assert_allclose(grouped.sum().sum(), area.sum())
+    for i, ((ren, switch), row) in enumerate(grouped.sort_index(ascending=False).iterrows()):
+        y = 560 + 19*i
+        text(0, y, "Yes" if ren else "No", 8.8)
+        text(68, y, "Yes" if switch else "No", 8.8)
+        left = 138
+        for j, value in enumerate([row.at[True], row.at[False]]):
+            width = value * 209 / grouped.sum(axis=1).max()
+            ax.barh(y, width, left=left, height=11, color=colours[j])
+            text([402, 467][j], y, f"{value:.1f}", 8.8, "right", INK if j else colours[0], not j)
+            left += width
+        text(509, y, f"{row.sum():.1f}", 8.8, "right", INK, True)
+    line(0, 629, 510, 629)
+    text(0, 644, f"Each surviving area is counted once in C. Total area retained from 2024 is {area.sum():.1f} million m².", 8.6)
+
+
 @styled
 def flows(measures):
     """Show measures from the four V7 reconstructions on one common scale."""
+    from matplotlib.patches import Rectangle
+    from catalogue_views import sheet, tint
     from figure_style import pathway_icon
     from stock_inputs import PATHWAYS
 
     labels = list(PATHWAYS.values())
     cases = measures.pivot(index="pathway", columns="Massnahme", values="Flaeche_m2").loc[labels] / 1e6
-    fig, axes = plt.subplots(1, 3, figsize=(7.08, 2.26), sharey=True)
-    fig.subplots_adjust(left=.18, right=.996, top=.75, bottom=.16, wspace=.105)
-    fig.text(.004, .92, "Stock transformations from 2024 to 2040", weight="bold", fontsize=10.4)
-    fig.text(.996, .92, "Million m² NFA", ha="right", fontsize=9, weight="bold")
-    for ax, title, metric in zip(axes, ["A   New construction", "B   Thermal renovation", "C   Heat supply change"],
-                                 ["Neubaurate", "Thermische Sanierungsrate", "Versorgungswechselrate"]):
-        ax.set_title(title, fontsize=9, pad=5, loc="left")
-        ax.set(xlim=(0, 480), ylim=(3.5, -.5), xticks=[0, 100, 200, 300, 400], yticks=[])
-        ax.tick_params(labelsize=8.8)
-        ax.grid(axis="x")
-        for y, value in enumerate(cases[metric]):
-            ax.barh(y, value, height=.50, color=BLUE if y==0 else TEAL)
-            ax.text(value+10, y, f"{value:.1f}", va="center", fontsize=8.8, weight="bold")
-    for y, label in enumerate(labels):
-        pathway_icon(axes[0], -321, y, label, size=11)
-        axes[0].text(-283, y, label, va="center", fontsize=8.8)
+    metrics = [("Neubaurate", "New construction", BLUE),
+               ("Thermische Sanierungsrate", "Thermal renovation", TEAL),
+               ("Versorgungswechselrate", "Heat supply change", ORANGE)]
+    fig, ax, text, line = sheet(657)
+    text(0, 9, "A   Stock transformations from 2024 to 2040", 10.5, bold=True)
+    text(509, 9, "Million m² of net floor area", 8.7, "right", INK, True)
+    left, width, limit = 217, 255, 400
+    text(0, 33, "Stock scenario", 9, bold=True)
+    text(112, 33, "Intervention", 9, bold=True)
+    for i, name in enumerate(labels):
+        y = 73 + i * 64
+        ax.add_patch(Rectangle((0, y-31), 510, 62,
+                               fc=tint(BLUE, .055 if i%2 == 0 else .015), lw=0, zorder=-2))
+        line(0, y-32, 510, y-32)
+        pathway_icon(ax, 10, y, name, size=16)
+        text(24, y, name.replace("District heating", "District\nheating"), 9.6, bold=True)
+        for j, (key, intervention, colour) in enumerate(metrics):
+            v = cases.at[name, key]
+            assert 0 <= v <= limit
+            h = y + (j-1)*18
+            text(112, h, intervention, 8.7)
+            w = v*width/limit
+            ax.add_patch(Rectangle((left, h-5), w, 10, fc=colour, lw=0))
+            text(left+w+5, h, f"{v:.1f}", 9.2, colour=INK, bold=True)
+    for tick in range(0, limit+1, 100):
+        x = left + tick*width/limit
+        text(x, 33, str(tick), 8.7, "center")
+        ax.plot([x, x], [41, 297], color=GRID if tick else "#8A9DA9", lw=.65, zorder=-1)
+    line(0, 297, 510, 297)
+    _main_interventions(ax, text, line, table("interventions_v7_main"), cases.loc["Main"])
     return save(fig, "stock_transformation")
 
 

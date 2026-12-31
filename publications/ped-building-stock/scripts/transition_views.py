@@ -10,7 +10,7 @@ from figure_style import (BLUE, GRID, INK, ORANGE, PURPLE, ROOT, SITE, TABLES,
 from stock_inputs import PATHWAYS
 
 # Descending order puts the highest output at the top in both panels.
-GROUPS = (("P00", 55, "o", TEAL), ("P15", 40, "s", BLUE), ("P30", 25, "^", ORANGE))
+GROUPS = (("P00", 55, TEAL), ("P15", 40, BLUE), ("P30", 25, ORANGE))
 ADDITIONS = (("S1", "Full"), ("S2", "Reduced"), ("S3", "Half"))
 SIZES = (("UBA", "960.1", "s", "white"), ("NGRP", "998.3", "o", INK))
 SITE_FIELDS = ["rooftop_TWh", "ground", "developed", "linear"]
@@ -55,24 +55,31 @@ def roof_panel(fig, ax, text, line, data, refs, height):
         text(px, 46, label, 8.3, "center", colour, True)
         line(px, 53, px0, t, colour, .8)
 
-    text(393, 33, "Sensitivity cases", 8.85, bold=True)
-    text(393, 47, "48 per uptake level", 8.3)
-    text(393, 60, "Balance range", 8.4, bold=True)
+    text(393, 33, "144 sensitivity cases", 8.85, bold=True)
+    text(393, 47, "48 per PV uptake level", 8.3)
+    for i, (_, label, shape, face) in enumerate(SIZES):
+        area_marker(ax, 397, 61+13*i, shape, face)
+        text(405, 61+13*i, label + " million m²", 8.3)
+    text(393, 91, "Balance range", 8.4, bold=True)
     matrix = data[data.family == MATRIX]
-    for code, pct, shape, colour in GROUPS:
+    for code, pct, colour in GROUPS:
         group = matrix[matrix.pv == code]
         assert len(group) == 48 and group.scenario.is_unique
         if pct == 40:
             # The same uptake group is shaded in both panels.
             plot.axhspan(group.rooftop_TWh.min() - 1, group.rooftop_TWh.max() + 1,
                          fc="#E6EFF9", lw=0, zorder=-2)
-        plot.scatter(group.demand_TWh, group.rooftop_TWh, c=colour, s=22, alpha=.56,
-                     linewidths=.45, marker=shape, zorder=3)
+        for area, _, symbol, fill in SIZES:
+            subset = group[group.area == area]
+            assert len(subset) == 24
+            plot.scatter(subset.demand_TWh, subset.rooftop_TWh, s=14, alpha=.84,
+                         facecolors="none" if fill == "white" else colour, edgecolors=colour,
+                         linewidths=.7, marker=symbol, zorder=3)
         py = b - (group.rooftop_TWh.mean() - ymin) / (ymax - ymin) * (b - t)
         if pct == 40:
             ax.add_patch(Rectangle((389, py - 17), 121, 34, fc="#E6EFF9", lw=0, zorder=-2))
         line(392, py - 17, 510, py - 17)
-        ax.scatter(397, py - 5, marker=shape, color=colour, s=24)
+        ax.add_patch(Rectangle((394, py-8), 6, 6, fc=colour, lw=0))
         text(405, py - 5, f"{pct}% NFA with PV", 8.4, colour=colour, bold=True)
         text(393, py + 9, f"{signed(group.balance_TWh.min())} to {signed(group.balance_TWh.max())}", 9)
     named = data.set_index("scenario").loc[list(PATHWAYS)]
@@ -83,8 +90,8 @@ def roof_panel(fig, ax, text, line, data, refs, height):
     for key, name in PATHWAYS.items():
         row = named.loc[key]
         point = row.demand_TWh, row.rooftop_TWh
-        plot.scatter(*point, marker="D", s=23, linewidths=1.1, edgecolor=INK,
-                     facecolor="white", zorder=6)
+        plot.scatter(*point, marker="D", s=22, linewidths=1.05, edgecolor=INK,
+                     facecolor="none", zorder=6)
         lx, ly = labels[name]
         ix = lx - offsets[name] * (xmax - xmin) / (x1 - x0)
         iy = ly + 5 * (ymax - ymin) / (b - t)
@@ -139,12 +146,12 @@ def national_panel(ax, text, line, sites, target):
     np.testing.assert_allclose(rows.total - target, -rows.gap, atol=1e-7)
     assert rows.total.round(6).nunique() == 18
 
-    for j, (code, pct, shape, colour) in enumerate(GROUPS):
+    for j, (code, pct, colour) in enumerate(GROUPS):
         mid = 452 + 68 * j
         if pct == 40:
             ax.add_patch(Rectangle((0, mid - 32), 510, 64, color="#E6EFF9", lw=0, zorder=-2))
         line(0, mid - 32, 510, mid - 32)
-        ax.scatter(6, mid, marker=shape, s=24, color=colour)
+        ax.add_patch(Rectangle((3, mid - 3), 6, 6, fc=colour, lw=0))
         text(14, mid, f"{pct}%", 8.5, colour=colour, bold=True)
         for k, (case, name) in enumerate(ADDITIONS):
             cy = mid + (k - 1) * 20

@@ -394,7 +394,8 @@ def scenarios():
     txt(0, 639, "Main vs Transition", size=8.6, bold=True)
     demand_gap = v7.electricity_TWh_a.iloc[0] - ref["Gebäudestrom"].iloc[0]
     ratio = v7.pv_TWh_a.iloc[0] / ref["PV national"].iloc[0]
-    txt(105, 639, f"Building electricity  {demand_gap:+.2f} TWh/year      On-site PV  {ratio:.1%} of national PV", size=8.4)
+    txt(105, 639, f"Building electricity  {demand_gap:+.2f} TWh/year", size=8.55, bold=True, colour=PURPLE)
+    txt(509, 639, f"On-site PV  {ratio:.1%} of national PV", "right", 8.55, True, "#226234")
     return save(fig, "catalogue_scenarios")
 
 
@@ -438,7 +439,7 @@ def roof_example():
     b.axis("off")
     # Equal magnitudes have equal distance from white. Use a single transform
     # for the labels, cells and colour key so small surpluses remain visible.
-    palette = LinearSegmentedColormap.from_list("annual", [ORANGE, "white", TEAL], N=513)
+    palette = LinearSegmentedColormap.from_list("annual", [ORANGE, "white", PV], N=513)
     def coordinate(v):
         return .5 + .5*np.arcsinh(np.asarray(v)/12)/np.arcsinh(200/12)
 
@@ -468,5 +469,5 @@ def roof_example():
     fig.text(.015, .096, "Electricity in kWh/(m² NFA·a)", weight="bold", fontsize=9)
     fig.text(.015, .053, "B uses an inverse hyperbolic sine scale.", fontsize=8.4)
     fig.text(.436, .13, "Deficit", weight="bold", color=ORANGE, fontsize=8.5)
-    fig.text(.954, .13, "Surplus", weight="bold", color=TEAL, ha="right", fontsize=8.5)
+    fig.text(.954, .13, "Surplus", weight="bold", color="#226234", ha="right", fontsize=8.5)
     return save(fig, "catalogue_roofs")

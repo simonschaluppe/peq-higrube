@@ -65,9 +65,9 @@ def heating():
     keys = [*h[:4],
             Patch(fc=ORANGE, alpha=.13, label="Residential"),
             Patch(fc=BLUE, alpha=.13, label="Non-residential"),
-            Patch(**renovation, label="OIB 6 renovation (14 and 20)"),
-            Patch(**new, label="OIB 6 new build (8 from 2030 and 13)"),
-            Line2D([], [], color=INK, ls="--", lw=.85, label="OIB 6 new build (9 before 2030)")]
+            Patch(**renovation, label="OIB 6 · Major renovation"),
+            Patch(**new, label="OIB 6 · New build from 2030"),
+            Line2D([], [], color=INK, ls="--", lw=.85, label="OIB 6 · New build, path 1 before 2030")]
     plot.legend(handles=keys, loc="outside lower center", ncol=3, fontsize=8.45,
                 handlelength=2.2, columnspacing=2, handleheight=1.15)
     return save(plot, "heating_demand_plausibility_linear_v5_v7", png=False)

@@ -23,7 +23,7 @@ def workflow():
     assert len(stocks) == 5 and len(cases) == 144 and profile.nunique() == 48
     assert set(uptake) == {25, 40, 55} and uptake.groupby(profile).nunique().eq(3).all()
 
-    fig, ax, text, line = sheet(307)
+    fig, ax, text, line = sheet(315)
 
     def arrow(x, y, end):
         ax.annotate("", xy=(x, end), xytext=(x, y),
@@ -38,97 +38,118 @@ def workflow():
          8.95, "center", BLUE, True)
     line(255, 55, 255, 62, INK, 1.1)
     line(124, 62, 386, 62, INK, 1.1)
-    for x, colour, title, first, second, result, detail in [
+    for x, colour, title, first, second, result in [
         (0, TEAL, "Stock scenarios", "2024 reference stock",
          f"{base.nfa_million_m2:.1f} million m² across {base.occupied:,.0f} configurations",
-         "4 stock scenarios for 2040",
-         ["Main · Efficiency", "District heating · Electrification"]),
+         "4 stock scenarios for 2040"),
         (262, ORANGE, "Sensitivity analysis", "48 stock profiles for 2040",
          "Floor area · demolition · original envelope share\nInsulation mix · heating mix",
-         "144 sensitivity cases",
-         ["Three PV uptake levels per profile", "25%, 40% or 55% of NFA with PV"]),
+         "144 sensitivity cases"),
     ]:
         mid = x + 124
         arrow(mid, 62, 74)
-        ax.add_patch(Rectangle((x, 77), 248, 135, fc=tint(colour, .06), lw=0))
+        ax.add_patch(Rectangle((x, 77), 248, 143, fc=tint(colour, .06), lw=0))
         line(x, 77, x+248, 77, colour, 2)
         text(mid, 92, title, 11.3, "center", colour, True)
         text(mid, 109, first, 9.8, "center", INK, True)
         text(mid, 127, second, 8.8, "center")
         arrow(mid, 141, 152)
         text(mid, 164, result, 10.1, "center", colour, True)
-        text(mid, 182, detail[0], 9.25, "center")
-        text(mid, 197, detail[1], 9.25, "center")
-        line(mid, 212, mid, 225, INK, 1.1)
-    line(124, 225, 386, 225, INK, 1.1)
-    arrow(255, 225, 238)
-    text(255, 251, "Weight each configuration by its assigned floor area", 10.4, "center", INK, True)
-    text(255, 268, "Annual energy totals (TWh/year) and share of NFA with a surplus (%)", 9.4, "center")
-    line(0, 281, 510, 281)
-    text(255, 296, "Compare building demand and on-site PV with five national projections for 2040",
+        line(mid, 220, mid, 233, INK, 1.1)
+
+    # Read in Table 2 order, using the same artwork as the later figures.
+    from stock_inputs import PATHWAYS
+    for i, name in enumerate(PATHWAYS.values()):
+        x, y = (24, 136)[i % 2], 184 + 20*(i // 2)
+        pathway_icon(ax, x, y, name, size=13)
+        text(x+11, y, name, 9.5)
+    text(386, 184, "Three PV uptake levels per profile", 9.5, "center")
+    text(386, 204, "25%, 40% or 55% of NFA with PV", 9.5, "center")
+    line(124, 233, 386, 233, INK, 1.1)
+    arrow(255, 233, 246)
+    text(255, 259, "Weight each configuration by its assigned floor area", 10.4, "center", INK, True)
+    text(255, 276, "Annual energy totals (TWh/year) and share of NFA with a surplus (%)", 9.4, "center")
+    line(0, 289, 510, 289)
+    text(255, 304, "Compare building demand and on-site PV with five national projections for 2040",
          9.6, "center", BLUE, True)
     return save(fig, "catalogue_workflow")
 
 
 @styled
-def pairs():
-    """Equal-weight catalogue surplus frequencies on a single 0–100% domain."""
+def pairs(df):
+    """Every annual balance, grouped two ways. Only the point layers are rasterised."""
     from catalogue_views import sheet, tint
     from figure_style import ENVELOPE, PV_LEVELS
 
-    data = table("positive_energy_shares_summary")
     systems = {"WP_Luft": "Air-source HP", "WP_Sole": "Ground-source HP",
                "WP_Sole_fc": "Ground HP, free cooling", "WP_Wasser": "Groundwater HP",
-               "FW_Wien": "Vienna district heat", "FW_erneuerbar": "Renewable district heat",
-               "Biomasse": "Biomass", "Erdgas": "Gas", "Oel": "Oil", "Elektro": "Direct electric"}
-    absent = data.loc[data.spalte.eq("0.0") & data.kriterium.isin(["strom_positiv", "pe_positiv"])]
-    assert len(absent) == 2*len(GEOMETRIES) and absent.anteil.eq(0).all()
-    fig, ax, text, line = sheet(486)
-    text(0, 9, "Configurations with an annual surplus (%)", 10.1, bold=True)
-    for x, name, symbol, colour in [(309, "Electricity", "o", PURPLE), (389, "Primary energy", "D", PRIMARY)]:
-        ax.scatter(x, 9, marker=symbol, s=22, facecolor=colour if symbol == "o" else "white",
+               "FW_Wien": "Vienna district heat", "FW_erneu": "Renewable district heat",
+               "Bio": "Biomass", "Erdgas": "Gas", "Oel": "Oil", "Elektro": "Direct electric"}
+    assert len(df) == 43200 and df.index.is_unique
+    packages = df.envelope.map({"Neu_10cm": "10 cm", "Neu_20cm": "20 cm",
+                                "Neu_30cm": "30 cm"}).fillna("Original")
+    assert df.loc[packages == "Original", "envelope"].nunique() == 6
+    indicators = [("electricity", "Electricity", PURPLE, "o", -5.3),
+                  ("primary", "Primary energy", PRIMARY, "D", 5.3)]
+    fig, ax, text, line = sheet(637)
+    text(0, 9, "Annual balance per m² of net floor area", 10.5, bold=True)
+    for (field, label, colour, marker, offset), x in zip(indicators, [294, 390]):
+        ax.scatter(x, 9, marker=marker, s=22, facecolor=colour if marker=="o" else "white",
                    edgecolor=colour, lw=1.1)
-        text(x+8, 9, name, 8.8, colour=colour, bold=True)
-    line(0, 23, 510, 23)
-    text(0, 37, "A   Archetype and PV system size", 9.8, bold=True)
-    text(510, 37, "No surplus without PV", 8.8, "right")
-    text(0, 256, "B   Heat supply and envelope package", 9.8, bold=True)
-    groups = [
-        (GEOMETRIES, ["0.3", "0.7", "0.9"], ["PV30", "PV70", "PV90"], 56, PV_LEVELS),
-        (systems, ["unsaniert", "10 cm", "20 cm", "30 cm"], list(ENVELOPE),
-         275, list(ENVELOPE.values()))]
-    for labels, levels, titles, y0, colours in groups:
+        text(x+8, 9, label, 9, colour=colour, bold=True)
+    text(0, 26, "Each mark represents one configuration. The vertical line marks zero. Percentages give the share above zero.", 8.4)
+    line(0, 37, 510, 37)
+
+    # A single linear scale keeps deficits comparable across indicators and panels.
+    # A deterministic vertical jitter separates coincident marks without moving an x value.
+    rng = np.random.default_rng(42)
+    low, high, width = -1120, 400, 68
+    panels = [
+        (49, "A   Archetype and PV size", GEOMETRIES, df.geometry, df.roof_pv,
+         ["PV0", "PV30", "PV70", "PV90"], ["#97A2AD", *PV_LEVELS]),
+        (339, "B   Heat supply and envelope", systems, df.heat_supply, packages,
+         list(ENVELOPE), list(ENVELOPE.values()))]
+    for top, title, labels, rows, cols, levels, colours in panels:
+        text(0, top, title, 10, bold=True)
+        text(509, top, "Annual balance (kWh/m²)   ·   Surplus share (%)", 8.5, "right")
+        grouped = df.groupby([rows, cols], sort=False)
+        assert set(rows) == set(labels) and set(cols) == set(levels)
+        assert grouped.size().sum() == len(df)
         for i, (key, label) in enumerate(labels.items()):
-            y = y0+32+16*i
-            if labels is GEOMETRIES:
-                c = BLUE if key.startswith("NiWo") else ORANGE
-                fill = tint(c, .033+.017*int(key[-2]))
-                ax.add_patch(Rectangle((0, y-7.5), 2.2, 15, color=c, lw=0))
-            else:
-                fill = "#EFF4F7" if i % 2 == 0 else "#F9FBFC"
-            ax.add_patch(Rectangle((0, y-7.5), 510, 15, color=fill, lw=0, zorder=-1))
-            text(5, y, label, 8.8)
-        pitch = 404 / len(levels)
-        for j, (level, title, hue) in enumerate(zip(levels, titles, colours)):
-            g = data[data.spalte.eq(level)].pivot(index="zeile", columns="kriterium", values="anteil").loc[list(labels)]
-            left, width = 115+j*pitch, pitch-18
-            centre = left+width/2
-            line(left, y0+6, left+width, y0+6, hue, 2)
-            text(centre, y0-2, title, 8.8, "center", INK, True)
-            for x in (0, 50, 100):
-                text(left+width*x/100, y0+15, str(x), 8.8, "center")
-            for i, pair in enumerate(g.itertuples()):
-                x1, x2 = left+width*pair.strom_positiv, left+width*pair.pe_positiv
-                y = y0+32+16*i
-                line(left, y, left+width, y, "#CAD5DC", .5)
-                line(x1, y, x2, y, "#667E8E", 1.05)
-                # Retain exact horizontal coordinates where the two symbols overlap.
-                dy = 3.2 if abs(x1-x2) < 6.3 else 0
-                ax.scatter(x1, y-dy, marker="o", s=18, color=PURPLE, zorder=3)
-                ax.scatter(x2, y+dy, marker="D", s=15, facecolor="white", edgecolor=PRIMARY, lw=1, zorder=3)
-    line(0, 467, 510, 467)
-    text(0, 479, "Closely spaced points are separated vertically. HP = heat pump. Original includes the six age classes.", 8.8)
-    return save(fig, "catalogue_pairs")
+            y = top + 50 + 24*i
+            hue = BLUE if labels is systems or key.startswith("NiWo") else ORANGE
+            fill = tint(hue, .064 if i%2 == 0 else .019)
+            ax.add_patch(Rectangle((0, y-11.7), 510, 23.4, color=fill, lw=0, zorder=-3))
+            text(2, y, label, 8.35)
+        for j, (level, colour) in enumerate(zip(levels, colours)):
+            left = 111 + j*100
+            text(left+45, top+15, level, 8.9, "center", INK, True)
+            line(left, top+22, left+96, top+22, colour, 1.65)
+            zero = left-low*width/(high-low)
+            text(left, top+30, "−1,120", 8.15)
+            text(zero, top+30, "0", 8.15, "center")
+            text(left+width, top+30, "400", 8.15, "center")
+            text(left+96, top+30, "%", 8.15, "right", INK, True)
+            ax.plot([zero, zero], [top+38, top+278], lw=.55, color="#465B70", zorder=2)
+            for i, key in enumerate(labels):
+                group = grouped.get_group((key, level))
+                assert len(group) == (1080 if labels is GEOMETRIES else 2880 if level == "Original" else 480)
+                for field, _, ink, marker, dy in indicators:
+                    values = group[field+"_balance"].to_numpy()
+                    assert (values >= low).all() and (values <= high).all()
+                    positive = np.count_nonzero(values > 0)
+                    assert positive == group[field+"_positive"].sum()
+                    y = top + 50 + 24*i + dy
+                    x = left + (values-low)*width/(high-low)
+                    filled = marker == "o"
+                    ax.scatter(x, y+rng.uniform(-3.65, 3.65, len(group)), marker=marker,
+                               s=.64 if filled else .86, facecolors=ink if filled else "none",
+                               edgecolors=ink, linewidths=0 if filled else .22, alpha=.29 if filled else .40,
+                               rasterized=True, zorder=1)
+                    text(left+96, y, f"{100*positive/len(group):.1f}", 8.25, "right", ink, True)
+    line(0, 627, 510, 627)
+    with plt.rc_context({"savefig.dpi": 360}):
+        return save(fig, "catalogue_pairs")
 
 
 @styled
@@ -200,7 +221,7 @@ def draw():
     from catalogue_comparison import stock_path, roof_example, matched_changes, scenarios
     from catalogue_release import export
     from benchmarks import user_threshold_figure
-    from paper_figures import cohorts
+    from paper_figures import cohorts, flows
     from figure_style import style_supplement
     from catalogue_types import heating, demand_panels
     from transition_views import draw as transitions
@@ -213,7 +234,8 @@ def draw():
              "catalogue_changes": matched_changes(), "catalogue_geometry": geometry(),
              "catalogue_scenarios": scenarios(), **transitions(),
              "catalogue_mapping": paired_sets(),
-             "catalogue_pairs": pairs(),
+             "catalogue_pairs": pairs(df),
+             "stock_transformation": flows(table("measures_v7")),
              "user_electricity_threshold": user_threshold_figure(table("user_electricity_threshold"))}
     for fig in cohorts(table("pv_heat_sensitivity"), table("pv_cohort_shares")):
         plt.close(fig)
