@@ -2,13 +2,15 @@
 
 ## 3.1 How heating demand and on-site generation vary across archetypes
 
-For the 1960–79 envelope preset, median annual space heating demand in **V7** is 260.3 kWh/m² of conditioned GFA for a single-storey detached house, 216.9 for a two-storey detached house and 97.3 for a seven-storey apartment block (@fig-heating-plausibility). The first two geometries represent the distinction tested in Section 3.5. Both are available in the catalogue even though the reference stock assigns both heights to the two-storey archetype.
+We compared simulated annual space heating demand with the draft Austrian National Building Renovation Plan (NGRP) [@oib2025ngrpmay, Table 53] and the Austrian TABULA residential typology [@amtmann2014tabula, Tables 2–5] to assess how closely the catalogue represents the existing stock (@fig-heating-plausibility).
+
+The median ratio of simulated to reference demand was 1.08 across the 60 combinations of geometry and construction period covered by the NGRP and 1.01 across the 42 residential combinations covered by TABULA. Of the latter, 25 fell within the published ranges. Eight low-rise combinations exceeded the upper bounds and nine larger apartment blocks fell below the lower bounds.
+
+The 1960–79 envelope preset illustrates how heating demand varies with building height and type within one construction period. Median annual demand in **V7** was 260.3 kWh/m² of conditioned GFA for a single-storey detached house, 216.9 for a two-storey detached house and 97.3 for a seven-storey apartment block. The reference stock assigns both detached-house heights to the two-storey archetype. Section 3.5 tests how distinguishing them affects the national estimates.
 
 The earlier V5 medians nearly coincide with **V7** for these three examples. For the 1990–99 office archetype, the median falls from 57.5 in V5 to 47.8 kWh/(m² GFA·a) in **V7**, crossing the renovation-plan reference of 53.7. This difference measures the joint change of simulation settings (Section S5).
 
 ![Annual space heating demand by geometry, original construction period and envelope package per m² of conditioned gross floor area. The solid line and band give the **V7** median and 5th–95th percentiles. The dashed line gives the V5 median for the same configurations. Diamonds show renovation-plan values and squares show TABULA estimates with their ranges. Warm and blue backgrounds distinguish residential and non-residential uses. Opposing hatches connect the indicative OIB renovation and new-build references for alternative assessment paths. The dashed segment marks the pre-2030 new-build reference for path 1 (Section S3). The icons are schematic. The names give use and storey count. @tbl-geometric-archetypes links them to the catalogue codes.](results/figures/heating_demand_plausibility_linear_v5_v7.svg){#fig-heating-plausibility fig-alt="Ten panels compare heating demand for six original envelope classes and three improvement packages. The two detached-house types differ most for the 1919–44 class."}
-
-The median ratio of simulated to reference space heating demand was 1.08 for the renovation plan (60 geometry–period combinations) and 1.01 for TABULA (42 residential combinations) (@fig-heating-plausibility). Of the latter, 25 fell within the published range. Eight low-rise combinations exceeded it and nine larger apartment blocks fell below it.
 
 The hatched bands in @fig-heating-plausibility show how demand for the three envelope packages compares with indicative Austrian reference values. The simulation weather, volume conventions and use profiles differ from the reference assumptions, so the comparisons cannot establish compliance (Section S3).
 

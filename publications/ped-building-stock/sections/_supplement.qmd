@@ -151,8 +151,6 @@ We matched all 43,200 **V7** configurations to V5 by configuration identifier (`
 
 : Recorded settings in the [input comparison](results/tables/dataset_differences_v5_v7_summary.csv). Heating set points change in 19,200 configurations. Cooling set points and plug-load presets change in all configurations. Among the 21,600 **V5** flexible configurations, `Tsetheat_flex − Tsetheat_min` equals 4 K in 15,840 and 2 K in 5,760. **V7** records 2 K throughout. {#tbl-v5-v7-parameters}
 
-**Active settings.** The ventilation mode label changes in every row. The fraction of mechanically ventilated NFA changes in 1,320 configurations, from zero to one. In 1,920 configurations with 30 cm insulation, the cooling period changes from inactive to May–September and the system changes to a multi-split unit. Cooling electricity rises from zero to 0.72–6.09 kWh/(m² NFA·a) in these configurations. In 5,760 rows **V7** omits the renovation, mobility and PV preset labels. Renovation shares, electric mobility demand, module area and installed capacity match V5. Total PV output per building also matches. Small changes in modelled NFA affect specific yields.
-
 The median paired change in annual heating demand is −3.74 kWh/m² NFA (5th–95th percentiles −22.03 to +0.02). The corresponding medians for unrefurbished, 10, 20 and 30 cm envelopes are −0.03, −13.00, −7.95 and −2.95 kWh/m² NFA. The median paired change in electricity demand is +3.84 kWh/m² NFA. The median of the full distribution falls from 43.79 in V5 to 38.86 in **V7**. These statistics differ because configurations change rank. For heat pumps, median paired increases range from 1.58 to 2.79 kWh/m² NFA. Direct electric heating shows a decrease of 1.70 kWh/m² NFA. [Paired distributions](results/tables/energy_demand_and_pv_v5_v7_summary.csv)
 
 Median user electricity rises by 6.22 kWh/m² NFA in residential configurations. It falls by 5.78, 5.14 and 32.51 kWh/m² NFA for NiWo_1G, NiWo_2G and NiWo_3G, respectively. In the same order, median DHW changes are −0.025 for housing and +0.016, −0.026 and +0.018 kWh/m² NFA for the three non-residential classes. [Changes at fixed 2040 floor areas](results/tables/profile_effects_v5_v7.csv)
@@ -410,6 +408,8 @@ In the [four reweighted controls](results/tables/crossed_v7.csv), reduced growth
 
 ### S16 Eligible heating and cooling energy {#sec-flex-operation}
 
+For 155 matched heat-pump pairs in heavy new buildings, we varied flexible control from zero to 50% of eligible new NFA. Surplus PV and a wind signal activate heating and cooling [@schneider2025declaration]. We distinguish annual changes from consumption attributed to signal hours.
+
 **Eligibility and control.** Heavy construction (204 Wh/(m² K)) represents high thermal capacity. Structural materials are unspecified. Eligible pairs have positive new-build area in 2024–2040 and both operating modes. Geometry, envelope, heat supply, PV size, climate and thermal mass match within each pair. Heating and cooling set points change by +2 K and −2 K, respectively. We checked thermal cooling, cooling electricity and flexible cooling output for each pair.
 
 We define flexibility windows using the Austrian 2020 wind signal for consistency with the klimaaktiv declaration method [@schneider2025declaration]. The signal is active above 50% of nominal wind capacity, covering 21.1% of reference hours (signal ID 10). We report two shares of total annual grid imports: electricity supplied to flexible loads during these windows (`VRGrid_to_flex`), and that quantity plus minimum-load imports attributed to the same windows (`VRGrid_to_min`). The denominator also includes ordinary imports (`Grid_to_min`) and excludes on-site PV consumption. For each group, we sum annual imports by channel across its floor area before calculating the shares. These totals cannot identify how much electricity use shifted from other hours.
@@ -462,6 +462,8 @@ We define flexibility windows using the Austrian 2020 wind signal for consistenc
 The 155 heat-pump pairs represent 17.39 million m² of new construction. At 50% participation (@tbl-flex-heat-cool), annual electricity demand rises by 15.7 GWh. On-site PV use increases by 24.3 GWh, reducing imports by 8.6 GWh. The 28.0 GWh supplied by the grid to flexible loads during wind windows measure gross supply. Estimating displacement between hours requires time-aligned loads.
 
 ### S17 PV uptake assumptions
+
+We crossed four residential heating mixes with five PV allocations in each of the **Main** and **Efficiency** scenarios. We held cohort areas fixed and varied PV uptake by renovation status (@tbl-pv-uptake-design).
 
 **Cohort heating tests.** We assigned fixed transitions first and distributed the remaining area proportionally within eligible groups. We retained existing heat-pump technology where possible and used air-source units for conversions without a specified technology. District heat followed the climate assignment. The allocation respects envelope eligibility and permitted transitions. Geometry approximates access to district heat because the cohorts contain no settlement or network identifiers.
 
