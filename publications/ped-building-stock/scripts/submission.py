@@ -483,10 +483,28 @@ def build():
         print(path.name,path.stat().st_size)
 
 
+def manuscript_references(html):
+    """Keep the paper's own bibliography visible in the Quarto book."""
+    # Book rendering hides chapter bibliographies and redirects citations to
+    # the book-wide references page. The paper has its own References section.
+    refs = set(re.findall(r'\bid="(ref-[^"]+)"', html))
+    cited = set(re.findall(r'href="(?:\.\./\.\./references\.html)?#(ref-[^"]+)"', html))
+    if not cited or cited - refs:
+        raise ValueError(f"Check manuscript references: {sorted(cited - refs)}")
+    html, count = re.subn(
+        r'<div\b[^>]*\bid="refs"[^>]*>',
+        lambda m: re.sub(r'\s+style="display:\s*none;?"', '', m[0]),
+        html,
+    )
+    if count != 1:
+        raise ValueError(f"Expected one manuscript bibliography, found {count}")
+    return html.replace('href="../../references.html#ref-', 'href="#ref-')
+
+
 def pages():
-    """Version both inline images and lightbox targets after the public Quarto render."""
+    """Prepare the paper's references and figures after the public Quarto render."""
     page = ROOT.parents[1] / "_publication/publications/ped-building-stock/manuscript.html"
-    html = page.read_text(encoding="utf-8")
+    html = manuscript_references(page.read_text(encoding="utf-8"))
     figures = {m[2] for block in parts() for m in FIG.finditer(block)}
     figures.update(ICON.findall(''.join(parts())))
     # Keep decorative table symbols out of the enlarged figure gallery.
