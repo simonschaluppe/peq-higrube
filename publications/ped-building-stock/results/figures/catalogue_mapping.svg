@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
   "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="524.4pt" height="738.4pt" viewBox="0 0 524.4 738.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="530.795688pt" height="738.4pt" viewBox="0 0 530.795688 738.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
  <metadata>
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
@@ -21,8 +21,8 @@
  <g id="figure_1">
   <g id="patch_1">
    <path d="M -0 738.4
-L 524.4 738.4
-L 524.4 0
+L 530.795688 738.4
+L 530.795688 0
 L -0 0
 z
 " style="fill: #ffffff"/>
@@ -1023,16 +1023,16 @@ L 517.2 698.2
     <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="24.2" y="16.784297" transform="rotate(-0 24.2 16.784297)">How does mapping detached houses by height affect the annual electricity balance?</text>
    </g>
    <g id="text_3">
-    <text style="font-size: 8.9px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="24.2" y="31.655844" transform="rotate(-0 24.2 31.655844)">Demand follows the original loads for each mapping. PV30 covers 30% of each reference roof area.</text>
+    <text style="font-size: 8.9px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="24.2" y="31.655844" transform="rotate(-0 24.2 31.655844)">Original demand for each mapping. Every building has PV30 (module area equal to 30% of reference roof area).</text>
    </g>
    <g id="text_4">
     <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="7.2" y="50.042156" transform="rotate(-0 7.2 50.042156)">B</text>
    </g>
    <g id="text_5">
-    <text style="font-weight: 700; font-size: 9.3px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="24.2" y="49.729891" transform="rotate(-0 24.2 49.729891)">How does this change in mapping affect the benefit of giving taller buildings PV first?</text>
+    <text style="font-weight: 700; font-size: 9.3px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="24.2" y="49.729891" transform="rotate(-0 24.2 49.729891)">How does the surplus share change from Low-rise first to Tall first?</text>
    </g>
    <g id="text_6">
-    <text style="font-size: 8.9px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="24.2" y="64.655844" transform="rotate(-0 24.2 64.655844)">Annual electricity demand is fixed at 30 TWh and installed PV capacity at 29.54 GWp.</text>
+    <text style="font-size: 8.9px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="24.2" y="64.655844" transform="rotate(-0 24.2 64.655844)">Each profile has 30 TWh/year of electricity demand and 29.54 GWp of PV. Shares refer to total NFA.</text>
    </g>
    <g id="text_7">
     <text style="font-weight: 700; font-size: 8.8px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="21.2" y="87.593875" transform="rotate(-0 21.2 87.593875)">Joint mapping</text>
@@ -1059,10 +1059,10 @@ L 517.2 698.2
     <text style="font-size: 8.4px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #182f42" x="66.2" y="125.517875" transform="rotate(-0 66.2 125.517875)">split (%)</text>
    </g>
    <g id="text_15">
-    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #182f42" x="111.2" y="109.485062" transform="rotate(-0 111.2 109.485062)">Original</text>
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #182f42" x="112.2" y="109.485062" transform="rotate(-0 112.2 109.485062)">Original</text>
    </g>
    <g id="text_16">
-    <text style="font-size: 8.4px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #182f42" x="111.2" y="125.517875" transform="rotate(-0 111.2 125.517875)">NFA (%)</text>
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #182f42" x="112.2" y="125.517875" transform="rotate(-0 112.2 125.517875)">class (%)</text>
    </g>
    <g id="text_17">
     <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #182f42" x="161.2" y="109.517875" transform="rotate(-0 161.2 109.517875)">Demolition</text>
@@ -1074,7 +1074,7 @@ L 517.2 698.2
     <text style="font-weight: 700; font-size: 8.6px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #182f42" x="271.2" y="109.539469" transform="rotate(-0 271.2 109.539469)">A   Annual balance (TWh/year)</text>
    </g>
    <g id="text_20">
-    <text style="font-weight: 700; font-size: 8.6px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #182f42" x="436.2" y="109.573062" transform="rotate(-0 436.2 109.573062)">B   Gain in surplus share (pp)</text>
+    <text style="font-weight: 700; font-size: 8.6px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #182f42" x="436.2" y="109.539469" transform="rotate(-0 436.2 109.539469)">B   Surplus share change (pp)</text>
    </g>
    <g id="text_21">
     <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #182f42" x="198.2" y="125.517875" transform="rotate(-0 198.2 125.517875)">−3</text>
@@ -1389,7 +1389,7 @@ L 517.2 698.2
     <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #182f42" x="510.2" y="635.517875" transform="rotate(-0 510.2 635.517875)">8</text>
    </g>
    <g id="text_125">
-    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="7.2" y="654.517875" transform="rotate(-0 7.2 654.517875)">Medians for 48 profiles</text>
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="7.2" y="654.517875" transform="rotate(-0 7.2 654.517875)">Medians for 48 stock profiles</text>
    </g>
    <g id="text_126">
     <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: end; fill: #182f42" x="227.2" y="654.517875" transform="rotate(-0 227.2 654.517875)">Balance (A)</text>
@@ -1401,7 +1401,7 @@ L 517.2 698.2
     <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: end; fill: #182f42" x="407.2" y="654.517875" transform="rotate(-0 407.2 654.517875)">Tall first</text>
    </g>
    <g id="text_129">
-    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: end; fill: #182f42" x="514.2" y="654.485062" transform="rotate(-0 514.2 654.485062)">Paired gain (B)</text>
+    <text style="font-weight: 700; font-size: 8.4px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: end; fill: #182f42" x="514.2" y="654.485062" transform="rotate(-0 514.2 654.485062)">Paired change (B)</text>
    </g>
    <g id="text_130">
     <text style="font-size: 8.5px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="23.2" y="675.545469" transform="rotate(-0 23.2 675.545469)">Joint mapping</text>
@@ -1434,7 +1434,7 @@ L 517.2 698.2
     <text style="font-weight: 700; font-size: 8.65px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: end; fill: #182f42" x="514.2" y="690.586859" transform="rotate(-0 514.2 690.586859)">+7.6 pp</text>
    </g>
    <g id="text_140">
-    <text style="font-size: 8.5px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="7.2" y="711.545469" transform="rotate(-0 7.2 711.545469)">B shows the share of total NFA with a surplus under Tall first minus Low-rise first, in percentage points (pp).</text>
+    <text style="font-size: 8.5px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="7.2" y="711.545469" transform="rotate(-0 7.2 711.545469)">Original class = NFA in original envelope classes. B = Tall first minus Low-rise first in percentage points (pp).</text>
    </g>
    <g id="text_141">
     <text style="font-weight: 700; font-size: 8.6px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="25.2" y="724.539469" transform="rotate(-0 25.2 724.539469)">Highlighted profile    ·    A   −1.54 to +2.43 TWh/year    ·    B   +4.97 to +7.60 pp</text>
