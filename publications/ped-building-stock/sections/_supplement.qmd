@@ -215,7 +215,7 @@ The [data dictionary](https://github.com/simonschaluppe/peq-higrube/blob/8395413
 
 [Surplus frequencies by configuration group](results/tables/positive_energy_shares_summary.csv) · [Minimum PV size](results/tables/pv_minimum_coverage_summary.csv)
 
-**Using the processed files.** The [**V7** catalogue and weights](https://raw.githubusercontent.com/simonschaluppe/peq-higrube/8395413857c2cd59bb4a2e762ff2c915535ab7ee/publications/ped-building-stock/results/tables/PED-catalogue-v7.zip) retain the export balance as `primary_raw`. Use `primary_balance` for classification. Correcting DHW in the renewable district heat preset reduces the number of positive primary energy balances from 9,313 to 9,272. All 41 changed classifications are already reflected in the published indicators. Applying the correction again would double-count it. The example script reproduces the four-storey residential configuration from @tbl-catalogue-summary and aggregates the reference stock and four stock scenarios.
+**Using the processed files.** The [**V7** catalogue and weights](https://raw.githubusercontent.com/simonschaluppe/peq-higrube/8395413857c2cd59bb4a2e762ff2c915535ab7ee/publications/ped-building-stock/results/tables/PED-catalogue-v7.zip) [@schneider2026catalogue] retain the export balance as `primary_raw`. Use `primary_balance` for classification. Correcting DHW in the renewable district heat preset reduces the number of positive primary energy balances from 9,313 to 9,272. All 41 changed classifications are already reflected in the published indicators. Applying the correction again would double-count it. The example script reproduces the four-storey residential configuration from @tbl-catalogue-summary and aggregates the reference stock and four stock scenarios.
 
 #### Checking the original export with a district heating example
 
@@ -741,7 +741,7 @@ The 2026 study aggregates non-building sites into two land classes. Its estimate
 
 **Reconciliation.** We retained the published UBA totals, leaving the 0.1 TWh/year rounding discrepancy in the first row unallocated. The model covers roofs only. The UBA building category also includes façades. The full building residual falls to roofs only if façade generation is zero. We varied site assumptions independently of the national projections.
 
-![PV generation required from buildings and realisable generation on roofs and façades. Each case deducts its own potential at other sites from the Transition projection of 41.39 TWh/year. The last column compares total potential with the projection (@tbl-site-audit and @tbl-site-2026).](results/figures/site_potentials.svg){#fig-site-potentials fig-alt="Only the accelerated 2023 case and the High 2026 case have building potential above the residual requirement."}
+![PV generation required from buildings and realisable generation on roofs and façades. UBA 2023 denotes REP-0874 [@uba2023pvsites]. Each case deducts its own potential at other sites from the Transition projection of 41.39 TWh/year. The last column compares total potential with the projection (@tbl-site-audit and @tbl-site-2026).](results/figures/site_potentials.svg){#fig-site-potentials fig-alt="Only the accelerated 2023 case and the High 2026 case have building potential above the residual requirement."}
 
 #### On-site generation and additions at other sites
 

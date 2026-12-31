@@ -34,7 +34,7 @@ A **configuration** specifies one level of each of the seven dimensions in @tbl-
 
 : Reading one catalogue row. The first seven fields form the configuration key in the order shown. The annual values in the last two rows come from **V7** and are in kWh per m² NFA on the indicated energy basis. {#tbl-catalogue-summary}
 
-The [**V7** catalogue and weights](https://raw.githubusercontent.com/simonschaluppe/peq-higrube/8395413857c2cd59bb4a2e762ff2c915535ab7ee/publications/ped-building-stock/results/tables/PED-catalogue-v7.zip) link each configuration to its assigned NFA. [Section S8](#sec-stock-join) gives the identifiers and a worked example.
+The [**V7** catalogue and weights](https://raw.githubusercontent.com/simonschaluppe/peq-higrube/8395413857c2cd59bb4a2e762ff2c915535ab7ee/publications/ped-building-stock/results/tables/PED-catalogue-v7.zip) [@schneider2026catalogue] link each configuration to its assigned NFA. [Section S8](#sec-stock-join) gives the identifiers and a worked example.
 
 Each envelope class sets insulation, airtightness, ventilation, shading and the heating and cooling periods. The 20 and 30 cm packages enable cooling from May to September. Only the 30 cm package includes mechanical ventilation with heat recovery (@tbl-service-presets). Each heat supply preset specifies space heating, domestic hot water (DHW), generation efficiencies and cooling technology. Changing a preset can therefore alter several settings together.
 

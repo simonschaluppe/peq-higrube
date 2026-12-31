@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="never" default-locale="en-US">
   <info>
-    <title>Frontiers journals</title>
-    <id>http://www.zotero.org/styles/frontiers</id>
-    <link href="http://www.zotero.org/styles/frontiers" rel="self"/>
+    <title>Frontiers journals — PED building stock</title>
+    <id>https://github.com/simonschaluppe/peq-higrube/blob/main/publications/ped-building-stock/inputs/frontiers.csl</id>
+    <link href="http://www.zotero.org/styles/frontiers" rel="template"/>
     <link href="https://www.frontiersin.org/guidelines/author-guidelines" rel="documentation"/>
     <author>
       <name>Sebastian Karcher</name>
@@ -16,8 +16,8 @@
       <name>Patrick O'Brien</name>
     </contributor>
     <category citation-format="author-date"/>
-    <summary>Style for the Open Access Frontiers in ... Journals</summary>
-    <updated>2024-02-20T20:07:43+00:00</updated>
+    <summary>Frontiers author–date style adapted for proceedings punctuation and report numbers.</summary>
+    <updated>2026-12-31T00:00:00+01:00</updated>
     <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
   </info>
   <locale xml:lang="en">
@@ -77,8 +77,8 @@
       <if type="book">
         <text variable="title" font-style="italic" suffix="."/>
       </if>
-      <else-if type="chapter">
-        <text variable="title" quotes="true" suffix=","/>
+      <else-if type="chapter paper-conference" match="any">
+        <text variable="title" quotes="true"/>
       </else-if>
       <else>
         <text variable="title" suffix="."/>
@@ -148,6 +148,7 @@
                 <text macro="edition"/>
                 <text macro="editor"/>
               </group>
+              <text variable="number"/>
               <text macro="publisher"/>
             </group>
           </if>

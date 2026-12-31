@@ -41,6 +41,8 @@ Working title: **Annual Energy Surpluses in Austria’s Building Stock and Their
 
 ## Git, access and reproducibility
 
+- Refresh the individual Frontiers files in `submission/` on each revision with `python scripts/submission_files.py`. Keep private author notes out of Git and GitHub Pages. Create a submission ZIP only on explicit request.
+
 - For completed manuscript and website revisions, the project owner requests a commit, push and GitHub Pages publication by default unless the current request says otherwise. Commit the task's sources on main, render the public site from the repository root with `quarto render --profile publikation --no-execute`, and publish the reviewed public output to gh-pages. Verify the live manuscript and return its URL for review. Keep internal chapters, private files and journal upload packages out of the site.
 - Follow the existing repository's branch/review conventions. Merging, tagging, changing access permissions, creating repositories and journal submission require a separate request. Avoid editing another author's active files without coordination.
 - Do not commit credentials, private data, large raw datasets or unnecessary generated files. Check visibility of the repository before placing unpublished material in it; a branch does not provide privacy.

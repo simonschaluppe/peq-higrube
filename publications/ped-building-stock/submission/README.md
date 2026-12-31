@@ -14,7 +14,11 @@ Use the two Word documents and ten individual TIFF files. This guide is for the 
 | Supplementary material | [Supplement.docx](02-supplement/Supplement.docx) | Sections S1–S25, Tables S1–S37, one editable display equation, embedded Figures S1–S14 and supplementary references |
 | Figures | [03-figures](03-figures/) | Upload one TIFF per figure in numerical order. Each file contains all panels for that figure. |
 
-The [scope statement](https://github.com/simonschaluppe/peq-higrube/blob/main/publications/ped-building-stock/README.md#scope-statement-for-the-submission-portal) is available for the submission form.
+## Reading copies and portal text
+
+[Manuscript.pdf](05-proofs/Manuscript.pdf) and [Supplement.pdf](05-proofs/Supplement.pdf) are reading copies generated from the Word documents. Pagination can differ in Word. Upload a PDF only where the form asks for one.
+
+[Submission-Fields.md](06-portal/Submission-Fields.md) collects the scope statement, abstract, keywords, declarations, data and preprint citations, figure captions and alternative text for the form. Keep this guide and the field list for the authors.
 
 ## Figure index
 
@@ -60,4 +64,6 @@ For the initial submission, upload the supplement once, including its figures an
 
 The manuscript acknowledges and cites the [public discussion draft](https://github.com/simonschaluppe/peq-higrube/blob/0955f641051ce40381eced8ee18193582462fe74/publications/ped-building-stock/manuscript.html) archived on 30 December 2026. It includes the [updated author contributions](https://github.com/simonschaluppe/peq-higrube/commit/45a33793a2b1c9b4633ceed7b4eaef74f5ca5612). The 31 December export includes the revised methods, consistent terminology throughout both documents and updated figure labels. Table 3 distinguishes the four 2040 stock scenarios, 48 stock profiles and 144 sensitivity cases. The Word documents link to [archived results](https://github.com/simonschaluppe/peq-higrube/tree/f57f311b99aa67dba8c906074a5bb1cfc01f2781/publications/ped-building-stock/results) at revision `f57f311`.
 
-To reproduce the files, run `python scripts/submission.py` from the publication directory in the same checkout as this guide. The exporter writes the two documents and ten main TIFFs to `_preview/submission/` and the supplementary TIFFs to its `04-supplementary-figures/` subdirectory. The [project notes](https://github.com/simonschaluppe/peq-higrube/blob/main/publications/ped-building-stock/README.md#reading-and-rebuilding-the-paper) list the inputs and build steps.
+The manuscript cites 39 works and the supplement cites 31. They share 17 entries, giving 53 distinct works on the [combined page](https://simonschaluppe.github.io/peq-higrube/publications/ped-building-stock/manuscript.html#references). Schneider et al. (2026a) identifies the [V7 catalogue](https://github.com/simonschaluppe/peq-higrube/blob/8395413857c2cd59bb4a2e762ff2c915535ab7ee/publications/ped-building-stock/results/tables/PED-catalogue-v7.zip). Schneider et al. (2026b) identifies the discussion draft.
+
+Run `python scripts/submission_files.py` from the publication directory to refresh the individual files in folders 01–06. The [project notes](../README.md#reading-and-rebuilding-the-paper) list the inputs and build steps.

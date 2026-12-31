@@ -5,13 +5,13 @@ Use notebook 03 section 7 for print figures.
 Run with --review after the Quarto HTML render to pin the review data links.
 """
 import hashlib
+import json
 import os
 import re
 import shutil
 import sys
 import subprocess
 from pathlib import Path
-from zipfile import ZipFile, ZIP_DEFLATED
 
 from PIL import Image
 from docx import Document
@@ -109,7 +109,6 @@ def prepare(main, supp):
     def icon(m):
         return "![](" + Path(m[1]).stem + ".png){width=3.5mm}"
     main, supp = ICON.sub(icon, main), ICON.sub(icon, supp)
-    plate_files = []
     captions = []
     supplement_dir = OUT / "04-supplementary-figures"
     supplement_dir.mkdir(exist_ok=True)
@@ -125,11 +124,10 @@ def prepare(main, supp):
             prefix = "S" if is_supplement else ""
             plate = directory / f"Figure_{prefix}{int(label.removeprefix('S')):02}.tif"
             im.convert("RGB").save(plate, compression="tiff_lzw", dpi=(im.width*25.4/180,)*2)
-            # Keep S figures in the Word supplement and out of the main figure ZIP.
+            # Keep the supplementary plates embedded in the Word supplement.
             if is_supplement:
                 width = min(170, 172 * im.width / im.height)
                 return f"![{m[4]}]({basename}){{width={width:.1f}mm}}\n\n" + cap
-            plate_files.append(plate)
             captions.append(re.sub(r"(?<!\*)\(([A-D])\)(?!\*)",r"**(\1)**",cap))
             return ""
 
@@ -167,9 +165,6 @@ def prepare(main, supp):
 
     main = place_tables(FIG.sub(plate, main), True) + "\n# Figure captions\n\n" + "\n\n".join(captions)
     supp = place_tables(FIG.sub(plate, supp))
-    with ZipFile(OUT / "Figures.zip", "w", ZIP_DEFLATED) as z:
-        for path in plate_files:
-            z.write(path, path.name)
     return format_part(main), format_part(supp)
 
 
@@ -412,8 +407,10 @@ def style(path, supplement, figure_count):
             pf.left_indent=Mm(5)
             pf.first_line_indent=Mm(-5)
             pf.keep_together=True
-            for r in p.runs:
-                r.font.size=Pt(10.5)
+            # Include DOI and URL runs nested inside Word hyperlinks.
+            from docx.text.run import Run
+            for run in p._p.xpath(".//w:r"):
+                Run(run, p).font.size=Pt(10.5)
         if p.text in ("References", "Tables", "Figure captions"):
             pf.page_break_before=True
         if supplement and p.text.startswith(("S20 User electricity", "S21 PV allocation", "S25 National comparison")):
@@ -466,19 +463,62 @@ def style(path, supplement, figure_count):
     doc.save(path)
 
 
+def shared_references(documents):
+    """Disambiguate author–year citations once, then keep each paper's own sources."""
+    placeholder = "::: {#refs}\n:::"
+    pieces = []
+    for i, body in enumerate(documents):
+        if body.count(placeholder) != 1:
+            raise ValueError("Expected one References section per document")
+        body = body.replace(placeholder, "::: {#local-references}\n:::")
+        pieces.append(f"::::: {{#part-{i}}}\n\n{body}\n\n:::::")
+    markdown = "\n\n".join([*pieces, placeholder]) + "\n"
+    result = subprocess.run(
+        [PANDOC, "-f", "markdown-implicit_figures", "-t", "json", "--citeproc",
+         "--csl", ROOT/"inputs/frontiers.csl", "--bibliography", ROOT/"../../references.bib",
+         "--metadata", "lang=en-GB", "--fail-if-warnings"],
+        input=markdown.encode("utf-8"), stdout=subprocess.PIPE, cwd=TMP, check=True)
+    parsed = json.loads(result.stdout)
+    first, second, bibliography = parsed["blocks"]
+    attrs, entries = bibliography["c"]
+    assert attrs[0] == "refs"
+
+    def citation_ids(node):
+        if isinstance(node, dict):
+            if node.get("t") == "Cite":
+                for citation in node["c"][0]:
+                    yield "ref-" + citation["citationId"]
+            else:
+                for value in node.values():
+                    yield from citation_ids(value)
+        elif isinstance(node, list):
+            for value in node:
+                yield from citation_ids(value)
+
+    for i, part in enumerate((first, second)):
+        wrapper, blocks = part["c"]
+        assert wrapper[0] == f"part-{i}"
+        used = set(citation_ids(blocks))
+        keep = [entry for entry in entries if entry["c"][0][0] in used]
+        if not used or {entry["c"][0][0] for entry in keep} != used:
+            raise ValueError(f"Incomplete bibliography for part {i}")
+        local, = [b for b in blocks if b["t"] == "Div" and b["c"][0][0] == "local-references"]
+        local["c"] = [attrs, keep]
+        yield dict(parsed, blocks=blocks)
+
+
 def build():
     TMP.mkdir(parents=True,exist_ok=True)
     OUT.mkdir(parents=True,exist_ok=True)
     sources = parts()
-    for idx,md in enumerate(prepare(*sources)):
+    documents = prepare(*sources)
+    for idx,parsed in enumerate(shared_references(documents)):
         name=["Manuscript","Supplement"][idx]
         text=TMP/(name+".md")
-        text.write_text(md,encoding="utf-8")
+        text.write_text(documents[idx],encoding="utf-8")
         path=OUT/(name+".docx")
-        subprocess.run([PANDOC, text, "-f", "markdown-implicit_figures", "-t", "docx",
-                        "--citeproc", "--csl", ROOT/"inputs/frontiers.csl",
-                        "--bibliography", ROOT/"../../references.bib",
-                        "--metadata", "lang=en-GB", "-o", path],cwd=TMP,check=True)
+        subprocess.run([PANDOC, "-f", "json", "-t", "docx", "-o", path],
+                       input=json.dumps(parsed).encode("utf-8"),cwd=TMP,check=True)
         style(path, idx, len(FIG.findall(sources[idx])))
         print(path.name,path.stat().st_size)
 
