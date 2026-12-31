@@ -56,11 +56,11 @@ def roof_panel(fig, ax, text, line, data, refs, height):
         line(px, 53, px0, t, colour, .8)
 
     text(393, 33, "144 sensitivity cases", 8.85, bold=True)
-    text(393, 47, "48 per PV uptake level", 8.3)
+    text(393, 47, "48 profiles per level", 8.3)
     for i, (_, label, shape, face) in enumerate(SIZES):
         area_marker(ax, 397, 61+13*i, shape, face)
         text(405, 61+13*i, label + " million m²", 8.3)
-    text(393, 91, "Balance range", 8.4, bold=True)
+    text(393, 91, "Electricity balance range", 8.4, bold=True)
     matrix = data[data.family == MATRIX]
     for code, pct, colour in GROUPS:
         group = matrix[matrix.pv == code]
@@ -80,7 +80,7 @@ def roof_panel(fig, ax, text, line, data, refs, height):
             ax.add_patch(Rectangle((389, py - 17), 121, 34, fc="#E6EFF9", lw=0, zorder=-2))
         line(392, py - 17, 510, py - 17)
         ax.add_patch(Rectangle((394, py-8), 6, 6, fc=colour, lw=0))
-        text(405, py - 5, f"{pct}% NFA with PV", 8.4, colour=colour, bold=True)
+        text(405, py - 5, f"{pct}% PV uptake", 8.4, colour=colour, bold=True)
         text(393, py + 9, f"{signed(group.balance_TWh.min())} to {signed(group.balance_TWh.max())}", 9)
     named = data.set_index("scenario").loc[list(PATHWAYS)]
     labels = {"Main": (32.85, 45.37), "District heating": (35.47, 45.37),
@@ -176,7 +176,7 @@ def national_panel(ax, text, line, sites, target):
     for x, (case, label) in zip([171, 279, 416], ADDITIONS):
         volume = rows[rows.case == case].iloc[0][SITE_FIELDS[1:]].sum()
         text(x, 633, f"{label}   {volume:.2f}", 8.4)
-    text(0, 648, "Blue shading marks cases where buildings with PV account for 40% of net floor area (NFA).", 8.3)
+    text(0, 648, "Blue shading identifies 40% PV uptake. NFA denotes net floor area.", 8.3)
 
 
 @styled
@@ -194,13 +194,13 @@ def cohorts(data):
     assert len(data) == 40 and (data.balance_TWh > 0).sum() == 8
     np.testing.assert_allclose(data.pv_TWh - data.demand_TWh, data.balance_TWh)
     fig, ax, text, line = sheet(490)
-    text(0, 9, "Cohort PV allocations and residential heat supply in 2040", 10.6, bold=True)
+    text(0, 9, "PV uptake by cohort and residential heat supply in 2040", 10.6, bold=True)
     text(509, 9, "TWh/year", 9, "right", bold=True)
     line(0, 22, 510, 22)
-    text(0, 35, "PV allocation", 8.8, bold=True)
+    text(0, 35, "PV uptake", 8.8, bold=True)
     text(92, 35, "Targets", 8.8, "center", bold=True)
     text(166, 35, "On-site PV", 8.8, "center", bold=True)
-    text(266, 35, "Building demand", 8.8, "center", bold=True)
+    text(266, 35, "Electricity demand", 8.8, "center", bold=True)
     text(421, 35, "Annual electricity balance", 8.8, "center", bold=True)
     text(78, 52, "DH", 8.8, "center")
     text(106, 52, "HP", 8.8, "center")

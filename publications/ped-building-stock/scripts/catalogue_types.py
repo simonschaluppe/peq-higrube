@@ -87,6 +87,12 @@ def restyle_panel(ax, geom, title, colours, legend=False):
         ax.set_xlim(-.52, len(keys)-.48)
         for i, g in enumerate(keys):
             type_band(ax, g, i)
+    else:
+        labels = {"Natural gas": "Gas", "DH Vienna mix": "Vienna district heat",
+                  "DH renewable": "Renewable district heat", "GSHP": "Ground-source HP",
+                  "Air-to-water HP": "Air-source HP"}
+        ticks = [item.get_text() for item in ax.get_xticklabels()]
+        ax.set_xticks(ax.get_xticks(), [labels.get(t, t) for t in ticks], rotation=90)
     for marker in ax.lines:
         old = to_hex(marker.get_color())
         marker.set_color(colours[old])

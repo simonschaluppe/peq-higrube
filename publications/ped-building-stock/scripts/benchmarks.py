@@ -690,7 +690,7 @@ def geometry_figure(results):
     fig, axes = plt.subplots(1, 3, figsize=(7.45, 3.2), sharey=True, layout="constrained")
     y = np.arange(len(order))[::-1]
     for ax, field, title in zip(axes, ["positive_pct","equipped_pct","fixed_area_gap_TWh"],
-            ["A   Surplus NFA (%)", "B   NFA with PV (%)", "C   Balance (TWh)"]):
+            ["A   Surplus share (%)", "B   PV uptake (%)", "C   Balance (TWh/year)"]):
         band = data.groupby("strategy")[field].agg(["min","median","max"]).loc[order]
         ax.axvline(band.loc["Uniform","median"], color="#9d9d9d", lw=.9, ls="--")
         ax.hlines(y, band["min"], band["max"], color=[PRIORITY.get(k, INK) for k in order], lw=2)
@@ -699,7 +699,7 @@ def geometry_figure(results):
         ax.set_title(title, fontsize=10, loc="left")
         ax.set_ylim(-.6,4.6)
         ax.grid(axis="x", alpha=.15)
-        ax.set_xlabel("Fixed equipped NFA" if field=="fixed_area_gap_TWh" else "Balanced stock")
+        ax.set_xlabel("Fixed equipped NFA" if field=="fixed_area_gap_TWh" else "Fixed capacity (29.54 GWp)")
     return save(fig, "geometry_priority")
 
 
@@ -831,15 +831,15 @@ def balance_figure(curves):
     panels = [
         ("A   Uniform on-site PV uptake", [
             ("Transition", "Uniform", "30 TWh/year", TEAL, "o", "-"),
-            ("0.0", "Uniform", "Original V7 loads", PURPLE, "s", "--")]),
-        ("B   Building demand of 30 TWh/year", [
+            ("0.0", "Uniform", "Original demand", PURPLE, "s", "--")]),
+        ("B   Demand of 30 TWh/year", [
             ("Transition", k, label, PRIORITY[k], mark, line)
             for k, label, mark, line in zip(PRIORITY, ["Low-rise first", "Uniform", "Tall first"],
                                             ["^", "o", "s"], ["--", "-", "-."])])]
     for ax, (title, series) in zip(axes, panels):
         ax.set_title(title, loc="left")
         ax.axhline(0, color=INK, lw=1.15)
-        ax.text(.018, .515, "Balance", transform=ax.transAxes, fontsize=9, va="bottom")
+        ax.text(.018, .515, "Zero", transform=ax.transAxes, fontsize=9, va="bottom")
         ax.grid(axis="y")
         ax.set(ylim=(-4.2, 4.2), yticks=range(-4, 5, 2), xlim=(25, 45),
                xticks=range(25, 46, 5))
@@ -855,7 +855,7 @@ def balance_figure(curves):
         ax.legend(loc="upper left", handlelength=2.1, fontsize=9)
     axes[0].set_ylabel("Annual electricity balance (TWh/year)")
     for ax in axes:
-        ax.set_xlabel("NFA with an electricity surplus (%)")
+        ax.set_xlabel("Electricity surplus share (% of total NFA)")
 
     thresholds = pd.read_csv(TABLES / "user_electricity_threshold.csv")
     original = thresholds[thresholds.reduction_pct.eq(0)]
@@ -877,7 +877,7 @@ def balance_figure(curves):
         if mid > 100:
             ax.text(4, j, "Infeasible", va="center", color=ORANGE, weight="bold")
     ax.set(yticks=range(4), yticklabels=["PV30", "Mix", "PV70", "PV90"], ylim=(3.6,-.6),
-           ylabel="PV size", xlabel="Required net floor area with PV (%)",
+           ylabel="PV size", xlabel="Required PV uptake (% of total NFA)",
            xlim=(0,114), xticks=range(0,101,20))
 
     # At zero annual balance, rooftop output equals gross building demand for each stock.

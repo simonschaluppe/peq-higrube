@@ -85,7 +85,7 @@ def stock_path():
     # small classes for labels. Additions and removals are outside stock totals.
     cols = [
         ("Statistical use", "2024", USES, use.sum(axis=1), 0, 95),
-        ("Geometry · storeys", "2024", GEOS, geo.sum(axis=1), 125, 235),
+        ("Archetype · storeys", "2024", GEOS, geo.sum(axis=1), 125, 235),
         ("Envelope class", "2024", CLASSES, geo.sum(), 278, 358),
         ("Envelope class", "2040 · Main", CLASSES, flow.sum()[:-1], 427, 507)]
     locations = []
@@ -165,7 +165,7 @@ def matched_changes():
         "PV 30 → 70 %": "PV30 → PV70",
         "PV 70 → 90 %": "PV70 → PV90",
         "Reference → flexible operation": "Conventional → flexible",
-        "Light → heavy": "Light → heavy construction",
+        "Light → heavy": "Light → heavy thermal mass",
         "Innsbruck → Vienna": "Innsbruck → Vienna"}
     assert set(rows) == set(frame.index) and frame.index.is_unique
     values = frame.loc[list(rows)]
@@ -361,16 +361,16 @@ def scenarios():
     for (x, limit, width, _, _), col in zip(headings, benchmarks):
         xx = x + width * ref.loc["transition_2040", col] / limit
         ax.plot([xx, xx], [411, 477], color=INK, linestyle=(0, (2.3, 1.8)), lw=1, zorder=4)
-    key(91, 403, "User loads", PURPLE)
-    key(160, 403, "Services", SERVICES)
+    key(91, 403, "User electricity", PURPLE)
+    key(171, 403, "Services", SERVICES)
     key(241, 403, "On-site PV", PV)
     key(323, 403, "Electricity", PURPLE)
     key(383, 403, "District heat", DH)
     key(452, 403, "Biomass", BIOMASS)
     rule(479)
-    txt(0, 494, "C   Annual balances and surplus area by stock scenario", size=10.5, bold=True)
+    txt(0, 494, "C   Annual balances and surplus shares by stock scenario", size=10.5, bold=True)
     txt(194, 514, "Balance (TWh/year)", "center", 8.8, True)
-    txt(401, 514, "NFA with a surplus (%)", "center", 8.8, True)
+    txt(401, 514, "Surplus share (% of total NFA)", "center", 8.8, True)
     for x, c, name, field, perc in [
             (103, PURPLE, "Electricity", "electricity_balance_TWh_a", False),
             (208, PRIMARY, "Primary energy", "primary_balance_TWh_a", False),
@@ -426,7 +426,7 @@ def roof_example():
     for i, g in enumerate(GEOMETRIES):
         a.axhspan(i-.47, i+.47, color=BLUE if g.startswith("NiWo") else ORANGE,
                   lw=0, alpha=.033+.017*int(g[-2]), zorder=-1)
-    a.barh(y, user, color=PURPLE, height=.59, label="User loads")
+    a.barh(y, user, color=PURPLE, height=.59, label="User electricity")
     a.barh(y, demand-user, left=user, color=SERVICES, height=.59, label="Building services")
     a.set(yticks=y, yticklabels=list(GEOMETRIES.values()), ylim=(9.5, -.5),
           xlim=(0, 72), xticks=[0, 20, 40, 60])

@@ -27,11 +27,11 @@ execute:
 abstract: |
   **Introduction** How much can buildings contribute to Austria’s energy efficiency and renewable electricity targets for 2040? Setting building performance requirements and Positive Energy District (PED) targets calls for estimates of how individual contributions add up across the national stock.
 
-  **Methods** We simulated 43,200 configurations of ten Austrian building archetypes at hourly resolution. A reusable catalogue links their annual electricity and primary energy balances to net floor area in the 2024 reference stock and four 2040 stock scenarios. We tested sensitivity to aggregation, building geometry and photovoltaic (PV) allocation.
+  **Methods** We simulated 43,200 configurations of ten Austrian building archetypes at hourly resolution. A reusable catalogue links their annual electricity and primary energy balances to net floor area in the 2024 reference stock and four 2040 stock scenarios. We tested the order of classification and aggregation. A separate sensitivity analysis combined 48 stock profiles with three levels of photovoltaic (PV) uptake to give 144 sensitivity cases. Further tests varied the mapping of detached houses and the allocation of PV by height.
 
-  **Results** All four stock scenarios assumed ambitious PV deployment, with systems installed on buildings representing 55% of net floor area. Buildings accounting for 40% of total floor area had module areas equivalent to 70% or 90% of their reference roof areas. With the same PV uptake, size distribution and specific yield, the larger floor area in **Main** raised annual generation to 41.25 TWh, compared with 37.47 TWh in **Efficiency**. All four scenarios produced annual electricity surpluses of 3.2–5.8 TWh and primary energy deficits. In the **Main** scenario, configurations with an electricity surplus accounted for 43.2% of floor area, compared with 29.7% for primary energy. Classifying whole archetypes by their mean balances changed these shares to 77.1% and 8.1%, respectively.
+  **Results** All four stock scenarios assumed ambitious PV deployment, with PV uptake of 55% by net floor area. With the same PV uptake, size distribution and specific yield, the larger floor area in **Main** raised annual generation to 41.25 TWh, compared with 37.47 TWh in **Efficiency**. All four scenarios produced annual electricity surpluses of 3.2–5.8 TWh and primary energy deficits. In the **Main** scenario, configurations with an electricity surplus accounted for 43.2% of floor area, compared with 29.7% for primary energy. Classifying whole archetypes by their mean balances changed these shares to 77.1% and 8.1%, respectively.
 
-  **Discussion** In the **Main** scenario, on-site PV alone would generate 99.7% of Austria’s projected PV output across all sites, while building electricity demand would exceed the Transition 2040 projection by 18%. The catalogue can be used to test targets for building cohorts, including Positive Energy District targets, against national energy objectives.
+  **Discussion** In the **Main** scenario, on-site PV alone would generate 99.7% of Austria’s projected PV output across all sites, while building electricity demand would exceed the *Transition 2040* projection by 18%. The catalogue can be used to test targets for building cohorts, including Positive Energy District targets, against national energy objectives.
 
 ---
 
@@ -73,7 +73,7 @@ The authors declare that the research was conducted in the absence of any commer
 
 # Acknowledgements {.unnumbered}
 
-The authors used ChatGPT and Codex (OpenAI, models including Astra 6.3 and GPT-6) for assistance with code, documentation, figure preparation, annual sensitivity checks, literature screening, manuscript drafting and English editing. The authors take responsibility for the analysis and content of this article.
+The authors used ChatGPT and Codex (OpenAI, models including Astra 6.3 and GPT-6) for assistance with code, documentation, figure preparation, annual sensitivity checks, terminology and consistency checks, literature screening, manuscript drafting and English editing. The authors take responsibility for the analysis and content of this article.
 
 An earlier version of this manuscript was made publicly available for discussion on the PEQ-HIGRUBE project website [@schneider2026pedpreprint].
 

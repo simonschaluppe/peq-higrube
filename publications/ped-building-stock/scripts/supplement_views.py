@@ -17,10 +17,10 @@ PACKAGES = {"Neu_20cm": ("20 cm", ENVELOPE["20 cm"]), "Neu_30cm": ("30 cm", ENVE
 # Matplotlib normalises the longest dimension of each marker. Correct its
 # area so equal NFA gives equal ink area even for triangles and diamonds.
 PUMPS = {
-    "WP_Luft": ("Air", BLUE, "o", np.pi / 4),
-    "WP_Wasser": ("Groundwater", TEAL, "s", 1.0),
-    "WP_Sole": ("Ground", ORANGE, "^", .5),
-    "WP_Sole_fc": ("Ground + free cooling", PURPLE, "D", 1.0),
+    "WP_Luft": ("Air-source HP", BLUE, "o", np.pi / 4),
+    "WP_Wasser": ("Groundwater HP", TEAL, "s", 1.0),
+    "WP_Sole": ("Ground-source HP", ORANGE, "^", .5),
+    "WP_Sole_fc": ("GSHP + free cooling", PURPLE, "D", 1.0),
 }
 
 
@@ -161,13 +161,13 @@ def flex_scatter(delta=None):
         ax.set_title(f"{'AB'[i]}   {name} package", loc="left", fontsize=10, pad=9)
         ax.text(.99, 1.05, f"n = {len(cases)}", transform=ax.transAxes, ha="right", fontsize=9)
         ax.plot([0, 1], [1.01]*2, color=colour, lw=2, clip_on=False, transform=ax.transAxes)
-    axes[0].set_ylabel("Flexible signal load / grid imports, y (%)", fontsize=9.4)
+    axes[0].set_ylabel("Flexible imports in signal hours / grid imports, y (%)", fontsize=9.4)
     fig.text(.54, .222, "Change in heating and cooling electricity, x (kWh per m² NFA per year)",
              ha="center", fontsize=9.6)
     handles = [Line2D([], [], lw=.95, marker=marker, markersize=5, color=colour, label=label)
                for label, colour, marker, _ in PUMPS.values()]
-    fig.legend(handles=handles, loc="upper center", ncol=4, fontsize=9,
-               handlelength=1.6, columnspacing=1.8)
+    fig.legend(handles=handles, loc="upper center", ncol=4, fontsize=8.5,
+               handlelength=1.35, columnspacing=1.2)
     return save(fig, "flex_pair_changes_v7", png=False)
 
 
@@ -213,7 +213,7 @@ def signal_shares(per_type, sector):
         bx.text(-.025, y, label, va="center", ha="right", fontsize=8.7, transform=bx.transAxes)
     bx.set(xticks=xx, xticklabels=[f"{n:.0f}%" for n in sector.participation_pct],
            xlabel="Participating share of eligible NFA", ylim=(0, .28))
-    bx.set_ylabel("Share of sector imports (%)", fontsize=9.4)
+    bx.set_ylabel("Share of stock grid imports (%)", fontsize=9.4)
     bx.set_title("B   Austrian stock in 2040", loc="left", fontsize=9.9)
     bx.grid(axis="y")
     for a in (ax, bx):

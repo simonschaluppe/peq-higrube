@@ -32,7 +32,7 @@ def workflow():
 
     text(255, 10, f"One catalogue of {base.configurations:,.0f} building configurations",
          12, "center", INK, True)
-    text(255, 28, "Geometry · envelope · heat supply · PV size · control · climate · thermal mass",
+    text(255, 28, "Archetype · envelope class · heat supply · PV size · operating mode · climate · thermal mass",
          9.5, "center")
     text(255, 45, "8,760 hours → annual electricity and primary energy balances per m² of net floor area (NFA)",
          8.95, "center", BLUE, True)
@@ -43,7 +43,7 @@ def workflow():
          f"{base.nfa_million_m2:.1f} million m² across {base.occupied:,.0f} configurations",
          "4 stock scenarios for 2040"),
         (262, ORANGE, "Sensitivity analysis", "48 stock profiles for 2040",
-         "Floor area · demolition · original envelope share\nInsulation mix · heating mix",
+         "NFA · demolition · original envelope share\nInsulation mix · heat supply mix",
          "144 sensitivity cases"),
     ]:
         mid = x + 124
@@ -68,7 +68,7 @@ def workflow():
     line(124, 233, 386, 233, INK, 1.1)
     arrow(255, 233, 246)
     text(255, 259, "Weight each configuration by its assigned floor area", 10.4, "center", INK, True)
-    text(255, 276, "Annual energy totals (TWh/year) and share of NFA with a surplus (%)", 9.4, "center")
+    text(255, 276, "Annual stock balances (TWh/year) and surplus shares (% of total NFA)", 9.4, "center")
     line(0, 289, 510, 289)
     text(255, 304, "Compare building demand and on-site PV with five national projections for 2040",
          9.6, "center", BLUE, True)
@@ -82,7 +82,7 @@ def pairs(df):
     from figure_style import ENVELOPE, PV_LEVELS
 
     systems = {"WP_Luft": "Air-source HP", "WP_Sole": "Ground-source HP",
-               "WP_Sole_fc": "Ground HP, free cooling", "WP_Wasser": "Groundwater HP",
+               "WP_Sole_fc": "GSHP + free cooling", "WP_Wasser": "Groundwater HP",
                "FW_Wien": "Vienna district heat", "FW_erneu": "Renewable district heat",
                "Bio": "Biomass", "Erdgas": "Gas", "Oel": "Oil", "Elektro": "Direct electric"}
     assert len(df) == 43200 and df.index.is_unique
@@ -97,7 +97,7 @@ def pairs(df):
         ax.scatter(x, 9, marker=marker, s=22, facecolor=colour if marker=="o" else "white",
                    edgecolor=colour, lw=1.1)
         text(x+8, 9, label, 9, colour=colour, bold=True)
-    text(0, 26, "Each mark represents one configuration. The vertical line marks zero. Percentages give the share above zero.", 8.4)
+    text(0, 26, "Each mark represents one configuration. Surplus frequency is the percentage of configurations to the right of zero.", 8.4)
     line(0, 37, 510, 37)
 
     # A single linear scale keeps deficits comparable across indicators and panels.
@@ -107,11 +107,11 @@ def pairs(df):
     panels = [
         (49, "A   Archetype and PV size", GEOMETRIES, df.geometry, df.roof_pv,
          ["PV0", "PV30", "PV70", "PV90"], ["#97A2AD", *PV_LEVELS]),
-        (339, "B   Heat supply and envelope", systems, df.heat_supply, packages,
+        (339, "B   Heat supply and envelope class", systems, df.heat_supply, packages,
          list(ENVELOPE), list(ENVELOPE.values()))]
     for top, title, labels, rows, cols, levels, colours in panels:
         text(0, top, title, 10, bold=True)
-        text(509, top, "Annual balance (kWh/m²)   ·   Surplus share (%)", 8.5, "right")
+        text(509, top, "Annual balance (kWh/m²)   ·   Surplus frequency (%)", 8.5, "right")
         grouped = df.groupby([rows, cols], sort=False)
         assert set(rows) == set(labels) and set(cols) == set(levels)
         assert grouped.size().sum() == len(df)

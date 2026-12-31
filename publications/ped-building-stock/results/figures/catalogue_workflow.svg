@@ -88,7 +88,7 @@ L 517.2 296.2
     <text style="font-weight: 700; font-size: 12px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #182f42" x="262.2" y="20.464375" transform="rotate(-0 262.2 20.464375)">One catalogue of 43,200 building configurations</text>
    </g>
    <g id="text_2">
-    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #182f42" x="262.2" y="37.821406" transform="rotate(-0 262.2 37.821406)">Geometry · envelope · heat supply · PV size · control · climate · thermal mass</text>
+    <text style="font-size: 9.5px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #182f42" x="262.2" y="37.821406" transform="rotate(-0 262.2 37.821406)">Archetype · envelope class · heat supply · PV size · operating mode · climate · thermal mass</text>
    </g>
    <g id="text_3">
     <text style="font-weight: 700; font-size: 8.95px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #305c91" x="262.2" y="54.63468" transform="rotate(-0 262.2 54.63468)">8,760 hours → annual electricity and primary energy balances per m² of net floor area (NFA)</text>
@@ -142,8 +142,8 @@ z
     <text style="font-weight: 700; font-size: 9.8px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #182f42" x="393.2" y="118.904187" transform="rotate(-0 393.2 118.904187)">48 stock profiles for 2040</text>
    </g>
    <g id="text_10">
-    <text style="font-size: 8.8px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #182f42" transform="translate(287.643312 131.701212)">Floor area · demolition · original envelope share</text>
-    <text style="font-size: 8.8px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #182f42" transform="translate(331.747813 141.555287)">Insulation mix · heating mix</text>
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #182f42" transform="translate(301.367188 131.701212)">NFA · demolition · original envelope share</text>
+    <text style="font-size: 8.8px; font-family: 'DejaVu Sans', Arial, sans-serif; fill: #182f42" transform="translate(322.65975 141.555287)">Insulation mix · heat supply mix</text>
    </g>
    <g id="patch_7">
     <path d="M 393.2 148.2
@@ -190,7 +190,7 @@ z
     <text style="font-weight: 700; font-size: 10.4px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #182f42" x="262.2" y="269.029125" transform="rotate(-0 262.2 269.029125)">Weight each configuration by its assigned floor area</text>
    </g>
    <g id="text_19">
-    <text style="font-size: 9.4px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #182f42" x="262.2" y="285.793813" transform="rotate(-0 262.2 285.793813)">Annual energy totals (TWh/year) and share of NFA with a surplus (%)</text>
+    <text style="font-size: 9.4px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #182f42" x="262.2" y="285.793813" transform="rotate(-0 262.2 285.793813)">Annual stock balances (TWh/year) and surplus shares (% of total NFA)</text>
    </g>
    <g id="text_20">
     <text style="font-weight: 700; font-size: 9.6px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: middle; fill: #305c91" x="262.2" y="313.8115" transform="rotate(-0 262.2 313.8115)">Compare building demand and on-site PV with five national projections for 2040</text>

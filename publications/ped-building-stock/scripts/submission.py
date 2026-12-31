@@ -25,7 +25,7 @@ OUT = ROOT / "_preview/submission"
 TMP = ROOT / "_preview/build"
 PANDOC = os.environ.get("PED_PANDOC", "pandoc")
 NODE = os.environ.get("PED_NODE", "node")
-REV = "297338d2a7d2063f8a949fa96b8fa5ec23befd9e"
+REV = "f57f311b99aa67dba8c906074a5bb1cfc01f2781"
 ICON = re.compile(r"!\[\]\((results/figures/pathway_\w+\.svg)\)\{[^}]*\.pathway-symbol[^}]*\}")
 REPO = "https://github.com/simonschaluppe/peq-higrube/blob/" + REV + "/publications/ped-building-stock/"
 FIG = re.compile(r'^!\[(.*)\]\((results/figures/.*?)\)\{#(fig-[\w-]+) fig-alt="(.*?)"\}$', re.M)
@@ -152,7 +152,8 @@ def prepare(main, supp):
     def format_part(body):
         body = re.sub(r"\]\(((?:results|inputs)/[^)]+)\)", lambda m: "](" + REPO + m[1] + ")", body)
         body = re.sub(r"\[([^\]]+)\]\(#(sec-[\w-]+)\)",
-                      lambda m: m[1] if sections[m[2]] in "ABCDE" else m[1] + ", Section " + sections[m[2]], body)
+                      lambda m: m[1] if sections[m[2]] in "ABCDE" or m[1] == "Section " + sections[m[2]]
+                      else m[1] + ", Section " + sections[m[2]], body)
         body = SECTIONS.sub(lambda m: m[0].split(" {#")[0], body)
         body = EQ.sub(lambda m: r"\qquad (" + names[m[1]].split()[1] + ")\n$$", body)
         body = TBL.sub(lambda m: "**" + names[m[2]] + ".** " + m[1], body)
@@ -415,7 +416,7 @@ def style(path, supplement, figure_count):
                 r.font.size=Pt(10.5)
         if p.text in ("References", "Tables", "Figure captions"):
             pf.page_break_before=True
-        if supplement and p.text.startswith(("S20 User loads", "S21 PV allocation", "S25 National comparison")):
+        if supplement and p.text.startswith(("S20 User electricity", "S21 PV allocation", "S25 National comparison")):
             pf.page_break_before=True
         if p._p.xpath(".//w:drawing"):
             pf.keep_with_next=True

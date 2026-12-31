@@ -5609,13 +5609,13 @@ L 517.2 503.2
     <text style="font-weight: 700; font-size: 10.1px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="7.2" y="18.947516" transform="rotate(-0 7.2 18.947516)">A   Catalogue   /   4,320 configurations per row</text>
    </g>
    <g id="text_2">
-    <text style="font-weight: 700; font-size: 10.1px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="356.2" y="18.986969" transform="rotate(-0 356.2 18.986969)">B   Stock   /   area share</text>
+    <text style="font-weight: 700; font-size: 10.1px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="356.2" y="18.947516" transform="rotate(-0 356.2 18.947516)">B   Electricity surplus share</text>
    </g>
    <g id="text_3">
     <text style="font-size: 8.7px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="7.2" y="35.600656" transform="rotate(-0 7.2 35.600656)">Annual balance (kWh per m² of net floor area)</text>
    </g>
    <g id="text_4">
-    <text style="font-size: 8.4px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="356.2" y="35.517875" transform="rotate(-0 356.2 35.517875)">Type area with electricity surplus (%)</text>
+    <text style="font-size: 8.4px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="356.2" y="35.517875" transform="rotate(-0 356.2 35.517875)">% of NFA within each archetype</text>
    </g>
    <g id="text_5">
     <text style="font-weight: 700; font-size: 8.7px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="7.2" y="133.566672" transform="rotate(-0 7.2 133.566672)">Archetype</text>
@@ -5681,7 +5681,7 @@ L 517.2 503.2
     <text style="font-size: 8.55px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="7.2" y="83.559266" transform="rotate(-0 7.2 83.559266)">Full height represents 1,469 configurations. Bin widths are 20 and 40 kWh/m².</text>
    </g>
    <g id="text_26">
-    <text style="font-size: 8.55px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="7.2" y="103.559266" transform="rotate(-0 7.2 103.559266)">The percentages give the share of configurations with a positive balance.</text>
+    <text style="font-size: 8.55px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="7.2" y="103.559266" transform="rotate(-0 7.2 103.559266)">Surplus frequency is the percentage of configurations above zero.</text>
    </g>
    <g id="text_27">
     <text style="font-size: 8.4px; font-family: 'DejaVu Sans', Arial, sans-serif; text-anchor: start; fill: #182f42" x="12.2" y="179.517875" transform="rotate(-0 12.2 179.517875)">Detached · 1</text>

@@ -33,9 +33,9 @@ def distributions(df, areas):
 
     fig, ax, text, line = sheet(539)
     text(0, 9, "A   Catalogue   /   4,320 configurations per row", 10.1, bold=True)
-    text(349, 9, "B   Stock   /   area share", 10.1, bold=True)
+    text(349, 9, "B   Electricity surplus share", 10.1, bold=True)
     text(0, 26, "Annual balance (kWh per m² of net floor area)", 8.7)
-    text(349, 26, "Type area with electricity surplus (%)", 8.4)
+    text(349, 26, "% of NFA within each archetype", 8.4)
     line(0, 37, 339, 37)
     line(349, 37, 510, 37)
     text(0, 124, "Archetype", 8.7, bold=True)
@@ -69,7 +69,7 @@ def distributions(df, areas):
     tallest = max(rec[6].max() for rec in work)
     text(0, 54, "Height shows the count per bin. Dots mark medians and lines mark zero.", 8.55)
     text(0, 74, f"Full height represents {tallest:,} configurations. Bin widths are 20 and 40 kWh/m².", 8.55)
-    text(0, 94, "The percentages give the share of configurations with a positive balance.", 8.55)
+    text(0, 94, "Surplus frequency is the percentage of configurations above zero.", 8.55)
     line(0, 110, 339, 110)
     for i, (g, label) in enumerate(GEOMETRIES.items()):
         y = 170 + 34*i
@@ -151,11 +151,11 @@ def paired_sets():
     text(0, 7, "A", 10.3, bold=True)
     text(17, 7, "How does mapping detached houses by height affect the annual electricity balance?",
          9.5, bold=True)
-    text(17, 22, "Demand follows the original loads for each mapping. PV30 covers 30% of each reference roof area.", 8.9)
+    text(17, 22, "Original demand for each mapping. Every building has PV30 (module area equal to 30% of reference roof area).", 8.9)
     text(0, 40, "B", 10.3, bold=True)
-    text(17, 40, "How does this change in mapping affect the benefit of giving taller buildings PV first?",
+    text(17, 40, "How does the surplus share change from Low-rise first to Tall first?",
          9.3, bold=True)
-    text(17, 55, "Annual electricity demand is fixed at 30 TWh and installed PV capacity at 29.54 GWp.", 8.9)
+    text(17, 55, "Each profile has 30 TWh/year of electricity demand and 29.54 GWp of PV. Shares refer to total NFA.", 8.9)
     line(0, 66, 510, 66)
     ax.scatter([5, 245], [78, 78], s=23, fc=["white", INK], ec=INK, lw=1.2)
     text(14, 78, "Joint mapping", 8.8, bold=True)
@@ -164,11 +164,11 @@ def paired_sets():
     text(380, 78, "One and two storeys", 8.55)
     line(0, 89, 510, 89)
     for x, name, unit in [(18, "NFA", "(10⁶ m²)"), (59, "20/30 cm", "split (%)"),
-                          (104, "Original", "NFA (%)"), (154, "Demolition", "(%/year)")]:
+                          (105, "Original", "class (%)"), (154, "Demolition", "(%/year)")]:
         text(x, 100, name, 8.4, "center", INK, True)
         text(x, 116, unit, 8.4, "center")
     text(264, 100, "A   Annual balance (TWh/year)", 8.6, "center", INK, True)
-    text(429, 100, "B   Gain in surplus share (pp)", 8.6, "center", INK, True)
+    text(429, 100, "B   Surplus share change (pp)", 8.6, "center", INK, True)
     axis_a = lambda v: 191 + (v+3)*146/6
     axis_b = lambda v: 355 + (v-4)*148/4
     axes = [(axis_a, range(-3, 4), "PV30_gap_TWh"), (axis_b, range(4, 9), "difference_pp")]
@@ -221,8 +221,8 @@ def paired_sets():
             text(axis(v), bottom+7, str(v).replace("-", "−"), 8.4, "center", INK, True)
     bottom += 16
     line(0, bottom, 510, bottom, INK)
-    text(0, bottom+10, "Medians for 48 profiles", 8.4, bold=True)
-    for x, label in [(220, "Balance (A)"), (319, "Low-rise first"), (400, "Tall first"), (507, "Paired gain (B)")]:
+    text(0, bottom+10, "Medians for 48 stock profiles", 8.4, bold=True)
+    for x, label in [(220, "Balance (A)"), (319, "Low-rise first"), (400, "Tall first"), (507, "Paired change (B)")]:
         text(x, bottom+10, label, 8.4, "right", INK, True)
     line(0, bottom+20, 510, bottom+20)
     for i, (name, d) in enumerate([("Joint mapping", ref), ("Height-specific mapping", split)]):
@@ -235,7 +235,7 @@ def paired_sets():
             fmt = f"{value:+.2f}" if x == 220 else (f"{value:+.1f}" if x == 507 else f"{value:.1f}")
             text(x, y, fmt.replace("-", "−")+unit, 8.65, "right", INK, True)
     line(0, bottom+56, 510, bottom+56)
-    text(0, bottom+67, "B shows the share of total NFA with a surplus under Tall first minus Low-rise first, in percentage points (pp).", 8.5)
+    text(0, bottom+67, "Original class = NFA in original envelope classes. B = Tall first minus Low-rise first in percentage points (pp).", 8.5)
     ax.add_patch(Rectangle((0, bottom+75), 12, 9, fc="#FFEBB8", ec="#CD9C34", lw=.6))
     a, b = [f"{ref.at[example, field]:+.2f} to {split.at[example, field]:+.2f}".replace("-", "−")
             for field in ("PV30_gap_TWh", "difference_pp")]
@@ -251,9 +251,9 @@ def demand_response(df):
     fig, axes = plt.subplots(1,2,figsize=(7.08,3.7),sharey=True)
     fig.subplots_adjust(left=.085,right=.93,bottom=.2,top=.75,wspace=.18)
     for ax, title, first, second in [
-            (axes[0],"A   Area with an electricity surplus","fixed_mix_positive_pct","positive_pct"),
-            (axes[1],"B   Floor area in buildings with PV",None,"pv_equipped_pct")]:
-        for field,col,marker,label in [(first,PURPLE,"o","Original PV allocation"),(second,TEAL,"s","PV reduced to restore balance")]:
+            (axes[0],"A   Electricity surplus share","fixed_mix_positive_pct","positive_pct"),
+            (axes[1],"B   PV uptake",None,"pv_equipped_pct")]:
+        for field,col,marker,label in [(first,PURPLE,"o","PV allocation held fixed"),(second,TEAL,"s","PV uptake adjusted to restore balance")]:
             stats = groups[field or second].agg(["min","median","max"])
             if field is None:
                 stats.iloc[:]=stats.iloc[0].values
@@ -266,6 +266,6 @@ def demand_response(df):
         ax.grid(axis="y")
         ax.set_xlabel("Reduction in user electricity (%)",fontsize=8.7)
         ax.tick_params(labelsize=8.7)
-    axes[0].set_ylabel("Net floor area (%)",fontsize=9)
+    axes[0].set_ylabel("Share of total NFA (%)",fontsize=9)
     fig.legend(*axes[0].get_legend_handles_labels(),loc="upper center",ncol=2,fontsize=9)
     return save(fig, "user_electricity_threshold")
