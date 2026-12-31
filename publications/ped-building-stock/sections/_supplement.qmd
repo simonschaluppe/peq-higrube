@@ -1,20 +1,20 @@
 # Supplementary methods and tables {#sec-supplement}
 
-The **catalogue** contains 43,200 building configurations. The **reference stock** describes 2024. The four 2040 **stock scenarios** are Main, Efficiency, District heating and Electrification. A **pathway** describes the changes from 2024 to one of these scenarios. The separate sensitivity analysis combines 48 **stock profiles** with three levels of PV uptake to give 144 **sensitivity cases**. Each profile fixes floor area, demolition, envelope retention, insulation and heat supply. Five **national projections** provide external benchmarks. NFA denotes net floor area, GFA gross floor area and DHW domestic hot water.
+The **catalogue** contains 43,200 building configurations. The **reference stock** describes 2024. The four 2040 **stock scenarios** are **Main**, **Efficiency**, **District heating** and **Electrification**. A **pathway** describes the changes from 2024 to one of these scenarios. The separate sensitivity analysis combines 48 **stock profiles** with three levels of PV uptake to give 144 **sensitivity cases**. Each profile fixes floor area, demolition, envelope retention, insulation and heat supply. Five **national projections** provide external benchmarks. NFA denotes net floor area, GFA gross floor area and DHW domestic hot water.
 
 **Reading the percentages.** PV30, PV70 and PV90 denote module area relative to reference roof area. Uptake counts the NFA of buildings with PV. The surplus share counts NFA with a strictly positive balance. Both area shares use total NFA in the population under comparison unless explicitly restricted to equipped NFA.
 
-- [A Catalogue and simulation](#sec-catalogue). Question 1. Read a configuration and compare its balances in @fig-roof-example and @fig-positive-energy-determinants. Download the [V7 catalogue and weights](https://raw.githubusercontent.com/simonschaluppe/peq-higrube/8395413857c2cd59bb4a2e762ff2c915535ab7ee/publications/ped-building-stock/results/tables/PED-catalogue-v7.zip).
-- [B Stock mapping and transformation pathways](#sec-pathways). Question 2. Follow the [mapping coefficients](results/tables/stock_mapping_v7.csv) from the census to the 2040 endpoints in @fig-stock-mapping. Look up absolute areas in @tbl-type-weights.
+- [A Catalogue and simulation](#sec-catalogue). Question 2. Read a configuration and compare its balances in @fig-roof-example and @fig-positive-energy-determinants. Download the [**V7** catalogue and weights](https://raw.githubusercontent.com/simonschaluppe/peq-higrube/8395413857c2cd59bb4a2e762ff2c915535ab7ee/publications/ped-building-stock/results/tables/PED-catalogue-v7.zip).
+- [B Stock mapping and transformation pathways](#sec-pathways). Question 1. Follow the [mapping coefficients](results/tables/stock_mapping_v7.csv) from the census to the 2040 endpoints in @fig-stock-mapping. Look up absolute areas in @tbl-type-weights.
 - [C Stock results and operating assumptions](#sec-stock-results). Questions 1 and 2. Compare classification before and after averaging in @tbl-classification-order. Check how the [reference stock and four stock scenarios](results/tables/stock_v7.csv) produce the contributions in @fig-geometry-contribution and the balances in @fig-stock-energy-balances. Compare the 40 cohort combinations in @fig-cohort-comparison.
-- [D Sensitivity and allocation tests](#sec-sensitivity). Questions 2 and 3. Compare PV uptake in the four stock scenarios at two coverage targets in @tbl-stock-pv-targets. Trace one stock profile across @fig-mapping-allocation using the [factor codes](#sec-variant-keys) and [paired results](results/tables/detached_mapping.csv).
+- [D Sensitivity and allocation tests](#sec-sensitivity). Questions 1 and 3. Compare PV uptake in the four stock scenarios at two coverage targets in @tbl-stock-pv-targets. Trace one stock profile across @fig-mapping-allocation using the [factor codes](#sec-variant-keys) and [paired results](results/tables/detached_mapping.csv).
 - [E National benchmarks and PV potential](#sec-benchmarks). Question 3. Compare building demand and on-site generation with the [national projections](results/tables/national_comparison.csv) in @fig-stock-energy-balances. Reconstruct @fig-pv-sites from @tbl-roof-additions.
 
 ## A Catalogue and simulation {#sec-catalogue}
 
 ### S1 Configuration grid and identifier codes
 
-| Component and basis | V7 representation | Simplification and potential refinement |
+| Component and basis | **V7** representation | Simplification and potential refinement |
 |:---|:---|:---|
 | Geometry and use, engineering proxies | Workbook dimensions (@tbl-geometric-archetypes), weighted by census use and above-ground storeys | Author-designed proxies. Individual dimensions lack an empirical derivation. Check roof and conditioned area against building records. |
 | Construction and envelope, engineering inputs | Six age classes and three improved packages. See input ranges below. | Individual U-values are documented inputs with incomplete source attribution. Check component data by age and renovation history. |
@@ -31,9 +31,9 @@ The **catalogue** contains 43,200 building configurations. The **reference stock
 
 **Key order.** Read the first seven fields in @tbl-catalogue-summary in sequence. In the export, a vertical bar separates the codes. Battery storage is absent throughout. The [data dictionary](https://github.com/simonschaluppe/peq-higrube/blob/8395413857c2cd59bb4a2e762ff2c915535ab7ee/publications/ped-building-stock/inputs/catalogue-guide.md) lists the column names and units.
 
-**How geometry selects an envelope.** V7 records 27 distinct envelope presets in `preset_recorded_hulls`. For existing buildings there are four families, each with six construction periods. Detached houses use EFH, terraced houses RH, and the five- and seven-storey apartment blocks GWB. Both MFH geometries and all three non-residential NiWo geometries use MFH envelope presets. Non-residential envelope performance is therefore represented by a residential proxy in these periods. Three improvement packages (WD1, WD2 and WD3) are common to all ten geometries. Each geometry can take nine levels in the factorial design.
+**How geometry selects an envelope.** **V7** records 27 distinct envelope presets in `preset_recorded_hulls`. For existing buildings there are four families, each with six construction periods. Detached houses use EFH, terraced houses RH, and the five- and seven-storey apartment blocks GWB. Both MFH geometries and all three non-residential NiWo geometries use MFH envelope presets. Non-residential envelope performance is therefore represented by a residential proxy in these periods. Three improvement packages (WD1, WD2 and WD3) are common to all ten geometries. Each geometry can take nine levels in the factorial design.
 
-**Recorded thermal inputs.** We grouped V7 fields `hull_transmittance_walls`, `hull_transmittance_roof`, `hull_transmittance_windows_north` and `vent_infiltration_ACH` by envelope class. Across the six age classes, wall, roof and north-window U-values span 0.25–1.90, 0.15–2.10 and 1.14–3.10 W/(m² K), respectively. For 10, 20 and 30 cm the corresponding triples are (0.202, 0.160, 1.40), (0.134, 0.104, 1.10) and (0.101, 0.077, 0.80). Infiltration rates fall from 0.45 per hour before 1990 to 0.30 in the 1990–99 and 10 cm classes, 0.15 at 20 cm and 0.06 at 30 cm.
+**Recorded thermal inputs.** We grouped **V7** fields `hull_transmittance_walls`, `hull_transmittance_roof`, `hull_transmittance_windows_north` and `vent_infiltration_ACH` by envelope class. Across the six age classes, wall, roof and north-window U-values span 0.25–1.90, 0.15–2.10 and 1.14–3.10 W/(m² K), respectively. For 10, 20 and 30 cm the corresponding triples are (0.202, 0.160, 1.40), (0.134, 0.104, 1.10) and (0.101, 0.077, 0.80). Infiltration rates fall from 0.45 per hour before 1990 to 0.30 in the 1990–99 and 10 cm classes, 0.15 at 20 cm and 0.06 at 30 cm.
 
 **Recorded generation inputs.** We grouped `heat_cop_1el`, `heat_cop_2th`, `DHW_1_efficiency` and `cool_cop_1el` by supply preset, using the electric heating channel for heat pumps and direct electricity and the thermal channel for the remaining systems. Space heating and DHW coefficients of performance are 3.0 and 2.5 for air-source heat pumps, 4.5 and 3.0 for both ground-source presets and 5.0 and 3.5 for groundwater. Cooling coefficients are 4.0 for air, 5.5 for ground and groundwater, 15 for free cooling and 4.5 for other presets. Thermal generation efficiencies for heating and DHW are 0.85 for biomass and oil, 0.90 for gas and 0.98 for district heat. Direct electric conversion uses 1.00. These are configuration inputs, independent of distribution and storage losses. They do not measure seasonal performance.
 
@@ -76,7 +76,7 @@ The workbook describes the design geometry. The simulation export stores its own
 
 Hourly climate data for the two locations, Innsbruck and Vienna, were generated with Meteonorm 8 for current climate conditions [@remund2020meteonorm] and imported in the HELIOS-PC format. Each dataset contains global irradiance on the horizontal plane and on vertical surfaces facing east, south, west and north, outdoor air temperature and relative humidity. Annual global horizontal irradiation is 1,297 kWh/m² in Innsbruck and 1,200 kWh/m² in Vienna. The annual mean outdoor temperature is 10.2 °C and 11.1 °C, respectively, with hourly values between −12.7 and 35.5 °C in Innsbruck and between −8.8 and 32.9 °C in Vienna (@fig-weather-pv a–b).
 
-V7 uses heating and cooling set points of 20 and 26 °C. Flexible operation shifts these to 22 and 24 °C. Effective heat capacity is 60, 124 or 204 Wh/(m² K). Each envelope preset defines airtightness, ventilation and movable shading. DHW storage operates between 60 and 70 °C. @tbl-user-demand reports the EAW-2025 profiles [@oenorm2025b81105].
+**V7** uses heating and cooling set points of 20 and 26 °C. Flexible operation shifts these to 22 and 24 °C. Effective heat capacity is 60, 124 or 204 Wh/(m² K). Each envelope preset defines airtightness, ventilation and movable shading. DHW storage operates between 60 and 70 °C. @tbl-user-demand reports the EAW-2025 profiles [@oenorm2025b81105].
 
 | Geometry | DHW | Plug loads | Lighting | Auxiliary energy | Plug loads, lighting and auxiliary energy |
 |---|---:|---:|---:|---:|---:|
@@ -98,7 +98,7 @@ Ten heat-supply presets are modelled: ground-source, groundwater and air-to-wate
 
 The simulated space heating demand of the unrefurbished envelope classes was checked against two national references. Per geometry and construction period, the median over all configurations, converted to gross floor area (NFA/GFA = 0.8), was compared with the default reference heating demand of the draft National Building Renovation Plan of May 2025 [@oib2025ngrpmay, Table 53] and with the model buildings and ranges of the Austrian TABULA/EPISCOPE residential typology [@amtmann2014tabula, Tables 2–5]. Single-family and terraced houses were compared with the single-family category of the renovation plan, and non-residential geometries with its service-building category. TABULA provides no values for non-residential buildings. Both references apply a reference climate, whereas the simulation uses the Innsbruck and Vienna weather data. The three insulation standards (10, 20 and 30 cm) were compared per geometry with indicative lines derived from OIB Guideline 6, September 2025 edition [@oib2025rl6, Sections 4.4.1 and 4.4.2]. For new construction, the reference heating demand may not exceed 9 × (1 + 3.0/$\ell_{\mathrm{c}}$) kWh/(m²·a) in compliance path 1, tightened to 8 × (1 + 3.0/$\ell_{\mathrm{c}}$) from 1 January 2030, and 13 × (1 + 3.0/$\ell_{\mathrm{c}}$) in compliance path 2. For major renovation the corresponding limits are 14 × (1 + 2.8/$\ell_{\mathrm{c}}$) and 20 × (1 + 2.5/$\ell_{\mathrm{c}}$).
 
-**Geometry conventions.** The hatching in @fig-heating-plausibility links alternative reference lines. It does not indicate an interval of acceptable demand. The [archived comparison inputs](https://github.com/simonschaluppe/peq-higrube/blob/8395413857c2cd59bb4a2e762ff2c915535ab7ee/Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/data/referenz/oib_rl6_hwb_anforderungen.csv) specify the lines by geometry. For transparency, @tbl-lengths compares the length implied by the rounded renovation line $H_{20}$, obtained as $2.5/(H_{20}/20-1)$, with the V7 ratio of gross volume to envelope area. The two length conventions differ. Replacing the archived line with the V7 ratio would change the comparison for the school proxy at 20 cm. Its median demand of 33.86 kWh/(m² GFA·year) lies above 33.3 and below 35.25. We keep the original comparison data. The applicable reference heights, use classes and climate would have to be established separately for a compliance assessment.
+**Geometry conventions.** The hatching in @fig-heating-plausibility links alternative reference lines. It does not indicate an interval of acceptable demand. The [archived comparison inputs](https://github.com/simonschaluppe/peq-higrube/blob/8395413857c2cd59bb4a2e762ff2c915535ab7ee/Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert/data/referenz/oib_rl6_hwb_anforderungen.csv) specify the lines by geometry. For transparency, @tbl-lengths compares the length implied by the rounded renovation line $H_{20}$, obtained as $2.5/(H_{20}/20-1)$, with the **V7** ratio of gross volume to envelope area. The two length conventions differ. Replacing the archived line with the **V7** ratio would change the comparison for the school proxy at 20 cm. Its median demand of 33.86 kWh/(m² GFA·year) lies above 33.3 and below 35.25. We keep the original comparison data. The applicable reference heights, use classes and climate would have to be established separately for a compliance assessment.
 
 | Geometry | GFA (m²) | Volume (m³) | Envelope (m²) | Volume / GFA (m) | **V7** length (m) | Implied length (m) |
 |:---|---:|---:|---:|---:|---:|---:|
@@ -119,7 +119,7 @@ Eight residential combinations above the TABULA range belong to EFH_1G, EFH_2G, 
 
 The stricter major-renovation threshold (14 line) is met by one, four and ten geometries at 10, 20 and 30 cm, respectively. The corresponding counts for the 13 line for new buildings are one, two and ten (@fig-heating-plausibility). These comparisons use medians across the remaining factors.
 
-![Annual demand and on-site PV generation in V7 per m² of NFA. (A) Space heating by archetype and envelope package. (B) Electricity demand excluding mobility by heating system. (C) On-site PV generation by archetype and PV size. Points give medians and lines the 5th–95th percentiles over equally weighted configurations. Original groups the six age classes.](results/figures/energy_demand_and_pv.svg){#fig-energy-demand-and-pv fig-alt="Heating demand by envelope, electricity demand by heat supply and PV output by PV size. Median electricity demand ranges from 32 for non-electric heat supply to 165 kWh per square metre per year for direct electric heating."}
+![Annual demand and on-site PV generation in **V7** per m² of NFA. (A) Space heating by archetype and envelope package. (B) Electricity demand excluding mobility by heating system. (C) On-site PV generation by archetype and PV size. Points give medians and lines the 5th–95th percentiles over equally weighted configurations. Original groups the six age classes.](results/figures/energy_demand_and_pv.svg){#fig-energy-demand-and-pv fig-alt="Heating demand by envelope, electricity demand by heat supply and PV output by PV size. Median electricity demand ranges from 32 for non-electric heat supply to 165 kWh per square metre per year for direct electric heating."}
 
 ### S4 Ventilation and cooling assumptions {#sec-services}
 
@@ -131,15 +131,15 @@ The stricter major-renovation threshold (14 line) is met by one, four and ten ge
 
 : **V7** service assumptions. The winter heat recovery efficiency is 80%. All configurations have a cooling technology assigned. We identified active cooling from the monthly operating schedule and mechanical ventilation from the area served. Both classifications agree with positive annual electricity use for the respective service across all 43,200 configurations. {#tbl-service-presets}
 
-**Cooling.** The active cooling share of residential NFA rises from 50.0% in 2024 to 83.8% in the Main scenario and 87.1% in the Efficiency scenario. For non-residential geometries the shares are 46.0%, 83.3% and 87.3%. An Austrian study leaves 60% and 27% of residential area uncooled in its 2050 scenarios A and D, respectively, at a cooling demand threshold of 4 kWh/(m²·a) [@abart2024cooling, pp. 105–106]. The threshold, weather and time horizon differ from ours.
+**Cooling.** The active cooling share of residential NFA rises from 50.0% in 2024 to 83.8% in the **Main** scenario and 87.1% in the **Efficiency** scenario. For non-residential geometries the shares are 46.0%, 83.3% and 87.3%. An Austrian study leaves 60% and 27% of residential area uncooled in its 2050 scenarios A and D, respectively, at a cooling demand threshold of 4 kWh/(m²·a) [@abart2024cooling, pp. 105–106]. The threshold, weather and time horizon differ from ours.
 
-**Heat recovery.** In Austrian multi-family buildings completed in 2022–2024, 20% of surveyed dwellings had ventilation with heat recovery [@bmimi2025buildings, Figure 28]. Our reconstruction assigns heat recovery to 63.6% and 96.0% of new multi-family floor area in the pathways to Main and Efficiency over 2024–2040. These high shares follow from the assignment of the 30 cm class. They are sensitive to the allocation of thermal upgrades between new and existing buildings.
+**Heat recovery.** In Austrian multi-family buildings completed in 2022–2024, 20% of surveyed dwellings had ventilation with heat recovery [@bmimi2025buildings, Figure 28]. Our reconstruction assigns heat recovery to 63.6% and 96.0% of new multi-family floor area in the pathways to **Main** and **Efficiency** over 2024–2040. These high shares follow from the assignment of the 30 cm class. They are sensitive to the allocation of thermal upgrades between new and existing buildings.
 
 **Fan electricity.** Residential heat recovery requires 4.0 kWh/(m² NFA·a), equivalent to 3.2 kWh/(m² GFA·a). A Viennese monitoring report cites 3.3–5.2 kWh/(m² GFA·a) for decentralised systems [@namap2009, p. 69]. Non-residential extract systems use 1.50, 3.75 and 2.00 kWh/(m² NFA·a) for one-, two- and three-storey geometries. Heat recovery doubles these model inputs. The [25% sensitivity](results/tables/ventilation_cooling_v7.csv) tests a uniform reduction in fan electricity. It leaves heat recovery, heating and cooling loads unchanged. It cannot estimate the net effect of removing ventilation systems.
 
-### S5 Comparison of V5 and V7 configurations
+### S5 Comparison of V5 and **V7** configurations
 
-We matched all 43,200 V7 configurations to V5 by configuration identifier (`scenario_name`). The seven design factors retain their levels. Several settings change together (@tbl-v5-v7-parameters). Paired differences therefore measure their joint effect.
+We matched all 43,200 **V7** configurations to V5 by configuration identifier (`scenario_name`). The seven design factors retain their levels. Several settings change together (@tbl-v5-v7-parameters). Paired differences therefore measure their joint effect.
 
 | Parameter | **V5** | **V7** |
 |---|---|---|
@@ -151,15 +151,15 @@ We matched all 43,200 V7 configurations to V5 by configuration identifier (`scen
 
 : Recorded settings in the [input comparison](results/tables/dataset_differences_v5_v7_summary.csv). Heating set points change in 19,200 configurations. Cooling set points and plug-load presets change in all configurations. Among the 21,600 **V5** flexible configurations, `Tsetheat_flex − Tsetheat_min` equals 4 K in 15,840 and 2 K in 5,760. **V7** records 2 K throughout. {#tbl-v5-v7-parameters}
 
-**Active settings.** The ventilation mode label changes in every row. The fraction of mechanically ventilated NFA changes in 1,320 configurations, from zero to one. In 1,920 configurations with 30 cm insulation, the cooling period changes from inactive to May–September and the system changes to a multi-split unit. Cooling electricity rises from zero to 0.72–6.09 kWh/(m² NFA·a) in these configurations. In 5,760 rows V7 omits the renovation, mobility and PV preset labels. Renovation shares, electric mobility demand, module area and installed capacity match V5. Total PV output per building also matches. Small changes in modelled NFA affect specific yields.
+**Active settings.** The ventilation mode label changes in every row. The fraction of mechanically ventilated NFA changes in 1,320 configurations, from zero to one. In 1,920 configurations with 30 cm insulation, the cooling period changes from inactive to May–September and the system changes to a multi-split unit. Cooling electricity rises from zero to 0.72–6.09 kWh/(m² NFA·a) in these configurations. In 5,760 rows **V7** omits the renovation, mobility and PV preset labels. Renovation shares, electric mobility demand, module area and installed capacity match V5. Total PV output per building also matches. Small changes in modelled NFA affect specific yields.
 
-The median paired change in annual heating demand is −3.74 kWh/m² NFA (5th–95th percentiles −22.03 to +0.02). The corresponding medians for unrefurbished, 10, 20 and 30 cm envelopes are −0.03, −13.00, −7.95 and −2.95 kWh/m² NFA. The median paired change in electricity demand is +3.84 kWh/m² NFA. The median of the full distribution falls from 43.79 in V5 to 38.86 in V7. These statistics differ because configurations change rank. For heat pumps, median paired increases range from 1.58 to 2.79 kWh/m² NFA. Direct electric heating shows a decrease of 1.70 kWh/m² NFA. [Paired distributions](results/tables/energy_demand_and_pv_v5_v7_summary.csv)
+The median paired change in annual heating demand is −3.74 kWh/m² NFA (5th–95th percentiles −22.03 to +0.02). The corresponding medians for unrefurbished, 10, 20 and 30 cm envelopes are −0.03, −13.00, −7.95 and −2.95 kWh/m² NFA. The median paired change in electricity demand is +3.84 kWh/m² NFA. The median of the full distribution falls from 43.79 in V5 to 38.86 in **V7**. These statistics differ because configurations change rank. For heat pumps, median paired increases range from 1.58 to 2.79 kWh/m² NFA. Direct electric heating shows a decrease of 1.70 kWh/m² NFA. [Paired distributions](results/tables/energy_demand_and_pv_v5_v7_summary.csv)
 
 Median user electricity rises by 6.22 kWh/m² NFA in residential configurations. It falls by 5.78, 5.14 and 32.51 kWh/m² NFA for NiWo_1G, NiWo_2G and NiWo_3G, respectively. In the same order, median DHW changes are −0.025 for housing and +0.016, −0.026 and +0.018 kWh/m² NFA for the three non-residential classes. [Changes at fixed 2040 floor areas](results/tables/profile_effects_v5_v7.csv)
 
-![Annual distributions for V5 (open) and V7 (filled) in kWh/(m² NFA·a). (A) Space heating by archetype and envelope. (B) Electricity demand excluding mobility by heat supply. Points show medians and lines the 5th–95th percentiles.](results/figures/energy_demand_and_pv_v5_v7.svg){#fig-v5-v7-demand fig-alt="V5 and V7 distributions by envelope, geometry and heating system. The median electricity intensity falls from 43.79 to 38.86 kWh per square metre."}
+![Annual distributions for V5 (open) and **V7** (filled) in kWh/(m² NFA·a). (A) Space heating by archetype and envelope. (B) Electricity demand excluding mobility by heat supply. Points show medians and lines the 5th–95th percentiles.](results/figures/energy_demand_and_pv_v5_v7.svg){#fig-v5-v7-demand fig-alt="V5 and V7 distributions by envelope, geometry and heating system. The median electricity intensity falls from 43.79 to 38.86 kWh per square metre."}
 
-The [paired heating data](results/tables/heating_demand_plausibility_v5_v7_summary.csv) underlying @fig-heating-plausibility contain 90 geometry–envelope groups. They give the same V7 medians and percentiles as the [V7 reference check](results/tables/heating_demand_plausibility_summary.csv). The additional V5 series shows how the change in presets alters the comparison with the same references. Two additional residential combinations (EFH_1G and MFH_2G, 1990–99) fall within the TABULA range. Three more combinations meet the 14 line for major renovation (EFH_1G and EFH_2G at 20 cm and NiWo_2G at 10 cm). NiWo_2G at 10 cm also meets the 13 line for new buildings. No combination changes sides at the 20, 9 or 8 lines.
+The [paired heating data](results/tables/heating_demand_plausibility_v5_v7_summary.csv) underlying @fig-heating-plausibility contain 90 geometry–envelope groups. They give the same **V7** medians and percentiles as the [**V7** reference check](results/tables/heating_demand_plausibility_summary.csv). The additional V5 series shows how the change in presets alters the comparison with the same references. Two additional residential combinations (EFH_1G and MFH_2G, 1990–99) fall within the TABULA range. Three more combinations meet the 14 line for major renovation (EFH_1G and EFH_2G at 20 cm and NiWo_2G at 10 cm). NiWo_2G at 10 cm also meets the 13 line for new buildings. No combination changes sides at the 20, 9 or 8 lines.
 
 ### S6 Indicator units
 
@@ -207,19 +207,19 @@ The share meeting both criteria rises from 12.8% for unrefurbished envelopes to 
 
 ## B Stock mapping and transformation pathways {#sec-pathways}
 
-### S8 Joining the catalogue to stock weights
+### S8 Joining the catalogue to stock weights {#sec-stock-join}
 
-**Simulation exports.** The V7 Parquet file contains one row per configuration. Key `scenario_name` encodes geometry, envelope, supply, PV, control, climate and thermal mass. Inputs use the `preset_recorded_` prefix. PV self-consumption without PV is undefined. Excel code −2146826281 is treated as missing. Source notebooks in `analysen/` are `Gebaeudepool_Analyse.ipynb` (weather, PV and dataset) and `Gebaeudepool_Ergebnisse.ipynb` (archetypes and heating checks).
+**Simulation exports.** The **V7** Parquet file contains one row per configuration. Key `scenario_name` encodes geometry, envelope, supply, PV, control, climate and thermal mass. Inputs use the `preset_recorded_` prefix. PV self-consumption without PV is undefined. Excel code −2146826281 is treated as missing. Source notebooks in `analysen/` are `Gebaeudepool_Analyse.ipynb` (weather, PV and dataset) and `Gebaeudepool_Ergebnisse.ipynb` (archetypes and heating checks).
 
 [Surplus shares by configuration group](results/tables/positive_energy_shares_summary.csv) · [Minimum PV size](results/tables/pv_minimum_coverage_summary.csv)
 
-**Using the processed files.** The [V7 catalogue and weights](https://raw.githubusercontent.com/simonschaluppe/peq-higrube/8395413857c2cd59bb4a2e762ff2c915535ab7ee/publications/ped-building-stock/results/tables/PED-catalogue-v7.zip) retain the export balance as `primary_raw`. Use `primary_balance` for classification. Correcting DHW in the renewable district heat preset reduces the number of positive primary energy balances from 9,313 to 9,272. All 41 changed classifications are already reflected in the published indicators. Applying the correction again would double-count it. The example script reproduces the four-storey residential configuration from @tbl-catalogue-summary and aggregates the reference stock and four stock scenarios.
+**Using the processed files.** The [**V7** catalogue and weights](https://raw.githubusercontent.com/simonschaluppe/peq-higrube/8395413857c2cd59bb4a2e762ff2c915535ab7ee/publications/ped-building-stock/results/tables/PED-catalogue-v7.zip) retain the export balance as `primary_raw`. Use `primary_balance` for classification. Correcting DHW in the renewable district heat preset reduces the number of positive primary energy balances from 9,313 to 9,272. All 41 changed classifications are already reflected in the published indicators. Applying the correction again would double-count it. The example script reproduces the four-storey residential configuration from @tbl-catalogue-summary and aggregates the reference stock and four stock scenarios.
 
 #### Checking the original export with a district heating example
 
 Consider a three-storey office building in western Austria. The census mapping assigns its floor area to NiWo_3G, with a school profile and Innsbruck weather. Each cohort is distributed over eligible configurations. One configuration with positive reference weight is `NiWo_3G|vor1919|FW_erneu|PV30|noFlex|Innsbruck|Leicht`. It represents a fraction of the assigned area. The identifier cannot recover individual buildings or distinguish offices from other uses that received the same proxy.
 
-1. Read the annual V7 intensities in `data/simulation/scenarios_v7.parquet` and the 2024 weights in `results/szenarien/Bestand_2024_v7red/Verteilung.csv` in the [stock model](https://github.com/simonschaluppe/peq-higrube/tree/9668473707682c058aabd07e2970ef62bea3b58e/Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert). Remove spaces in `scenario_name` and `Archetype` as in the publication code. Check that the normalised keys are unique and that every positive weight has a simulation.
+1. Read the annual **V7** intensities in `data/simulation/scenarios_v7.parquet` and the 2024 weights in `results/szenarien/Bestand_2024_v7red/Verteilung.csv` in the [stock model](https://github.com/simonschaluppe/peq-higrube/tree/9668473707682c058aabd07e2970ef62bea3b58e/Berechnungen/gebaeudesektormodell/Gebaeudesektor_konsolidiert). Remove spaces in `scenario_name` and `Archetype` as in the publication code. Check that the normalised keys are unique and that every positive weight has a simulation.
 2. Use `NGF_m2` as the assigned stock NFA. The field `NFA_total` describes the simulated building itself. PV30 denotes a module area equal to 30% of its reference roof area. Its entire assigned stock NFA counts towards the equipped share.
 3. Calculate the electricity balance from the annual fields given below. For this supply preset subtract the DHW correction below once from the raw primary energy balance. Apply each strict surplus test to the resulting unrounded intensity.
 4. Multiply each intensity by the assigned NFA for its contribution in kWh/year. Sum signed contributions, divide by one billion for TWh/year and retain separate sums above and below zero. Divide the NFA above zero by total stock NFA for the surplus fraction.
@@ -232,22 +232,34 @@ Reassigning floor area among existing configurations can reuse the saved intensi
 |---|---|---|
 | Ordinary grid imports | OIB 2023 electricity supply mix [@oib2023pe] | Monthly factors applied hourly, profile mean 1.794 |
 | PV exported to grid | Same factor as ordinary imports | Hour of feed-in |
-| Signal-channel electricity imports | 0 in V7 | Hours with signal |
+| Signal-channel electricity imports | 0 in **V7** | Hours with signal |
 | Self-consumed PV | Reduces grid imports | Hour of use |
 
 : **V7** electricity accounting for the primary energy balance. {#tbl-pe-accounting}
 
 #### Primary energy factors for heat {#sec-heat-factors}
 
-The renewable district heating preset (`FW_erneu`) specifies a renewable heating plant for space heating and DHW. In all 4,320 configurations with this preset, the DHW carrier field instead records Vienna district heating. We applied the plant factor of 1.72 to both uses. For these configurations, we subtracted $(1.72-0.33)\,E_{\mathrm{DHW,DH}}$ from the exported annual primary energy balance per m², where $E_{\mathrm{DHW,DH}}$ is delivered district heat for DHW per m² (`EUIdhw_district_heating`). The same correction applies to V5 in the paired comparison. All physical energy flows remain unchanged.
+The renewable district heating preset (`FW_erneu`) specifies a renewable heating plant for space heating and DHW. In all 4,320 configurations with this preset, the DHW carrier field instead records Vienna district heating. We applied the plant factor of 1.72 kWh of primary energy per kWh delivered to both uses before classification and stock weighting. Vienna district heating retains a factor of 0.33 for both uses. For these configurations, we subtracted $(1.72-0.33)\,E_{\mathrm{DHW,DH}}$ from the exported annual primary energy balance per m², where $E_{\mathrm{DHW,DH}}$ is delivered district heat for DHW per m² (`EUIdhw_district_heating`). The same correction applies to V5 in the paired comparison. All physical energy flows remain unchanged.
 
 We independently calculated primary energy imports from grid primary energy and delivered energy using 1.10 for gas, 1.13 for biomass, 1.20 for oil, 0.33 for Vienna district heating and 1.72 for renewable district heating. The resulting balances agree with the corrected balances to within $10^{-9}$ kWh of primary energy per m² NFA per year.
 
 **Effect on the Main scenario.** The renewable preset supplies 1.734 TWh/year of district heat for DHW. Correcting its factor increases the primary energy deficit by 2.41 TWh/year and reduces the surplus share from 29.96% to 29.71% of NFA. Applying the Vienna factor to both uses as a separate sensitivity gives a deficit of 27.74 TWh/year and a surplus share of 32.34%. [Paper, original export and alternative factors](results/tables/district_heat_factors_v7.csv)
 
+#### Floor area with a surplus at annual electricity balance {#sec-surplus-identity}
+
+At annual electricity balance ($B_{s,\mathrm{el}}=0$), let $p_s=S_{s,\mathrm{el}}/100$ be the fraction of NFA with a surplus. Let $\bar b_{+,s}$ be the area-weighted mean surplus per m² within that fraction and $\bar d_{0-,s}$ the area-weighted mean deficit magnitude per m² over the remaining area, including zeros. For a stock with both surpluses and deficits, @eq-stock-attainment implies
+
+$$
+p_s \bar b_{+,s}=(1-p_s)\bar d_{0-,s},
+\qquad
+p_s=\frac{\bar d_{0-,s}}{\bar b_{+,s}+\bar d_{0-,s}}.
+$$ {#eq-surplus-share}
+
+This accounting identity describes a given allocation. Both means can change when PV moves between buildings. If every configuration balances exactly, the strict surplus share is zero by definition.
+
 ### S9 Stock mapping and refurbishment priors
 
-The 2024 columns of @fig-stock-mapping use the V7 origin cohorts in `Herkunftskohorten.csv` for `Bestand_2024_v7red`. The geometry–envelope areas agree with the corresponding sums in `Verteilung.csv`. Use and storey count determine geometry. We split three-storey area in buildings with one, two or more dwellings equally between MFH_2G and MFH_4G. Communal residences of three storeys use MFH_4G. Eastern and Southern Austria use Vienna weather, Western Austria uses Innsbruck weather. Communal residences follow the non-residential thermal-mass distribution. Construction period sets the initial envelope shares, including renovated area in the 10–30 cm classes. Calibration preserves the area of each period and excludes combinations with zero initial shares.
+The 2024 columns of @fig-stock-mapping use the **V7** origin cohorts in `Herkunftskohorten.csv` for `Bestand_2024_v7red`. The geometry–envelope areas agree with the corresponding sums in `Verteilung.csv`. Use and storey count determine geometry. We split three-storey area in buildings with one, two or more dwellings equally between MFH_2G and MFH_4G. Communal residences of three storeys use MFH_4G. Eastern and Southern Austria use Vienna weather, Western Austria uses Innsbruck weather. Communal residences follow the non-residential thermal-mass distribution. Construction period sets the initial envelope shares, including renovated area in the 10–30 cm classes. Calibration preserves the area of each period and excludes combinations with zero initial shares.
 
 **Joint mapping.** The reference stock and all four stock scenarios assign one- and two-storey detached houses to EFH_2G. EFH_1G and RH_2G have zero weight. The census extract provides no separate floor area for terraced houses (@tbl-use-mapping). The 1990–99 cohort is split across three improved classes. Eight geometries and eight envelope classes carry area. All reference area uses noFlex. In 2024, NiWo_3G represents 143.6 million m². Offices account for 37.6 million m² and hotels for 25.9 million m². The combined culture, leisure, education and health category accounts for 32.1 million m². The model applies equal shares of primary and secondary school floor area to the entire class.
 
@@ -263,7 +275,7 @@ The 2024 columns of @fig-stock-mapping use the V7 origin cohorts in `Herkunftsko
 
 **National envelope targets.** The workbook `Daten Gebaeudesektor AT.xlsx` (sheet `bestandsquali_und_sanierung`, rows 46–62) estimates equivalent refurbished area. For housing it uses 196 million m² GFA in 1990–2020. This estimate assumes that major renovations alone explain the inferred savings [@oib2025ngrpdec, Table 41]. We apply the four-to-one equivalence for individual measures [@amann2026monitoring, p. 5] to the annual floor areas estimated for housing and service buildings [@oib2025ngrpdec, pp. 23–24]. This gives 3.0 + 7.0/4 = 4.75 million m² for housing and 2.4 + 2.2/4 = 2.95 million m² for service buildings. The latter serves as the non-residential contribution. Applying these rates for four and 34 years, respectively, gives 215.0 and 100.3 million m² including the earlier housing estimate. Together these represent 28.35% of 1,112.3 million m² GFA. The model rounds this to 28% and allocates 9, 4, 6, 7 and 2 percentage points of total area to refurbishment in the five pre-1990 periods in chronological order. These allocations define aggregate targets.
 
-**Conditional shares.** The [V7 mapping coefficients](results/tables/stock_mapping_v7.csv) give the input and calibrated fractions for each use and storey class, construction period, and geometry and envelope pair. The input weights for 1990–99 assign 91%, 4.5% and 4.5% to the 10, 20 and 30 cm classes. For 2000–10 they assign 30%, 50% and 20%. For later construction they assign 0%, 50% and 50%. Calibration preserves exclusions and adjusts the shares to meet the national targets. For example, the fitted allocation for 1990–99 is 92.6%, 4.8% and 2.6%. Across all construction periods the three improved classes account for 16.5%, 33.3% and 15.3% of NFA. These classes include new construction as well as refurbished buildings.
+**Conditional shares.** The [**V7** mapping coefficients](results/tables/stock_mapping_v7.csv) give the input and calibrated fractions for each use and storey class, construction period, and geometry and envelope pair. The input weights for 1990–99 assign 91%, 4.5% and 4.5% to the 10, 20 and 30 cm classes. For 2000–10 they assign 30%, 50% and 20%. For later construction they assign 0%, 50% and 50%. Calibration preserves exclusions and adjusts the shares to meet the national targets. For example, the fitted allocation for 1990–99 is 92.6%, 4.8% and 2.6%. Across all construction periods the three improved classes account for 16.5%, 33.3% and 15.3% of NFA. These classes include new construction as well as refurbished buildings.
 
 The result comprises 6,636 origin cohorts, each defined by statistical class, geometric archetype, envelope class and climate location.
 
@@ -275,9 +287,9 @@ Applying 1,015.49 kWh/kWp to the unrounded capacity gives 8.46 TWh for a full ye
 
 #### Area behind each row of the catalogue comparison
 
-The denominator in @fig-positive-energy-determinants B is one cell below. For example, the positive area of MFH_4G in Main is divided by the total area assigned to MFH_4G in Main. A zero denominator leaves the percentage undefined. These areas alone do not identify the number of buildings.
+The denominator in @fig-positive-energy-determinants B is one cell below. For example, the positive area of MFH_4G in **Main** is divided by the total area assigned to MFH_4G in **Main**. A zero denominator leaves the percentage undefined. These areas alone do not identify the number of buildings.
 
-| Archetype | 2024 | Main | Efficiency | District heating | Electrification |
+| Archetype | 2024 | **Main** | **Efficiency** | **District heating** | **Electrification** |
 |:---|---:|---:|---:|---:|---:|
 | EFH_1G | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 |
 | EFH_2G | 228.56 | 256.42 | 232.88 | 256.42 | 256.42 |
@@ -309,7 +321,7 @@ The denominator in @fig-positive-energy-determinants B is one cell below. For ex
 
 ### S11 Stock inputs and flow rates
 
-| Parameter | Reference stock | Main scenario 2040 |
+| Parameter | Reference stock | **Main** scenario 2040 |
 |---|---|---|
 | Year and modelled floor area | 2024, 889.87 million m² NFA | 2040, 998.34 million m² NFA |
 | Age-based envelope classes (% of NFA) | Pre-1919 4.97%, 1919–44 0.84%, 1945–59 1.62%, 1960–79 17.00%, 1980–89 10.54%, 1990–99 0% | Pre-1919 2.00%, 1919–44 0.70%, 1945–59 0.70%, 1960–79 1.00%, 1980–89 2.00%, 1990–99 0% |
@@ -325,18 +337,18 @@ The denominator in @fig-positive-energy-determinants B is one cell below. For ex
 
 ### S12 Stock transformation flows
 
-![Net floor area affected over 2024–2040 along the four V7 transformation pathways. Renovation includes all permitted envelope improvements. Renovation and heat supply change can occur on the same surviving floor area. All panels use the same scale.](results/figures/stock_transformation.svg){#fig-stock-transformation fig-alt="Efficiency combines 42.9 million square metres of construction with 356.2 million square metres of renovation. Electrification has the largest area changing heat supply."}
+![Net floor area affected over 2024–2040 along the four **V7** transformation pathways. Renovation includes all permitted envelope improvements. Renovation and heat supply change can occur on the same surviving floor area. All panels use the same scale.](results/figures/stock_transformation.svg){#fig-stock-transformation fig-alt="Efficiency combines 42.9 million square metres of construction with 356.2 million square metres of renovation. Electrification has the largest area changing heat supply."}
 
 The final bands of @fig-stock-mapping use [retained floor area by envelope transition](results/tables/interventions_v7_main.csv). For each 2024 class we subtract retained area from the initial stock to obtain demolition. For each 2040 class we subtract incoming retained area from the final stock to obtain construction. Of 136.9 million m² added, 42.5 enter the 20 cm class and 94.4 the 30 cm class. Demolition removes 28.5 million m². Calculations use unrounded areas.
 
-Along the pathway to Main, 193.3 million m² move from pre-1990 classes to 20 or 30 cm insulation (deep renovation). A further 29.9 million m² move to 10 cm (partial renovation). Improvements from the 1990–99 or 10 cm classes to 20 or 30 cm account for 72.3 million m² (subsequent renovation). The corresponding annual rates are 1.36%, 0.21% and 0.51% of starting NFA. Along the pathway to Efficiency they are 1.74%, 0.29% and 0.48%. Totals use unrounded areas. Using the mean of initial and final NFA instead gives total annual renovation rates of 1.96% and 2.48% in the pathways to Main and Efficiency, respectively. [Measures and annual rates](results/tables/measures_v7.csv)
+Along the pathway to **Main**, 193.3 million m² move from pre-1990 classes to 20 or 30 cm insulation (deep renovation). A further 29.9 million m² move to 10 cm (partial renovation). Improvements from the 1990–99 or 10 cm classes to 20 or 30 cm account for 72.3 million m² (subsequent renovation). The corresponding annual rates are 1.36%, 0.21% and 0.51% of starting NFA. Along the pathway to **Efficiency** they are 1.74%, 0.29% and 0.48%. Totals use unrounded areas. Using the mean of initial and final NFA instead gives total annual renovation rates of 1.96% and 2.48% in the pathways to **Main** and **Efficiency**, respectively. [Measures and annual rates](results/tables/measures_v7.csv)
 
 | Stock scenario | New construction | Thermal renovation | Heat supply change | Of which to district heat | Of which to heat pumps |
 |---|---:|---:|---:|---:|---:|
-| Main | 136.9 | 295.5 | 336.4 | 115.1 | 158.0 |
-| Efficiency | 42.9 | 356.2 | 338.7 | 119.9 | 161.8 |
-| District heating | 136.9 | 297.3 | 362.2 | 189.0 | 162.3 |
-| Electrification | 136.9 | 301.8 | 374.9 | 31.3 | 332.1 |
+| **Main** | 136.9 | 295.5 | 336.4 | 115.1 | 158.0 |
+| **Efficiency** | 42.9 | 356.2 | 338.7 | 119.9 | 161.8 |
+| **District heating** | 136.9 | 297.3 | 362.2 | 189.0 | 162.3 |
+| **Electrification** | 136.9 | 301.8 | 374.9 | 31.3 | 332.1 |
 
 : **V7** net floor area affected over 2024–2040 (million m²). Thermal renovation counts every permitted change of envelope quality, including further renovation of previously renovated area. The last two columns identify destinations within the reconstructed heat supply changes in existing buildings. {#tbl-sensitivity-flows}
 
@@ -344,7 +356,7 @@ In the [main reconstruction](results/tables/interventions_v7_main.csv), 391.6 mi
 
 ## C Stock results and operating assumptions {#sec-stock-results}
 
-### S13 Reference and Main scenario energy totals (V7)
+### S13 Reference and **Main** scenario energy totals (**V7**)
 
 | Annual quantity | 2024 | 2040 |
 |---|---:|---:|
@@ -358,26 +370,26 @@ In the [main reconstruction](results/tables/interventions_v7_main.csv), 391.6 mi
 | Net electricity balance (TWh) | −25.0 | +5.8 |
 | Primary energy balance (TWh primary) | −157.0 | −40.7 |
 
-: Annual totals for the reference stock and the Main scenario, based on the **V7** energy intensities. Electricity demand includes on-site use of PV. {#tbl-reference-main}
+: Annual totals for the reference stock and the **Main** scenario, based on the **V7** energy intensities. Electricity demand includes on-site use of PV. {#tbl-reference-main}
 
 ### S14 Energy totals for the four stock scenarios
 
 | Stock scenario | Final energy | Electricity demand | District heat | Biomass | PV generation | Electricity balance | Primary energy balance |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Main | 79.4 | 35.48 | 23.9 | 20.06 | 41.25 | +5.78 | −40.65 |
-| Efficiency | 60.1 | 32.36 | 14.9 | 12.83 | 37.47 | +5.10 | −25.22 |
-| District heating | 78.3 | 35.54 | 30.2 | 12.49 | 41.25 | +5.71 | −37.73 |
-| Electrification | 71.2 | 38.03 | 18.3 | 14.85 | 41.25 | +3.22 | −34.92 |
+| **Main** | 79.4 | 35.48 | 23.9 | 20.06 | 41.25 | +5.78 | −40.65 |
+| **Efficiency** | 60.1 | 32.36 | 14.9 | 12.83 | 37.47 | +5.10 | −25.22 |
+| **District heating** | 78.3 | 35.54 | 30.2 | 12.49 | 41.25 | +5.71 | −37.73 |
+| **Electrification** | 71.2 | 38.03 | 18.3 | 14.85 | 41.25 | +3.22 | −34.92 |
 
 : [**V7** stock totals](results/tables/stock_v7.csv) in TWh/year. The last column gives primary energy equivalents after the district heat correction ([District heat factors](#sec-heat-factors)). Final energy excludes ambient heat. Electricity demand excludes mobility. Balances use unrounded inputs. {#tbl-sensitivity-energy}
 
 #### Separate effects of stock growth and renovation
 
-In the [four reweighted controls](results/tables/crossed_v7.csv), reduced growth saves 7.30 TWh/year of final energy and improved envelopes save 13.23 TWh/year. Together they save 19.34 TWh/year, 1.19 TWh/year less than the sum of the individual savings. The reference and combined controls differ from the corresponding V7 stock scenarios by less than 0.01 TWh/year each.
+In the [four reweighted controls](results/tables/crossed_v7.csv), reduced growth saves 7.30 TWh/year of final energy and improved envelopes save 13.23 TWh/year. Together they save 19.34 TWh/year, 1.19 TWh/year less than the sum of the individual savings. The reference and combined controls differ from the corresponding **V7** stock scenarios by less than 0.01 TWh/year each.
 
 ### S15 Floor area meeting annual criteria
 
-| Annual criteria met | 2024 floor area (%) | 2040 Main scenario floor area (%) |
+| Annual criteria met | 2024 floor area (%) | 2040 **Main** scenario floor area (%) |
 |---|---:|---:|
 | Both | 2.69 | 29.71 |
 | Electricity only | 9.35 | 13.52 |
@@ -389,10 +401,10 @@ In the [four reweighted controls](results/tables/crossed_v7.csv), reduced growth
 | Stock | Electricity by configuration | Electricity by type mean | Primary energy by configuration | Primary energy by type mean |
 |:---|---:|---:|---:|---:|
 | Reference 2024 | 12.0 | 0.0 | 2.7 | 0.0 |
-| Main | 43.2 | 77.1 | 29.7 | 8.1 |
-| Efficiency | 43.1 | 77.1 | 31.2 | 8.1 |
-| District heating | 43.2 | 77.1 | 30.2 | 8.1 |
-| Electrification | 41.0 | 60.9 | 31.0 | 8.1 |
+| **Main** | 43.2 | 77.1 | 29.7 | 8.1 |
+| **Efficiency** | 43.1 | 77.1 | 31.2 | 8.1 |
+| **District heating** | 43.2 | 77.1 | 30.2 | 8.1 |
+| **Electrification** | 41.0 | 60.9 | 31.0 | 8.1 |
 
 : [Classification order](results/tables/classification_order.csv) and surplus area (% of total NFA). The type mean is weighted by NFA within each occupied geometry. This comparison uses the same configurations, area weights and annual energy totals in both calculations. {#tbl-classification-order}
 
@@ -406,7 +418,7 @@ We define flexibility windows using the Austrian 2020 wind signal for consistenc
 
 **Annual reconciliation.** At 50% participation, 8.69 million m² participate (0.87% of 2040 NFA). Annual heating and cooling electricity increase by 8.8 and 6.9 GWh. Grid supply to flexible loads during wind windows accounts for 15.3% of participants’ annual imports and 0.107% of sector imports (@fig-wind-grid, @tbl-wind-grid). Flexible supply totals 67.1 GWh. Electricity for minimum loads falls by 51.4 GWh, including 14.7 GWh less direct PV use. Heating demand rises by 30.3 GWh of heat and cooling demand by 34.3 GWh of cooling. Combined transmission and ventilation heat losses rise by 24.8 GWh during the heating period and fall by 32.2 GWh during the cooling period. These seasonal terms alone do not close the thermal balance. [Paired energy totals](results/tables/heavy_newbuild_hp_flex.csv)
 
-![Flexible operation in 155 matched V7 pairs. The change in annual heating and cooling electricity is flexible minus conventional operation. The vertical axis gives additional flexible supply from the grid during signal hours as a percentage of all annual grid imports of the flexible configuration. Colour and shape identify the heat pump type. Marker area scales with eligible NFA. Each line is an ordinary least squares fit for one heat pump type within the 20 cm (A) or 30 cm (B) package, restricted to its observed range. Equations, R² and pair counts appear below each panel.](results/figures/flex_pair_changes_v7.svg){#fig-flex-electricity-change fig-alt="Combined electricity use rises by 0.51 to 3.47 kWh per square metre per year. Additional signal loads account for 2.6 to 37.5 percent of imports."}
+![Flexible operation in 155 matched **V7** pairs. The change in annual heating and cooling electricity is flexible minus conventional operation. The vertical axis gives additional flexible supply from the grid during signal hours as a percentage of all annual grid imports of the flexible configuration. Colour and shape identify the heat pump type. Marker area scales with eligible NFA. Each line is an ordinary least squares fit for one heat pump type within the 20 cm (A) or 30 cm (B) package, restricted to its observed range. Equations, R² and pair counts appear below each panel.](results/figures/flex_pair_changes_v7.svg){#fig-flex-electricity-change fig-alt="Combined electricity use rises by 0.51 to 3.47 kWh per square metre per year. Additional signal loads account for 2.6 to 37.5 percent of imports."}
 
 **Pair differences (@fig-flex-electricity-change).** Combined heating and cooling electricity rose by 0.51–3.47 kWh/m² NFA per year. Annual heating electricity rose by 0.25–2.26 kWh/m² NFA and cooling electricity by 0.19–1.45 kWh/m² NFA. Additional grid supply to flexible loads during signal hours accounted for 2.6–37.5% of annual imports across the [155 configurations](results/tables/wind_grid_types.csv).
 
@@ -455,7 +467,7 @@ The 155 heat-pump pairs represent 17.39 million m² of new construction. At 50% 
 
 **Residential heat supply.** Four- to seven-storey residential buildings receive district heat targets of 80% or 95%, with heat pumps supplying the remainder. For single-dwelling buildings, heat pumps serve 60% or 85% of the area outside district heating. Other geometries retain their original supply. The alternative allocations relax the minimum PV30 requirement for new buildings after reconstruction. The fifth PV allocation extends the stress test by assigning PV30 to 10% of previously unequipped surviving area outside thermal renovation.
 
-![PV size classes by uptake assumption in Main. Each bar spans the full net floor area of its cohort. The reference allocation comes from the reconstructed flows.](results/figures/pv_cohort_mix.svg){#fig-pv-cohort-mix fig-alt="In the reference allocation, PV70 or PV90 applies to 76.7% of new area, 49.4% of renovated area and 26.2% of other surviving area."}
+![PV size classes by uptake assumption in **Main**. Each bar spans the full net floor area of its cohort. The reference allocation comes from the reconstructed flows.](results/figures/pv_cohort_mix.svg){#fig-pv-cohort-mix fig-alt="In the reference allocation, PV70 or PV90 applies to 76.7% of new area, 49.4% of renovated area and 26.2% of other surviving area."}
 
 | PV allocation | New area: PV0 / PV30 / PV70 / PV90 (%) | Renovated area: same order (%) | PV0 to PV30 on other surviving area (%) |
 |---|---:|---:|---:|
@@ -467,23 +479,23 @@ The 155 heat-pump pairs represent 17.39 million m² of new construction. At 50% 
 
 : Assumed PV allocations by intervention cohort. PV30 specifies module area equal to 30% of the reference roof area. Table entries refer to fractions of net floor area. In surviving buildings the initial PV class sets a lower bound. On other surviving area the retrofit percentage applies only to previously unequipped area. {#tbl-pv-uptake-design}
 
-In the Main scenario, PV70 or PV90 applies to 76.7% of new floor area, 49.4% of renovated area and 26.2% of other surviving area (@fig-pv-cohort-mix). These cohorts cover 136.9, 295.5 and 565.9 million m², respectively. The stress test adds no PV90. Existing systems retain this size on 1.1% of renovated area and 2.4% of other surviving area. [Achieved cohort shares](results/tables/pv_cohort_shares.csv)
+In the **Main** scenario, PV70 or PV90 applies to 76.7% of new floor area, 49.4% of renovated area and 26.2% of other surviving area (@fig-pv-cohort-mix). These cohorts cover 136.9, 295.5 and 565.9 million m², respectively. The stress test adds no PV90. Existing systems retain this size on 1.1% of renovated area and 2.4% of other surviving area. [Achieved cohort shares](results/tables/pv_cohort_shares.csv)
 
-**Achieved targets.** The 80% district heating target was met. For the 95% target, the achieved shares were 94.5% in the Main scenario and 93.9% in the Efficiency scenario. Both heat pump targets for single-dwelling buildings were met.
+**Achieved targets.** The 80% district heating target was met. For the 95% target, the achieved shares were 94.5% in the **Main** scenario and 93.9% in the **Efficiency** scenario. Both heat pump targets for single-dwelling buildings were met.
 
-**Annual balances.** Across four heating mixes in the Main scenario, low and stress PV uptake give deficits of 18.63–20.06 and 23.55–24.98 TWh/year, respectively. Adding PV30 to 10% of previously unequipped surviving area outside thermal renovation reduces each stress deficit by 1.47 TWh/year. [All 40 allocations and national heating shares](results/tables/pv_heat_sensitivity.csv) · [Main scenario comparison](results/figures/pv_heat_sensitivity.svg)
+**Annual balances.** Across four heating mixes in the **Main** scenario, low and stress PV uptake give deficits of 18.63–20.06 and 23.55–24.98 TWh/year, respectively. Adding PV30 to 10% of previously unequipped surviving area outside thermal renovation reduces each stress deficit by 1.47 TWh/year. [All 40 allocations and national heating shares](results/tables/pv_heat_sensitivity.csv) · [**Main** scenario comparison](results/figures/pv_heat_sensitivity.svg)
 
 #### Sensitivity to PV uptake and housing heat supply
 
 Across 40 cohort allocations, all eight combinations with reference PV uptake produce an annual electricity surplus. The other 32 show deficits. Changing the heating mix within each PV allocation preserves the sign (@tbl-pv-uptake-design).
 
-![Annual electricity balances in 40 cohort combinations. Each row pairs the Main and Efficiency scenarios under the same PV allocation and residential district heat and heat pump targets. Horizontal position gives on-site generation minus gross building demand. The small vertical offset separates the scenarios.](results/figures/cohort_comparison.svg){#fig-cohort-comparison fig-alt="Only the reference uptake gives an annual surplus in both scenarios for all four heat supply targets. All 32 combinations with lower uptake show deficits."}
+![Annual electricity balances in 40 cohort combinations. Each row pairs the **Main** and **Efficiency** scenarios under the same PV allocation and residential district heat and heat pump targets. Horizontal position gives on-site generation minus gross building demand. The small vertical offset separates the scenarios.](results/figures/cohort_comparison.svg){#fig-cohort-comparison fig-alt="Only the reference uptake gives an annual surplus in both scenarios for all four heat supply targets. All 32 combinations with lower uptake show deficits."}
 
 ## D Sensitivity and allocation tests {#sec-sensitivity}
 
 ### S18 Factor codes and results for 144 sensitivity cases {#sec-variant-keys}
 
-The 144 sensitivity cases in @tbl-design-guide use V4.2 area allocations and V7 intensities, as do the four separate controls in Section S14. The first five factors identify a stock profile. Adding the PV uptake level identifies one sensitivity case. For example, the highlighted profile in @fig-mapping-allocation is `T2040_NGRP_A020_U06_S55_V1`. Its three cases have the suffixes `P00`, `P15` and `P30`.
+The 144 sensitivity cases in @tbl-design-guide use V4.2 area allocations and **V7** intensities, as do the four separate controls in Section S14. The first five factors identify a stock profile. Adding the PV uptake level identifies one sensitivity case. For example, the highlighted profile in @fig-mapping-allocation is `T2040_NGRP_A020_U06_S55_V1`. Its three cases have the suffixes `P00`, `P15` and `P30`.
 
 **Reading the stock profile identifier.** After `T2040`, `NGRP` and `UBA` denote 998.3 and 960.1 million m² of NFA. `A005`, `A010` and `A020` indicate annual demolition of 0.05%, 0.10% and 0.20% of 2024 NFA. New construction replaces demolished area and covers net growth. `U00` and `U06` leave 0% and 6.4% of NFA in the original age classes. `S55` and `S82` split the combined 20 and 30 cm area in proportions of 50:50 and 80:20. The 10 cm share is calculated separately for each row.
 
@@ -533,7 +545,7 @@ The 2024 origin cohorts assign 95.074 million m² of one-storey and 133.488 mill
 
 : [Detached-house reweighting](results/tables/detached_mapping.csv). The 2040 entries give medians across 48 stock profiles unless indicated. Uptake and surplus shares at original loads use the prescribed size mix. The final three rows use demand adjusted separately to 30 TWh/year for each stock profile and mapping. We took differences before calculating medians. {#tbl-detached}
 
-V7 gives EFH_1G 133.9 m² of roof per 107.1 m² NFA and EFH_2G 83.9 per 134.4 m². This changes capacity at fixed relative PV size. At fixed annual generation, the common specific yield keeps capacity constant across allocations. The height-specific mapping leaves only about 65 MWp for all other systems within the reported 9.398 GWp installed nationally at the end of 2024 [@bmimi2025marktPV, p. 19]. A revised baseline would need joint evidence on conditioned area, roof suitability and observed PV deployment.
+**V7** gives EFH_1G 133.9 m² of roof per 107.1 m² NFA and EFH_2G 83.9 per 134.4 m². This changes capacity at fixed relative PV size. At fixed annual generation, the common specific yield keeps capacity constant across allocations. The height-specific mapping leaves only about 65 MWp for all other systems within the reported 9.398 GWp installed nationally at the end of 2024 [@bmimi2025marktPV, p. 19]. A revised baseline would need joint evidence on conditioned area, roof suitability and observed PV deployment.
 
 **Yield sensitivity.** For each geometry mapping and stock profile, we used the archived PV30 balance $B$ and gross electricity demand $D$ to obtain $f(B+D)-D$ at yield multiplier $f$. The test changes annual generation only and preserves each mapping’s own electricity demand. It does not estimate changes in hourly self-consumption or primary energy.
 
@@ -551,7 +563,7 @@ V7 gives EFH_1G 133.9 m² of roof per 107.1 m² NFA and EFH_2G 83.9 per 134.4 m�
 
 For a given reduction in user electricity, let $B_l < 0$ and $B_h \geq 0$ denote the annual stock balances at adjacent levels of PV uptake. Both sensitivity cases share the same stock profile. The weight of the higher PV allocation at zero balance is $w=-B_l/(B_h-B_l)$. The share of floor area with a surplus is $(1-w)S_l+wS_h$, using the strictly positive criterion in @eq-stock-attainment. The same weights yield the share of NFA in configurations with PV. This differs from the ratio of module area to reference roof area.
 
-Interpolation holds all five stock profile assumptions fixed. The three sensitivity cases within each profile assign 55%, 40% or 25% of NFA to configurations with PV. Interpolation between the outer endpoints changed the estimated surplus share by less than 0.001 percentage points. For the 30 TWh/year test, the required reduction ranged from 14.4% to 23.8% in V7. The test fixes building demand only.
+Interpolation holds all five stock profile assumptions fixed. The three sensitivity cases within each profile assign 55%, 40% or 25% of NFA to configurations with PV. Interpolation between the outer endpoints changed the estimated surplus share by less than 0.001 percentage points. For the 30 TWh/year test, the required reduction ranged from 14.4% to 23.8% in **V7**. The test fixes building demand only.
 
 ![Annual balance as user loads fall. (A) Share of NFA producing an electricity surplus. (B) Share of NFA in buildings equipped with PV. The original PV allocation balances the stock at the initial demand. The second allocation reduces the share equipped with PV to restore annual balance at each demand level. Points show medians and shaded bands span the 48 stock profiles.](results/figures/user_electricity_threshold.svg){#fig-user-threshold fig-alt="A 20% reduction in user electricity raises the median surplus share to 40.9% at fixed PV and lowers it to 34.8% after rebalancing. The latter reduces equipped area from 47.8% to 40.6%."}
 
@@ -559,20 +571,20 @@ At a 20% reduction in user electricity, the two strategies in @fig-user-threshol
 
 #### Non-residential user electricity
 
-We varied only annual plug, auxiliary and lighting electricity. The ±20% tests scale all non-residential uses. For the office test we assigned 26.19% of each NiWo_3G configuration to office loads, using the 2024 office fraction in this class (37.6 of 143.6 million m²). We transferred the V7 intensity from NiWo_2G with all other configuration keys matched. Geometry and PV stayed fixed. We classified the two fractions separately before aggregation. Two stress tests applied office intensities or the corresponding V5 user loads to the entire NiWo_3G class. These substitutions leave thermal loads unchanged.
+We varied only annual plug, auxiliary and lighting electricity. The ±20% tests scale all non-residential uses. For the office test we assigned 26.19% of each NiWo_3G configuration to office loads, using the 2024 office fraction in this class (37.6 of 143.6 million m²). We transferred the **V7** intensity from NiWo_2G with all other configuration keys matched. Geometry and PV stayed fixed. We classified the two fractions separately before aggregation. Two stress tests applied office intensities or the corresponding V5 user loads to the entire NiWo_3G class. These substitutions leave thermal loads unchanged.
 
-| User loads | Main demand | Main balance | Main surplus NFA | Profiles at balance | Median surplus NFA at balance |
+| User loads | **Main** demand | **Main** balance | **Main** surplus NFA | Profiles at balance | Median surplus NFA at balance |
 |---|---:|---:|---:|---:|---:|
-| V7 | 35.48 | +5.78 | 43.2% | 48 | 37.2% |
+| **V7** | 35.48 | +5.78 | 43.2% | 48 | 37.2% |
 | Non-residential −20% | 33.74 | +7.51 | 45.6% | 48 | 37.4% |
 | Non-residential +20% | 37.21 | +4.04 | 42.5% | 48 | 38.5% |
 | Office fraction | 35.90 | +5.35 | 43.1% | 48 | 37.6% |
 | Entire class as offices | 37.11 | +4.15 | 42.9% | 48 | 38.7% |
 | Entire class with V5 loads | 40.72 | +0.54 | 40.4% | 24 | 39.9% |
 
-: Main scenario at fixed PV (TWh/year and % of NFA) and stock profiles at interpolated annual balance. In the last row all 24 profiles with heating mix V2 remain in deficit at 55% equipped NFA. The **V7** median for the 24 comparable profiles with V1 is 37.1%. {#tbl-nw-loads}
+: **Main** scenario at fixed PV (TWh/year and % of NFA) and stock profiles at interpolated annual balance. In the last row all 24 profiles with heating mix V2 remain in deficit at 55% equipped NFA. The **V7** median for the 24 comparable profiles with V1 is 37.1%. {#tbl-nw-loads}
 
-[Main scenario and sensitivity results](results/tables/nonresidential_loads.csv) · [Bracketed balance points](results/tables/nonresidential_thresholds.csv)
+[**Main** scenario and sensitivity results](results/tables/nonresidential_loads.csv) · [Bracketed balance points](results/tables/nonresidential_thresholds.csv)
 
 ![Annual electricity balance across 48 stock profiles under the joint mapping. A compares original and adjusted demand under uniform uptake. B compares PV allocation strategies at 30 TWh/year. Markers indicate the share of net floor area with a surplus at balance. C shows the area that must carry PV at each PV size under original loads. Mix denotes the prescribed 3:4:4 allocation. Values above 100% indicate infeasibility. D compares each profile at balance with five projections. Positive differences indicate higher modelled values. Points show medians and bands or horizontal lines span the 48 stock profiles.](results/figures/balance_curves_v7.svg){#fig-balance-curves fig-alt="At original demand, 47.8% of floor area has PV and 37.2% produces a surplus at the median balance point. At PV30 all profiles fall short. Median demand exceeds Transition by 5.01 TWh/year. On-site output falls 6.38 TWh/year below national PV."}
 
@@ -582,22 +594,22 @@ We varied only annual plug, auxiliary and lighting electricity. The ±20% tests 
 
 | Stock scenario | Target | PV (GWp) | Low-rise first | Uniform | Tall first |
 |:---|---:|---:|---:|---:|---:|
-| Main | 100% | 34.94 | 42.5 | 47.3 | 50.6 |
-| Main | 90% | 31.44 | 38.2 | 42.6 | 46.3 |
-| Efficiency | 100% | 31.87 | 42.7 | 47.5 | 50.7 |
-| Efficiency | 90% | 28.68 | 38.4 | 42.8 | 46.5 |
-| District heating | 100% | 35.00 | 42.5 | 47.4 | 50.6 |
-| District heating | 90% | 31.50 | 38.3 | 42.6 | 46.4 |
-| Electrification | 100% | 37.45 | 46.6 | 50.7 | 53.1 |
-| Electrification | 90% | 33.71 | 41.0 | 45.6 | 49.1 |
+| **Main** | 100% | 34.94 | 42.5 | 47.3 | 50.6 |
+| **Main** | 90% | 31.44 | 38.2 | 42.6 | 46.3 |
+| **Efficiency** | 100% | 31.87 | 42.7 | 47.5 | 50.7 |
+| **Efficiency** | 90% | 28.68 | 38.4 | 42.8 | 46.5 |
+| **District heating** | 100% | 35.00 | 42.5 | 47.4 | 50.6 |
+| **District heating** | 90% | 31.50 | 38.3 | 42.6 | 46.4 |
+| **Electrification** | 100% | 37.45 | 46.6 | 50.7 | 53.1 |
+| **Electrification** | 90% | 33.71 | 41.0 | 45.6 | 49.1 |
 
 : [PV allocation by stock scenario and storey count](results/tables/stock_pv_targets.csv). The last three columns give the percentage of total NFA in buildings with PV. Installed capacity is the same across strategies at a given demand and target because the yield per kWp is fixed. {#tbl-stock-pv-targets}
 
-In Main at 100% coverage, *Low-rise first* equips 55.0% of NFA in single-storey buildings, 53.5% in two-storey buildings and 25.0% in each taller class. Single-storey non-residential buildings contribute a net 5.18 TWh/year and two-storey buildings contribute 3.46 TWh/year. Three-storey buildings have a net deficit of 2.55 TWh/year and those with four or more storeys a deficit of 6.09 TWh/year. At 90% coverage, the sector deficit is 3.55 TWh/year under all three strategies.
+In **Main** at 100% coverage, *Low-rise first* equips 55.0% of NFA in single-storey buildings, 53.5% in two-storey buildings and 25.0% in each taller class. Single-storey non-residential buildings contribute a net 5.18 TWh/year and two-storey buildings contribute 3.46 TWh/year. Three-storey buildings have a net deficit of 2.55 TWh/year and those with four or more storeys a deficit of 6.09 TWh/year. At 90% coverage, the sector deficit is 3.55 TWh/year under all three strategies.
 
 **The 48 stock profiles at matched demand.** For the following comparison we adjusted user loads in each profile to obtain the same annual electricity demand of 30 TWh.
 
-![PV allocation across eight geometries at 30 TWh/year of demand in V7. Panels A and B show the shares of net floor area with an annual surplus and with PV at sector balance. Panel C holds equipped floor area at the break-even value of the Uniform strategy for each stock profile. Dots show medians and lines span 48 stock profiles.](results/figures/geometry_priority.svg){#fig-geometry-priority fig-alt="At 30 TWh annual demand the median share with a surplus is 32.2% for Low-rise first, 34.7% for Uniform and 37.1% for Tall first."}
+![PV allocation across eight geometries at 30 TWh/year of demand in **V7**. Panels A and B show the shares of net floor area with an annual surplus and with PV at sector balance. Panel C holds equipped floor area at the break-even value of the Uniform strategy for each stock profile. Dots show medians and lines span 48 stock profiles.](results/figures/geometry_priority.svg){#fig-geometry-priority fig-alt="At 30 TWh annual demand the median share with a surplus is 32.2% for Low-rise first, 34.7% for Uniform and 37.1% for Tall first."}
 
 Within each stock profile we interpolated between the saved 25% and 55% PV uptake levels for each geometry. *Uniform* increases uptake equally across geometries. *Low-rise first* starts with the fewest storeys and *Tall first* with the most. Starting at 25%, each priority group reaches 55% before the next group starts. Tied geometries advance together. We stopped at annual balance or at the equipped floor area of *Uniform* at balance. The latter constraint allows installed capacity to vary. Floor area by use, envelope, supply, controls, climate and thermal mass remained unchanged. We did not rerun the transition model for these hypothetical allocations.
 
@@ -612,11 +624,11 @@ Within each stock profile we interpolated between the saved 25% and 55% PV uptak
 
 : [Sensitivity of height priority](results/tables/pv_size_limits.csv) at 30 TWh/year and 29.54 GWp. Values are median paired differences in surplus share of total NFA (Tall first minus Low-rise first, percentage points). PV30 alone would require 88.5–92.0% uptake if distributed uniformly. Under the relaxed bounds it favours *Low-rise first* in all 48 stock profiles. {#tbl-height-limits}
 
-Four further comparisons rank geometries by incremental generation per equipped square metre, its reverse, or the incremental area attaining a surplus per TWh in either direction. The last two orderings bound the surplus share within the tested segments. At 30 TWh/year the V7 bounds across all profiles were 31.5% and 37.6%. [Allocation results](results/tables/geometry_priority.csv) · [Marginal contributions](results/tables/geometry_margins.csv)
+Four further comparisons rank geometries by incremental generation per equipped square metre, its reverse, or the incremental area attaining a surplus per TWh in either direction. The last two orderings bound the surplus share within the tested segments. At 30 TWh/year the **V7** bounds across all profiles were 31.5% and 37.6%. [Allocation results](results/tables/geometry_priority.csv) · [Marginal contributions](results/tables/geometry_margins.csv)
 
-**Balance curves.** We applied the three PV allocation strategies to each of the 48 stock profiles using V7 intensities. At each balance from −4 to +4 TWh/year in steps of 0.1 TWh/year, we calculated the corresponding share of surplus-producing NFA. We report medians and ranges across profiles (@fig-balance-curves). The bands describe variation between profiles. [Curve data](results/tables/balance_curves_v7.csv)
+**Balance curves.** We applied the three PV allocation strategies to each of the 48 stock profiles using **V7** intensities. At each balance from −4 to +4 TWh/year in steps of 0.1 TWh/year, we calculated the corresponding share of surplus-producing NFA. We report medians and ranges across profiles (@fig-balance-curves). The bands describe variation between profiles. [Curve data](results/tables/balance_curves_v7.csv)
 
-**Capacity check.** We divided `PV_kWp` and `PV_module_area` by `NFA_total` and multiplied each intensity by the assigned NFA. We compared nine allocations within each stock profile defined by the V4.2 floor areas using V7 intensities. We summed direct PV use at building boundaries only for the original loads. Adjusted annual loads have no corresponding hourly profiles. [Physical totals](results/tables/geometry_capacity.csv)
+**Capacity check.** We divided `PV_kWp` and `PV_module_area` by `NFA_total` and multiplied each intensity by the assigned NFA. We compared nine allocations within each stock profile defined by the V4.2 floor areas using **V7** intensities. We summed direct PV use at building boundaries only for the original loads. Adjusted annual loads have no corresponding hourly profiles. [Physical totals](results/tables/geometry_capacity.csv)
 
 ## E National benchmarks and PV potential {#sec-benchmarks}
 
@@ -630,8 +642,8 @@ Four further comparisons rank geometries by incremental generation per equipped 
 
 | Stock | Year | GFA (million m²) | Electricity excluding cooling (TWh/year) | Electricity intensity (kWh/m² GFA per year) |
 |---|---:|---:|---:|---:|
-| ![](results/figures/pathway_main.svg){width=14px .pathway-symbol .nolightbox} Main | 2040 | 1,247.93 | 33.69 | 27.0 |
-| ![](results/figures/pathway_efficiency.svg){width=14px .pathway-symbol .nolightbox} Efficiency | 2040 | 1,133.33 | 30.60 | 27.0 |
+| ![](results/figures/pathway_main.svg){width=14px .pathway-symbol .nolightbox} **Main** | 2040 | 1,247.93 | 33.69 | 27.0 |
+| ![](results/figures/pathway_efficiency.svg){width=14px .pathway-symbol .nolightbox} **Efficiency** | 2040 | 1,133.33 | 30.60 | 27.0 |
 | BAU | 2050 | 883.12 | 33.4 | 37.8 |
 | BEST | 2050 | 883.05 | 21.8 | 24.7 |
 
@@ -639,7 +651,7 @@ Four further comparisons rank geometries by incremental generation per equipped 
 
 **Renovation assumptions.** The Austrian BAU and BEST scenarios specify annual thermal renovation rates of 1.3% and 2.4% of GFA, respectively, and average new construction of 0.54% per year [@tosatto2026austria, Table 10]. Age and prior interventions constrain the area available each year. Our rates divide the reconstructed area by initial NFA and elapsed years (@eq-measure-rate).
 
-**Area normalisation.** Applying the Main and Efficiency intensities to a common 883.1 million m² gives 23.84 and 23.85 TWh/year, respectively. This arithmetic comparison holds the V7 mix of uses fixed. It does not reproduce the 2050 stock. Within V7, annual user electricity averages 21.45 kWh/m² GFA in both scenarios. Lower heating and hot water electricity per m² in the Efficiency scenario largely offsets higher ventilation electricity per m².
+**Area normalisation.** Applying the **Main** and **Efficiency** intensities to a common 883.1 million m² gives 23.84 and 23.85 TWh/year, respectively. This arithmetic comparison holds the **V7** mix of uses fixed. It does not reproduce the 2050 stock. Within **V7**, annual user electricity averages 21.45 kWh/m² GFA in both scenarios. Lower heating and hot water electricity per m² in the **Efficiency** scenario largely offsets higher ventilation electricity per m².
 
 ### S23 Differences from the national projection
 
@@ -679,7 +691,7 @@ For WEM 2025, demand minus generation gives 37 PJ compared with reported imports
 
 : Annual electricity in TWh/year across the 144 sensitivity cases. Δ demand is gross building demand minus projected building demand. Δ PV is on-site generation minus projected national PV generation across all sites. {#tbl-matrix-benchmarks}
 
-| Annual quantity | Main | Efficiency | District heating | Electrification |
+| Annual quantity | **Main** | **Efficiency** | **District heating** | **Electrification** |
 | :--- | ---: | ---: | ---: | ---: |
 | Demand | 35.48 | 32.36 | 35.54 | 38.03 |
 | On-site PV | 41.25 | 37.47 | 41.25 | 41.25 |
@@ -692,7 +704,7 @@ For WEM 2025, demand minus generation gives 37 PJ compared with reported imports
 
 : Annual electricity in the four stock scenarios (TWh/year). Each projection row reports Δ demand / Δ PV with the signs defined in @tbl-matrix-benchmarks. The stock balance equals on-site PV generation minus demand. Values use unrounded inputs. [Underlying comparisons](results/tables/national_comparison.csv) {#tbl-pathway-deltas}
 
-**2024 reference.** We used the household and service shares of electricity end use reported in the Austrian energy balance [@bmwet2026electricity]. Multiplying 62.70 TWh by 33.97% and 18.02% gives 21.30 and 11.30 TWh, respectively. We summed gross electricity demand weighted by NFA separately for residential and non-residential geometries in the V7 reference stock. We did not calibrate the model to the sector accounts.
+**2024 reference.** We used the household and service shares of electricity end use reported in the Austrian energy balance [@bmwet2026electricity]. Multiplying 62.70 TWh by 33.97% and 18.02% gives 21.30 and 11.30 TWh, respectively. We summed gross electricity demand weighted by NFA separately for residential and non-residential geometries in the **V7** reference stock. We did not calibrate the model to the sector accounts.
 
 **Scope.** We converted PJ to TWh by dividing by 3.6. Gross building electricity demand includes user loads, space heating, cooling, hot water and ventilation before deducting on-site PV use. It excludes mobility. The projections follow household and service accounts. The model assigns mixed uses by predominant building use. Differences in occupancy, end-use coverage and auxiliary loads prevent attribution of the gap to any single end use.
 
